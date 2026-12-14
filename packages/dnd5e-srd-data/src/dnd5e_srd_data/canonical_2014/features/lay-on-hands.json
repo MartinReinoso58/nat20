@@ -2,17 +2,17 @@
   "activities": [
     {
       "activation": {
-        "condition": "Target cannot be Undead or a Construct.",
+        "condition": "",
         "override": false,
         "reaction_conditions": [],
-        "type": "action",
-        "value": 1
+        "type": "bonus",
+        "value": null
       },
       "applied_effects": [],
       "consumption": {
         "scaling": {
           "allowed": true,
-          "max": "@item.uses.value"
+          "max": "5 * @classes.paladin.levels - @item.uses.spent"
         },
         "spell_slot": true,
         "targets": [
@@ -34,8 +34,8 @@
         "concentration": false,
         "override": false,
         "special": "",
-        "units": "",
-        "value": ""
+        "units": "inst",
+        "value": null
       },
       "effects": [],
       "flags": {},
@@ -43,27 +43,27 @@
         "bonus": "",
         "custom": {
           "enabled": true,
-          "formula": "1"
+          "formula": "@scaling"
         },
-        "denomination": null,
+        "denomination": 0,
         "number": null,
         "scaling": {
-          "formula": "1",
-          "mode": "whole",
-          "number": null
+          "formula": "",
+          "mode": "",
+          "number": 1
         },
         "types": [
           "healing"
         ]
       },
-      "id": "dnd5eactivity000",
+      "id": "gXZh9aGHcywV9huC",
       "img": "",
       "kind": "heal",
       "name": "",
       "range": {
         "override": false,
         "special": "",
-        "units": "touch",
+        "units": "self",
         "value": null
       },
       "sort": 0,
@@ -83,7 +83,7 @@
           "size": "",
           "stationary": false,
           "type": "",
-          "units": "",
+          "units": "ft",
           "width": ""
         }
       },
@@ -105,24 +105,24 @@
     },
     {
       "activation": {
-        "condition": "Target cannot be Undead or a Construct.",
+        "condition": "",
         "override": false,
         "reaction_conditions": [],
-        "type": "action",
-        "value": 1
+        "type": "bonus",
+        "value": null
       },
       "applied_effects": [],
       "consumption": {
         "scaling": {
-          "allowed": true,
-          "max": "floor(@item.uses.value / 5)"
+          "allowed": false,
+          "max": ""
         },
         "spell_slot": true,
         "targets": [
           {
             "scaling": {
-              "formula": "5",
-              "mode": "amount"
+              "formula": "",
+              "mode": ""
             },
             "target": "",
             "type": "itemUses",
@@ -137,19 +137,19 @@
         "concentration": false,
         "override": false,
         "special": "",
-        "units": "",
-        "value": ""
+        "units": "inst",
+        "value": null
       },
       "effects": [],
       "flags": {},
-      "id": "dnd5eactivity001",
+      "id": "K6UeXQwTyDHWvis8",
       "img": "",
       "kind": "utility",
-      "name": "Cure Disease and Poison",
+      "name": "Remove Poison",
       "range": {
         "override": false,
         "special": "",
-        "units": "touch",
+        "units": "self",
         "value": null
       },
       "roll": {
@@ -175,7 +175,7 @@
           "size": "",
           "stationary": false,
           "type": "",
-          "units": "",
+          "units": "ft",
           "width": ""
         }
       },

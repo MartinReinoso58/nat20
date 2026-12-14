@@ -586,7 +586,7 @@
       "level": 1,
       "optional": false,
       "ref_type": "feature",
-      "slug": "fighting-style"
+      "slug": "fighting-style-fighter"
     },
     {
       "level": 1,
@@ -617,6 +617,18 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "indomitable"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "two-extra-attacks"
+    },
+    {
+      "level": 20,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "three-extra-attacks"
     }
   ],
   "hit_die": "d10",

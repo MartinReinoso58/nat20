@@ -620,13 +620,13 @@
       "level": 2,
       "optional": false,
       "ref_type": "feature",
-      "slug": "fighting-style"
+      "slug": "fighting-style-paladin"
     },
     {
       "level": 2,
       "optional": false,
       "ref_type": "feature",
-      "slug": "spellcasting"
+      "slug": "spellcasting-paladin"
     },
     {
       "level": 2,
@@ -650,7 +650,7 @@
       "level": 3,
       "optional": false,
       "ref_type": "feature",
-      "slug": "channel-divinity"
+      "slug": "channel-divinity-paladin"
     },
     {
       "level": 5,

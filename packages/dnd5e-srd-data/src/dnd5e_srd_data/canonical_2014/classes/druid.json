@@ -477,7 +477,7 @@
       "level": 1,
       "optional": false,
       "ref_type": "feature",
-      "slug": "spellcasting"
+      "slug": "spellcasting-druid"
     },
     {
       "level": 2,
@@ -495,7 +495,7 @@
       "level": 18,
       "optional": false,
       "ref_type": "feature",
-      "slug": "timeless-body"
+      "slug": "timeless-body-druid"
     },
     {
       "level": 18,

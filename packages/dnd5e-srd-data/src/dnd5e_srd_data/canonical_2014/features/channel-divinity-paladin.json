@@ -114,7 +114,7 @@
     "known_divergence": null,
     "requires_user_decision": false
   },
-  "slug": "channel-divinity",
+  "slug": "channel-divinity-paladin",
   "source_slug": "paladin",
   "uses": {
     "max": "1",

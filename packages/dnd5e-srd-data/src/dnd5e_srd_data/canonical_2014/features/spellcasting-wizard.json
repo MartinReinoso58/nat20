@@ -21,7 +21,7 @@
     "known_divergence": null,
     "requires_user_decision": false
   },
-  "slug": "spellcasting",
+  "slug": "spellcasting-wizard",
   "source_slug": "wizard",
   "uses": null
 }

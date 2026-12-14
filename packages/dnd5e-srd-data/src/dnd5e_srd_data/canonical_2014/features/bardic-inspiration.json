@@ -34,15 +34,25 @@
         "concentration": false,
         "override": false,
         "special": "",
-        "units": "minute",
-        "value": "10"
+        "units": "hour",
+        "value": "1"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "WIHaOwkGqnX71mK1",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
-      "img": "",
+      "img": "systems/dnd5e/icons/svg/damage/psychic.svg",
       "kind": "utility",
-      "name": "",
+      "name": "Inspire",
       "range": {
         "override": false,
         "special": "",
@@ -50,10 +60,10 @@
         "value": "60"
       },
       "roll": {
-        "formula": "1@scale.bard.inspiration",
-        "name": "",
+        "formula": "@scale.bard.inspiration",
+        "name": "Bardic Inspiration",
         "prompt": false,
-        "visible": false
+        "visible": true
       },
       "sort": 0,
       "target": {
@@ -64,7 +74,7 @@
           "type": "creature"
         },
         "override": false,
-        "prompt": true,
+        "prompt": false,
         "template": {
           "contiguous": false,
           "count": "",
@@ -99,7 +109,20 @@
   "feature_type": "class_feature",
   "foundry_id": "hpLNiGq7y67d2EHA",
   "name": "Bardic Inspiration",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [],
+      "description": "<p>You have received Bardic Inspiration. Once within the next hour when you fail a D20 Test, you can roll the Bardic Inspiration die and add the number rolled to the d20, potentially turning the failure into a success. A Bardic Inspiration die is expended when it's rolled.</p>",
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "id": "WIHaOwkGqnX71mK1",
+      "name": "Inspired",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-05-30",
     "ingest_version": "foundry-translator-v1",

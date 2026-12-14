@@ -91,13 +91,93 @@ def _legacy_index_pack(packs_root: Path, pack: str):
     return out
 
 
+# Rasgos 2014 con el mismo nombre de archivo en varias clases pero distinto
+# contenido: la copia de cada clase lleva el sufijo ``-<clase>`` (la de
+# ``shared-features``, si existe, conserva el nombre).
+_PER_CLASS_SLUGS: frozenset[str] = frozenset(
+    {"channel-divinity", "spellcasting", "fighting-style", "timeless-body", "extra-attack"}
+)
+
+
 def _legacy_feature_slug(doc, yaml_path: Path) -> str:
     """En 2014 el slug es el nombre del archivo (``ki``, ``flurry-of-blows``,
     ``deflect-missiles``): Foundry les puso identificadores de 2024
     (``monks-focus``, ``deflect-attacks``) que confundirían ambas ediciones."""
-    if "classfeatures" in yaml_path.parts or "races" in yaml_path.parts:
+    parts = yaml_path.parts
+    if "classfeatures" in parts:
+        stem = yaml_path.stem
+        owner = parts[parts.index("classfeatures") + 1]
+        if stem in _PER_CLASS_SLUGS and owner != "shared-features":
+            return f"{stem}-{owner}"
+        return stem
+    if "races" in parts:
         return yaml_path.stem
     return _orig_feature_slug(doc, yaml_path)
+
+
+# Actividades 2014 que el motor ya resuelve con la lógica de 2024 porque la regla
+# es la misma: se renombran al id de 2024. (rasgo, id 2014) -> id 2024.
+_ACTIVITY_IDS_AS_2024: dict[tuple[str, str], str] = {
+    ("action-surge", "dnd5eactivity000"): "jtpVG47zPBUI0CZ5",
+    ("second-wind", "dnd5eactivity000"): "zumaUC11cpntqme1",
+    ("font-of-magic", "EHLXN6WrPpxg0pRN"): "rYDgagyWjp6f3jtO",
+    ("font-of-magic", "72ZtIT83h5t5iHHC"): "qAphJay1yKd7VWxH",
+}
+# Rasgos cuyas actividades 2014 se reemplazan por las de 2024 (misma regla,
+# pero 2014 las junta en una sola actividad sin opción).
+# Imposición de manos (reserva de 5 × nivel) e Inspiración de bardo funcionan
+# igual en ambas ediciones salvo detalles de duración.
+_ACTIVITIES_FROM_2024: frozenset[str] = frozenset(
+    {"cunning-action", "lay-on-hands", "bardic-inspiration"}
+)
+
+
+def _align_activities_with_2024() -> None:
+    canonical_2024 = regen.ROOT / "src" / "dnd5e_srd_data" / "canonical" / "features"
+    for path in sorted((CANONICAL_2014 / "features").glob("*.json")):
+        blob = json.loads(path.read_text(encoding="utf-8"))
+        slug = blob["slug"]
+        changed = False
+        if slug in _ACTIVITIES_FROM_2024:
+            modern = json.loads((canonical_2024 / f"{slug}.json").read_text(encoding="utf-8"))
+            blob["activities"] = modern["activities"]
+            blob["passive_effects"] = modern["passive_effects"]
+            changed = True
+        for activity in blob.get("activities", []):
+            new_id = _ACTIVITY_IDS_AS_2024.get((slug, activity["id"]))
+            if new_id is not None:
+                activity["id"] = new_id
+                changed = True
+        if changed:
+            path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
+
+
+def _fighter_extra_attacks() -> None:
+    """PHB 2014 guerrero: Ataque adicional sube a 3 ataques en el nivel 11 y a 4
+    en el 20 (un solo rasgo en Foundry). El motor cuenta los ataques por los
+    rasgos ``two-extra-attacks`` / ``three-extra-attacks``."""
+    base = json.loads(
+        (CANONICAL_2014 / "features" / "extra-attack-fighter.json").read_text(encoding="utf-8")
+    )
+    for slug, name, attacks in (
+        ("two-extra-attacks", "Extra Attack (2)", "tres"),
+        ("three-extra-attacks", "Extra Attack (3)", "cuatro"),
+    ):
+        blob = dict(base, slug=slug, name=name, foundry_id="", activities=[])
+        blob["description"] = f"Ataca {attacks} veces al usar la acción de Atacar."
+        (CANONICAL_2014 / "features" / f"{slug}.json").write_text(
+            json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8"
+        )
+    path = CANONICAL_2014 / "classes" / "fighter.json"
+    fighter = json.loads(path.read_text(encoding="utf-8"))
+    for grant in fighter["granted_features"]:
+        if grant["slug"] == "extra-attack-fighter":
+            grant["slug"] = "extra-attack"  # el motor cuenta este nombre
+    fighter["granted_features"] += [
+        {"level": 11, "optional": False, "ref_type": "feature", "slug": "two-extra-attacks"},
+        {"level": 20, "optional": False, "ref_type": "feature", "slug": "three-extra-attacks"},
+    ]
+    path.write_text(json.dumps(fighter, indent=2, sort_keys=True), encoding="utf-8")
 
 
 _orig_feature_slug = foundry._feature_slug
@@ -226,6 +306,9 @@ def main() -> int:
             data["granted_features"] = [g.model_dump() for g in granted]
             data["feature_choices"] = [c.model_dump() for c in choices]
             path.write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
+
+    _align_activities_with_2024()
+    _fighter_extra_attacks()
 
     (ROOT / "audit" / "non_srd_excluded_2014.json").write_text(
         json.dumps(excluded, indent=2, sort_keys=True), encoding="utf-8"

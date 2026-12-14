@@ -654,13 +654,13 @@
       "level": 2,
       "optional": false,
       "ref_type": "feature",
-      "slug": "fighting-style"
+      "slug": "fighting-style-ranger"
     },
     {
       "level": 2,
       "optional": false,
       "ref_type": "feature",
-      "slug": "spellcasting"
+      "slug": "spellcasting-ranger"
     },
     {
       "level": 3,

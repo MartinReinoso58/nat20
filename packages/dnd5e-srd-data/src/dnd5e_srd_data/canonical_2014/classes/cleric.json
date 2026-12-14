@@ -426,7 +426,7 @@
       "level": 1,
       "optional": false,
       "ref_type": "feature",
-      "slug": "spellcasting"
+      "slug": "spellcasting-cleric"
     },
     {
       "level": 1,
@@ -438,7 +438,7 @@
       "level": 2,
       "optional": false,
       "ref_type": "feature",
-      "slug": "channel-divinity"
+      "slug": "channel-divinity-cleric"
     },
     {
       "level": 2,
