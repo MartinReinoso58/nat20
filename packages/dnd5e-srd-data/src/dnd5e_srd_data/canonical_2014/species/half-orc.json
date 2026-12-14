@@ -1,0 +1,174 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.races.97c8i9Z28thvZuA8"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.races.0kUsT4sMUOr5FcoX"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "Nj1VOKOTjxKU15J8",
+      "level": 0,
+      "title": "",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 1,
+          "dex": 0,
+          "int": 0,
+          "str": 2,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "Z9hvZFkWUNvowbQX",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "med"
+        ]
+      },
+      "hint": "Half-orcs are somewhat larger and bulkier than humans, and they range from 5 to well over 6 feet tall. Your size is Medium.",
+      "id": "jdak6D1rjScJSK8i",
+      "level": 1,
+      "title": "",
+      "type": "Size",
+      "value": {
+        "size": ""
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:itm"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "aRv9Ec4xJCyrFMpY",
+      "level": 0,
+      "title": "Menacing",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "languages:standard:common",
+          "languages:standard:orc"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "4cI2nhWNr0D1hOnx",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "orc",
+    "value": "humanoid"
+  },
+  "description": "Your half-orc character has certain traits deriving from your orc ancestry.\n\nAbility Score Increase. Your Strength score increases by 2, and your Constitution score increases by 1.\n\nAge. Half-\u00adorcs mature a little faster than humans, reaching adulthood around age 14. They age noticeably faster and rarely live longer than 75 years.\n\nAlignment. Half-orcs inherit a tendency toward chaos from their orc parents and are not strongly inclined toward good. Half-orcs raised among orcs and willing to live out their lives among them are usually evil.\n\nSize. Half\u2011orcs are somewhat larger and bulkier than humans, and they range from 5 to well over 6 feet tall. Your size is Medium.\n\nSpeed. Your base walking speed is 30 feet.\n\nDarkvision. Thanks to your orc blood, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\nMenacing. You gain proficiency in the Intimidation skill.\n\nRelentless Endurance. When you are reduced to 0 hit points but not killed outright, you can drop to 1 hit point instead. You can't use this feature again until you finish a long rest.\n\nSavage Attacks. When you score a critical hit with a melee weapon attack, you can roll one of the weapon's damage dice one additional time and add it to the extra damage of the critical hit.\n\nLanguages. You can speak, read, and write Common and Orc. Orc is a harsh, grating language with hard consonants. It has no script of its own but is written in the Dwarvish script.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "relentless-endurance"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "savage-attacks"
+    }
+  ],
+  "languages": [
+    "common",
+    "orc"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Half-Orc",
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/races/orc/half-orc.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "half-orc",
+  "trait_grants": [
+    "skills:itm",
+    "languages:standard:common",
+    "languages:standard:orc"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Ataque de conjuro a distancia de 30 pies (DES, competente): dado de artes marciales + DES de da\u00f1o radiante; reemplaza ataques de la acci\u00f3n de Atacar. Tras esa acci\u00f3n, 1 ki para dos rayos como acci\u00f3n adicional.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Radiant Sun Bolt (Rayo de sol radiante)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "radiant-sun-bolt",
+  "source_slug": "way-of-the-sun-soul",
+  "uses": null
+}

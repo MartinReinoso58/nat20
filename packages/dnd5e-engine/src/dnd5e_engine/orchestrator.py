@@ -5345,6 +5345,7 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
                     # the actor's own turn start.
                     "flurry_strikes_remaining": 0,
                     "martial_arts_attack_taken": False,
+                    "melee_hits_this_turn": (),
                     # SRD 5.2 Action Surge — an unspent additional action and
                     # the once-per-turn mark lapse at the actor's turn start.
                     "extra_actions_remaining": 0,
@@ -8555,6 +8556,64 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
 # ── PHB 2014: ki del monje ───────────────────────────────────────────────────
 
 _KI: Final = "ki"
+_STUNNING_STRIKE_2014: Final = ("stunning-strike", "dnd5eactivity000")
+
+
+def _record_melee_weapon_hits(
+    live: _LiveCombat,
+    current: Combatant,
+    intent: PlayerIntent,
+    activities: Sequence[Any],
+    weapon: Weapon | None,
+    pre_event_count: int,
+) -> None:
+    """Modo 2014: anota en ``melee_hits_this_turn`` cada criatura que este
+    ``attack`` impactó con un ataque cuerpo a cuerpo con arma (golpe sin armas
+    incluido), para Golpe aturdidor. No hace nada en 2024 ni para conjuros."""
+    if not is_2014() or intent.intent_type != "attack" or not intent.weapon_id:
+        return
+    if not any(
+        getattr(a, "kind", "") == "attack" and is_melee_attack(a, weapon, None) for a in activities
+    ):
+        return
+    hits = tuple(
+        e.target_id
+        for e in live.event_log[pre_event_count:]
+        if isinstance(e, AttackRolled) and e.attacker_id == current.entity_id and e.is_hit
+    )
+    if hits:
+        actor = _find_combatant(live, current.entity_id)
+        if actor is not None:
+            _update_combatant(
+                live,
+                current.entity_id,
+                melee_hits_this_turn=actor.melee_hits_this_turn + hits,
+            )
+
+
+def _stunning_strike_2014_failure(current: Combatant, intent: PlayerIntent) -> CombatEvent | None:
+    """PHB 2014 Golpe aturdidor: solo contra una criatura que el monje impactó
+    este turno con un ataque cuerpo a cuerpo con arma y todavía no usó para
+    otro golpe aturdidor; si no, ``CastFailed(reason="target_invalid")``."""
+    if (intent.feature_id, intent.activity_id) != _STUNNING_STRIKE_2014:
+        return None
+    if intent.target_id is not None and intent.target_id in current.melee_hits_this_turn:
+        return None
+    return CastFailed(actor_id=current.entity_id, spell_id="", reason="target_invalid")
+
+
+def _spend_stunning_strike_hit(live: _LiveCombat, actor_id: str, intent: PlayerIntent) -> None:
+    """Consume el impacto que pagó este Golpe aturdidor (uno por impacto)."""
+    if (intent.feature_id, intent.activity_id) != _STUNNING_STRIKE_2014:
+        return
+    actor = _find_combatant(live, actor_id)
+    if actor is None or intent.target_id not in actor.melee_hits_this_turn:
+        return
+    hits = list(actor.melee_hits_this_turn)
+    hits.remove(intent.target_id)
+    _update_combatant(live, actor_id, melee_hits_this_turn=tuple(hits))
+
+
 _PATIENT_DEFENSE_2014: Final = "patient-defense"
 _STEP_OF_THE_WIND_2014: Final = "step-of-the-wind"
 _STEP_OF_THE_WIND_CHOICES: Final = frozenset({"dash", "disengage"})
@@ -9326,6 +9385,7 @@ _RESOLVED_FEATURE_ACTIVITIES_2014: Final[frozenset[tuple[str, str]]] = frozenset
     {
         ("flurry-of-blows", "dnd5eactivity000"),
         ("wholeness-of-body", "dnd5eactivity000"),
+        ("stunning-strike", "dnd5eactivity000"),
     }
 )
 
@@ -9445,7 +9505,9 @@ def _resolve_feature_invocation(
         passive_effects=list(feature.passive_effects),
         is_bonus_action=activation == "bonus",
         is_free_action=(activation == "special" and selected.kind in _FREE_SPECIAL_ACTIVITY_KINDS)
-        or (feature_id, selected.id) == _FONT_OF_MAGIC_CONVERT,
+        or (feature_id, selected.id) == _FONT_OF_MAGIC_CONVERT
+        # PHB 2014 Golpe aturdidor: parte del impacto, no gasta acción alguna.
+        or (is_2014() and (feature_id, selected.id) == _STUNNING_STRIKE_2014),
         use_cap=_feature_use_cap(feature, _uses_roll_data(caster, scale_values)),
         use_cost=_feature_activity_cost(all_activities, selected, scaling_value=scaling_value),
         scaling_value=scaling_value,
@@ -13618,6 +13680,7 @@ async def submit_player_intent(
         lambda: _bardic_inspiration_target_failure(live, actor_id, intent),
         lambda: _granted_die_failure(live, current, intent),
         lambda: _flurry_2014_failure(current, intent),
+        lambda: _stunning_strike_2014_failure(current, intent),
         lambda: _conjuration_gate_failure(live, current, intent),
         lambda: _feature_activity_failure(live, current, intent),
         lambda: _feature_out_of_range_failure(live, actor_id, intent, feature_invocation),
@@ -13752,6 +13815,7 @@ async def submit_player_intent(
     # SRD 5.2 Flurry of Blows — the committed invocation owes the monk its
     # Unarmed Strikes (no-op for every other intent).
     _grant_flurry_strikes(live, actor_id, intent)
+    _spend_stunning_strike_hit(live, actor_id, intent)
 
     # SRD 5.2 Action Surge — the committed surge adds the extra action (no-op
     # for every other intent).
@@ -13946,6 +14010,11 @@ async def submit_player_intent(
 
         # SRD 5.2 Bardic Inspiration — a die rolled this resolution is spent.
         _expend_granted_die(live, current, actx)
+
+        # PHB 2014 Golpe aturdidor — anota los impactos cuerpo a cuerpo con arma.
+        _record_melee_weapon_hits(
+            live, current, intent, activities, fetched_weapon, pre_event_count
+        )
 
         # SRD 5.2 §Actions in Combat — Help: one-use pop. If this attack
         # landed against a target the caster's Help grant was folded onto

@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "monk",
+  "description": "Monjes que manifiestan una forma astral de su verdadero yo.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "arms-of-the-astral-self"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "visage-of-the-astral-self"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "body-of-the-astral-self"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "awakened-astral-self"
+    }
+  ],
+  "identifier": "way-of-the-astral-self",
+  "name": "Way of the Astral Self (Camino del Yo Astral)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "way-of-the-astral-self",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Acci\u00f3n adicional y 1 ki, 10 minutos: brazos astrales. Al invocarlos, cada criatura elegida a 10 pies hace salvaci\u00f3n de DES o recibe 2 dados de artes marciales de da\u00f1o de fuerza. Mientras duran: SAB en lugar de FUE para pruebas y salvaciones de FUE; golpes sin armas con alcance +5 pies, con SAB y da\u00f1o de fuerza.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Arms of the Astral Self (Brazos del yo astral)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "arms-of-the-astral-self",
+  "source_slug": "way-of-the-astral-self",
+  "uses": null
+}

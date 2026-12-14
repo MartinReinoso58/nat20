@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "monk",
+  "description": "Monjes que dominan un grupo de armas como extensi\u00f3n del cuerpo.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-kensei"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "one-with-the-blade"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "sharpen-the-blade"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "unerring-accuracy"
+    }
+  ],
+  "identifier": "way-of-the-kensei",
+  "name": "Way of the Kensei (Camino del Kensei)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "way-of-the-kensei",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

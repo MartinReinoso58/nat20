@@ -1,0 +1,174 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.races.LOMdcNAGWh5xpfm4"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.races.7Yoo9hG0hfPSmBoC"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.races.PqxZgcJzp1VVgP8t"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.races.GWPjKFeIthBBeCFJ"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "nInhIgkbzzJTdm8F",
+      "level": 0,
+      "title": "",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 1,
+          "con": 0,
+          "dex": 2,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "Z9hvZFkWUNvowbQX",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "sm"
+        ]
+      },
+      "hint": "Halflings average about 3 feet tall and weigh about 40 pounds. Your size is Small.",
+      "id": "hv2bcANK5jEJZaAb",
+      "level": 1,
+      "title": "",
+      "type": "Size",
+      "value": {
+        "size": ""
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "languages:standard:common",
+          "languages:standard:halfling"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "nGwMjsfNU6CXHk3A",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "halfling",
+    "value": "humanoid"
+  },
+  "description": "Your halfling character has a number of traits in common with all other halflings.\n\nAbility Score Increase. Your Dexterity score increases by 2.\n\nAge. A halfling reaches adulthood at the age of 20 and generally lives into the middle of his or her second century.\n\nAlignment. Most halflings are lawful good. As a rule, they are good-hearted and kind, hate to see others in pain, and have no tolerance for oppression. They are also very orderly and traditional, leaning heavily on the support of their community and the comfort of their old ways.\n\nSize. Halflings average about 3 feet tall and weigh about 40 pounds. Your size is Small.\n\nSpeed. Your base walking speed is 25 feet.\n\nLucky. When you roll a 1 on the d20 for an attack roll, ability check, or saving throw, you can reroll the die and must use the new roll.\n\nBrave. You have advantage on saving throws against being frightened.\n\nHalfling Nimbleness. You can move through the space of any creature that is of a size larger than yours.\n\nLanguages. You can speak, read, and write Common and Halfling. The Halfling language isn't secret, but halflings are loath to share it with others. They write very little, so they don't have a rich body of literature. Their oral tradition, however, is very strong. Almost all halflings speak Common to converse with the people in whose lands they dwell or through which they are traveling.\n\nLightfoot\n\nAs a lightfoot halfling, you can easily hide from notice, even using other people as cover. You're inclined to be affable and get along well with others.\n\nLightfoots are more prone to wanderlust than other halflings, and often dwell alongside other races or take up a nomadic life.\n\nAbility Score Increase. Your Charisma score increases by 1.\n\nNaturally Stealthy. You can attempt to hide even when you are obscured only by a creature that is at least one size larger than you.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "lucky"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "brave"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "halfling-nimbleness"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "naturally-stealthy"
+    }
+  ],
+  "languages": [
+    "common",
+    "halfling"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 25
+  },
+  "name": "Lightfoot Halfling",
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/races/halfling/lightfoot-halfling.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "small",
+  "slug": "lightfoot-halfling",
+  "trait_grants": [
+    "languages:standard:common",
+    "languages:standard:halfling"
+  ]
+}

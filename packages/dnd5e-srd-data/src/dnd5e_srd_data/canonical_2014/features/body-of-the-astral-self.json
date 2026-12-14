@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Con brazos y rostro activos: reacci\u00f3n al recibir da\u00f1o de \u00e1cido, fr\u00edo, fuego, fuerza, rel\u00e1mpago o trueno, lo reduce 1d10 + SAB; una vez por turno, un impacto con los brazos suma un dado de artes marciales.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Body of the Astral Self (Cuerpo del yo astral)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "body-of-the-astral-self",
+  "source_slug": "way-of-the-astral-self",
+  "uses": null
+}

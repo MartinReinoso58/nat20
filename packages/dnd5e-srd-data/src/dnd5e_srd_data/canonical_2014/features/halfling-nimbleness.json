@@ -1,0 +1,45 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "You can move through the space of any creature that is of a size larger than yours.",
+  "entry_kind": "feature",
+  "feature_type": "species_trait",
+  "foundry_id": "PqxZgcJzp1VVgP8t",
+  "name": "Halfling Nimbleness",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "flags.dnd5e.halflingNimbleness",
+          "mode": 5,
+          "priority": null,
+          "value": "true"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "8oJGOvksocvoVzVE",
+      "name": "Halfling Nimbleness",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/races/halfling/halfling-features/halfling-nimbleness.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "halfling-nimbleness",
+  "source_slug": "halfling",
+  "uses": null
+}

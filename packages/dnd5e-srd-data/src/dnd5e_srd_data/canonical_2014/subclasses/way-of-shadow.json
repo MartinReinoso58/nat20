@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "monk",
+  "description": "Monjes del sigilo y la infiltraci\u00f3n que usan el ki para imitar conjuros de sombra.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "shadow-arts"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "shadow-step"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "cloak-of-shadows"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "opportunist"
+    }
+  ],
+  "identifier": "way-of-shadow",
+  "name": "Way of Shadow (Camino de la Sombra)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "way-of-shadow",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

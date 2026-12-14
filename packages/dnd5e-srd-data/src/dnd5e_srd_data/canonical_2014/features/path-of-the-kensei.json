@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Elige 2 armas de kensei (una cuerpo a cuerpo y una a distancia, sin pesada ni especial); 3 en nivel 6, 4 en 11, 5 en 17. Parada \u00e1gil: tras un golpe sin armas con un arma de kensei en mano, +2 CA hasta tu siguiente turno. Disparo kensei: acci\u00f3n adicional, +1d4 de da\u00f1o con armas de kensei a distancia este turno. Senda del pincel: competencia en caligraf\u00eda o pintura.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Path of the Kensei (Senda del kensei)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "path-of-the-kensei",
+  "source_slug": "way-of-the-kensei",
+  "uses": null
+}

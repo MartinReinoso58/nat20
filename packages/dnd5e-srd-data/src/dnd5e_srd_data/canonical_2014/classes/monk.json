@@ -853,7 +853,15 @@
     "progression": "none"
   },
   "subclass_identifiers": [
-    "way-of-the-open-hand"
+    "way-of-mercy",
+    "way-of-shadow",
+    "way-of-the-astral-self",
+    "way-of-the-drunken-master",
+    "way-of-the-four-elements",
+    "way-of-the-kensei",
+    "way-of-the-long-death",
+    "way-of-the-open-hand",
+    "way-of-the-sun-soul"
   ],
   "wealth": "5d4"
 }

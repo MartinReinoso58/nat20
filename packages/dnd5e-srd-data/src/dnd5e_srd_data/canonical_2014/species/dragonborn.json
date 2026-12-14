@@ -1,0 +1,317 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": false,
+        "choices": {
+          "0": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.races.NnSZlrsHCFeH3cCq"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.KVgvW5yhKcmQUanz"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.JrUcwLR2aQC09iUM"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.pJzMSk9qYywYy65w"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.bFpLM0N3uTeHLdzu"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.YPQQBZAuRiSwuBfh"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.lXIxndsBaQglHBtO"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.kB61JPKQrDBbSNU7"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.pAYTdRGftNr8AitK"
+          },
+          {
+            "uuid": "Compendium.dnd5e.races.KL7wx9Q8XNJQir0k"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "subtype": "",
+          "type": "race"
+        },
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "You have draconic ancestry. Choose one type of dragon from the list. Your breath weapon and damage resistance are determined by the dragon type.",
+      "id": "QIrBmvSmNOTEJLWn",
+      "level": 0,
+      "title": "Draconic Ancestry",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 1,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 2,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "Z9hvZFkWUNvowbQX",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "breath-weapon",
+        "scale": {
+          "0": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 2
+          },
+          "11": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 4
+          },
+          "16": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 5
+          },
+          "6": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 3
+          }
+        },
+        "type": "dice"
+      },
+      "hint": "",
+      "id": "rXLC7smebN2zPOBT",
+      "level": 0,
+      "title": "Breath Weapon",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "med"
+        ]
+      },
+      "hint": "Dragonborn are taller and heavier than humans, standing well over 6 feet tall and averaging almost 250 pounds. Your size is Medium.",
+      "id": "9D8XNnmTLWfzN32K",
+      "level": 1,
+      "title": "",
+      "type": "Size",
+      "value": {
+        "size": ""
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "languages:standard:common",
+          "languages:exotic:draconic"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "6WUcKNSLh5WJ3Q24",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "dr:acid",
+              "dr:cold",
+              "dr:fire",
+              "dr:lightning",
+              "dr:poison"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "You have resistance to the damage type associated with your draconic ancestry.",
+      "id": "2f4dkpTYlhOgRgxu",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "dragonborn",
+    "value": "humanoid"
+  },
+  "description": "Your draconic heritage manifests in a variety of traits you share with other dragonborn.\n\nAbility Score Increase. Your Strength score increases by 2, and your Charisma score increases by 1.\n\nAge. Young dragonborn grow quickly. They walk hours after hatching, attain the size and development of a 10-\u00adyear-\u00adold human child by the age of 3, and reach adulthood by 15. They live to be around 80.\n\nAlignment. Dragonborn tend to extremes, making a conscious choice for one side or the other in the cosmic war between good and evil. Most dragonborn are good, but those who side with evil can be terrible villains.\n\nSize. Dragonborn are taller and heavier than humans, standing well over 6 feet tall and averaging almost 250 pounds. Your size is Medium.\n\nSpeed. Your base walking speed is 30 feet.\n\nDraconic Ancestry\n\nDragon\n\nDamage Type\n\nBreath Weapon\n\nBlack\n\nAcid\n\n5 by 30 ft. line (Dex. save)\n\nBlue\n\nLightning\n\n5 by 30 ft. line (Dex. save)\n\nBrass\n\nFire\n\n5 by 30 ft. line (Dex. save)\n\nBronze\n\nLightning\n\n5 by 30 ft. line (Dex. save)\n\nCopper\n\nAcid\n\n5 by 30 ft. line (Dex. save)\n\nGold\n\nFire\n\n15 ft. cone (Dex. save)\n\nGreen\n\nPoison\n\n15 ft. cone (Con. save)\n\nRed\n\nFire\n\n15 ft. cone (Dex. save)\n\nSilver\n\nCold\n\n15 ft. cone (Con. save)\n\nWhite\n\nCold\n\n15 ft. cone (Con. save)\n\nDraconic Ancestry. You have draconic ancestry. Choose one type of dragon from the Draconic Ancestry table. Your breath weapon and damage resistance are determined by the dragon type, as shown in the table.\n\nBreath Weapon. You can use your action to exhale destructive energy. Your draconic ancestry determines the size, shape, and damage type of the exhalation.\n\nWhen you use your breath weapon, each creature in the area of the exhalation must make a saving throw, the type of which is determined by your draconic ancestry. The DC for this saving throw equals 8 + your Constitution modifier + your proficiency bonus. A creature takes 2d6 damage on a failed save, and half as much damage on a successful one. The damage increases to 3d6 at 6th level, 4d6 at 11th level, and 5d6 at 16th level.\n\nAfter you use your breath weapon, you can't use it again until you complete a short or long rest.\n\nDamage Resistance. You have resistance to the damage type associated with your draconic ancestry.\n\nLanguages. You can speak, read, and write Common and Draconic. Draconic is thought to be one of the oldest languages and is often used in the study of magic. The language sounds harsh to most other creatures and includes numerous hard consonants and sibilants.",
+  "entry_kind": "species",
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-black"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-blue"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-brass"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-bronze"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-copper"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-gold"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-green"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-red"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-silver"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "breath-weapon-white"
+        }
+      ],
+      "restriction_subtype": "",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 0,
+          "replacement": false
+        }
+      ]
+    }
+  ],
+  "granted_features": [],
+  "languages": [
+    "common",
+    "draconic"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Dragonborn",
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/races/dragonborn/dragonborn.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "dragonborn",
+  "trait_grants": [
+    "languages:standard:common",
+    "languages:exotic:draconic"
+  ]
+}

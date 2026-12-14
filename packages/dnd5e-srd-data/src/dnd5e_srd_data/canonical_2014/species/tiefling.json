@@ -1,0 +1,278 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.races.q71Pe1F8RRtEJt8Q"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.races.wJc88B8OP1y1xzMw"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [
+            "cha"
+          ],
+          "preparation": "innate",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "1TyE6rcEq01VWRZc",
+      "level": 0,
+      "title": "",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.spells.22dPoeXfaaAv4K3h"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [
+            "cha"
+          ],
+          "preparation": "innate",
+          "uses": {
+            "max": "1",
+            "per": "lr"
+          }
+        }
+      },
+      "hint": "",
+      "id": "d8rqpB59h8lfbnva",
+      "level": 3,
+      "title": "Infernal Legacy",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.spells.S7VbUetIfVT7B6Eq"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [
+            "cha"
+          ],
+          "preparation": "innate",
+          "uses": {
+            "max": "1",
+            "per": "lr"
+          }
+        }
+      },
+      "hint": "",
+      "id": "p2AP4Rn6S8A8Xu5L",
+      "level": 5,
+      "title": "Infernal Legacy",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 2,
+          "con": 0,
+          "dex": 0,
+          "int": 1,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "Z9hvZFkWUNvowbQX",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "med"
+        ]
+      },
+      "hint": "Tieflings are about the same size and build as humans. Your size is Medium.",
+      "id": "RdFKqK8MykC5CYIB",
+      "level": 1,
+      "title": "",
+      "type": "Size",
+      "value": {
+        "size": ""
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "dr:fire"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "rE6m74Xp32VuJC5y",
+      "level": 0,
+      "title": "Hellish Resistance",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.spells.MUO1uYN7JR1hm4dR"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [
+            "cha"
+          ],
+          "preparation": "innate",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "VUUQMvAtL25wj3vD",
+      "level": 0,
+      "title": "Infernal Legacy",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "languages:standard:common",
+          "languages:exotic:infernal"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "jGeaKhTjGApgqmWw",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "tiefling",
+    "value": "humanoid"
+  },
+  "description": "Tieflings share certain racial traits as a result of their infernal descent.\n\nAbility Score Increase. Your Intelligence score increases by 1, and your Charisma score increases by 2.\n\nAge. Tieflings mature at the same rate as humans but live a few years longer.\n\nAlignment. Tieflings might not have an innate tendency toward evil, but many of them end up there. Evil or not, an independent nature inclines many tieflings toward a chaotic alignment.\n\nSize. Tieflings are about the same size and build as humans. Your size is Medium.\n\nSpeed. Your base walking speed is 30 feet.\n\nDarkvision. Thanks to your infernal heritage, you have superior vision in dark and dim conditions. You can see in dim light within 60 feet of you as if it were bright light, and in darkness as if it were dim light. You can't discern color in darkness, only shades of gray.\n\nHellish Resistance. You have resistance to fire damage.\n\nInfernal Legacy. You know the thaumaturgy cantrip. When you reach 3rd level, you can cast the hellish rebuke spell as a 2nd-\u00adlevel spell once with this trait and regain the ability to do so when you finish a long rest. When you reach 5th level, you can cast the darkness spell once with this trait and regain the ability to do so when you finish a long rest. Charisma is your spellcasting ability for these spells.\n\nLanguages. You can speak, read, and write Common and Infernal.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "hellish-resistance"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "infernal-legacy"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "spell",
+      "slug": "hellish-rebuke"
+    },
+    {
+      "level": 5,
+      "optional": false,
+      "ref_type": "spell",
+      "slug": "darkness"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "spell",
+      "slug": "thaumaturgy"
+    }
+  ],
+  "languages": [
+    "common",
+    "infernal"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Tiefling",
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/races/tiefling/tiefling.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "tiefling",
+  "trait_grants": [
+    "dr:fire",
+    "languages:standard:common",
+    "languages:exotic:infernal"
+  ]
+}

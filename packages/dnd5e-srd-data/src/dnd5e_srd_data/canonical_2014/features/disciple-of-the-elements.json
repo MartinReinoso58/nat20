@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Sinton\u00eda elemental y una disciplina elemental m\u00e1s a elecci\u00f3n; aprende otra en los niveles 6, 11 y 17 y puede cambiar una al subir. CD de las disciplinas: 8 + competencia + SAB. M\u00e1ximo de ki por disciplina: 2 (nivel 5), 3 (9), 4 (13), 5 (17).",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Disciple of the Elements (Disc\u00edpulo de los elementos)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "disciple-of-the-elements",
+  "source_slug": "way-of-the-four-elements",
+  "uses": null
+}

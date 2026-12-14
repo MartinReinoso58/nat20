@@ -283,3 +283,103 @@ def test_plenitud_corporal_cura_tres_veces_el_nivel_una_vez_por_descanso_largo()
         activity_id="dnd5eactivity000",
     )
     assert [e.reason for e in events(live, CastFailed)] == ["no_uses_remaining"]
+
+
+# ── Golpe aturdidor ─────────────────────────────────────────────────────────
+
+
+def _aturdir(handle, target: str = "mon:foe") -> None:
+    act(
+        handle,
+        "char:hero",
+        intent_type="use_feature",
+        feature_id="stunning-strike",
+        activity_id="dnd5eactivity000",
+        target_id=target,
+    )
+
+
+def test_golpe_aturdidor_sin_impacto_previo_se_rechaza() -> None:
+    handle, live = _monje(5, wisdom=16)
+    _aturdir(handle)
+    assert [e.reason for e in events(live, CastFailed)] == ["target_invalid"]
+    assert _ki_gastado(live) == 0
+
+
+def test_golpe_aturdidor_tras_impactar_gasta_ki_y_pide_salvacion_de_con() -> None:
+    from dnd5e_engine.events import SaveRolled
+
+    handle, live = _monje(5, wisdom=16)
+    _golpe(handle)
+    assert combatant(live).melee_hits_this_turn == ("mon:foe",)
+    _aturdir(handle)
+    assert events(live, CastFailed) == []
+    assert _ki_gastado(live) == 1
+    [save] = events(live, SaveRolled)
+    assert save.ability == "con"
+    assert save.dc == 8 + 3 + 3  # 8 + competencia 3 + SAB 3
+    # No gasta acción ni acción adicional y el impacto ya se usó.
+    monje = combatant(live)
+    assert monje.bonus_action_available
+    assert monje.melee_hits_this_turn == ()
+    _aturdir(handle)
+    assert [e.reason for e in events(live, CastFailed)] == ["target_invalid"]
+
+
+def test_golpe_aturdidor_aturde_hasta_el_final_del_siguiente_turno_del_monje() -> None:
+    """Se busca una semilla en la que el enemigo falle la salvación."""
+    for seed in range(1, 40):
+        handle, live = _monje(5, seed=seed, wisdom=20)
+        _golpe(handle)
+        if not combatant(live).melee_hits_this_turn:
+            continue
+        _aturdir(handle)
+        foe_state = combatant(live, "mon:foe")
+        if "stunned" not in {c.condition for c in foe_state.conditions}:
+            continue
+        break
+    else:
+        pytest.fail("ninguna semilla aturdió al enemigo")
+    act(handle, "char:hero", intent_type="pass")
+    monster_turn(handle)  # aturdido: pierde su turno
+    assert "stunned" in {c.condition for c in combatant(live, "mon:foe").conditions}
+    act(handle, "char:hero", intent_type="pass")  # fin del siguiente turno del monje
+    assert "stunned" not in {c.condition for c in combatant(live, "mon:foe").conditions}
+
+
+def test_un_ataque_a_distancia_no_habilita_golpe_aturdidor() -> None:
+    handle, live = _monje(5, wisdom=16, equipment=("shortbow",))
+    act(handle, "char:hero", intent_type="attack", weapon_id="shortbow", target_id="mon:foe")
+    assert combatant(live).melee_hits_this_turn == ()
+
+
+# ── Tradiciones monásticas ──────────────────────────────────────────────────
+
+TRADICIONES = [
+    "way-of-the-open-hand",
+    "way-of-shadow",
+    "way-of-the-four-elements",
+    "way-of-the-long-death",
+    "way-of-the-sun-soul",
+    "way-of-the-drunken-master",
+    "way-of-the-kensei",
+    "way-of-mercy",
+    "way-of-the-astral-self",
+]
+
+
+def test_el_monje_2014_ofrece_las_nueve_tradiciones() -> None:
+    assert sorted(L14.get_class("monk").subclass_identifiers) == sorted(TRADICIONES)
+
+
+@pytest.mark.parametrize("tradicion", TRADICIONES)
+def test_cada_tradicion_concede_sus_rasgos_en_3_6_11_y_17(tradicion: str) -> None:
+    from dnd5e_engine.orchestrator import _granted_feature_slugs
+
+    sub = L14.get_subclass(tradicion)
+    assert sub is not None
+    assert {g.level for g in sub.granted_features} == {3, 6, 11, 17}
+    _, live = _monje(17, subclass_slug=tradicion)
+    granted = _granted_feature_slugs(combatant(live))
+    assert {g.slug for g in sub.granted_features} <= granted
+    assert "ki" in granted

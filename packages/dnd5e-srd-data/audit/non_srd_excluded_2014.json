@@ -3,5 +3,175 @@
     "path": "raw_sources/foundry/packs/_source/classfeatures/monk/monk-features/unarmed-strike.yml",
     "reason": "wrong_doc_type:weapon",
     "slug": "unarmed-strike"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-black.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-black"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-blue.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-blue"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-brass.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-brass"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-bronze.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-bronze"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-copper.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-copper"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-gold.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-gold"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-green.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-green"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-red.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-red"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-silver.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-silver"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn-features/breath-weapon-white.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "breath-weapon-white"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dwarf/dwarf-features/dwarven-resilience.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "dwarven-resilience"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dwarf/dwarf-features/stonecunning.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "stonecunning"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/elf/elf-features/fey-ancestry.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "fey-ancestry"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/elf/elf-features/trance.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "trance"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/gnome/gnome-features/artificers-lore.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "artificers-lore"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/gnome/gnome-features/gnome-cunning.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "gnome-cunning"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/gnome/gnome-features/tinker.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "tinker"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/halfling/halfling-features/brave.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "brave"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/halfling/halfling-features/halfling-nimbleness.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "halfling-nimbleness"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/halfling/halfling-features/lucky.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "lucky"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/halfling/halfling-features/naturally-stealthy.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "naturally-stealthy"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/orc/orc-features/relentless-endurance.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "relentless-endurance"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/orc/orc-features/savage-attacks.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "savage-attacks"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/tiefling/tiefling-features/hellish-resistance.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "hellish-resistance"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/tiefling/tiefling-features/infernal-legacy.yml",
+    "reason": "wrong_doc_type:feat",
+    "slug": "infernal-legacy"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dragonborn/dragonborn.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "dragonborn"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/dwarf/hill-dwarf.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "hill-dwarf"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/elf/half-elf.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "half-elf"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/elf/high-elf.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "high-elf"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/gnome/rock-gnome.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "rock-gnome"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/halfling/lightfoot-halfling.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "lightfoot-halfling"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/human/human.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "human"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/orc/half-orc.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "half-orc"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/races/tiefling/tiefling.yml",
+    "reason": "wrong_doc_type:race",
+    "slug": "tiefling"
   }
 ]

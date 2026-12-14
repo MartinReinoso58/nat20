@@ -531,7 +531,56 @@
   ],
   "description": "As a fighter, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d10 per fighter level Hit Points at 1st Level: 10 + your Constitution modifier Hit Points at Higher Levels: 1d10 (or 6) + your Constitution modifier per fighter level after 1st\n\nProficiencies\n\nArmor: All armor, shields Weapons: Simple weapons, martial weapons Tools: None Saving Throws: Strength, Constitution Skills: Choose two skills from Acrobatics, Animal Handling, Athletics, History, Insight, Intimidation, Perception, and Survival\n\nFighter Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\n1st\n\n+2\n\nFighting Style, Second Wind\n\n2nd\n\n+2\n\nAction Surge\n\n3rd\n\n+2\n\nMartial Archetype\n\n4th\n\n+2\n\nAbility Score Improvement\n\n5th\n\n+3\n\nExtra Attack\n\n6th\n\n+3\n\nAbility Score Improvement\n\n7th\n\n+3\n\nMartial Archetype feature\n\n8th\n\n+3\n\nAbility Score Improvement\n\n9th\n\n+4\n\nIndomitable\n\n10th\n\n+4\n\nMartial Archetype feature\n\n11th\n\n+4\n\nExtra Attack (2)\n\n12th\n\n+4\n\nAbility Score Improvement\n\n13th\n\n+5\n\nIndomitable (2 uses)\n\n14th\n\n+5\n\nAbility Score Improvement\n\n15th\n\n+5\n\nMartial Archetype feature\n\n16th\n\n+5\n\nAbility Score Improvement\n\n17th\n\n+6\n\nAction Surge (2 uses), Indomitable (3 uses)\n\n18th\n\n+6\n\nMartial Archetype feature\n\n19th\n\n+6\n\nAbility Score Improvement\n\n20th\n\n+6\n\nExtra Attack (3)\n\nMartial Archetypes\n\nDifferent fighters choose different approaches to perfecting their fighting prowess. The martial archetype you choose to emulate reflects your approach.\n\nChampion",
   "entry_kind": "class",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "archery"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "defense"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "dueling"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "great-weapon-fighting"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "protection"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "two-weapon-fighting"
+        }
+      ],
+      "restriction_subtype": "fightingStyle",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 1,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 1,

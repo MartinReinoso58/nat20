@@ -28,10 +28,12 @@ CANONICAL_2014 = ROOT / "src" / "dnd5e_srd_data" / "canonical_2014"
 # Packs heredados (2014) → tipo de referencia, igual que _INDEX_PACK_REF_TYPE.
 _LEGACY_INDEX: dict[str, str] = {
     "classfeatures": "feature",
+    "races": "feature",
+    "spells": "spell",
     "subclasses": "feature",
     "classes": "feature",
 }
-_LEGACY_FEATURE_PACKS = frozenset({"classfeatures", "subclasses", "classes"})
+_LEGACY_FEATURE_PACKS = frozenset({"classfeatures", "subclasses", "classes", "races"})
 
 # Concesiones de Foundry 2014 sin documento traducible.
 _KNOWN_UNRESOLVABLE_2014: dict[str, str] = {
@@ -73,6 +75,8 @@ def _legacy_feature_type_and_source(yaml_path: Path) -> tuple[str, str]:
         if folder.endswith("-features") and folder != f"{cls}-features":
             return "subclass_feature", folder.removesuffix("-features")
         return "class_feature", cls
+    if "races" in parts:  # races/<raza>/<raza>-features/<rasgo>.yml
+        return "species_trait", parts[parts.index("races") + 1]
     return _orig_feature_type_and_source(yaml_path)
 
 
@@ -91,7 +95,7 @@ def _legacy_feature_slug(doc, yaml_path: Path) -> str:
     """En 2014 el slug es el nombre del archivo (``ki``, ``flurry-of-blows``,
     ``deflect-missiles``): Foundry les puso identificadores de 2024
     (``monks-focus``, ``deflect-attacks``) que confundirían ambas ediciones."""
-    if "classfeatures" in yaml_path.parts:
+    if "classfeatures" in yaml_path.parts or "races" in yaml_path.parts:
         return yaml_path.stem
     return _orig_feature_slug(doc, yaml_path)
 
@@ -112,7 +116,7 @@ def main() -> int:
     CANONICAL_2014.mkdir(parents=True, exist_ok=True)
 
     # Limpia lo generado antes (conserva lo cargado a mano con known_divergence).
-    for sub in ("classes", "subclasses", "features"):
+    for sub in ("classes", "subclasses", "features", "species"):
         d = CANONICAL_2014 / sub
         if not d.is_dir():
             continue
@@ -127,13 +131,15 @@ def main() -> int:
         ("classes", "classes", foundry.translate_class_yaml, "class"),
         ("subclasses", "subclasses", foundry.translate_subclass_yaml, "subclass"),
         ("classfeatures", "features", foundry.translate_feature_yaml, "feat"),
+        ("races", "species", foundry.translate_species_yaml, "race"),
+        ("races", "features", foundry.translate_feature_yaml, "feat"),
     ):
         a, q, e = regen._run_category(pack, sub, fn, ingest_date, kind)
         excluded.extend(e)
         print(f"[regen-2014] {pack}: aceptados={a}, en cuarentena={q}")
 
     # Marca la edición en la procedencia.
-    for sub in ("classes", "subclasses", "features"):
+    for sub in ("classes", "subclasses", "features", "species"):
         for path in (CANONICAL_2014 / sub).glob("*.json"):
             blob = json.loads(path.read_text(encoding="utf-8"))
             prov = blob.get("provenance") or {}
@@ -156,32 +162,69 @@ def main() -> int:
         class_path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
 
     # Resuelve las concesiones de rasgos por nivel.
-    from dnd5e_srd_data.schema.refs import GrantRef
+    from dnd5e_srd_data.schema.refs import ChoiceLevel, FeatureChoice, GrantRef
 
     feat_index = foundry.build_feature_index(regen.FOUNDRY_PACKS)
-    for sub in ("classes", "subclasses"):
+    for sub in ("classes", "subclasses", "species"):
         for path in sorted((CANONICAL_2014 / sub).glob("*.json")):
             data = json.loads(path.read_text(encoding="utf-8"))
             if (data.get("review") or {}).get("known_divergence"):
                 continue
             granted: list[GrantRef] = []
+            choices: list[FeatureChoice] = []
             for entry in data.get("advancement", []):
+                cfg = entry.get("configuration") or {}
+                if entry.get("type") == "ItemChoice":
+                    pool = []
+                    for it in cfg.get("pool", []):
+                        ref = feat_index.get(str(it.get("uuid") or ""))
+                        if ref is None:
+                            raise RuntimeError(f"{path.name}: opción sin resolver {it}")
+                        pool.append(GrantRef(ref_type=ref.ref_type, slug=ref.slug, level=0))
+                    schedule = tuple(
+                        sorted(
+                            (
+                                ChoiceLevel(
+                                    level=int(lvl),
+                                    count=int(spec.get("count") or 0),
+                                    replacement=bool(spec.get("replacement")),
+                                )
+                                for lvl, spec in (cfg.get("choices") or {}).items()
+                            ),
+                            key=lambda cl: cl.level,
+                        )
+                    )
+                    choices.append(
+                        FeatureChoice(
+                            restriction_subtype=(cfg.get("restriction") or {}).get("subtype") or "",
+                            pool=tuple(pool),
+                            schedule=schedule,
+                        )
+                    )
+                    continue
                 if entry.get("type") != "ItemGrant":
                     continue
                 level = int(entry.get("level") or 0)
-                for it in (entry.get("configuration") or {}).get("items", []):
+                for it in cfg.get("items", []):
                     uuid = str(it.get("uuid") or "")
                     ref = feat_index.get(uuid)
                     if ref is None:
                         if uuid in _KNOWN_UNRESOLVABLE_2014:
                             continue
                         raise RuntimeError(f"{path.name}: concesión sin resolver {uuid}")
-                    target = CANONICAL_2014 / "features" / f"{ref.slug}.json"
-                    if not target.is_file():
+                    if ref.ref_type == "spell":
+                        # Conjuros: todavía del corpus 2024 si no hay versión 2014.
+                        targets = [
+                            CANONICAL_2014 / "spells" / f"{ref.slug}.json",
+                            regen.ROOT / "src/dnd5e_srd_data/canonical/spells" / f"{ref.slug}.json",
+                        ]
+                    else:
+                        targets = [CANONICAL_2014 / "features" / f"{ref.slug}.json"]
+                    if not any(t.is_file() for t in targets):
                         raise RuntimeError(f"{path.name}: {ref.slug} no se generó")
-                    granted.append(GrantRef(ref_type="feature", slug=ref.slug, level=level))
+                    granted.append(GrantRef(ref_type=ref.ref_type, slug=ref.slug, level=level))
             data["granted_features"] = [g.model_dump() for g in granted]
-            data["feature_choices"] = []
+            data["feature_choices"] = [c.model_dump() for c in choices]
             path.write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
 
     (ROOT / "audit" / "non_srd_excluded_2014.json").write_text(

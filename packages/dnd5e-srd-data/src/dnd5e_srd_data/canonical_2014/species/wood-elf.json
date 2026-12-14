@@ -1,0 +1,97 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 2,
+          "int": 0,
+          "str": 0,
+          "wis": 1
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "asiwood-elf",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "elf",
+    "value": "humanoid"
+  },
+  "description": "Elfo de reflejos y sentidos agudos que vive en los bosques.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "fey-ancestry"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "trance"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "mask-of-the-wild"
+    }
+  ],
+  "languages": [
+    "common",
+    "elvish"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 35
+  },
+  "name": "Wood Elf (Elfo de los bosques)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "wood-elf",
+  "trait_grants": [
+    "skills:prc",
+    "weapon:sim:shortbow",
+    "weapon:mar:longbow",
+    "weapon:mar:longsword",
+    "weapon:mar:shortsword"
+  ]
+}

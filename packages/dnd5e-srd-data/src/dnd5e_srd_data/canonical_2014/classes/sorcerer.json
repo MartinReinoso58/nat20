@@ -469,7 +469,78 @@
   ],
   "description": "As a sorcerer, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d6 per sorcerer level Hit Points at 1st Level: 6 + your Constitution modifier Hit Points at Higher Levels: 1d6 (or 4) + your Constitution modifier per sorcerer level after 1st\n\nProficiencies\n\nArmor: None Weapons: Daggers, darts, slings, quarterstaffs, light crossbows Tools: None Saving Throws: Constitution, Charisma Skills: Choose two from Arcana, Deception, Insight, Intimidation, Persuasion, and Religion\n\nSorcerer Advancement\n\nLevel\n\nProficiency Bonus\n\nSorcery Points\n\nFeatures\n\n1st\n\n+2\n\n\u0336\n\nSpellcasting, Sorcerous Origins\n\n2nd\n\n+2\n\n2\n\nFont of Magic\n\n3rd\n\n+2\n\n3\n\n2nd Level Spell Slot, Metamagic\n\n4th\n\n+2\n\n4\n\nAbility Score Improvement\n\n5th\n\n+3\n\n5\n\n3rd Level Spell Slot\n\n6th\n\n+3\n\n6\n\nSorcerous Origin feature\n\n7th\n\n+3\n\n7\n\n4th Level Spell Slot\n\n8th\n\n+3\n\n8\n\nAbility Score Improvement\n\n9th\n\n+4\n\n9\n\n5th Level Spell Slot\n\n10th\n\n+4\n\n10\n\nMetamagic improvement\n\n11th\n\n+4\n\n11\n\n6th Level Spell Slot\n\n12th\n\n+4\n\n12\n\nAbility Score Improvement\n\n13th\n\n+5\n\n13\n\n7th Level Spell Slot\n\n14th\n\n+5\n\n14\n\nSorcerous Origin feature\n\n15th\n\n+5\n\n15\n\n8th Level Spell Slot\n\n16th\n\n+5\n\n16\n\nAbility Score Improvement\n\n17th\n\n+6\n\n17\n\n9th Level Spell Slot, Metamagic improvement\n\n18th\n\n+6\n\n18\n\nSorcerous Origin feature\n\n19th\n\n+6\n\n19\n\nAbility Score Improvement\n\n20th\n\n+6\n\n20\n\nSorcerous Restoration\n\nSorcerous Origins\n\nDifferent sorcerers claim different origins for their innate magic, such as a draconic bloodline.\n\nDraconic Bloodline",
   "entry_kind": "class",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "careful-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "distant-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "empowered-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "extended-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "heightened-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "quickened-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "subtle-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "twinned-spell"
+        }
+      ],
+      "restriction_subtype": "metamagic",
+      "schedule": [
+        {
+          "count": 2,
+          "level": 3,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 10,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 17,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 1,

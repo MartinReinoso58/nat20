@@ -581,6 +581,26 @@ def _ability_scores(
     return scores
 
 
+def _racial_increases_2014(
+    scores: dict[AbilityName, int], species: Species, loader: AssetLoader
+) -> dict[AbilityName, int]:
+    """PHB 2014: la raza suma puntos fijos a las características (enano de las
+    colinas +2 CON +1 SAB…), sin pasar de 20. Solo con un corpus 2014; en 2024
+    las características suben por el trasfondo. Los +1 a elección (semielfo,
+    humano variante) todavía no se aplican."""
+    if getattr(loader, "edition", "2024") != "2014":
+        return scores
+    out = dict(scores)
+    for entry in species.advancement:
+        if entry.type != "AbilityScoreImprovement":
+            continue
+        for code, amount in ((entry.configuration or {}).get("fixed") or {}).items():
+            name = ABILITY_NAME_BY_CODE.get(code)
+            if name is not None and amount:
+                out[name] = min(20, out[name] + int(amount))
+    return out
+
+
 def _asi_level_feats(
     spec: CharacterBuildSpec,
     choices: ParsedChoices,
@@ -781,6 +801,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     changes = _always_on_changes(features, loader)
     used_asi_slots: set[tuple[str, int]] = set()
     scores = _ability_scores(spec, choices, class_docs, background, used_asi_slots)
+    scores = _racial_increases_2014(scores, species, loader)
     origin_feats = [*_background_feats(background, loader), *picked_feats]
     feats = [
         *origin_feats,

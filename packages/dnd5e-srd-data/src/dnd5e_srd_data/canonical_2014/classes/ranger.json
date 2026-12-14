@@ -599,7 +599,44 @@
   ],
   "description": "As a ranger, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d10 per ranger level Hit Points at 1st Level: 10 + your Constitution modifier Hit Points at Higher Levels: 1d10 (or 6) + your Constitution modifier per ranger level after 1st\n\nProficiencies\n\nArmor: Light armor, medium armor, shields Weapons: Simple weapons, martial weapons Tools: None Saving Throws: Strength, Dexterity Skills: Choose three from Animal Handling, Athletics, Insight, Investigation, Nature, Perception, Stealth, and Survival\n\nRanger Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\n1st\n\n+2\n\nFavored Enemy, Natural Explorer\n\n2nd\n\n+2\n\nFighting Style, Spellcasting\n\n3rd\n\n+2\n\nRanger Archetype, Primeval Awareness\n\n4th\n\n+2\n\nAbility Score Improvement\n\n5th\n\n+3\n\n2nd Level Spell Slot, Extra Attack\n\n6th\n\n+3\n\nFavored Enemy +1, Natural Explorer improvements\n\n7th\n\n+3\n\nRanger Archetype feature\n\n8th\n\n+3\n\nAbility Score Improvement, Land's Stride\n\n9th\n\n+4\n\n3rd Level Spell Slot\n\n10th\n\n+4\n\nNatural Explorer improvement, Hide in Plain Sight\n\n11th\n\n+4\n\nRanger Archetype feature\n\n12th\n\n+4\n\nAbility Score Improvement\n\n13th\n\n+5\n\n4th Level Spell Slot\n\n14th\n\n+5\n\nFavored Enemy +1, Vanish\n\n15th\n\n+5\n\nRanger Archetype feature\n\n16th\n\n+5\n\nAbility Score Improvement\n\n17th\n\n+6\n\n5th Level Spell Slot\n\n18th\n\n+6\n\nFeral Senses\n\n19th\n\n+6\n\nAbility Score Improvement\n\n20th\n\n+6\n\nFoe Slayer\n\nRanger Archetypes\n\nA classic expression of the ranger ideal is the Hunter.\n\nHunter",
   "entry_kind": "class",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "archery"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "defense"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "dueling"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "two-weapon-fighting"
+        }
+      ],
+      "restriction_subtype": "fightingStyle",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 2,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 1,

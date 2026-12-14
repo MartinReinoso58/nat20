@@ -389,6 +389,11 @@ class Combatant(BaseModel):
     # golpeó con golpe sin armas o arma de monje con Artes marciales activas.
     # Solo se usa en modo 2014; se reinicia en el TurnStarted del propio actor.
     martial_arts_attack_taken: bool = False
+    # PHB 2014 Golpe aturdidor: "Cuando impactas a otra criatura con un ataque
+    # con arma cuerpo a cuerpo, puedes gastar 1 punto de ki para intentar un
+    # golpe aturdidor." Un id por cada impacto cuerpo a cuerpo con arma de este
+    # turno todavía sin usar. Solo modo 2014; se vacía en el TurnStarted propio.
+    melee_hits_this_turn: tuple[str, ...] = ()
     # SRD 5.2 Action Surge: "On your turn, you can take one additional action,
     # except the Magic action." The additional actions a committed surge left
     # unspent this turn, and whether one was used this turn ("only once on a

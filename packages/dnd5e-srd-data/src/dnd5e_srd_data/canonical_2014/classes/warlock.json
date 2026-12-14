@@ -826,7 +826,316 @@
   ],
   "description": "As a warlock, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d8 per warlock level Hit Points at 1st Level: 8 + your Constitution modifier Hit Points at Higher Levels: 1d8 (or 5) + your Constitution modifier per warlock level after 1st\n\nProficiencies\n\nArmor: Light armor Weapons: Simple weapons Tools: None Saving Throws: Wisdom, Charisma Skills: Choose two skills from Arcana, Deception, History, Intimidation, Investigation, Nature, and Religion\n\nWarlock Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\nInvocations Known\n\n1st\n\n+2\n\nOtherworldly Patron, Pact Magic\n\n\u0336\n\n2nd\n\n+2\n\nEldritch Invocations\n\n2\n\n3rd\n\n+2\n\nPact Boon\n\n2\n\n4th\n\n+2\n\nAbility Score Improvement\n\n2\n\n5th\n\n+3\n\n3rd Level Spells, +1 Invocation\n\n3\n\n6th\n\n+3\n\nOtherworldly Patron feature\n\n3\n\n7th\n\n+3\n\n4th Level Spells, +1 Invocation\n\n4\n\n8th\n\n+3\n\nAbility Score Improvement\n\n4\n\n9th\n\n+4\n\n5th Level Spells, +1 Invocation\n\n5\n\n10th\n\n+4\n\nOtherworldly Patron feature\n\n5\n\n11th\n\n+4\n\nMystic Arcanum (6th-Level Spell)\n\n5\n\n12th\n\n+4\n\nAbility Score Improvement, +1 Invocation\n\n6\n\n13th\n\n+5\n\nMystic Arcanum (7th-Level Spell)\n\n6\n\n14th\n\n+5\n\nOtherworldly Patron feature\n\n6\n\n15th\n\n+5\n\nMystic Arcanum (8th-Level Spell), +1 Invocation\n\n7\n\n16th\n\n+5\n\nAbility Score Improvement\n\n7\n\n17th\n\n+6\n\nMystic Arcanum (9th-Level Spell)\n\n7\n\n18th\n\n+6\n\n+1 Invocation\n\n8\n\n19th\n\n+6\n\nAbility Score Improvement\n\n8\n\n20th\n\n+6\n\nEldritch Master\n\n8\n\nYour Pact Boon\n\nEach Pact Boon option produces a special creature or an object that reflects your patron's nature.\n\nPact of the Chain. Your familiar is more cunning than a typical familiar. Its default form can be a reflection of your patron, with imps and quasits tied to the Fiend.\n\nPact of the Blade. If you serve the Fiend, your weapon could be an axe made of black metal and adorned with decorative flames.\n\nPact of the Tome. Your Book of Shadows could be a weighty tome bound in demon hide studded with iron, holding spells of conjuration and a wealth of forbidden lore about the sinister regions of the cosmos, a gift of the Fiend.\n\nOtherworldly Patrons\n\nThe beings that serve as patrons for warlocks are mighty inhabitants of other planes of existence\u2014not gods, but almost godlike in their power. Various patrons give their warlocks access to different powers and invocations, and expect significant favors in return.\n\nSome patrons collect warlocks, doling out mystic knowledge relatively freely or boasting of their ability to bind mortals to their will. Other patrons bestow their power only grudgingly, and might make a pact with only one warlock. Warlocks who serve the same patron might view each other as allies, siblings, or rivals.\n\nThe Fiend",
   "entry_kind": "class",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "agonizing-blast"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "armor-of-shadows"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "ascendant-step"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "beast-speech"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "beguiling-influence"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "bewitching-whispers"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "book-of-ancient-secrets"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "chains-of-carceri"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "devils-sight"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "dreadful-word"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "eldritch-sight"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "eldritch-spear"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "eyes-of-the-rune-keeper"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "fiendish-vigor"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "gaze-of-two-minds"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "lifedrinker"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "mask-of-many-faces"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "master-of-myriad-forms"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "minions-of-chaos"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "mire-the-mind"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "misty-visions"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "one-with-shadows"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "otherworldly-leap"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "repelling-blast"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "sculptor-of-flesh"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "sign-of-ill-omen"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "thief-of-five-fates"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "thirsting-blade"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "visions-of-distant-realms"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "voice-of-the-chain-master"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "whispers-of-the-grave"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "witch-sight"
+        }
+      ],
+      "restriction_subtype": "eldritchInvocation",
+      "schedule": [
+        {
+          "count": 2,
+          "level": 2,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 5,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 7,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 9,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 12,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 15,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 18,
+          "replacement": false
+        }
+      ]
+    },
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "pact-of-the-blade"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "pact-of-the-chain"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "pact-of-the-tome"
+        }
+      ],
+      "restriction_subtype": "pact",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 3,
+          "replacement": false
+        }
+      ]
+    },
+    {
+      "pool": [],
+      "restriction_subtype": "",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 11,
+          "replacement": false
+        }
+      ]
+    },
+    {
+      "pool": [],
+      "restriction_subtype": "",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 13,
+          "replacement": false
+        }
+      ]
+    },
+    {
+      "pool": [],
+      "restriction_subtype": "",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 15,
+          "replacement": false
+        }
+      ]
+    },
+    {
+      "pool": [],
+      "restriction_subtype": "",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 17,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 1,

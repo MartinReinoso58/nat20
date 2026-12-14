@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Acci\u00f3n y 2 ki: lanzar oscuridad, visi\u00f3n en la oscuridad, pasar sin rastro o silencio, sin componentes materiales. Adem\u00e1s conoce el truco ilusi\u00f3n menor.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Shadow Arts (Artes de las sombras)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "shadow-arts",
+  "source_slug": "way-of-shadow",
+  "uses": null
+}

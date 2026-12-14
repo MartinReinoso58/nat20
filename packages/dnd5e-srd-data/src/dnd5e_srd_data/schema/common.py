@@ -47,7 +47,10 @@ class Provenance(BaseModel, frozen=True):
     ingest_date: date
     ingest_version: str
     srd_version: frozenset[Literal["5.1", "5.2"]]
-    license_tag: Literal["CC-BY-4.0"] = "CC-BY-4.0"
+    # ``uso-personal``: contenido 2014 fuera del SRD (Xanathar, Tasha…) cargado
+    # a mano desde libros del usuario; solo mecánicas, sin licencia para
+    # redistribuir el texto original.
+    license_tag: Literal["CC-BY-4.0", "uso-personal"] = "CC-BY-4.0"
 
     @field_serializer("srd_version")
     def _serialize_srd_version(self, value: frozenset[str]) -> list[str]:

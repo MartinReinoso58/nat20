@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "monk",
+  "description": "Monjes obsesionados con la mec\u00e1nica de la muerte.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "touch-of-death"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "hour-of-reaping"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "mastery-of-death"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "touch-of-the-long-death"
+    }
+  ],
+  "identifier": "way-of-the-long-death",
+  "name": "Way of the Long Death (Camino de la Larga Muerte)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Aventurero de la Costa de la Espada",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
+    "requires_user_decision": false
+  },
+  "slug": "way-of-the-long-death",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

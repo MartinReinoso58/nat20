@@ -53,7 +53,7 @@ _CATEGORIES: tuple[str, ...] = (
 Edition = Literal["2014", "2024"]
 EDITIONS: tuple[str, ...] = ("2014", "2024")
 # Categorías que en modo 2014 se leen solo del corpus 2014 (sin caer a 2024).
-EDITION_OWNED: frozenset[str] = frozenset({"classes", "subclasses", "features"})
+EDITION_OWNED: frozenset[str] = frozenset({"classes", "subclasses", "features", "species"})
 
 
 @runtime_checkable

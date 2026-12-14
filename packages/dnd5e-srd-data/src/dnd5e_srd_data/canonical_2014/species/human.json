@@ -1,0 +1,115 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 1,
+          "con": 1,
+          "dex": 1,
+          "int": 1,
+          "str": 1,
+          "wis": 1
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "Z9hvZFkWUNvowbQX",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "med"
+        ]
+      },
+      "hint": "Humans vary widely in height and build, from barely 5 feet to well over 6 feet tall. Regardless of your position in that range, your size is Medium.",
+      "id": "dNSrZePZHz2qwVpi",
+      "level": 1,
+      "title": "",
+      "type": "Size",
+      "value": {
+        "size": ""
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "languages:*"
+            ]
+          }
+        ],
+        "grants": [
+          "languages:standard:common"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "HI6r4Y6KjHND0i53",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "human",
+    "value": "humanoid"
+  },
+  "description": "It's hard to make generalizations about humans, but your human character has these traits.\n\nAbility Score Increase. Your ability scores each increase by 1.\n\nAge. Humans reach adulthood in their late teens and live less than a century.\n\nAlignment. Humans tend toward no particular alignment. The best and the worst are found among them.\n\nSize. Humans vary widely in height and build, from barely 5 feet to well over 6 feet tall. Regardless of your position in that range, your size is Medium.\n\nSpeed. Your base walking speed is 30 feet.\n\nLanguages. You can speak, read, and write Common and one extra language of your choice. Humans typically learn the languages of other peoples they deal with, including obscure dialects. They are fond of sprinkling their speech with words borrowed from other tongues: Orc curses, Elvish musical expressions, Dwarvish military phrases, and so on.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [],
+  "languages": [
+    "common"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Human",
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/races/human/human.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "human",
+  "trait_grants": [
+    "languages:standard:common"
+  ]
+}

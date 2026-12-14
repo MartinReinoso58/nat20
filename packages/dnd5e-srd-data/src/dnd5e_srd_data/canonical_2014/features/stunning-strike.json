@@ -123,7 +123,7 @@
       "description": "",
       "disabled": true,
       "duration": {
-        "rounds": 1
+        "rounds": 2
       },
       "id": "ydyOZkp3pCtwM0Xb",
       "name": "Stunning Strike",
@@ -144,7 +144,7 @@
     ]
   },
   "review": {
-    "known_divergence": null,
+    "known_divergence": "PHB 2014: aturdido 'hasta el final de tu siguiente turno'. El motor descuenta rondas al final del turno del lanzador y el efecto se aplica durante ese turno, as\u00ed que hacen falta 2 (Foundry trae 1).",
     "requires_user_decision": false
   },
   "slug": "stunning-strike",

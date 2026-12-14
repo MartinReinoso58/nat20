@@ -1,0 +1,99 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 2,
+          "dex": 0,
+          "int": 0,
+          "str": 2,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "asimountain-dwar",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "dwarf",
+    "value": "humanoid"
+  },
+  "description": "Enano robusto acostumbrado a la vida dura en las monta\u00f1as.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "dwarven-resilience"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "stonecunning"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "dwarven-armor-training"
+    }
+  ],
+  "languages": [
+    "common",
+    "dwarvish"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 25
+  },
+  "name": "Mountain Dwarf (Enano de las monta\u00f1as)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "mountain-dwarf",
+  "trait_grants": [
+    "dr:poison",
+    "weapon:sim:handaxe",
+    "weapon:sim:lighthammer",
+    "weapon:mar:battleaxe",
+    "weapon:mar:warhammer",
+    "armor:lgt",
+    "armor:med"
+  ]
+}
