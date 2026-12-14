@@ -40,8 +40,28 @@ def _edicion_2014() -> Iterator[None]:
     set_lib_loader_for_tests(None)
 
 
-def test_el_corpus_2014_tiene_exactamente_estas_razas() -> None:
-    assert sorted(L14.list_slugs("species")) == sorted(RAZAS)
+def test_el_corpus_2014_tiene_las_razas_del_srd_y_del_manual() -> None:
+    assert set(RAZAS) <= set(L14.list_slugs("species"))
+
+
+SUPLEMENTOS = sorted(set(L14.list_slugs("species")) - set(RAZAS))
+
+
+def test_estan_las_razas_de_los_suplementos() -> None:
+    assert len(SUPLEMENTOS) == 66
+    # Las versiones de Volo y de Mordenkainen quedan separadas.
+    for raza in ("goliath", "kenku", "tabaxi", "triton", "firbolg", "orc", "goblin", "kobold"):
+        assert f"{raza}-volo" in SUPLEMENTOS
+        assert f"{raza}-motm" in SUPLEMENTOS
+
+
+@pytest.mark.parametrize("slug", SUPLEMENTOS)
+def test_cada_raza_de_suplemento_arma_su_hoja(slug: str) -> None:
+    species = L14.get_species(slug)
+    for grant in species.granted_features:
+        assert L14.get_feature(grant.slug) is not None, grant.slug
+    sheet = _hoja(slug)
+    assert sheet.base_speed == species.movement.walk
 
 
 def test_las_razas_2024_no_aparecen_en_2014() -> None:

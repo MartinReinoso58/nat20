@@ -1,0 +1,100 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 2,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 1,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "asiaasimar-falle",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "aasimar",
+    "value": "humanoid"
+  },
+  "description": "Aasimar que dio la espalda a su naturaleza celestial.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aasimar-fallen-volo-celestial-resistance"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aasimar-fallen-volo-healing-hands"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aasimar-fallen-volo-light-bearer"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aasimar-fallen-volo-necrotic-shroud"
+    }
+  ],
+  "languages": [
+    "common",
+    "celestial"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Fallen Aasimar (Volo)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Monstruos de Volo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Monstruos de Volo.",
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "aasimar-fallen-volo",
+  "trait_grants": [
+    "dr:necrotic",
+    "dr:radiant"
+  ]
+}

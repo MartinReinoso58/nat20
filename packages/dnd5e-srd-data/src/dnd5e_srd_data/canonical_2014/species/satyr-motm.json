@@ -1,0 +1,99 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "asisatyr-motm",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "",
+    "value": "fey"
+  },
+  "description": "Fe\u00e9rico juerguista. Caracter\u00edsticas: +2 a una y +1 a otra, o +1 a tres distintas, a elecci\u00f3n (regla de Mordenkainen).",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "satyr-motm-ram"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "satyr-motm-magic-resistance"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "satyr-motm-mirthful-leaps"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "satyr-motm-reveler"
+    }
+  ],
+  "languages": [
+    "common"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 35
+  },
+  "name": "Satyr (Mordenkainen)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Mordenkainen presenta Monstruos del Multiverso",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Mordenkainen presenta Monstruos del Multiverso.",
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "satyr-motm",
+  "trait_grants": [
+    "skills:prf",
+    "skills:per"
+  ]
+}

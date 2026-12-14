@@ -167,3 +167,117 @@ def test_inspiracion_de_bardo_2014() -> None:
     )
     assert events(live, CastFailed) == []
     assert any(e.id == "effect:inspired" for e in live.active_effects.get("char:ally", []))
+
+
+# ── Golpe divino 2014 ───────────────────────────────────────────────────────
+
+
+def _paladin(nivel: int = 5, **kwargs: Any):
+    from tests.c20_support import foe
+
+    encounter = [foe(**kwargs)] if kwargs else None
+    return start(
+        [
+            pc(
+                class_slug="paladin",
+                character_level=nivel,
+                strength=16,
+                attack_bonus=20,
+                spell_slots={1: 4, 2: 2},
+            )
+        ],
+        seed=3,
+        encounter=encounter,
+    )
+
+
+def _espadazo(handle) -> None:
+    act(handle, "char:hero", intent_type="attack", weapon_id="longsword", target_id="mon:foe")
+
+
+def _smite(handle, slot: int) -> None:
+    _usar(
+        handle,
+        feature_id="divine-smite",
+        activity_id="dnd5eactivity000",
+        target_id="mon:foe",
+        slot_level=slot,
+    )
+
+
+def _radiante(live) -> list[int]:
+    from dnd5e_engine.events import DamageApplied
+
+    return [e.amount for e in events(live, DamageApplied) if e.damage_type == "radiant"]
+
+
+def test_golpe_divino_sin_impactar_se_rechaza() -> None:
+    handle, live = _paladin()
+    _smite(handle, 1)
+    assert [e.reason for e in events(live, CastFailed)] == ["target_invalid"]
+    assert live.spell_slots_by_entity["char:hero"][1] == 4
+
+
+@pytest.mark.parametrize(("slot", "dados"), [(1, 2), (2, 3)])
+def test_golpe_divino_2d8_mas_1d8_por_nivel(slot: int, dados: int) -> None:
+    handle, live = _paladin()
+    _espadazo(handle)
+    _smite(handle, slot)
+    assert events(live, CastFailed) == []
+    [dano] = _radiante(live)
+    assert dados <= dano <= 8 * dados
+    # un solo golpe divino por impacto
+    _smite(handle, 1)
+    assert [e.reason for e in events(live, CastFailed)] == ["target_invalid"]
+
+
+def test_golpe_divino_gasta_el_espacio() -> None:
+    handle, live = _paladin()
+    _espadazo(handle)
+    _smite(handle, 2)
+    assert live.spell_slots_by_entity["char:hero"] == {1: 4, 2: 1}
+
+
+def test_golpe_divino_sin_espacio_se_rechaza() -> None:
+    handle, live = _paladin()
+    _espadazo(handle)
+    _smite(handle, 3)
+    assert [e.reason for e in events(live, CastFailed)] == ["no_slot"]
+
+
+def test_golpe_divino_suma_1d8_contra_muertos_vivientes() -> None:
+    maximos = []
+    for creature_type in ("humanoid", "undead"):
+        handle, live = _paladin(creature_type=creature_type)
+        _espadazo(handle)
+        _smite(handle, 1)
+        maximos.append(_radiante(live))
+    assert all(len(r) == 1 for r in maximos)
+    assert 3 <= maximos[1][0] <= 24
+
+
+@pytest.mark.parametrize(
+    ("slot", "tipo", "nivel_de_dados"),
+    [
+        (1, "humanoid", 1),
+        (3, "humanoid", 3),
+        (4, "humanoid", 4),
+        (5, "humanoid", 4),
+        (5, "fiend", 5),
+    ],
+)
+def test_tope_de_5d8_y_extra_contra_infernales(slot: int, tipo: str, nivel_de_dados: int) -> None:
+    """Base 2d8 + 1d8 por nivel sobre el 1.º: nivel 4 o más da 5d8; contra
+    infernales o muertos vivientes, uno más."""
+    from dnd5e_engine import PlayerIntent
+    from dnd5e_engine.orchestrator import _divine_smite_dice_level
+
+    _, live = _paladin(creature_type=tipo)
+    intent = PlayerIntent(
+        intent_type="use_feature",
+        feature_id="divine-smite",
+        activity_id="dnd5eactivity000",
+        target_id="mon:foe",
+        slot_level=slot,
+    )
+    assert _divine_smite_dice_level(live, intent) == nivel_de_dados

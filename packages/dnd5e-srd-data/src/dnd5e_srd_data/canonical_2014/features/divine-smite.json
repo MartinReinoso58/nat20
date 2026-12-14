@@ -34,7 +34,7 @@
             "scaling": {
               "formula": "",
               "mode": "whole",
-              "number": null
+              "number": 1
             },
             "types": [
               "radiant"
@@ -55,105 +55,6 @@
       "effects": [],
       "flags": {},
       "id": "dnd5eactivity000",
-      "img": "",
-      "kind": "damage",
-      "name": "",
-      "range": {
-        "override": false,
-        "special": "",
-        "units": "",
-        "value": null
-      },
-      "sort": 0,
-      "target": {
-        "affects": {
-          "choice": false,
-          "count": "1",
-          "special": "",
-          "type": "creature"
-        },
-        "override": false,
-        "prompt": true,
-        "template": {
-          "contiguous": false,
-          "count": "",
-          "height": "",
-          "size": "",
-          "stationary": false,
-          "type": "",
-          "units": "",
-          "width": ""
-        }
-      },
-      "uses": {
-        "max": "",
-        "recovery": [],
-        "spent": 0
-      },
-      "visibility": {
-        "identifier": "",
-        "level": {
-          "max": null,
-          "min": null
-        },
-        "require_attunement": false,
-        "require_identification": false,
-        "require_magic": false
-      }
-    },
-    {
-      "activation": {
-        "condition": "",
-        "override": false,
-        "reaction_conditions": [],
-        "type": "special",
-        "value": null
-      },
-      "applied_effects": [],
-      "consumption": {
-        "scaling": {
-          "allowed": false,
-          "max": ""
-        },
-        "spell_slot": true,
-        "targets": []
-      },
-      "damage": {
-        "critical": {
-          "allow": false,
-          "bonus": ""
-        },
-        "parts": [
-          {
-            "bonus": "",
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "denomination": 8,
-            "number": 1,
-            "scaling": {
-              "formula": "",
-              "mode": "whole",
-              "number": null
-            },
-            "types": []
-          }
-        ]
-      },
-      "description": {
-        "chat_flavor": ""
-      },
-      "duration": {
-        "concentration": false,
-        "override": false,
-        "special": "",
-        "units": "",
-        "value": ""
-      },
-      "effects": [],
-      "flags": {},
-      "id": "dnd5eactivity200",
       "img": "",
       "kind": "damage",
       "name": "",

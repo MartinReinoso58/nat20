@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "+nivel de da\u00f1o a una criatura m\u00e1s grande; 1/desc. corto.",
+  "entry_kind": "feature",
+  "feature_type": "species_trait",
+  "foundry_id": "",
+  "name": "Furia de los peque\u00f1os",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Monstruos de Volo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Monstruos de Volo.",
+    "requires_user_decision": false
+  },
+  "slug": "goblin-volo-fury-of-the-small",
+  "source_slug": "goblin-volo",
+  "uses": {
+    "max": "1",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "sr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

@@ -152,6 +152,17 @@ def _align_activities_with_2024() -> None:
             path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
 
 
+def _divine_smite_dice() -> None:
+    """Golpe divino 2014: una sola actividad de 2d8 radiante que suma 1d8 por
+    nivel de espacio (el motor pasa el nivel ya topado y con el +1 contra muertos
+    vivientes o infernales; ver ``_divine_smite_dice_level``)."""
+    path = CANONICAL_2014 / "features" / "divine-smite.json"
+    blob = json.loads(path.read_text(encoding="utf-8"))
+    blob["activities"] = [a for a in blob["activities"] if a["id"] == "dnd5eactivity000"]
+    blob["activities"][0]["damage"]["parts"][0]["scaling"]["number"] = 1
+    path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
+
+
 def _fighter_extra_attacks() -> None:
     """PHB 2014 guerrero: Ataque adicional sube a 3 ataques en el nivel 11 y a 4
     en el 20 (un solo rasgo en Foundry). El motor cuenta los ataques por los
@@ -309,6 +320,7 @@ def main() -> int:
 
     _align_activities_with_2024()
     _fighter_extra_attacks()
+    _divine_smite_dice()
 
     (ROOT / "audit" / "non_srd_excluded_2014.json").write_text(
         json.dumps(excluded, indent=2, sort_keys=True), encoding="utf-8"

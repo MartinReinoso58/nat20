@@ -5346,6 +5346,7 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
                     "flurry_strikes_remaining": 0,
                     "martial_arts_attack_taken": False,
                     "melee_hits_this_turn": (),
+                    "smite_hits_this_turn": (),
                     # SRD 5.2 Action Surge — an unspent additional action and
                     # the once-per-turn mark lapse at the actor's turn start.
                     "extra_actions_remaining": 0,
@@ -8557,6 +8558,51 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
 
 _KI: Final = "ki"
 _STUNNING_STRIKE_2014: Final = ("stunning-strike", "dnd5eactivity000")
+# PHB 2014 Golpe divino: "Cuando impactas a una criatura con un ataque con arma
+# cuerpo a cuerpo, puedes gastar un espacio de conjuro para infligir daño
+# radiante adicional: 2d8 por un espacio de nivel 1, más 1d8 por cada nivel por
+# encima del 1.º, hasta un máximo de 5d8. +1d8 contra muertos vivientes o
+# infernales."
+_DIVINE_SMITE_2014: Final = ("divine-smite", "dnd5eactivity000")
+
+
+def _divine_smite_2014_failure(
+    live: _LiveCombat, current: Combatant, intent: PlayerIntent
+) -> CombatEvent | None:
+    """Golpe divino 2014: solo contra una criatura impactada cuerpo a cuerpo con
+    arma este turno (``target_invalid``) y con un espacio del nivel pedido
+    (``no_slot``)."""
+    if (intent.feature_id, intent.activity_id) != _DIVINE_SMITE_2014:
+        return None
+    actor_id = current.entity_id
+    if intent.target_id is None or intent.target_id not in current.smite_hits_this_turn:
+        return CastFailed(actor_id=actor_id, spell_id="", reason="target_invalid")
+    if intent.slot_level is None or not _slot_available(live, actor_id, intent.slot_level):
+        return CastFailed(actor_id=actor_id, spell_id="", reason="no_slot")
+    return None
+
+
+def _divine_smite_dice_level(live: _LiveCombat, intent: PlayerIntent) -> int | None:
+    """El "nivel" con que se escalan los dados del Golpe divino 2014: el dato
+    base es 2d8 a nivel 1 y suma 1d8 por nivel; tope 5d8 (nivel 4) y +1d8 contra
+    muertos vivientes o infernales. ``None`` para cualquier otro intent."""
+    if (intent.feature_id, intent.activity_id) != _DIVINE_SMITE_2014 or not intent.slot_level:
+        return None
+    target = _find_combatant(live, intent.target_id) if intent.target_id else None
+    extra = 1 if target is not None and (target.creature_type or "") in ("undead", "fiend") else 0
+    return min(intent.slot_level, 4) + extra
+
+
+def _spend_divine_smite(live: _LiveCombat, actor_id: str, intent: PlayerIntent) -> None:
+    """Gasta el espacio y el impacto que pagaron este Golpe divino 2014."""
+    if (intent.feature_id, intent.activity_id) != _DIVINE_SMITE_2014 or not intent.slot_level:
+        return
+    _take_spell_slot(live, actor_id, intent.slot_level)
+    actor = _find_combatant(live, actor_id)
+    if actor is not None and intent.target_id in actor.smite_hits_this_turn:
+        hits = list(actor.smite_hits_this_turn)
+        hits.remove(intent.target_id)
+        _update_combatant(live, actor_id, smite_hits_this_turn=tuple(hits))
 
 
 def _record_melee_weapon_hits(
@@ -8588,6 +8634,7 @@ def _record_melee_weapon_hits(
                 live,
                 current.entity_id,
                 melee_hits_this_turn=actor.melee_hits_this_turn + hits,
+                smite_hits_this_turn=actor.smite_hits_this_turn + hits,
             )
 
 
@@ -9386,6 +9433,7 @@ _RESOLVED_FEATURE_ACTIVITIES_2014: Final[frozenset[tuple[str, str]]] = frozenset
         ("flurry-of-blows", "dnd5eactivity000"),
         ("wholeness-of-body", "dnd5eactivity000"),
         ("stunning-strike", "dnd5eactivity000"),
+        ("divine-smite", "dnd5eactivity000"),
     }
 )
 
@@ -9507,7 +9555,7 @@ def _resolve_feature_invocation(
         is_free_action=(activation == "special" and selected.kind in _FREE_SPECIAL_ACTIVITY_KINDS)
         or (feature_id, selected.id) == _FONT_OF_MAGIC_CONVERT
         # PHB 2014 Golpe aturdidor: parte del impacto, no gasta acción alguna.
-        or (is_2014() and (feature_id, selected.id) == _STUNNING_STRIKE_2014),
+        or (is_2014() and (feature_id, selected.id) in (_STUNNING_STRIKE_2014, _DIVINE_SMITE_2014)),
         use_cap=_feature_use_cap(feature, _uses_roll_data(caster, scale_values)),
         use_cost=_feature_activity_cost(all_activities, selected, scaling_value=scaling_value),
         scaling_value=scaling_value,
@@ -13681,6 +13729,7 @@ async def submit_player_intent(
         lambda: _granted_die_failure(live, current, intent),
         lambda: _flurry_2014_failure(current, intent),
         lambda: _stunning_strike_2014_failure(current, intent),
+        lambda: _divine_smite_2014_failure(live, current, intent),
         lambda: _conjuration_gate_failure(live, current, intent),
         lambda: _feature_activity_failure(live, current, intent),
         lambda: _feature_out_of_range_failure(live, actor_id, intent, feature_invocation),
@@ -13816,6 +13865,7 @@ async def submit_player_intent(
     # Unarmed Strikes (no-op for every other intent).
     _grant_flurry_strikes(live, actor_id, intent)
     _spend_stunning_strike_hit(live, actor_id, intent)
+    _spend_divine_smite(live, actor_id, intent)
 
     # SRD 5.2 Action Surge — the committed surge adds the extra action (no-op
     # for every other intent).
@@ -13932,8 +13982,12 @@ async def submit_player_intent(
             targets,
             rng=live.rng,
             event_emitter=_resolution_emitter(live, current),
-            slot_level=intent.slot_level,
-            base_spell_level=cast_spell.level if cast_spell is not None else None,
+            slot_level=_divine_smite_dice_level(live, intent) or intent.slot_level,
+            base_spell_level=(
+                cast_spell.level
+                if cast_spell is not None
+                else (1 if _divine_smite_dice_level(live, intent) else None)
+            ),
             spellcasting_ability=spellcasting_ability,
             concentration=cast_spell.concentration if cast_spell is not None else False,
             source_passive_effects=resolved.source_passive_effects,

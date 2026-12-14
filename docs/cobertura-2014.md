@@ -2,7 +2,7 @@
 
 Generado por `packages/dnd5e-engine/scripts/cobertura_2014.py`.
 
-Rasgos de clase: 📄 65, ✅ 25, ⬜ 28.
+Rasgos de clase: 📄 65, ✅ 26, ⬜ 27.
 
 ✅ el motor lo resuelve · 🟡 algunas opciones · ⬜ el motor lo rechaza (`unsupported_activity`) · 📄 rasgo sin acción propia (pasivo o solo descrito; puede no tener efecto en el motor)
 
@@ -121,7 +121,7 @@ Subclases: Way of Mercy (Camino de la Misericordia), Way of Shadow (Camino de la
 | 1 | Lay on Hands | ✅ |
 | 2 | Fighting Style | 📄 |
 | 2 | Spellcasting | 📄 |
-| 2 | Divine Smite | ⬜ |
+| 2 | Divine Smite | ✅ |
 | 3 | Divine Health | 📄 |
 | 3 | Sacred Oath | 📄 |
 | 3 | Channel Divinity | ⬜ |
@@ -212,18 +212,84 @@ Subclases: School of Evocation.
 
 | Raza | Rasgos |
 |---|---|
+| Fallen Aasimar (Volo) | aasimar-fallen-volo-celestial-resistance 📄, aasimar-fallen-volo-healing-hands 📄, aasimar-fallen-volo-light-bearer 📄, aasimar-fallen-volo-necrotic-shroud 📄 |
+| Aasimar (Mordenkainen) | aasimar-motm-celestial-resistance 📄, aasimar-motm-healing-hands 📄, aasimar-motm-light-bearer 📄, aasimar-motm-celestial-revelation 📄 |
+| Protector Aasimar (Volo) | aasimar-protector-volo-celestial-resistance 📄, aasimar-protector-volo-healing-hands 📄, aasimar-protector-volo-light-bearer 📄, aasimar-protector-volo-radiant-soul 📄 |
+| Scourge Aasimar (Volo) | aasimar-scourge-volo-celestial-resistance 📄, aasimar-scourge-volo-healing-hands 📄, aasimar-scourge-volo-light-bearer 📄, aasimar-scourge-volo-radiant-consumption 📄 |
+| Bugbear (Mordenkainen) | bugbear-motm-fey-ancestry 📄, bugbear-motm-long-limbed 📄, bugbear-motm-powerful-build 📄, bugbear-motm-sneaky 📄, bugbear-motm-surprise-attack 📄 |
+| Bugbear (Volo) | bugbear-volo-long-limbed 📄, bugbear-volo-powerful-build 📄, bugbear-volo-sneaky 📄, bugbear-volo-surprise-attack 📄 |
+| Centaur (Mordenkainen) | centaur-motm-charge 📄, centaur-motm-equine-build 📄, centaur-motm-hooves 📄, centaur-motm-natural-affinity 📄 |
+| Changeling (Eberron) | changeling-eberron-change-appearance 📄, changeling-eberron-changeling-instincts 📄 |
+| Changeling (Mordenkainen) | changeling-motm-changeling-instincts 📄, changeling-motm-shapechanger 📄 |
+| Custom Lineage (Tasha) | custom-lineage-tce-variable-trait 📄, custom-lineage-tce-feat 📄 |
 | Dark Elf / Drow (Elfo oscuro) | fey-ancestry 📄, trance 📄, superior-darkvision 📄, sunlight-sensitivity 📄, drow-magic 📄 |
+| Deep Gnome (Mordenkainen) | deep-gnome-motm-gift-of-the-svirfneblin 📄, deep-gnome-motm-gnomish-magic-resistance 📄, deep-gnome-motm-svirfneblin-camouflage 📄 |
 | Dragonborn | — |
+| Duergar (Mordenkainen) | duergar-motm-duergar-magic 📄, duergar-motm-dwarven-resilience 📄, duergar-motm-psionic-fortitude 📄 |
+| Gray Dwarf / Duergar (Costa de la Espada) | dwarven-resilience 📄, stonecunning 📄, duergar-scag-superior-darkvision 📄, duergar-scag-duergar-resilience 📄, duergar-scag-duergar-magic 📄, duergar-scag-sunlight-sensitivity 📄 |
+| Eladrin (Mordenkainen) | eladrin-motm-fey-step 📄, eladrin-motm-keen-senses 📄, eladrin-motm-fey-ancestry 📄, eladrin-motm-trance 📄 |
+| Fairy (Mordenkainen) | fairy-motm-fairy-magic 📄, fairy-motm-flight 📄 |
+| Firbolg (Mordenkainen) | firbolg-motm-firbolg-magic 📄, firbolg-motm-hidden-step 📄, firbolg-motm-powerful-build 📄, firbolg-motm-speech-of-beast-and-leaf 📄 |
+| Firbolg (Volo) | firbolg-volo-firbolg-magic 📄, firbolg-volo-hidden-step 📄, firbolg-volo-powerful-build 📄, firbolg-volo-speech-of-beast-and-leaf 📄 |
 | Forest Gnome (Gnomo de los bosques) | gnome-cunning 📄, natural-illusionist 📄, speak-with-small-beasts 📄 |
+| Air Genasi (Mordenkainen) | genasi-air-motm-unending-breath 📄, genasi-air-motm-lightning-resistance 📄, genasi-air-motm-mingle-with-the-wind 📄 |
+| Earth Genasi (Mordenkainen) | genasi-earth-motm-earth-walk 📄, genasi-earth-motm-merge-with-stone 📄 |
+| Fire Genasi (Mordenkainen) | genasi-fire-motm-fire-resistance 📄, genasi-fire-motm-reach-to-the-blaze 📄 |
+| Water Genasi (Mordenkainen) | genasi-water-motm-acid-resistance 📄, genasi-water-motm-amphibious 📄, genasi-water-motm-call-to-the-wave 📄 |
+| Ghostwise Halfling (Costa de la Espada) | lucky 📄, brave 📄, halfling-nimbleness 📄, ghostwise-halfling-scag-silent-speech 📄 |
+| Githyanki (Mordenkainen) | githyanki-motm-astral-knowledge 📄, githyanki-motm-githyanki-psionics 📄, githyanki-motm-psychic-resilience 📄 |
+| Githzerai (Mordenkainen) | githzerai-motm-githzerai-psionics 📄, githzerai-motm-mental-discipline 📄, githzerai-motm-psychic-resilience 📄 |
+| Goblin (Mordenkainen) | goblin-motm-fey-ancestry 📄, goblin-motm-fury-of-the-small 📄, goblin-motm-nimble-escape 📄 |
+| Goblin (Volo) | goblin-volo-fury-of-the-small 📄, goblin-volo-nimble-escape 📄 |
+| Goliath (Mordenkainen) | goliath-motm-little-giant 📄, goliath-motm-mountain-born 📄, goliath-motm-stones-endurance 📄 |
+| Goliath (Volo) | goliath-volo-natural-athlete 📄, goliath-volo-stones-endurance 📄, goliath-volo-powerful-build 📄, goliath-volo-mountain-born 📄 |
 | Half-Elf | fey-ancestry 📄 |
+| Half-Elf, Aquatic Elf Descent (Costa de la Espada) | fey-ancestry 📄, half-elf-aquatic-scag-heritage 📄 |
+| Half-Elf, Drow Descent (Costa de la Espada) | fey-ancestry 📄, half-elf-drow-scag-heritage 📄 |
+| Half-Elf, Moon/Sun Elf Descent (Costa de la Espada) | fey-ancestry 📄, half-elf-moon-sun-scag-heritage 📄 |
+| Half-Elf, Wood Elf Descent (Costa de la Espada) | fey-ancestry 📄, half-elf-wood-scag-heritage 📄 |
 | Half-Orc | relentless-endurance ⬜, savage-attacks 📄 |
+| Harengon (Mordenkainen) | harengon-motm-hare-trigger 📄, harengon-motm-leporine-senses 📄, harengon-motm-lucky-footwork 📄, harengon-motm-rabbit-hop 📄 |
 | High Elf | fey-ancestry 📄, trance 📄 |
 | Hill Dwarf | dwarven-resilience 📄, stonecunning 📄 |
+| Hobgoblin (Mordenkainen) | hobgoblin-motm-fey-ancestry 📄, hobgoblin-motm-fey-gift 📄, hobgoblin-motm-fortune-from-the-many 📄 |
+| Hobgoblin (Volo) | hobgoblin-volo-martial-training 📄, hobgoblin-volo-saving-face 📄 |
 | Human | — |
+| Kalashtar (Eberron) | kalashtar-eberron-dual-mind 📄, kalashtar-eberron-mental-discipline 📄, kalashtar-eberron-mind-link 📄, kalashtar-eberron-severed-from-dreams 📄 |
+| Kenku (Mordenkainen) | kenku-motm-expert-duplication 📄, kenku-motm-kenku-recall 📄, kenku-motm-mimicry 📄 |
+| Kenku (Volo) | kenku-volo-expert-forgery 📄, kenku-volo-kenku-training 📄, kenku-volo-mimicry 📄 |
+| Kobold (Mordenkainen) | kobold-motm-draconic-cry 📄, kobold-motm-kobold-legacy 📄 |
+| Kobold (Volo) | kobold-volo-grovel-cower-and-beg 📄, kobold-volo-pack-tactics 📄, kobold-volo-sunlight-sensitivity 📄 |
 | Lightfoot Halfling | lucky 📄, brave 📄, halfling-nimbleness 📄, naturally-stealthy 📄 |
+| Lizardfolk (Mordenkainen) | lizardfolk-motm-bite 📄, lizardfolk-motm-hold-breath 📄, lizardfolk-motm-hungry-jaws 📄, lizardfolk-motm-natural-armor 📄, lizardfolk-motm-natures-intuition 📄 |
+| Lizardfolk (Volo) | lizardfolk-volo-bite 📄, lizardfolk-volo-cunning-artisan 📄, lizardfolk-volo-hold-breath 📄, lizardfolk-volo-hunters-lore 📄, lizardfolk-volo-natural-armor 📄, lizardfolk-volo-hungry-jaws 📄 |
+| Minotaur (Mordenkainen) | minotaur-motm-horns 📄, minotaur-motm-goring-rush 📄, minotaur-motm-hammering-horns 📄, minotaur-motm-labyrinthine-recall 📄 |
 | Mountain Dwarf (Enano de las montañas) | dwarven-resilience 📄, stonecunning 📄, dwarven-armor-training 📄 |
+| Orc (Mordenkainen) | orc-motm-adrenaline-rush 📄, orc-motm-powerful-build 📄, orc-motm-relentless-endurance 📄 |
+| Orc (Volo) | orc-volo-aggressive 📄, orc-volo-menacing 📄, orc-volo-powerful-build 📄 |
 | Rock Gnome | gnome-cunning 📄, artificers-lore 📄, tinker ⬜ |
+| Satyr (Mordenkainen) | satyr-motm-ram 📄, satyr-motm-magic-resistance 📄, satyr-motm-mirthful-leaps 📄, satyr-motm-reveler 📄 |
+| Sea Elf (Mordenkainen) | sea-elf-motm-child-of-the-sea 📄, sea-elf-motm-friend-of-the-sea 📄, sea-elf-motm-fey-ancestry 📄, sea-elf-motm-keen-senses 📄, sea-elf-motm-trance 📄 |
+| Shadar-kai (Mordenkainen) | shadar-kai-motm-blessing-of-the-raven-queen 📄, shadar-kai-motm-necrotic-resistance 📄, shadar-kai-motm-fey-ancestry 📄, shadar-kai-motm-trance 📄 |
+| Beasthide Shifter (Eberron) | shifter-beasthide-eberron-shifting 📄, shifter-beasthide-eberron-linaje 📄 |
+| Longtooth Shifter (Eberron) | shifter-longtooth-eberron-shifting 📄, shifter-longtooth-eberron-linaje 📄 |
+| Shifter (Mordenkainen) | shifter-motm-bestial-instincts 📄, shifter-motm-shifting 📄 |
+| Swiftstride Shifter (Eberron) | shifter-swiftstride-eberron-shifting 📄, shifter-swiftstride-eberron-linaje 📄 |
+| Wildhunt Shifter (Eberron) | shifter-wildhunt-eberron-shifting 📄, shifter-wildhunt-eberron-linaje 📄 |
 | Stout Halfling (Mediano fornido) | lucky 📄, brave 📄, halfling-nimbleness 📄, stout-resilience 📄 |
+| Deep Gnome / Svirfneblin (Costa de la Espada) | gnome-cunning 📄, svirfneblin-scag-superior-darkvision 📄, svirfneblin-scag-stone-camouflage 📄 |
+| Tabaxi (Mordenkainen) | tabaxi-motm-cats-claws 📄, tabaxi-motm-cats-talent 📄, tabaxi-motm-feline-agility 📄 |
+| Tabaxi (Volo) | tabaxi-volo-feline-agility 📄, tabaxi-volo-cats-claws 📄, tabaxi-volo-cats-talent 📄 |
 | Tiefling | hellish-resistance 📄, infernal-legacy 📄, hellish-rebuke (conjuro), darkness (conjuro), thaumaturgy (conjuro) |
+| Tiefling, Devil's Tongue (Costa de la Espada) | hellish-resistance 📄, tiefling-devils-tongue-scag-variant 📄 |
+| Tiefling, Feral (Costa de la Espada) | hellish-resistance 📄, tiefling-feral-scag-variant 📄 |
+| Tiefling, Hellfire (Costa de la Espada) | hellish-resistance 📄, tiefling-hellfire-scag-variant 📄 |
+| Tiefling, Winged (Costa de la Espada) | hellish-resistance 📄, tiefling-winged-scag-variant 📄 |
+| Tortle (Mordenkainen) | tortle-motm-claws 📄, tortle-motm-hold-breath 📄, tortle-motm-natural-armor 📄, tortle-motm-natures-intuition 📄, tortle-motm-shell-defense 📄 |
+| Triton (Mordenkainen) | triton-motm-amphibious 📄, triton-motm-control-air-and-water 📄, triton-motm-emissary-of-the-sea 📄, triton-motm-guardian-of-the-depths 📄 |
+| Triton (Volo) | triton-volo-amphibious 📄, triton-volo-control-air-and-water 📄, triton-volo-emissary-of-the-sea 📄, triton-volo-guardians-of-the-depths 📄 |
 | Variant Human (Humano variante) | variant-human-traits 📄 |
+| Warforged (Eberron) | warforged-eberron-constructed-resilience 📄, warforged-eberron-sentrys-rest 📄, warforged-eberron-integrated-protection 📄, warforged-eberron-specialized-design 📄 |
 | Wood Elf (Elfo de los bosques) | fey-ancestry 📄, trance 📄, mask-of-the-wild 📄 |
+| Yuan-ti (Mordenkainen) | yuan-ti-motm-magic-resistance 📄, yuan-ti-motm-poison-resilience 📄, yuan-ti-motm-serpentine-spellcasting 📄 |
+| Yuan-ti Pureblood (Volo) | yuan-ti-pureblood-volo-innate-spellcasting 📄, yuan-ti-pureblood-volo-magic-resistance 📄, yuan-ti-pureblood-volo-poison-immunity 📄 |

@@ -394,6 +394,9 @@ class Combatant(BaseModel):
     # golpe aturdidor." Un id por cada impacto cuerpo a cuerpo con arma de este
     # turno todavía sin usar. Solo modo 2014; se vacía en el TurnStarted propio.
     melee_hits_this_turn: tuple[str, ...] = ()
+    # PHB 2014 Golpe divino: lo mismo para el paladín (un uso por impacto
+    # cuerpo a cuerpo con arma, independiente de Golpe aturdidor).
+    smite_hits_this_turn: tuple[str, ...] = ()
     # SRD 5.2 Action Surge: "On your turn, you can take one additional action,
     # except the Magic action." The additional actions a committed surge left
     # unspent this turn, and whether one was used this turn ("only once on a
