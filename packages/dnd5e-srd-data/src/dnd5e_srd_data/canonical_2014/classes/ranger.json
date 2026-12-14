@@ -742,7 +742,13 @@
     "progression": "half"
   },
   "subclass_identifiers": [
-    "hunter"
+    "beast-master",
+    "fey-wanderer",
+    "gloom-stalker",
+    "horizon-walker",
+    "hunter",
+    "monster-slayer",
+    "swarmkeeper"
   ],
   "wealth": "5d4 * 10"
 }

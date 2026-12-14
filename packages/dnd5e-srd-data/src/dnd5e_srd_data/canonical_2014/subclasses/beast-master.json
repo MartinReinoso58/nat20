@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "ranger",
+  "description": "Explorador con un compa\u00f1ero animal.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "beast-master-rangers-companion"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "beast-master-exceptional-training"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "beast-master-bestial-fury"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "beast-master-share-spells"
+    }
+  ],
+  "identifier": "beast-master",
+  "name": "Beast Master (Se\u00f1or de las Bestias)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "beast-master",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

@@ -28,8 +28,9 @@ def _edicion_2014() -> Iterator[None]:
     set_lib_loader_for_tests(None)
 
 
-def test_estan_las_doce_clases_del_manual() -> None:
+def test_estan_las_doce_clases_del_manual_y_el_artifice() -> None:
     assert CLASES == [
+        "artificer",
         "barbarian",
         "bard",
         "cleric",
@@ -281,3 +282,242 @@ def test_tope_de_5d8_y_extra_contra_infernales(slot: int, tipo: str, nivel_de_da
         slot_level=slot,
     )
     assert _divine_smite_dice_level(live, intent) == nivel_de_dados
+
+
+# ── Canalizar divinidad 2014 ────────────────────────────────────────────────
+
+
+def _clerigo(nivel: int, *, foes=None, party_extra=(), **fields: Any):
+    from tests.c20_support import foe
+
+    base = {"class_slug": "cleric", "character_level": nivel, "wisdom": 18}
+    return start(
+        [pc(**(base | fields)), *party_extra],
+        seed=2,
+        encounter=foes or [foe(creature_type="undead")],
+    )
+
+
+def _expulsar(handle) -> None:
+    _usar(handle, feature_id="channel-divinity-turn-undead", activity_id="dnd5eactivity000")
+
+
+def _condiciones(live, entity_id: str = "mon:foe") -> set[str]:
+    return {c.condition for c in combatant(live, entity_id).conditions}
+
+
+def test_expulsar_muertos_vivientes_gasta_un_uso_y_la_accion() -> None:
+    from dnd5e_engine.events import SaveRolled
+
+    handle, live = _clerigo(2)
+    _expulsar(handle)
+    assert events(live, CastFailed) == []
+    [save] = events(live, SaveRolled)
+    assert (save.ability, save.dc) == ("wis", 8 + 2 + 4)
+    assert _gastado(live, "channel-divinity-cleric") == 1
+    assert live.current_actor_id == "mon:foe"  # usó la acción
+    if not save.succeeded:
+        assert "frightened" in _condiciones(live)
+
+
+def test_expulsar_solo_afecta_muertos_vivientes_a_30_pies() -> None:
+    from dnd5e_engine.events import SaveRolled
+    from dnd5e_engine.spatial import cell_id
+    from tests.c20_support import foe
+
+    lejos = foe(entity_id="mon:far", creature_type="undead", zone_id=cell_id(9, 9))
+    vivo = foe(entity_id="mon:live", creature_type="humanoid", zone_id=cell_id(2, 0))
+    handle, live = _clerigo(2, foes=[foe(creature_type="undead"), lejos, vivo])
+    _expulsar(handle)
+    assert [s.target_id for s in events(live, SaveRolled)] == ["mon:foe"]
+
+
+def test_sin_usos_no_hay_expulsar() -> None:
+    handle, live = _clerigo(2)
+    live.custom_counters_by_entity.setdefault("char:hero", {})[
+        "feature_use:channel-divinity-cleric"
+    ] = {"spent": 1}
+    _expulsar(handle)
+    assert [e.reason for e in events(live, CastFailed)] == ["no_uses_remaining"]
+    assert combatant(live).action_available
+
+
+def test_la_expulsion_termina_al_recibir_dano() -> None:
+    from dnd5e_engine.events import DamageApplied, EffectExpired
+
+    for seed in range(1, 40):
+        from tests.c20_support import foe
+
+        handle, live = start(
+            [pc(class_slug="cleric", character_level=2, wisdom=18)],
+            seed=seed,
+            encounter=[foe(creature_type="undead")],
+        )
+        _expulsar(handle)
+        if "frightened" in _condiciones(live):
+            break
+    else:
+        pytest.fail("ninguna semilla expulsó al muerto viviente")
+    from dnd5e_engine.orchestrator import _emit
+
+    _emit(live, DamageApplied(target_id="mon:foe", amount=3, damage_type="fire", is_overkill=False))
+    assert any(
+        isinstance(e, EffectExpired) and e.effect_id == "effect:turned" for e in live.event_log
+    )
+    assert "frightened" not in _condiciones(live)
+
+
+def test_destruir_muertos_vivientes_en_nivel_5() -> None:
+    from tests.c20_support import foe
+
+    for seed in range(1, 40):
+        handle, live = start(
+            [pc(class_slug="cleric", character_level=5, wisdom=18)],
+            seed=seed,
+            encounter=[
+                foe(
+                    creature_type="undead", monster_template_slug="zombie", hp_current=22, hp_max=22
+                )
+            ],
+        )
+        _expulsar(handle)
+        from dnd5e_engine.events import SaveRolled
+
+        if not events(live, SaveRolled)[0].succeeded:
+            break
+    else:
+        pytest.fail("ninguna semilla hizo fallar la salvación")
+    assert live.tracked_hp["mon:foe"] == 0  # zombi VD 1/4 ≤ 1/2
+
+
+def test_preservar_la_vida_reparte_hasta_la_mitad_de_los_pg() -> None:
+    ally = pc("char:ally", initiative=10, hp_current=2, hp_max=40, zone_id=_celda(1, 1))
+    handle, live = _clerigo(
+        2, subclass_slug="life-domain", hp_current=1, hp_max=20, party_extra=(ally,)
+    )
+    _usar(
+        handle,
+        feature_id="channel-divinity-preserve-life",
+        activity_id="dnd5eactivity000",
+        target_ids=("char:hero", "char:ally"),
+    )
+    assert events(live, CastFailed) == []
+    # 5 × 2 = 10: 9 al clérigo (1 → 10, la mitad de 20) y 1 al aliado.
+    assert [(e.target_id, e.amount) for e in events(live, HealingApplied)] == [
+        ("char:hero", 9),
+        ("char:ally", 1),
+    ]
+
+
+def _celda(x: int, y: int) -> str:
+    from dnd5e_engine.spatial import cell_id
+
+    return cell_id(x, y)
+
+
+# ── Forma salvaje 2014 ──────────────────────────────────────────────────────
+
+_FORMA = "FsDnynyqno8XNHgf"
+
+
+def _druida(nivel: int, **fields: Any):
+    base = {"class_slug": "druid", "character_level": nivel, "hp_current": 20, "hp_max": 20}
+    return start([pc(**(base | fields))], seed=1)
+
+
+def _transformar(handle, forma: str) -> None:
+    _usar(handle, feature_id="wild-shape", activity_id=_FORMA, form_id=forma)
+
+
+@pytest.mark.parametrize(
+    ("nivel", "forma", "permitida"),
+    [
+        (2, "wolf", True),  # VD 1/4
+        (2, "giant-crab", False),  # nada: no antes del nivel 4
+        (2, "crocodile", False),  # VD 1/2
+        (4, "crocodile", True),
+        (4, "giant-eagle", False),  # vuela: no antes del nivel 8
+        (8, "brown-bear", True),
+    ],
+)
+def test_bestias_permitidas_por_nivel(nivel: int, forma: str, permitida: bool) -> None:
+    handle, live = _druida(nivel)
+    _transformar(handle, forma)
+    fallos = [e.reason for e in events(live, CastFailed)]
+    assert fallos == ([] if permitida else ["invalid_form"])
+
+
+def test_la_bestia_da_sus_pg_y_el_sobrante_pasa_al_druida() -> None:
+    from dnd5e_engine.events import DamageApplied, TempHpApplied
+    from dnd5e_engine.orchestrator import _emit
+
+    handle, live = _druida(2)
+    _transformar(handle, "wolf")
+    assert [e.amount for e in events(live, TempHpApplied)] == [11]  # PG del lobo
+    assert not combatant(live).action_available  # en 2014 cuesta la acción
+    _emit(
+        live,
+        DamageApplied(target_id="char:hero", amount=15, damage_type="slashing", is_overkill=False),
+    )
+    assert live.transforms.get("char:hero") is None  # volvió a su forma
+    assert live.tracked_hp["char:hero"] == 20 - 4
+    assert live.tracked_temp_hp.get("char:hero", 0) == 0
+
+
+def test_dos_usos_por_descanso_corto() -> None:
+    assert resolve_scale_value("druid", "wild-shape-uses", level=2, loader=L14) == 2
+
+
+@pytest.mark.parametrize(
+    ("nivel", "forma", "permitida"),
+    [(2, "brown-bear", True), (6, "brown-bear", True), (2, "giant-eagle", False)],
+)
+def test_circulo_de_la_luna(nivel: int, forma: str, permitida: bool) -> None:
+    if L14.get_subclass("circle-of-the-moon") is None:
+        pytest.skip("Círculo de la Luna todavía no cargado")
+    handle, live = _druida(nivel, subclass_slug="circle-of-the-moon")
+    _transformar(handle, forma)
+    assert [e.reason for e in events(live, CastFailed)] == ([] if permitida else ["invalid_form"])
+    if permitida:
+        assert combatant(live).action_available  # acción adicional
+
+
+# ── Subclases ───────────────────────────────────────────────────────────────
+
+SUBCLASES = sorted(
+    (clase, sub) for clase in CLASES for sub in L14.get_class(clase).subclass_identifiers
+)
+
+
+def test_hay_107_subclases_2014() -> None:
+    assert len(SUBCLASES) == 107
+
+
+@pytest.mark.parametrize(("clase", "sub"), SUBCLASES)
+def test_cada_subclase_se_arma_en_nivel_20_con_sus_rasgos(clase: str, sub: str) -> None:
+    from dnd5e_engine.orchestrator import _granted_feature_slugs
+
+    sheet = derive_sheet(
+        make_build_spec(
+            species_slug="human", class_slug=clase, level=20, subclass_slug=sub, ability_scores=BASE
+        ),
+        loader=L14,
+    )
+    assert sheet.hp_max > 0
+    _, live = start([pc(class_slug=clase, character_level=20, subclass_slug=sub)], seed=1)
+    granted = _granted_feature_slugs(combatant(live))
+    assert {g.slug for g in L14.get_subclass(sub).granted_features} <= granted
+
+
+def test_el_artifice_es_medio_lanzador_redondeando_hacia_arriba() -> None:
+    from dnd5e_engine.spellcasting import derive_spell_slots
+
+    assert derive_spell_slots("artificer", "artificer", 1) == {1: 2}
+    assert derive_spell_slots("artificer", "artificer", 5) == {1: 4, 2: 2}
+
+
+@pytest.mark.parametrize(("nivel", "espacios"), [(1, {}), (2, {1: 2}), (5, {1: 4, 2: 2})])
+def test_paladin_2014_sin_espacios_en_nivel_1(nivel: int, espacios: dict[int, int]) -> None:
+    from dnd5e_engine.spellcasting import derive_spell_slots
+
+    assert derive_spell_slots("paladin", "half", nivel) == espacios

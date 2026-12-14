@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "artificer",
+  "description": "Art\u00edfice de ca\u00f1ones m\u00e1gicos.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "artillerist-tool-proficiency"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "artillerist-eldritch-cannon"
+    },
+    {
+      "level": 5,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "artillerist-arcane-firearm"
+    },
+    {
+      "level": 9,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "artillerist-explosive-cannon"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "artillerist-fortified-position"
+    }
+  ],
+  "identifier": "artillerist",
+  "name": "Artillerist (Artillero)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "artillerist",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

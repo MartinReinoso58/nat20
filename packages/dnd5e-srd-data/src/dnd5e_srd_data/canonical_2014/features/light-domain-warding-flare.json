@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Reacci\u00f3n: desventaja al atacante a 30 pies; SAB usos por desc. largo.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Destello protector",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "light-domain-warding-flare",
+  "source_slug": "light-domain",
+  "uses": {
+    "max": "max(1,@abilities.wis.mod)",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

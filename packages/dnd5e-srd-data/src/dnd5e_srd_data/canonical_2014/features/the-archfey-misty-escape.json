@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Reacci\u00f3n al recibir da\u00f1o: invisible y teletransporte 60 pies; 1/desc. corto.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Escape brumoso",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "the-archfey-misty-escape",
+  "source_slug": "the-archfey",
+  "uses": {
+    "max": "1",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "sr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

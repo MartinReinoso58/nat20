@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Competencia en una habilidad o herramienta durante 10 minutos.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Canalizar: saber de las eras",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "knowledge-domain-knowledge-of-the-ages",
+  "source_slug": "knowledge-domain",
+  "uses": null
+}

@@ -862,7 +862,13 @@
     "progression": "full"
   },
   "subclass_identifiers": [
-    "college-of-lore"
+    "college-of-creation",
+    "college-of-eloquence",
+    "college-of-glamour",
+    "college-of-lore",
+    "college-of-swords",
+    "college-of-valor",
+    "college-of-whispers"
   ],
   "wealth": "5d4 * 10"
 }

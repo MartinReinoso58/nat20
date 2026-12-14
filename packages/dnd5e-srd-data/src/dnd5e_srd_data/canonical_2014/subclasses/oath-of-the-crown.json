@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "paladin",
+  "description": "Palad\u00edn de la ley y la civilizaci\u00f3n.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "oath-of-the-crown-channel-divinity"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "oath-of-the-crown-divine-allegiance"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "oath-of-the-crown-unyielding-spirit"
+    },
+    {
+      "level": 20,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "oath-of-the-crown-exalted-champion"
+    }
+  ],
+  "identifier": "oath-of-the-crown",
+  "name": "Oath of the Crown (Juramento de la Corona)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Aventurero de la Costa de la Espada",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
+    "requires_user_decision": false
+  },
+  "slug": "oath-of-the-crown",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

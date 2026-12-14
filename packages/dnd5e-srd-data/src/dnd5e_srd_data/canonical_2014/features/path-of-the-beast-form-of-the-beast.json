@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "En furia: mordisco 1d8 (cura BC una vez por turno si tienes menos de la mitad), garras 1d6 con ataque extra, o cola 1d8 con alcance y reacci\u00f3n +1d8 CA.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Forma de la bestia",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "path-of-the-beast-form-of-the-beast",
+  "source_slug": "path-of-the-beast",
+  "uses": null
+}

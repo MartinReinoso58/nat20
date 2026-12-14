@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "2 \u00d7 BC dados de energ\u00eda psi\u00f3nica (d6, crecen con el nivel): Campo protector (reacci\u00f3n, reduce da\u00f1o), Golpe psi\u00f3nico (+dado + INT de fuerza) y Movimiento telequin\u00e9tico.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Poder psi\u00f3nico",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "psi-warrior-psionic-power",
+  "source_slug": "psi-warrior",
+  "uses": {
+    "max": "2 * @prof",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

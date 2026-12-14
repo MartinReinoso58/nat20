@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Acci\u00f3n, 1 minuto: resistencia a todo, un ataque extra y cr\u00edticos con 19-20; 1/desc. largo.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Conquistador invencible",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "oath-of-conquest-invincible-conqueror",
+  "source_slug": "oath-of-conquest",
+  "uses": {
+    "max": "1",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

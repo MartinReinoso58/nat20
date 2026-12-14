@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "sorcerer",
+  "description": "Hechicero de magia ca\u00f3tica.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "wild-magic-wild-magic-surge"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "wild-magic-tides-of-chaos"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "wild-magic-bend-luck"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "wild-magic-controlled-chaos"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "wild-magic-spell-bombardment"
+    }
+  ],
+  "identifier": "wild-magic",
+  "name": "Wild Magic (Magia Salvaje)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "wild-magic",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

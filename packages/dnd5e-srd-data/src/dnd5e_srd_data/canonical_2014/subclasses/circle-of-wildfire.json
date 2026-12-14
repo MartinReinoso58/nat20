@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "druid",
+  "description": "Druida del fuego renovador.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-wildfire-summon-wildfire-spirit"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-wildfire-enhanced-bond"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-wildfire-cauterizing-flames"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-wildfire-blazing-revival"
+    }
+  ],
+  "identifier": "circle-of-wildfire",
+  "name": "Circle of Wildfire (C\u00edrculo del Fuego Salvaje)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "circle-of-wildfire",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

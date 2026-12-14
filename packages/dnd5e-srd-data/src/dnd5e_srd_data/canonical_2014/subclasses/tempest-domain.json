@@ -1,0 +1,66 @@
+{
+  "advancement": [],
+  "class_identifier": "cleric",
+  "description": "Cl\u00e9rigo de la tormenta.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "tempest-domain-bonus-proficiencies"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "tempest-domain-wrath-of-the-storm"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "tempest-domain-destructive-wrath"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "tempest-domain-thunderbolt-strike"
+    },
+    {
+      "level": 8,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "tempest-domain-divine-strike"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "tempest-domain-stormborn"
+    }
+  ],
+  "identifier": "tempest-domain",
+  "name": "Tempest Domain (Dominio de la Tempestad)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "tempest-domain",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

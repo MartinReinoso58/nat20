@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "wizard",
+  "description": "Mago especialista en adivinaci\u00f3n.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-divination-savant"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-divination-portent"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-divination-expert-divination"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-divination-the-third-eye"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-divination-greater-portent"
+    }
+  ],
+  "identifier": "school-of-divination",
+  "name": "School of Divination (Escuela de Adivinaci\u00f3n)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "school-of-divination",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

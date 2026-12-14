@@ -140,7 +140,17 @@ def derive_spell_slots(
     _check_level(level)
     if progression in ("pact", "none"):
         return {}
+    if progression == "half" and level == 1 and _is_2014():
+        # PHB 2014: paladín y explorador no tienen espacios en el nivel 1 (el
+        # artífice sí, por eso su progresión es aparte).
+        return {}
     return slots_for_caster_level(effective_caster_level(progression, level))
+
+
+def _is_2014() -> bool:
+    from dnd5e_engine.lib_loader import is_2014
+
+    return is_2014()
 
 
 def derive_pact_slots(level: int) -> dict[int, int]:

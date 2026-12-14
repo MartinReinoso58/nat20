@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "wizard",
+  "description": "Mago especialista en conjuraci\u00f3n.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-conjuration-savant"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-conjuration-minor-conjuration"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-conjuration-benign-transposition"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-conjuration-focused-conjuration"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "school-of-conjuration-durable-summons"
+    }
+  ],
+  "identifier": "school-of-conjuration",
+  "name": "School of Conjuration (Escuela de Conjuraci\u00f3n)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "school-of-conjuration",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

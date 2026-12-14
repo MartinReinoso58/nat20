@@ -18,7 +18,14 @@ from dnd5e_engine.orchestrator import (
 
 L14 = BundledAssetLoader(edition="2014")
 # Se resuelven por su propia ruta (no por use_feature genérico).
-_RUTAS_PROPIAS = {"patient-defense", "step-of-the-wind", "cunning-action"}
+_RUTAS_PROPIAS = {
+    "patient-defense",
+    "step-of-the-wind",
+    "cunning-action",
+    "channel-divinity-turn-undead",
+    "channel-divinity-preserve-life",
+    "destroy-undead",
+}
 _PASIVOS_DEL_MOTOR = {
     "extra-attack",
     "two-extra-attacks",

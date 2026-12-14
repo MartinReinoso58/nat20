@@ -541,7 +541,13 @@
     "progression": "full"
   },
   "subclass_identifiers": [
-    "circle-of-the-land"
+    "circle-of-dreams",
+    "circle-of-spores",
+    "circle-of-stars",
+    "circle-of-the-land",
+    "circle-of-the-moon",
+    "circle-of-the-shepherd",
+    "circle-of-wildfire"
   ],
   "wealth": "2d4 * 10"
 }

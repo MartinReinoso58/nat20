@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "barbarian",
+  "description": "B\u00e1rbaro guiado por un esp\u00edritu animal.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-totem-warrior-spirit-seeker"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-totem-warrior-totem-spirit"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-totem-warrior-aspect-of-the-beast"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-totem-warrior-spirit-walker"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-totem-warrior-totemic-attunement"
+    }
+  ],
+  "identifier": "path-of-the-totem-warrior",
+  "name": "Path of the Totem Warrior (Senda del Guerrero Tot\u00e9mico)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "path-of-the-totem-warrior",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

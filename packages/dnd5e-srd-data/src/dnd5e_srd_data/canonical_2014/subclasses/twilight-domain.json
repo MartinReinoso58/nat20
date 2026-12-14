@@ -1,0 +1,72 @@
+{
+  "advancement": [],
+  "class_identifier": "cleric",
+  "description": "Cl\u00e9rigo del crep\u00fasculo.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "twilight-domain-bonus-proficiencies"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "twilight-domain-eyes-of-night"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "twilight-domain-vigilant-blessing"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "twilight-domain-twilight-sanctuary"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "twilight-domain-steps-of-night"
+    },
+    {
+      "level": 8,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "twilight-domain-divine-strike"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "twilight-domain-twilight-shroud"
+    }
+  ],
+  "identifier": "twilight-domain",
+  "name": "Twilight Domain (Dominio del Crep\u00fasculo)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "twilight-domain",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

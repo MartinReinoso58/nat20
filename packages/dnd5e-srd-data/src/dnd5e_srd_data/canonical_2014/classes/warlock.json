@@ -1205,7 +1205,14 @@
     "progression": "pact"
   },
   "subclass_identifiers": [
-    "the-fiend"
+    "the-archfey",
+    "the-celestial",
+    "the-fathomless",
+    "the-fiend",
+    "the-genie",
+    "the-great-old-one",
+    "the-hexblade",
+    "the-undying"
   ],
   "wealth": "4d4 * 10"
 }

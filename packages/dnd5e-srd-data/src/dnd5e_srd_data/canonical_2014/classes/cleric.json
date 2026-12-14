@@ -490,7 +490,19 @@
     "progression": "full"
   },
   "subclass_identifiers": [
-    "life-domain"
+    "arcana-domain",
+    "forge-domain",
+    "grave-domain",
+    "knowledge-domain",
+    "life-domain",
+    "light-domain",
+    "nature-domain",
+    "order-domain",
+    "peace-domain",
+    "tempest-domain",
+    "trickery-domain",
+    "twilight-domain",
+    "war-domain"
   ],
   "wealth": "5d4 * 10"
 }

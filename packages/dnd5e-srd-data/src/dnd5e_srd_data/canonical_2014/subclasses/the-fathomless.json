@@ -1,0 +1,66 @@
+{
+  "advancement": [],
+  "class_identifier": "warlock",
+  "description": "Pacto con un ser de las profundidades.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "the-fathomless-tentacle-of-the-deeps"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "the-fathomless-gift-of-the-sea"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "the-fathomless-oceanic-soul"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "the-fathomless-guardian-coil"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "the-fathomless-grasping-tentacles"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "the-fathomless-fathomless-plunge"
+    }
+  ],
+  "identifier": "the-fathomless",
+  "name": "The Fathomless (El Abisal)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "the-fathomless",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

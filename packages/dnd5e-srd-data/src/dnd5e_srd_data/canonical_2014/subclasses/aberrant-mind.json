@@ -1,0 +1,66 @@
+{
+  "advancement": [],
+  "class_identifier": "sorcerer",
+  "description": "Hechicero con poderes psi\u00f3nicos.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aberrant-mind-psionic-spells"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aberrant-mind-telepathic-speech"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aberrant-mind-psionic-sorcery"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aberrant-mind-psychic-defenses"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aberrant-mind-revelation-in-flesh"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "aberrant-mind-warping-implosion"
+    }
+  ],
+  "identifier": "aberrant-mind",
+  "name": "Aberrant Mind (Mente Aberrante)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "aberrant-mind",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

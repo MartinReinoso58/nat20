@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "rogue",
+  "description": "P\u00edcaro duelista.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "swashbuckler-fancy-footwork"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "swashbuckler-rakish-audacity"
+    },
+    {
+      "level": 9,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "swashbuckler-panache"
+    },
+    {
+      "level": 13,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "swashbuckler-elegant-maneuver"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "swashbuckler-master-duelist"
+    }
+  ],
+  "identifier": "swashbuckler",
+  "name": "Swashbuckler (Espadach\u00edn)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Aventurero de la Costa de la Espada",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
+    "requires_user_decision": false
+  },
+  "slug": "swashbuckler",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

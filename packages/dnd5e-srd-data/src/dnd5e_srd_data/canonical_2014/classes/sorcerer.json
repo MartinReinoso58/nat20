@@ -604,7 +604,13 @@
     "progression": "full"
   },
   "subclass_identifiers": [
-    "draconic-bloodline"
+    "aberrant-mind",
+    "clockwork-soul",
+    "divine-soul",
+    "draconic-bloodline",
+    "shadow-magic",
+    "storm-sorcery",
+    "wild-magic"
   ],
   "wealth": "3d4 * 10"
 }

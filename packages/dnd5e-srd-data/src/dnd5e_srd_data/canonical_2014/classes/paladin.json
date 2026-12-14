@@ -714,7 +714,14 @@
     "progression": "half"
   },
   "subclass_identifiers": [
-    "oath-of-devotion"
+    "oath-of-conquest",
+    "oath-of-devotion",
+    "oath-of-glory",
+    "oath-of-redemption",
+    "oath-of-the-ancients",
+    "oath-of-the-crown",
+    "oath-of-the-watchers",
+    "oath-of-vengeance"
   ],
   "wealth": "5d4 * 10"
 }

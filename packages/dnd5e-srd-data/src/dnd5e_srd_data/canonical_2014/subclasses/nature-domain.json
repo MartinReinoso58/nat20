@@ -1,0 +1,66 @@
+{
+  "advancement": [],
+  "class_identifier": "cleric",
+  "description": "Cl\u00e9rigo de la naturaleza.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "nature-domain-acolyte-of-nature"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "nature-domain-bonus-proficiency"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "nature-domain-charm-animals-and-plants"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "nature-domain-dampen-elements"
+    },
+    {
+      "level": 8,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "nature-domain-divine-strike"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "nature-domain-master-of-nature"
+    }
+  ],
+  "identifier": "nature-domain",
+  "name": "Nature Domain (Dominio de la Naturaleza)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "nature-domain",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

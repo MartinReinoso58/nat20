@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "wizard",
+  "description": "Mago bibli\u00f3filo.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "order-of-scribes-wizardly-quill"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "order-of-scribes-awakened-spellbook"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "order-of-scribes-manifest-mind"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "order-of-scribes-master-scrivener"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "order-of-scribes-one-with-the-word"
+    }
+  ],
+  "identifier": "order-of-scribes",
+  "name": "Order of Scribes (Orden de los Escribas)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "order-of-scribes",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

@@ -662,7 +662,15 @@
     "progression": "none"
   },
   "subclass_identifiers": [
-    "champion"
+    "arcane-archer",
+    "battle-master",
+    "cavalier",
+    "champion",
+    "eldritch-knight",
+    "psi-warrior",
+    "purple-dragon-knight",
+    "rune-knight",
+    "samurai"
   ],
   "wealth": "5d4 * 10"
 }

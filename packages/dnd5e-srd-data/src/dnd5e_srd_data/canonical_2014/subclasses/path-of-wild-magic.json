@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "barbarian",
+  "description": "B\u00e1rbaro cargado de magia salvaje.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-wild-magic-magic-awareness"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-wild-magic-wild-surge"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-wild-magic-bolstering-magic"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-wild-magic-unstable-backlash"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-wild-magic-controlled-surge"
+    }
+  ],
+  "identifier": "path-of-wild-magic",
+  "name": "Path of Wild Magic (Senda de la Magia Salvaje)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "path-of-wild-magic",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

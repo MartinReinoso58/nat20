@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "bard",
+  "description": "Bardo con encanto fe\u00e9rico.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "college-of-glamour-mantle-of-inspiration"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "college-of-glamour-enthralling-performance"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "college-of-glamour-mantle-of-majesty"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "college-of-glamour-unbreakable-majesty"
+    }
+  ],
+  "identifier": "college-of-glamour",
+  "name": "College of Glamour (Colegio del Glamour)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "college-of-glamour",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

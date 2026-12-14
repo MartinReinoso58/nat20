@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "barbarian",
+  "description": "B\u00e1rbaro con una bestia interior.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-beast-form-of-the-beast"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-beast-bestial-soul"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-beast-infectious-fury"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "path-of-the-beast-call-the-hunt"
+    }
+  ],
+  "identifier": "path-of-the-beast",
+  "name": "Path of the Beast (Senda de la Bestia)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "path-of-the-beast",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

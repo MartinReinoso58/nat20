@@ -1,0 +1,66 @@
+{
+  "advancement": [],
+  "class_identifier": "sorcerer",
+  "description": "Hechicero de la tormenta.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "storm-sorcery-wind-speaker"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "storm-sorcery-tempestuous-magic"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "storm-sorcery-heart-of-the-storm"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "storm-sorcery-storm-guide"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "storm-sorcery-storms-fury"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "storm-sorcery-wind-soul"
+    }
+  ],
+  "identifier": "storm-sorcery",
+  "name": "Storm Sorcery (Hechicer\u00eda de la Tormenta)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Aventurero de la Costa de la Espada",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
+    "requires_user_decision": false
+  },
+  "slug": "storm-sorcery",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

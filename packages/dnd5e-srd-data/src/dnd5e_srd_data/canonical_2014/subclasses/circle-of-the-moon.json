@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "druid",
+  "description": "Druida cambiaformas.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-the-moon-combat-wild-shape"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-the-moon-circle-forms"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-the-moon-primal-strike"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-the-moon-elemental-wild-shape"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "circle-of-the-moon-thousand-forms"
+    }
+  ],
+  "identifier": "circle-of-the-moon",
+  "name": "Circle of the Moon (C\u00edrculo de la Luna)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "circle-of-the-moon",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

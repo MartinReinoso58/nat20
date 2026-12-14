@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "ranger",
+  "description": "Cazador de criaturas sobrenaturales.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "monster-slayer-hunters-sense"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "monster-slayer-slayers-prey"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "monster-slayer-supernatural-defense"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "monster-slayer-magic-users-nemesis"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "monster-slayer-slayers-counter"
+    }
+  ],
+  "identifier": "monster-slayer",
+  "name": "Monster Slayer (Cazador de Monstruos)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "monster-slayer",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

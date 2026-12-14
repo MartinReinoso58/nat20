@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "sorcerer",
+  "description": "Hechicero de la sombra.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "shadow-magic-eyes-of-the-dark"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "shadow-magic-strength-of-the-grave"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "shadow-magic-hound-of-ill-omen"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "shadow-magic-shadow-walk"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "shadow-magic-umbral-form"
+    }
+  ],
+  "identifier": "shadow-magic",
+  "name": "Shadow Magic (Magia Sombr\u00eda)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "shadow-magic",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

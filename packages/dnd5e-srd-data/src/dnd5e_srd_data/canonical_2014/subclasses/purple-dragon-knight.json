@@ -1,0 +1,54 @@
+{
+  "advancement": [],
+  "class_identifier": "fighter",
+  "description": "Guerrero l\u00edder.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "purple-dragon-knight-rallying-cry"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "purple-dragon-knight-royal-envoy"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "purple-dragon-knight-inspiring-surge"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "purple-dragon-knight-bulwark"
+    }
+  ],
+  "identifier": "purple-dragon-knight",
+  "name": "Purple Dragon Knight / Banneret (Caballero del Drag\u00f3n P\u00farpura)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Aventurero de la Costa de la Espada",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
+    "requires_user_decision": false
+  },
+  "slug": "purple-dragon-knight",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

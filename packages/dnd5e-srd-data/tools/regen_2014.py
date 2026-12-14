@@ -122,6 +122,9 @@ _ACTIVITY_IDS_AS_2024: dict[tuple[str, str], str] = {
     ("second-wind", "dnd5eactivity000"): "zumaUC11cpntqme1",
     ("font-of-magic", "EHLXN6WrPpxg0pRN"): "rYDgagyWjp6f3jtO",
     ("font-of-magic", "72ZtIT83h5t5iHHC"): "qAphJay1yKd7VWxH",
+    # Forma salvaje: misma transformación; el motor aplica las reglas 2014
+    # (VD, nado, PG de la bestia) cuando la edición es 2014.
+    ("wild-shape", "dnd5eactivity000"): "FsDnynyqno8XNHgf",
 }
 # Rasgos cuyas actividades 2014 se reemplazan por las de 2024 (misma regla,
 # pero 2014 las junta en una sola actividad sin opción).

@@ -5439,6 +5439,7 @@ def _emit_apply_damage(
     tracked = live.tracked_hp.get(event.target_id)
     if tracked is None:
         return
+    _end_turned_on_damage(live, event)
     # Temp HP absorbs first (SRD §Temporary Hit Points).
     temp = live.tracked_temp_hp.get(event.target_id, 0)
     remaining = event.amount
@@ -7293,6 +7294,9 @@ _PERSISTENT_RAGE_FEATURE: Final = "persistent-rage"
 _RAGE_EFFECT_ID: Final = "effect:rage"
 
 _WILD_SHAPE_FEATURE: Final = "wild-shape"
+# PHB 2014: el druida de la Luna usa Forma salvaje como acción adicional y con
+# bestias de mayor VD.
+_MOON_CIRCLE_2014: Final = "circle-of-the-moon"
 # The effect a Wild Shape form rides (C21): not concentration; it ends through
 # ``_end_wild_shape``.
 _WILD_SHAPE_EFFECT_ID: Final = "effect:wild-shape"
@@ -8557,6 +8561,214 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
 # ── PHB 2014: ki del monje ───────────────────────────────────────────────────
 
 _KI: Final = "ki"
+
+# ── PHB 2014: Canalizar divinidad ────────────────────────────────────────────
+
+_TURN_UNDEAD_2014: Final = "channel-divinity-turn-undead"
+_PRESERVE_LIFE_2014: Final = "channel-divinity-preserve-life"
+_DESTROY_UNDEAD_2014: Final = "destroy-undead"
+_TURNED_EFFECT_ID: Final = "effect:turned"
+# Destruir muertos vivientes (clérigo 5/8/11/14/17): VD máximo destruido.
+_DESTROY_UNDEAD_CR: Final = ((17, 4.0), (14, 3.0), (11, 2.0), (8, 1.0), (5, 0.5))
+
+
+def _channel_divinity_pool(current: Combatant) -> str | None:
+    """La reserva de Canalizar divinidad del personaje (``channel-divinity-cleric``
+    o ``-paladin``), o ``None`` si no tiene."""
+    granted = _granted_feature_slugs(current)
+    for slug in ("channel-divinity-cleric", "channel-divinity-paladin"):
+        if slug in granted:
+            return slug
+    return None
+
+
+def _pool_remaining(live: _LiveCombat, current: Combatant, pool: str) -> int:
+    cap = _feature_use_cap(
+        get_lib_loader().get_feature(pool), _uses_roll_data(current, _scale_values_of(current))
+    )
+    if cap is None:
+        return 0
+    return max(0, cap - _feature_use_spent(live, current.entity_id, pool))
+
+
+def _class_save_dc(current: Combatant, ability: str) -> int:
+    return 8 + proficiency_bonus_of(current) + ability_modifier_of(current, ability)
+
+
+def _roll_simple_save(
+    live: _LiveCombat, target: Combatant, ability: Ability, dc: int
+) -> SaveRolled:
+    """Una salvación con las reglas comunes (condiciones que fallan o dan
+    desventaja, Resistencia legendaria) y su ``SaveRolled``."""
+    save_proj = project_passive_save_modifiers(_condition_names(target))
+    upper = ability.upper()
+    if upper in save_proj.get("passive_save_auto_fail", []):
+        total, ok, mode, natural, mod, sources = 0, False, "normal", None, 0, []
+    else:
+        modifier = save_modifier(target, ability).total + d20_test_penalty(target.conditions)
+        dis: tuple[AdvantageSource, ...] = (
+            ("condition:target",) if upper in save_proj.get("passive_save_dis", []) else ()
+        )
+        roll = roll_d20_test(live.rng, modifier, AdvantageSources(disadvantage=dis))
+        total, ok = roll.total, roll.total >= dc
+        mode, natural, mod, sources = roll.mode, roll.kept, roll.modifier, list(roll.sources)
+    if not ok and _consume_armed_legendary_resistance(live, target) is not None:
+        ok = True
+    event = SaveRolled(
+        target_id=target.entity_id,
+        ability=ability,
+        dc=dc,
+        roll_total=total,
+        succeeded=ok,
+        advantage=mode,
+        natural=natural,
+        modifier=mod,
+        sources=sources,
+    )
+    _emit(live, event)
+    return event
+
+
+def _within_ft(live: _LiveCombat, a: str, b: str, feet: int) -> bool:
+    za, zb = live.actor_zone.get(a), live.actor_zone.get(b)
+    if za is None or zb is None:
+        return False
+    dist = live.topology.distance_ft(za, zb)
+    return dist is not None and dist <= feet
+
+
+def _monster_cr(live: _LiveCombat, entity_id: str) -> float | None:
+    slug = live.monster_slug_by_entity.get(entity_id)
+    monster = get_lib_loader().get_monster(slug) if slug else None
+    return float(monster.cr) if monster is not None else None
+
+
+def _turn_undead_2014(live: _LiveCombat, current: Combatant) -> None:
+    """PHB 2014 Expulsar muertos vivientes: cada muerto viviente a 30 pies hace
+    una salvación de SAB contra tu CD de conjuros; si falla queda expulsado 1
+    minuto o hasta recibir daño (el motor lo modela como asustado de ti, que lo
+    aleja). Con Destruir muertos vivientes, si su VD no supera el umbral de tu
+    nivel de clérigo, queda destruido."""
+    actor_id = current.entity_id
+    dc = _class_save_dc(current, "wis")
+    cleric_level = _class_levels(current).get("cleric", 0)
+    threshold = None
+    if _DESTROY_UNDEAD_2014 in _granted_feature_slugs(current):
+        threshold = next((cr for lvl, cr in _DESTROY_UNDEAD_CR if cleric_level >= lvl), None)
+    for target in list(live.initiative):
+        if (
+            target.entity_id == actor_id
+            or (target.creature_type or "") != "undead"
+            or live.tracked_hp.get(target.entity_id, 0) <= 0
+            or not _within_ft(live, actor_id, target.entity_id, 30)
+        ):
+            continue
+        save = _roll_simple_save(live, target, "wis", dc)
+        if save.succeeded:
+            continue
+        cr = _monster_cr(live, target.entity_id)
+        if threshold is not None and cr is not None and cr <= threshold:
+            _emit(
+                live,
+                DamageApplied(
+                    target_id=target.entity_id,
+                    amount=live.tracked_hp.get(target.entity_id, 0),
+                    damage_type="radiant",
+                    is_overkill=False,
+                    source_id=_DESTROY_UNDEAD_2014,
+                ),
+            )
+            continue
+        _emit(
+            live,
+            EffectApplied(
+                effect=ActiveEffect(
+                    id=_TURNED_EFFECT_ID,
+                    name="Turned",
+                    origin=f"cast:turn_undead:{actor_id}",
+                    target_id=target.entity_id,
+                    duration=ActiveEffectDuration(rounds=10),
+                    statuses={"frightened"},
+                    flags={"ends_on_damage": True},
+                )
+            ),
+        )
+        _emit(live, ConditionApplied(target_id=target.entity_id, condition="frightened"))
+
+
+def _preserve_life_2014(live: _LiveCombat, current: Combatant, intent: PlayerIntent) -> None:
+    """PHB 2014 Preservar la vida (Dominio de la Vida): reparte 5 × nivel de
+    clérigo de curación entre criaturas a 30 pies (``target_ids``, en ese orden),
+    sin subir a ninguna por encima de la mitad de sus PG máximos. No afecta a
+    muertos vivientes ni constructos."""
+    pool = 5 * _class_levels(current).get("cleric", 0)
+    for target_id in intent.target_ids or ((intent.target_id,) if intent.target_id else ()):
+        target = _find_combatant(live, target_id)
+        if (
+            pool <= 0
+            or target is None
+            or (target.creature_type or "") in ("undead", "construct")
+            or not _within_ft(live, current.entity_id, target_id, 30)
+        ):
+            continue
+        hp = live.tracked_hp.get(target_id, target.hp_current)
+        room = max(0, target.hp_max // 2 - hp)
+        amount = min(pool, room)
+        if amount > 0:
+            _emit(live, HealingApplied(target_id=target_id, amount=amount))
+            pool -= amount
+
+
+def _handle_channel_divinity_2014(
+    live: _LiveCombat, current: Combatant, intent: PlayerIntent
+) -> bool:
+    """Modo 2014: Expulsar muertos vivientes y Preservar la vida. Gastan un uso
+    de Canalizar divinidad y la acción (o una acción extra de Oleada). Devuelve
+    ``True`` si atendió el intent, también al rechazarlo sin gastar nada."""
+    if (
+        not is_2014()
+        or intent.intent_type != "use_feature"
+        or intent.feature_id not in (_TURN_UNDEAD_2014, _PRESERVE_LIFE_2014)
+        or intent.feature_id not in _granted_feature_slugs(current)
+    ):
+        return False
+    actor_id = current.entity_id
+    pool = _channel_divinity_pool(current)
+    payment = _action_payment(current, "use_feature")
+    if not payment:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_action_economy"))
+        return True
+    if pool is None or _pool_remaining(live, current, pool) < 1:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_uses_remaining"))
+        return True
+    _increment_feature_use(live, actor_id, pool, 1)
+    _update_combatant(live, actor_id, **payment)
+    _emit(live, IntentSubmitted(actor_id=actor_id, intent_type="use_feature"))
+    if intent.feature_id == _TURN_UNDEAD_2014:
+        _turn_undead_2014(live, current)
+    else:
+        _preserve_life_2014(live, current, intent)
+    _end_action(live, actor_id, intent)
+    return True
+
+
+def _end_turned_on_damage(live: _LiveCombat, event: DamageApplied) -> None:
+    """Expulsado (2014) termina cuando el muerto viviente recibe daño."""
+    if event.amount <= 0:
+        return
+    for effect in list(live.active_effects.get(event.target_id, [])):
+        if effect.flags.get("ends_on_damage"):
+            _emit(
+                live,
+                EffectExpired(
+                    effect_id=effect.id,
+                    target_id=event.target_id,
+                    origin=effect.origin,
+                    reason="remove_ieffect",
+                ),
+            )
+
+
 _STUNNING_STRIKE_2014: Final = ("stunning-strike", "dnd5eactivity000")
 # PHB 2014 Golpe divino: "Cuando impactas a una criatura con un ataque con arma
 # cuerpo a cuerpo, puedes gastar un espacio de conjuro para infligir daño
@@ -9551,7 +9763,13 @@ def _resolve_feature_invocation(
         # feature; threading it lets the UtilityActivity's effect rider resolve
         # to a runtime ActiveEffect.
         passive_effects=list(feature.passive_effects),
-        is_bonus_action=activation == "bonus",
+        is_bonus_action=activation == "bonus"
+        # PHB 2014 Forma salvaje de combate (Círculo de la Luna).
+        or (
+            is_2014()
+            and feature_id == _WILD_SHAPE_FEATURE
+            and caster.subclass_slug == _MOON_CIRCLE_2014
+        ),
         is_free_action=(activation == "special" and selected.kind in _FREE_SPECIAL_ACTIVITY_KINDS)
         or (feature_id, selected.id) == _FONT_OF_MAGIC_CONVERT
         # PHB 2014 Golpe aturdidor: parte del impacto, no gasta acción alguna.
@@ -10516,13 +10734,23 @@ def _wild_shape_failure(
     ):
         return None
     form = _validated_beast_form(intent.form_id)
-    tier = wild_shape_tier(_class_levels(current).get("druid", 0))
+    druid_level = _class_levels(current).get("druid", 0)
+    tier = wild_shape_tier(druid_level)
     transform = _transform_of(live, current.entity_id)
+    max_cr = tier.max_cr if tier is not None else 0.0
+    swim_blocked = False
+    if is_2014() and tier is not None:
+        # PHB 2014: sin velocidad de nado antes del nivel 4. Círculo de la
+        # Luna: VD 1 desde el nivel 2 y nivel de druida / 3 desde el 6.
+        swim_blocked = druid_level < 4 and bool(form is not None and form.movement.swim)
+        if current.subclass_slug == _MOON_CIRCLE_2014:
+            max_cr = max(max_cr, 1.0, float(druid_level // 3) if druid_level >= 6 else 1.0)
     if (
         form is None
         or tier is None
-        or form.cr > tier.max_cr
+        or form.cr > max_cr
         or (bool(form.movement.fly) and not tier.fly_allowed)
+        or swim_blocked
         or (transform is not None and transform.source == "polymorph")
     ):
         return CastFailed(actor_id=current.entity_id, spell_id="", reason="invalid_form")
@@ -11113,7 +11341,8 @@ def _apply_transform(
             max(attacks, _own_attacks_per_action(target)) if source == "wild-shape" else attacks
         ),
         clears_temp_hp_on_end=(
-            source == "polymorph" and temp_hp > live.tracked_temp_hp.get(target_id, 0)
+            (source == "polymorph" or (source == "wild-shape" and is_2014()))
+            and temp_hp > live.tracked_temp_hp.get(target_id, 0)
         ),
     )
     _update_combatant(live, target_id, **fields)
@@ -11232,7 +11461,11 @@ def _apply_transform_requests(
                 target_id=request.target_id,
                 flags={TRANSFORM_FORM_FLAG: request.form_slug},
             ),
-            temp_hp=_class_levels(caster).get("druid", 0),
+            # SRD 5.2: PG temporales = nivel de druida. PHB 2014: el druida
+            # usa los PG de la bestia; al llegar a 0 vuelve a su forma y el daño
+            # sobrante pasa a sus PG, lo mismo que unos PG temporales iguales a
+            # los de la bestia que se pierden al terminar la forma.
+            temp_hp=form.hp if is_2014() else _class_levels(caster).get("druid", 0),
         )
 
 
@@ -11315,7 +11548,7 @@ def _end_polymorph_on_depletion(live: _LiveCombat, target_id: str) -> None:
     transform = _transform_of(live, target_id)
     if (
         transform is not None
-        and transform.source == "polymorph"
+        and (transform.source == "polymorph" or (transform.source == "wild-shape" and is_2014()))
         and live.tracked_temp_hp.get(target_id, 0) == 0
     ):
         _end_transform(live, target_id, "temp_hp_depleted")
@@ -13452,6 +13685,8 @@ async def _dispatch_turn_nonending_intent(
     if routed is not None:
         return await _dispatch_turn_nonending_intent(live, current, routed)
     if _handle_ki_bonus_action(live, current, intent):
+        return True
+    if _handle_channel_divinity_2014(live, current, intent):
         return True
     if intent.intent_type == "move_mark":
         await _handle_move_mark(live, current, intent)

@@ -224,3 +224,25 @@ def escribir_razas(razas: list[Raza]) -> list[Path]:
         )
         escritos.append(path)
     return escritos
+
+
+def sc(
+    slug: str,
+    name: str,
+    clase: str,
+    libro: str,
+    desc: str,
+    rasgos: list[tuple[int, str, str, str]],
+    usos: dict[str, dict[str, Any]] | None = None,
+) -> Subclase:
+    """Atajo: ``rasgos`` como (nivel, sufijo, nombre, descripción); el slug de
+    cada rasgo es ``<subclase>-<sufijo>``."""
+    usos = usos or {}
+    return Subclase(
+        slug,
+        name,
+        clase,
+        libro,
+        desc,
+        [Rasgo(f"{slug}-{suf}", n, lvl, d, uses=usos.get(suf)) for lvl, suf, n, d in rasgos],
+    )

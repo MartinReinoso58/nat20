@@ -2,9 +2,28 @@
 
 Generado por `packages/dnd5e-engine/scripts/cobertura_2014.py`.
 
-Rasgos de clase: 📄 65, ✅ 26, ⬜ 27.
+Rasgos de clase: 📄 76, ✅ 29, ⬜ 25.
 
 ✅ el motor lo resuelve · 🟡 algunas opciones · ⬜ el motor lo rechaza (`unsupported_activity`) · 📄 rasgo sin acción propia (pasivo o solo descrito; puede no tener efecto en el motor)
+
+## Artificer (Artífice)
+
+| Nivel | Rasgo | Estado |
+|---|---|---|
+| 1 | Retoques mágicos | 📄 |
+| 1 | Lanzamiento de conjuros | 📄 |
+| 2 | Infundir objeto | 📄 |
+| 3 | Especialista artífice | 📄 |
+| 3 | La herramienta adecuada | 📄 |
+| 6 | Pericia con herramientas | 📄 |
+| 7 | Destello de genio | 📄 |
+| 10 | Adepto en objetos mágicos | 📄 |
+| 11 | Objeto almacenador de conjuros | 📄 |
+| 14 | Sabio en objetos mágicos | 📄 |
+| 18 | Maestro de objetos mágicos | 📄 |
+| 20 | Alma del artificio | 📄 |
+
+Subclases: Alchemist (Alquimista), Armorer (Armero), Artillerist (Artillero), Battle Smith (Herrero de Batalla).
 
 ## Barbarian
 
@@ -24,7 +43,7 @@ Rasgos de clase: 📄 65, ✅ 26, ⬜ 27.
 | 18 | Indomitable Might | ⬜ |
 | 20 | Primal Champion | 📄 |
 
-Subclases: Path of the Berserker.
+Subclases: Path of the Ancestral Guardian (Senda del Guardián Ancestral), Path of the Battlerager (Senda del Furibundo), Path of the Beast (Senda de la Bestia), Path of the Berserker, Path of the Storm Herald (Senda del Heraldo de la Tormenta), Path of the Totem Warrior (Senda del Guerrero Totémico), Path of the Zealot (Senda del Fanático), Path of Wild Magic (Senda de la Magia Salvaje).
 
 ## Bard
 
@@ -41,7 +60,7 @@ Subclases: Path of the Berserker.
 | 10 | Magical Secrets | 📄 |
 | 20 | Superior Inspiration | ⬜ |
 
-Subclases: College of Lore.
+Subclases: College of Creation (Colegio de la Creación), College of Eloquence (Colegio de la Elocuencia), College of Glamour (Colegio del Glamour), College of Lore, College of Swords (Colegio de las Espadas), College of Valor (Colegio del Valor), College of Whispers (Colegio de los Susurros).
 
 ## Cleric
 
@@ -50,11 +69,11 @@ Subclases: College of Lore.
 | 1 | Spellcasting | 📄 |
 | 1 | Divine Domain | 📄 |
 | 2 | Channel Divinity | ⬜ |
-| 2 | Channel Divinity: Turn Undead | ⬜ |
-| 5 | Destroy Undead | 📄 |
+| 2 | Channel Divinity: Turn Undead | ✅ |
+| 5 | Destroy Undead | ✅ |
 | 10 | Divine Intervention | ⬜ |
 
-Subclases: Life Domain.
+Subclases: Arcana Domain (Dominio Arcano), Forge Domain (Dominio de la Forja), Grave Domain (Dominio de la Tumba), Knowledge Domain (Dominio del Conocimiento), Life Domain, Light Domain (Dominio de la Luz), Nature Domain (Dominio de la Naturaleza), Order Domain (Dominio del Orden), Peace Domain (Dominio de la Paz), Tempest Domain (Dominio de la Tempestad), Trickery Domain (Dominio del Engaño), Twilight Domain (Dominio del Crepúsculo), War Domain (Dominio de la Guerra).
 
 ## Druid
 
@@ -62,13 +81,13 @@ Subclases: Life Domain.
 |---|---|---|
 | 1 | Druidic | 📄 |
 | 1 | Spellcasting | 📄 |
-| 2 | Wild Shape | ⬜ |
+| 2 | Wild Shape | ✅ |
 | 2 | Druid Circle | 📄 |
 | 18 | Timeless Body | 📄 |
 | 18 | Beast Spells | 📄 |
 | 20 | Archdruid | 📄 |
 
-Subclases: Circle of the Land.
+Subclases: Circle of Dreams (Círculo de los Sueños), Circle of Spores (Círculo de las Esporas), Circle of Stars (Círculo de las Estrellas), Circle of the Land, Circle of the Moon (Círculo de la Luna), Circle of the Shepherd (Círculo del Pastor), Circle of Wildfire (Círculo del Fuego Salvaje).
 
 ## Fighter
 
@@ -83,7 +102,7 @@ Subclases: Circle of the Land.
 | 11 | Extra Attack (2) | ✅ |
 | 20 | Extra Attack (3) | ✅ |
 
-Subclases: Champion.
+Subclases: Arcane Archer (Arquero Arcano), Battle Master (Maestro de Batalla), Cavalier (Caballero), Champion, Eldritch Knight (Caballero Arcano), Psi Warrior (Guerrero Psiónico), Purple Dragon Knight / Banneret (Caballero del Dragón Púrpura), Rune Knight (Caballero Rúnico), Samurai.
 
 ## Monk
 
@@ -131,7 +150,7 @@ Subclases: Way of Mercy (Camino de la Misericordia), Way of Shadow (Camino de la
 | 11 | Improved Divine Smite | ⬜ |
 | 14 | Cleansing Touch | ⬜ |
 
-Subclases: Oath of Devotion.
+Subclases: Oath of Conquest (Juramento de Conquista), Oath of Devotion, Oath of Glory (Juramento de Gloria), Oath of Redemption (Juramento de Redención), Oath of the Ancients (Juramento de los Antiguos), Oath of the Crown (Juramento de la Corona), Oath of the Watchers (Juramento de los Vigilantes), Oath of Vengeance (Juramento de Venganza).
 
 ## Ranger
 
@@ -150,7 +169,7 @@ Subclases: Oath of Devotion.
 | 18 | Feral Senses | 📄 |
 | 20 | Foe Slayer | ⬜ |
 
-Subclases: Hunter.
+Subclases: Beast Master (Señor de las Bestias), Fey Wanderer (Errante Feérico), Gloom Stalker (Acechador en la Penumbra), Horizon Walker (Caminante del Horizonte), Hunter, Monster Slayer (Cazador de Monstruos), Swarmkeeper (Guardián del Enjambre).
 
 ## Rogue
 
@@ -169,7 +188,7 @@ Subclases: Hunter.
 | 18 | Elusive | 📄 |
 | 20 | Stroke of Luck | ⬜ |
 
-Subclases: Thief.
+Subclases: Arcane Trickster (Bribón Arcano), Assassin (Asesino), Inquisitive (Inquisitivo), Mastermind (Mente Maestra), Phantom (Fantasma), Scout (Explorador), Soulknife (Hoja Anímica), Swashbuckler (Espadachín), Thief.
 
 ## Sorcerer
 
@@ -181,7 +200,7 @@ Subclases: Thief.
 | 3 | Metamagic | 📄 |
 | 20 | Sorcerous Restoration | ⬜ |
 
-Subclases: Draconic Bloodline.
+Subclases: Aberrant Mind (Mente Aberrante), Clockwork Soul (Alma Mecánica), Divine Soul (Alma Divina), Draconic Bloodline, Shadow Magic (Magia Sombría), Storm Sorcery (Hechicería de la Tormenta), Wild Magic (Magia Salvaje).
 
 ## Warlock
 
@@ -194,7 +213,7 @@ Subclases: Draconic Bloodline.
 | 11 | Mystic Arcanum | 📄 |
 | 20 | Eldritch Master | ⬜ |
 
-Subclases: The Fiend.
+Subclases: The Archfey (El Archihada), The Celestial (El Celestial), The Fathomless (El Abisal), The Fiend, The Genie (El Genio), The Great Old One (El Primigenio), The Hexblade (El Hexblade), The Undying (El Inmortal).
 
 ## Wizard
 
@@ -206,7 +225,7 @@ Subclases: The Fiend.
 | 18 | Spell Mastery | 📄 |
 | 20 | Signature Spells | 📄 |
 
-Subclases: School of Evocation.
+Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escribas), School of Abjuration (Escuela de Abjuración), School of Conjuration (Escuela de Conjuración), School of Divination (Escuela de Adivinación), School of Enchantment (Escuela de Encantamiento), School of Evocation, School of Illusion (Escuela de Ilusión), School of Necromancy (Escuela de Nigromancia), School of Transmutation (Escuela de Transmutación), War Magic (Magia de Guerra).
 
 ## Razas
 

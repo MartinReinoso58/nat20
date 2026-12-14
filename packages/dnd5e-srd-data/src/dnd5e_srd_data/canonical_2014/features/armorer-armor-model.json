@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Guardi\u00e1n (guanteletes 1d8 trueno con desventaja contra otros y Campo defensivo de PG temporales) o Infiltrador (rayo de 1d6 rel\u00e1mpago a 90 pies, +5 velocidad, ventaja en Sigilo).",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Modelo de armadura",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "armorer-armor-model",
+  "source_slug": "armorer",
+  "uses": null
+}

@@ -716,7 +716,14 @@
     "progression": "none"
   },
   "subclass_identifiers": [
-    "path-of-the-berserker"
+    "path-of-the-ancestral-guardian",
+    "path-of-the-battlerager",
+    "path-of-the-beast",
+    "path-of-the-berserker",
+    "path-of-the-storm-herald",
+    "path-of-the-totem-warrior",
+    "path-of-the-zealot",
+    "path-of-wild-magic"
   ],
   "wealth": "2d4 * 10"
 }

@@ -452,7 +452,17 @@
     "progression": "full"
   },
   "subclass_identifiers": [
-    "school-of-evocation"
+    "bladesinging",
+    "order-of-scribes",
+    "school-of-abjuration",
+    "school-of-conjuration",
+    "school-of-divination",
+    "school-of-enchantment",
+    "school-of-evocation",
+    "school-of-illusion",
+    "school-of-necromancy",
+    "school-of-transmutation",
+    "war-magic"
   ],
   "wealth": "4d4 * 10"
 }

@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "fighter",
+  "description": "Guerrero con poder psi\u00f3nico.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "psi-warrior-psionic-power"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "psi-warrior-telekinetic-adept"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "psi-warrior-guarded-mind"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "psi-warrior-bulwark-of-force"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "psi-warrior-telekinetic-master"
+    }
+  ],
+  "identifier": "psi-warrior",
+  "name": "Psi Warrior (Guerrero Psi\u00f3nico)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "psi-warrior",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

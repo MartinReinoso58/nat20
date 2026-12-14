@@ -1,0 +1,66 @@
+{
+  "advancement": [],
+  "class_identifier": "fighter",
+  "description": "Guerrero con magia de mago (abjuraci\u00f3n y evocaci\u00f3n).",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "eldritch-knight-spellcasting"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "eldritch-knight-weapon-bond"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "eldritch-knight-war-magic"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "eldritch-knight-eldritch-strike"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "eldritch-knight-arcane-charge"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "eldritch-knight-improved-war-magic"
+    }
+  ],
+  "identifier": "eldritch-knight",
+  "name": "Eldritch Knight (Caballero Arcano)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "eldritch-knight",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "advancement": [],
+  "class_identifier": "ranger",
+  "description": "Explorador tocado por la magia fe\u00e9rica.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "fey-wanderer-dreadful-strikes"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "fey-wanderer-otherworldly-glamour"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "fey-wanderer-beguiling-twist"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "fey-wanderer-fey-reinforcements"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "fey-wanderer-misty-wanderer"
+    }
+  ],
+  "identifier": "fey-wanderer",
+  "name": "Fey Wanderer (Errante Fe\u00e9rico)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "fey-wanderer",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

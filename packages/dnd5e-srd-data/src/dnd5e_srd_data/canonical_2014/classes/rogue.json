@@ -834,6 +834,14 @@
     "progression": "none"
   },
   "subclass_identifiers": [
+    "arcane-trickster",
+    "assassin",
+    "inquisitive",
+    "mastermind",
+    "phantom",
+    "scout",
+    "soulknife",
+    "swashbuckler",
     "thief"
   ],
   "wealth": "4d4 * 10"

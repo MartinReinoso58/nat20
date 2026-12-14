@@ -1,0 +1,66 @@
+{
+  "advancement": [],
+  "class_identifier": "cleric",
+  "description": "Cl\u00e9rigo de la concordia.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "peace-domain-implement-of-peace"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "peace-domain-emboldening-bond"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "peace-domain-balm-of-peace"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "peace-domain-protective-bond"
+    },
+    {
+      "level": 8,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "peace-domain-potent-spellcasting"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "peace-domain-expansive-bond"
+    }
+  ],
+  "identifier": "peace-domain",
+  "name": "Peace Domain (Dominio de la Paz)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "peace-domain",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}
