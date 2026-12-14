@@ -50,6 +50,12 @@ _CATEGORIES: tuple[str, ...] = (
 )
 
 
+Edition = Literal["2014", "2024"]
+EDITIONS: tuple[str, ...] = ("2014", "2024")
+# Categorías que en modo 2014 se leen solo del corpus 2014 (sin caer a 2024).
+EDITION_OWNED: frozenset[str] = frozenset({"classes", "subclasses", "features"})
+
+
 @runtime_checkable
 class AssetLoader(Protocol):
     def get_item(self, slug: str) -> Item | Weapon | Armor | MagicItem | None: ...
@@ -273,8 +279,11 @@ class BundledAssetLoader:
     Tests: pass an explicit ``root`` pointing at a fixture tree.
     """
 
-    def __init__(self, *, root: Path | None = None) -> None:
+    def __init__(self, *, root: Path | None = None, edition: Edition = "2024") -> None:
+        if edition not in EDITIONS:
+            raise ValueError(f"unknown edition {edition!r}; expected one of {EDITIONS}")
         self._root: Path | None = root
+        self.edition: Edition = edition
         self._spell_uuid_index: dict[str, str] | None = None
 
     def _category_dir(self, category: Category) -> Path:
@@ -283,9 +292,32 @@ class BundledAssetLoader:
         # importlib.resources path for packaged canonical/
         return Path(str(resources.files("dnd5e_srd_data") / "canonical" / category))
 
+    def _edition_dir(self, category: Category) -> Path | None:
+        """Corpus 2014 (``canonical_2014/``). ``None`` en modo 2024."""
+        if self.edition == "2024":
+            return None
+        if self._root is not None:
+            return self._root.parent / f"{self._root.name}_2014" / category
+        return Path(str(resources.files("dnd5e_srd_data") / "canonical_2014" / category))
+
+    def _dirs(self, category: Category) -> list[Path]:
+        """Carpetas a leer, en orden de prioridad. En 2014 las categorías propias
+        de la edición (clases, subclases, rasgos) se leen SOLO del corpus 2014,
+        para no mezclar un monje 2014 con rasgos 2024; el resto cae al corpus
+        2024 mientras no exista su versión 2014 (ver ``EDITION_OWNED``)."""
+        extra = self._edition_dir(category)
+        if extra is None:
+            return [self._category_dir(category)]
+        if category in EDITION_OWNED:
+            return [extra]
+        return [extra, self._category_dir(category)]
+
     def _load_json(self, category: Category, slug: str) -> dict[str, Any] | None:
-        path = self._category_dir(category) / f"{slug}.json"
-        if not path.is_file():
+        path = next(
+            (d / f"{slug}.json" for d in self._dirs(category) if (d / f"{slug}.json").is_file()),
+            None,
+        )
+        if path is None:
             return None
         loaded = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(loaded, dict):
@@ -393,10 +425,11 @@ class BundledAssetLoader:
         return MonsterTrait.model_validate(raw)
 
     def list_slugs(self, category: Category) -> list[str]:
-        d = self._category_dir(category)
-        if not d.is_dir():
-            return []
-        return sorted(p.stem for p in d.glob("*.json"))
+        slugs: set[str] = set()
+        for d in self._dirs(category):
+            if d.is_dir():
+                slugs.update(p.stem for p in d.glob("*.json"))
+        return sorted(slugs)
 
     def __contains__(self, key: object) -> bool:
         if not (isinstance(key, tuple) and len(key) == 2):

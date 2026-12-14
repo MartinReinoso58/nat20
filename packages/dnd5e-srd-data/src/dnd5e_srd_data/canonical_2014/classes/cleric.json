@@ -1,0 +1,496 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "XqASCKr26BUOObF5",
+      "level": 0,
+      "title": "Hit Points",
+      "type": "HitPoints",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt",
+          "armor:med",
+          "armor:shl"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "vLDkTMgod0IS4HJn",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "uyLXlhMnjMSHHdbs",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:wis",
+          "saves:cha"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "bcFNu9fM4o5He4J7",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "skills:his",
+              "skills:ins",
+              "skills:med",
+              "skills:per",
+              "skills:rel"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "6YQrE9NkjbvhfN8F",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.v4gKwLhAq9vuqza7"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.x637K2Icp2ZFM1TB"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "axeH6FmdvAfb3TnK",
+      "level": 1,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.YpiLQEKGalROn7iJ"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.r91UIgwFdHwkXdia"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "PpE7QUl3ZRdIwbSW",
+      "level": 2,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.NMy4piwXIpLjYbRE"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "PwcMUZPMhGxn6JnJ",
+      "level": 5,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.eVXqHn0ojWrEuYGU"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "RAGsl9ESVLpLfX5u",
+      "level": 10,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "channel-divinity",
+        "scale": {
+          "18": {
+            "value": 3
+          },
+          "2": {
+            "value": 1
+          },
+          "6": {
+            "value": 2
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "oOvaOWkQdMJHHwzo",
+      "level": 0,
+      "title": "Channel Divinity Uses",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "destroy-undead",
+        "scale": {
+          "11": {
+            "value": 2
+          },
+          "14": {
+            "value": 3
+          },
+          "17": {
+            "value": 4
+          },
+          "5": {
+            "value": 0.5
+          },
+          "8": {
+            "value": 1
+          }
+        },
+        "type": "cr"
+      },
+      "hint": "",
+      "id": "bRWP2zsP33jeZcUY",
+      "level": 0,
+      "title": "Destroy Undead CR",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "cantrips-known",
+        "scale": {
+          "1": {
+            "value": 3
+          },
+          "10": {
+            "value": 5
+          },
+          "4": {
+            "value": 4
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "b6vbDSfWTwxqyTke",
+      "level": 0,
+      "title": "Cantrips Known",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "PrfXQ3yQP9js943H",
+      "level": 4,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "FLozwaTlMVqZKbaN",
+      "level": 8,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "yplB3bqCjEXkNAAq",
+      "level": 12,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "LoImJ16J7Sn1HXi2",
+      "level": 16,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "puDaUsYrlks0z5gm",
+      "level": 19,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "8k7cukgzwwl67h6c",
+      "level": 1,
+      "title": "Divine Domain",
+      "type": "Subclass",
+      "value": {}
+    }
+  ],
+  "description": "As a cleric, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d8 per cleric level Hit Points at 1st Level: 8 + your Constitution modifier Hit Points at Higher Levels: 1d8 (or 5) + your Constitution modifier per cleric level after 1st\n\nProficiencies\n\nArmor: Light armor, medium armor, shields Weapons: Simple weapons Tools: None Saving Throws: Wisdom, Charisma Skills: Choose two from History, Insight, Medicine, Persuasion, and Religion\n\nCleric Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\n1st\n\n+2\n\nSpellcasting , Divine Domain\n\n2nd\n\n+2\n\nChannel Divinity (1/rest), Divine Domain feature\n\n3rd\n\n+2\n\n2nd Level Spell Slot\n\n4th\n\n+2\n\nAbility Score Improvement\n\n5th\n\n+3\n\n3rd Level Spell Slot, Destroy Undead (CR 1/2)\n\n6th\n\n+3\n\nChannel Divinity (2/rest), Divine Domain feature\n\n7th\n\n+3\n\n4th Level Spell Slot\n\n8th\n\n+3\n\nASI, Destroy Undead (CR 1), Divine Domain feature\n\n9th\n\n+4\n\n5th Level Spell Slot\n\n10th\n\n+4\n\nDivine Intervention\n\n11th\n\n+4\n\n6th Level Spell Slot, Destroy Undead (CR 2)\n\n12th\n\n+4\n\nAbility Score Improvement\n\n13th\n\n+5\n\n7th Level Spell Slot\n\n14th\n\n+5\n\nDestroy Undead (CR 3)\n\n15th\n\n+5\n\n8th Level Spell Slot\n\n16th\n\n+5\n\nAbility Score Improvement\n\n17th\n\n+6\n\n9th Level Spell Slot, Destroy Undead (CR 4), Divine Domain feature\n\n18th\n\n+6\n\nChannel Divinity (3/rest)\n\n19th\n\n+6\n\nAbility Score Improvement\n\n20th\n\n+6\n\nDivine Intervention (Automatic Success)\n\nDivine Domains\n\nLife Domain",
+  "entry_kind": "class",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "spellcasting"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "divine-domain"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "channel-divinity"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "channel-divinity-turn-undead"
+    },
+    {
+      "level": 5,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "destroy-undead"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "divine-intervention"
+    }
+  ],
+  "hit_die": "d8",
+  "identifier": "cleric",
+  "name": "Cleric",
+  "primary_ability": {
+    "all": true,
+    "value": []
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classes/cleric.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": [
+    "cha",
+    "wis"
+  ],
+  "slug": "cleric",
+  "spellcasting": {
+    "ability": "wis",
+    "progression": "full"
+  },
+  "subclass_identifiers": [
+    "life-domain"
+  ],
+  "wealth": "5d4 * 10"
+}

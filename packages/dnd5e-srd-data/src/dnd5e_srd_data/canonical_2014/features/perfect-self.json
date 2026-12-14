@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "At 20th level, when you roll for initiative and have no ki points remaining, you regain 4 ki points.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "mQNPg89YIs7g5tG4",
+  "name": "Perfect Self",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classfeatures/monk/monk-features/perfect-self.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "perfect-self",
+  "source_slug": "monk",
+  "uses": null
+}

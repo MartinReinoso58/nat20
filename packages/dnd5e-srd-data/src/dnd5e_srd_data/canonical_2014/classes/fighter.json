@@ -1,0 +1,607 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "yhZd0KJPJERAWGgA",
+      "level": 0,
+      "title": "Hit Points",
+      "type": "HitPoints",
+      "value": {}
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt",
+          "armor:med",
+          "armor:hvy",
+          "armor:shl"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "mA50Kay0ZDA2jX9p",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim",
+          "weapon:mar"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "nmUrDORkeK0uZm0p",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:str",
+          "saves:con"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "3o2s8ZVAyJd74CrP",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "skills:acr",
+              "skills:ani",
+              "skills:ath",
+              "skills:his",
+              "skills:ins",
+              "skills:itm",
+              "skills:prc",
+              "skills:sur"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "JEZnz3P7ydbNAdwN",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "secondary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt",
+          "armor:med",
+          "armor:shl"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "dB3KhImYQRemI4mr",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.fbExzwNwEAl2kW9c"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.nTjmWbyHweXuIqwc"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "PwWJCRoUIftcpy47",
+      "level": 1,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.xF1VTcJ3AdkbTsdQ"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "pxHWfZrwT5tdCH61",
+      "level": 2,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.ax8M0X0q1GGWM26j"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "tdk8Hj5vUKl7Uz2a",
+      "level": 3,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.q9g1MLXuLZyxjQMg"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "1UqvFqvQRr0Mzk3K",
+      "level": 5,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.653ZHbNcmm7ZGXbw"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "hu99eLBFUHiOOKdl",
+      "level": 9,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "1": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.8YwPFv3UAPjWVDNf"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.zSlV0O2rQMdoq6pB"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.hCop9uJrWhF1QPb4"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.3Nc6u9pyStByuJsm"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.06NVMYf58Z76O85O"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.mHcSjcHJ8oZu3hkb"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "subtype": "fightingStyle",
+          "type": "class"
+        },
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "You adopt a particular style of fighting as your specialty. Choose one of the following options. You can\u2019t take a Fighting Style option more than once, even if you later get to choose again.",
+      "id": "3hmYTgl5rz8Y5Z0I",
+      "level": 0,
+      "title": "Fighting Style",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "indomitable",
+        "scale": {
+          "13": {
+            "value": 2
+          },
+          "17": {
+            "value": 3
+          },
+          "9": {
+            "value": 1
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "B7YpSu4cVsEbHbrv",
+      "level": 0,
+      "title": "Indomitable Uses",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "action-surge",
+        "scale": {
+          "17": {
+            "value": 2
+          },
+          "2": {
+            "value": 1
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "kxiasN1v8KFm9nse",
+      "level": 0,
+      "title": "Action Surge Uses",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "rvfuW71lYEeJW7HS",
+      "level": 4,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "g49SXigwmpaZW0Hm",
+      "level": 8,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "gXVE2mfohi6iErff",
+      "level": 12,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "GdBOLIPXmNSWRSmO",
+      "level": 16,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "puDaUsYrlks0z5gm",
+      "level": 19,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "ZvTgE4hnO4clYc0z",
+      "level": 6,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "zw1ftiHmlUeHRTdc",
+      "level": 14,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "aqampk2fc5jk5jqh",
+      "level": 3,
+      "title": "Martial Archetype",
+      "type": "Subclass",
+      "value": {}
+    }
+  ],
+  "description": "As a fighter, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d10 per fighter level Hit Points at 1st Level: 10 + your Constitution modifier Hit Points at Higher Levels: 1d10 (or 6) + your Constitution modifier per fighter level after 1st\n\nProficiencies\n\nArmor: All armor, shields Weapons: Simple weapons, martial weapons Tools: None Saving Throws: Strength, Constitution Skills: Choose two skills from Acrobatics, Animal Handling, Athletics, History, Insight, Intimidation, Perception, and Survival\n\nFighter Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\n1st\n\n+2\n\nFighting Style, Second Wind\n\n2nd\n\n+2\n\nAction Surge\n\n3rd\n\n+2\n\nMartial Archetype\n\n4th\n\n+2\n\nAbility Score Improvement\n\n5th\n\n+3\n\nExtra Attack\n\n6th\n\n+3\n\nAbility Score Improvement\n\n7th\n\n+3\n\nMartial Archetype feature\n\n8th\n\n+3\n\nAbility Score Improvement\n\n9th\n\n+4\n\nIndomitable\n\n10th\n\n+4\n\nMartial Archetype feature\n\n11th\n\n+4\n\nExtra Attack (2)\n\n12th\n\n+4\n\nAbility Score Improvement\n\n13th\n\n+5\n\nIndomitable (2 uses)\n\n14th\n\n+5\n\nAbility Score Improvement\n\n15th\n\n+5\n\nMartial Archetype feature\n\n16th\n\n+5\n\nAbility Score Improvement\n\n17th\n\n+6\n\nAction Surge (2 uses), Indomitable (3 uses)\n\n18th\n\n+6\n\nMartial Archetype feature\n\n19th\n\n+6\n\nAbility Score Improvement\n\n20th\n\n+6\n\nExtra Attack (3)\n\nMartial Archetypes\n\nDifferent fighters choose different approaches to perfecting their fighting prowess. The martial archetype you choose to emulate reflects your approach.\n\nChampion",
+  "entry_kind": "class",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "fighting-style"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "second-wind"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "action-surge"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "martial-archetype"
+    },
+    {
+      "level": 5,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "extra-attack"
+    },
+    {
+      "level": 9,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "indomitable"
+    }
+  ],
+  "hit_die": "d10",
+  "identifier": "fighter",
+  "name": "Fighter",
+  "primary_ability": {
+    "all": true,
+    "value": []
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classes/fighter.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": [
+    "con",
+    "str"
+  ],
+  "slug": "fighter",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  },
+  "subclass_identifiers": [
+    "champion"
+  ],
+  "wealth": "5d4 * 10"
+}

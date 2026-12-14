@@ -1,0 +1,340 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.wrxIW5sDfmGr3u5s"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "lk5l6vsi3jk52is6",
+      "level": 3,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.WgQrqjmeyMqDzVt3"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "gia6u4kb86to8zu2",
+      "level": 7,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.7zlTRRXT1vWSBGjX"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "nd466kbxtd1mqg97",
+      "level": 11,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.a0Sq88dgnREcIMfl"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "7l3aayc87oepree4",
+      "level": 15,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": false,
+        "choices": {
+          "3": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.5gx1O0sxK08awEO9"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.StfmqK1twVfukpa0"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.C6sHdDGmCMo0cYHd"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "subtype": "huntersPrey",
+          "type": "class"
+        },
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "",
+      "id": "Xr04szY7gFqZKBxP",
+      "level": 0,
+      "title": "Hunter's Prey",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": false,
+        "choices": {
+          "7": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.pAQMJU5R9SGUmzHU"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.slelvrm83v9UAKZU"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.zbHu0NvHuII8lR7W"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "subtype": "defensiveTactic",
+          "type": "class"
+        },
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "",
+      "id": "3UE5ZrBP2hCi52mC",
+      "level": 0,
+      "title": "Defensive Tactics",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": false,
+        "choices": {
+          "11": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.l7W6JB9yWLLLtQKP"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.1DY8w3CXeD7PHDXF"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "subtype": "multiattack",
+          "type": "class"
+        },
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "",
+      "id": "rKt0QvE4kJO06u9c",
+      "level": 0,
+      "title": "Multiattack",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": false,
+        "choices": {
+          "15": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.laVHAIOKIsUeezWd"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.Xf763cJoDHPPWSGG"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.7pyZjz5vlUWV01qQ"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "subtype": "",
+          "type": "class"
+        },
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "",
+      "id": "8Ssyn9fPrW1TgBN5",
+      "level": 0,
+      "title": "Superior Hunter's Defense",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    }
+  ],
+  "class_identifier": "ranger",
+  "description": "Emulating the Hunter archetype means accepting your place as a bulwark between civilization and the terrors of the wilderness. As you walk the Hunter's path, you learn specialized techniques for fighting the threats you face, from rampaging ogres and hordes of orcs to towering giants and terrifying dragons.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "hunters-prey"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "defensive-tactics"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "multiattack"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "superior-hunters-defense"
+    }
+  ],
+  "identifier": "hunter",
+  "name": "Hunter",
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/subclasses/hunter.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "hunter",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

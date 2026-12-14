@@ -1,0 +1,446 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "J94h5oqcZsaxhaqz",
+      "level": 0,
+      "title": "Hit Points",
+      "type": "HitPoints",
+      "value": {}
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim:dagger",
+          "weapon:sim:dart",
+          "weapon:sim:lightcrossbow",
+          "weapon:sim:quarterstaff",
+          "weapon:sim:sling"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "JXcSQmjdfaJeSjZ7",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:int",
+          "saves:wis"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "r1DG0GF8L6SkLNvq",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "skills:arc",
+              "skills:his",
+              "skills:ins",
+              "skills:inv",
+              "skills:med",
+              "skills:rel"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "6blzmKC4EON0KM2e",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.gbNo5eVPaqr8IVKL"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.e0uTcFPpgxjIyUW9"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "CTmwzlFgOyeE1L6K",
+      "level": 1,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.AEWr9EMxy5gj4ZFT"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "AC4kN3RjttskWHUJ",
+      "level": 2,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.JfFfHTeIszx1hNRx"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "0jnLhoNlk5qFB4QM",
+      "level": 18,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.nUrZDi6QN1YjwAr6"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "ftN4NxMNvbBwYA0p",
+      "level": 20,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "20": {
+            "count": 2,
+            "replacement": false
+          }
+        },
+        "pool": [],
+        "restriction": {
+          "level": "3",
+          "subtype": "",
+          "type": ""
+        },
+        "spell": {
+          "ability": [],
+          "preparation": "atwill",
+          "uses": {
+            "max": "1",
+            "per": "sr"
+          }
+        },
+        "type": "spell"
+      },
+      "hint": "Choose two 3rd-level wizard spells in your spellbook as your signature spells.",
+      "id": "jvTZfjedDhMCVGEn",
+      "level": 0,
+      "title": "Signature Spells",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "cantrips-known",
+        "scale": {
+          "1": {
+            "value": 3
+          },
+          "10": {
+            "value": 5
+          },
+          "4": {
+            "value": 4
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "r4NBaBhA20gUjJ56",
+      "level": 0,
+      "title": "Cantrips Known",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "cqHTAJF9gyolaBBq",
+      "level": 4,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "lQO8njk1wKmUwP1N",
+      "level": 8,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "cyEtKa5tG1NFuknx",
+      "level": 12,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "ZSeVTprbNjLOwWzX",
+      "level": 16,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "puDaUsYrlks0z5gm",
+      "level": 19,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "yfvhv74yw5zdz640",
+      "level": 2,
+      "title": "Arcane Tradition",
+      "type": "Subclass",
+      "value": {}
+    }
+  ],
+  "description": "As a wizard, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d6 per wizard level Hit Points at 1st Level: 6 + your Constitution modifier Hit Points at Higher Levels: 1d6 (or 4) + your Constitution modifier per wizard level after 1st\n\nProficiencies\n\nArmor: None Weapons: Daggers, darts, slings, quarterstaffs, light crossbows Tools: None Saving Throws: Intelligence, Wisdom Skills: Choose two from Arcana, History, Insight, Investigation, Medicine, and Religion\n\nWizard Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\n1st\n\n+2\n\nSpellcasting, Arcane Recovery\n\n2nd\n\n+2\n\nArcane Tradition\n\n3rd\n\n+2\n\n2nd Level Spell Slot\n\n4th\n\n+2\n\nAbility Score Improvement\n\n5th\n\n+3\n\n3rd Level Spell Slot\n\n6th\n\n+3\n\nArcane Tradition feature\n\n7th\n\n+3\n\n4th Level Spell Slot\n\n8th\n\n+3\n\nAbility Score Improvement\n\n9th\n\n+4\n\n5th Level Spell Slot\n\n10th\n\n+4\n\nArcane Tradition feature\n\n11th\n\n+4\n\n6 Level Spell Slot\n\n12th\n\n+4\n\nAbility Score Improvement\n\n13th\n\n+5\n\n7th Level Spell Slot\n\n14th\n\n+5\n\nArcane Tradition feature\n\n15th\n\n+5\n\n8th Level Spell Slot\n\n16th\n\n+5\n\nAbility Score Improvement\n\n17th\n\n+6\n\n9 Level Spell Slot\n\n18th\n\n+6\n\nSpell Mastery\n\n19th\n\n+6\n\nAbility Score Improvement\n\n20th\n\n+6\n\nSignature Spells\n\nYour Spellbook\n\nThe spells that you add to your spellbook as you gain levels reflect the arcane research you conduct on your own, as well as intellectual breakthroughs you have had about the nature of the multiverse. You might find other spells during your adventures. You could discover a spell recorded on a scroll in an evil wizard's chest, for example, or in a dusty tome in an ancient library.\n\nCopying a Spell into the Book. When you find a wizard spell of 1st level or higher, you can add it to your spellbook if it is of a spell level you can prepare and if you can spare the time to decipher and copy it.\n\nCopying that spell into your spellbook involves reproducing the basic form of the spell, then deciphering the unique system of notation used by the wizard who wrote it. You must practice the spell until you understand the sounds or gestures required, then transcribe it into your spellbook using your own notation.\n\nFor each level of the spell, the process takes 2 hours and costs 50 gp. The cost represents material components you expend as you experiment with the spell to master it, as well as the fine inks you need to record it. Once you have spent this time and money, you can prepare the spell just like your other spells.\n\nReplacing the Book. You can copy a spell from your own spellbook into another book\u2014for example, if you want to make a backup copy of your spellbook. This is just like copying a new spell into your spellbook, but faster and easier, since you understand your own notation and already know how to cast the spell. You need spend only 1 hour and 10 gp for each level of the copied spell.\n\nIf you lose your spellbook, you can use the same procedure to transcribe the spells that you have prepared into a new spellbook. Filling out the remainder of your spellbook requires you to find new spells to do so, as normal. For this reason, many wizards keep backup spellbooks in a safe place.\n\nThe Book's Appearance. Your spellbook is a unique compilation of spells, with its own decorative flourishes and margin notes. It might be a plain, functional leather volume that you received as a gift from your master, a finely bound gilt-edged tome you found in an ancient library, or even a loose collection of notes scrounged together after you lost your previous spellbook in a mishap.\n\nArcane Traditions\n\nThe study of wizardry is ancient, stretching back to the earliest mortal discoveries of magic. It is firmly established in fantasy gaming worlds, with various traditions dedicated to its complex study.\n\nThe most common arcane traditions in the multiverse revolve around the schools of magic. Wizards through the ages have cataloged thousands of spells, grouping them into eight categories called schools. In some places, these traditions are literally schools. In other institutions, the schools are more like academic departments, with rival faculties competing for students and funding. Even wizards who train apprentices in the solitude of their own towers use the division of magic into schools as a learning device, since the spells of each school require mastery of different techniques.\n\nSchool of Evocation",
+  "entry_kind": "class",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "spellcasting"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "arcane-recovery"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "arcane-tradition"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "spell-mastery"
+    },
+    {
+      "level": 20,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "signature-spells"
+    }
+  ],
+  "hit_die": "d6",
+  "identifier": "wizard",
+  "name": "Wizard",
+  "primary_ability": {
+    "all": true,
+    "value": []
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classes/wizard.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": [
+    "int",
+    "wis"
+  ],
+  "slug": "wizard",
+  "spellcasting": {
+    "ability": "int",
+    "progression": "full"
+  },
+  "subclass_identifiers": [
+    "school-of-evocation"
+  ],
+  "wealth": "4d4 * 10"
+}

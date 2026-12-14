@@ -1,0 +1,547 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "UQN1QAt9gJWSbjhF",
+      "level": 0,
+      "title": "Hit Points",
+      "type": "HitPoints",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt",
+          "armor:med",
+          "armor:shl"
+        ],
+        "mode": "default"
+      },
+      "hint": "Light Armor, Medium Armor, & Shields (druids will not wear armor or use shields made of metal)",
+      "id": "GsMQJqy3R8DVF485",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim:club",
+          "weapon:sim:dagger",
+          "weapon:sim:dart",
+          "weapon:sim:javelin",
+          "weapon:sim:mace",
+          "weapon:sim:quarterstaff",
+          "weapon:sim:sickle",
+          "weapon:sim:spear",
+          "weapon:sim:sling",
+          "weapon:mar:scimitar"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "dK0oEtM8ovrLJxi3",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "tool:herb"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "tSywlKq0aE3GYMmi",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:int",
+          "saves:wis"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "xZ55SColbUbJOW2i",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "skills:ani",
+              "skills:arc",
+              "skills:ins",
+              "skills:med",
+              "skills:nat",
+              "skills:prc",
+              "skills:rel",
+              "skills:sur"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "bN13f0XX9ZVaUiaC",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.LzJ5ayHt0OlSVGxi"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.i6tPm3FNK13Ftc9v"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "pkkBT3JrxyLuTmwm",
+      "level": 1,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.swK0r5TOIxredxWS"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.u6Du2P9s81SWuGbi"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "kDrm5stUR4Vp6oE3",
+      "level": 2,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.cVDEQo0ow1WJT7Wl"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.xvgPu1O57DgXCM86"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "IRKvBsuqs6C3ktQu",
+      "level": 18,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.ip4bvmGoz3qkoqes"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "UpHHo8cfTCVk92Th",
+      "level": 20,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "wild-shape",
+        "scale": {
+          "2": {
+            "value": 0.25
+          },
+          "4": {
+            "value": 0.5
+          },
+          "8": {
+            "value": 1
+          }
+        },
+        "type": "cr"
+      },
+      "hint": "",
+      "id": "eX43MTPVUV9VB0dK",
+      "level": 0,
+      "title": "Wild Shape CR",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "cantrips-known",
+        "scale": {
+          "1": {
+            "value": 2
+          },
+          "10": {
+            "value": 4
+          },
+          "4": {
+            "value": 3
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "Gfzu57bEFMsekg7v",
+      "level": 0,
+      "title": "Cantrips Known",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "2T62G1BtLjN7m0D9",
+      "level": 4,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "uXaQWuJioxGLKVfy",
+      "level": 8,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "GiktwdfAHfCAEXzm",
+      "level": 12,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "9QF2H24Ez8ZdH42N",
+      "level": 16,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "puDaUsYrlks0z5gm",
+      "level": 19,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "languages:druidic"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "miieZ5i2DxMvyWKG",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "wild-shape-uses",
+        "scale": {
+          "2": {
+            "value": 2
+          },
+          "20": {
+            "value": 99
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "PKUB0owJROhnfPwq",
+      "level": 0,
+      "title": "Wild Shape Uses",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "p9otj81aosxpn6wn",
+      "level": 2,
+      "title": "Druid Circle",
+      "type": "Subclass",
+      "value": {}
+    }
+  ],
+  "description": "As a druid, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d8 per druid level Hit Points at 1st Level: 8 + your Constitution modifier Hit Points at Higher Levels: 1d8 (or 5) + your Constitution modifier per druid level after 1st\n\nProficiencies\n\nArmor: Light armor, medium armor, shields (druids will not wear armor or use shields made of metal) Weapons: Clubs, daggers, darts, javelins, maces, quarterstaffs, scimitars, sickles, slings, spears Tools: Herbalism kit Saving Throws: Intelligence, Wisdom Skills: Choose two from Arcana, Animal Handling, Insight, Medicine, Nature, Perception, Religion, and Survival\n\nDruid Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\n1st\n\n+2\n\nDruidic, Spellcasting\n\n2nd\n\n+2\n\nWild Shape (Max CR \u00bc), Druid Circle\n\n3rd\n\n+2\n\n2nd Level Spell Slot\n\n4th\n\n+2\n\nWild Shape (Max CR \u00bd), Ability Score Improvement\n\n5th\n\n+3\n\n3rd Level Spell Slot\n\n6th\n\n+3\n\nDruid Circle feature\n\n7th\n\n+3\n\n4th Level Spell Slot\n\n8th\n\n+3\n\nWild Shape (Max CR 1), Ability Score Improvement\n\n9th\n\n+4\n\n5th Level Spell Slot\n\n10th\n\n+4\n\nDruid Circle feature\n\n11th\n\n+4\n\n6th Level Spell Slot\n\n12th\n\n+4\n\nAbility Score Improvement\n\n13th\n\n+5\n\n7th Level Spell Slot\n\n14th\n\n+5\n\nDruid Circle feature\n\n15th\n\n+5\n\n8th Level Spell Slot\n\n16th\n\n+5\n\nAbility Score Improvement\n\n17th\n\n+6\n\n9th Level Spell Slot\n\n18th\n\n+6\n\nTimeless Body, Beast Spells\n\n19th\n\n+6\n\nAbility Score Improvement\n\n20th\n\n+6\n\nArchdruid\n\nSacred Plants and Wood\n\nA druid holds certain plants to be sacred, particularly alder, ash, birch, elder, hazel, holly, juniper, mistletoe, oak, rowan, willow, and yew. Druids often use such plants as part of a spellcasting focus, incorporating lengths of oak or yew or sprigs of mistletoe.\n\nSimilarly, a druid uses such woods to make other objects, such as weapons and shields. Yew is associated with death and rebirth, so weapon handles for scimitars or sickles might be fashioned from it. Ash is associated with life and oak with strength. These woods make excellent hafts or whole weapons, such as clubs or quarterstaffs, as well as shields. Alder is associated with air, and it might be used for thrown weapons, such as darts or javelins.\n\nDruids from regions that lack the plants described here have chosen other plants to take on similar uses. For instance, a druid of a desert region might value the yucca tree and cactus plants.\n\nDruids and the Gods\n\nSome druids venerate the forces of nature themselves, but most druids are devoted to one of the many nature deities worshiped in the multiverse (the lists of gods in Appendix B include many such deities). The worship of these deities is often considered a more ancient tradition than the faiths of clerics and urbanized peoples.\n\nDruid Circles\n\nCircle of the Land",
+  "entry_kind": "class",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "druidic"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "spellcasting"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "wild-shape"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "druid-circle"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "timeless-body"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "beast-spells"
+    },
+    {
+      "level": 20,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "archdruid"
+    }
+  ],
+  "hit_die": "d8",
+  "identifier": "druid",
+  "name": "Druid",
+  "primary_ability": {
+    "all": true,
+    "value": []
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classes/druid.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": [
+    "int",
+    "wis"
+  ],
+  "slug": "druid",
+  "spellcasting": {
+    "ability": "wis",
+    "progression": "full"
+  },
+  "subclass_identifiers": [
+    "circle-of-the-land"
+  ],
+  "wealth": "2d4 * 10"
+}

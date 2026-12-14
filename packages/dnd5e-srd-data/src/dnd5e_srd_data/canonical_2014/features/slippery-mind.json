@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "By 15th level, you have acquired greater mental strength. You gain proficiency in Wisdom saving throws.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "V4pwFxlwHtNeB4w9",
+  "name": "Slippery Mind",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classfeatures/rogue/rogue-features/slippery-mind.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "slippery-mind",
+  "source_slug": "rogue",
+  "uses": null
+}

@@ -1,0 +1,45 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "While you are not wearing any armor, your Armor Class equals 10 + your Dexterity modifier + your Constitution modifier. You can use a shield and still gain this benefit.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "SZbsNbaxFFGwBpNK",
+  "name": "Unarmored Defense (Barbarian)",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.attributes.ac.calc",
+          "mode": 5,
+          "priority": null,
+          "value": "unarmoredBarb"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "hEgUnQNVxtBo2zkK",
+      "name": "Unarmored Defense",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classfeatures/barbarian/barbarian-features/unarmored-defense-barbarian.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "unarmored-defense-barbarian",
+  "source_slug": "barbarian",
+  "uses": null
+}

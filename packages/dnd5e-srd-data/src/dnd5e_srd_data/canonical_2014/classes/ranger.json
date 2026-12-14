@@ -1,0 +1,711 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "xBohtOEv3ukqmso2",
+      "level": 0,
+      "title": "Hit Points",
+      "type": "HitPoints",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt",
+          "armor:med",
+          "armor:shl"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "TYXdkZvuFRIksnaN",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim",
+          "weapon:mar"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "MPQe2gl78EIkJp4B",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:str",
+          "saves:dex"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "mfYrk9GETHcNXCqs",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 3,
+            "pool": [
+              "skills:ani",
+              "skills:ath",
+              "skills:ins",
+              "skills:inv",
+              "skills:nat",
+              "skills:prc",
+              "skills:ste",
+              "skills:sur"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "ICgRpBmX0g8Y0ZzD",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "secondary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "skills:ani",
+              "skills:ath",
+              "skills:ins",
+              "skills:inv",
+              "skills:nat",
+              "skills:prc",
+              "skills:ste",
+              "skills:sur"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "04X0Kohr5hwmeErb",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.4Vpj9vCOB37GtXk6"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.8fbZt2Qh7ZttwIan"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "L0DHAlnRhNlttHtT",
+      "level": 1,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.nJA3ISVmyj3uPRVM"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.u6xV3Ki3TXRrD7zg"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "yCF7xTPbbbLvy1oi",
+      "level": 2,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.1dJHU48yNqn3lcfx"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.kaHcUGiwi8AtfZIm"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "uBfO0VT74Ubkb3Vq",
+      "level": 3,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.XogoBnFWmCAHXppo"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "tkm2YSp7v7CsyAv5",
+      "level": 5,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.C5fzaOBc6HxyOWRn"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "J2W7bBur77wnP4aC",
+      "level": 8,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.r0unvWK0lPsDthDx"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "DpZ2KsGzNrxyFJEQ",
+      "level": 10,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.DhU2dWCNnX78TstR"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "9bNIObxgYslup65I",
+      "level": 14,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.QBVmY56RMQuh6C8h"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "GOpw3X1MmQnMB4Xb",
+      "level": 18,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.3CaP1vFHVR8LgHjx"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "CjPcaL8V6MErHufh",
+      "level": 20,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "2": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.8YwPFv3UAPjWVDNf"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.zSlV0O2rQMdoq6pB"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.hCop9uJrWhF1QPb4"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.mHcSjcHJ8oZu3hkb"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "subtype": "fightingStyle",
+          "type": "class"
+        },
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "Choose one of the following options. You can\u2019t take a Fighting Style option more than once, even if you later get to choose again.",
+      "id": "ih8WlydEZdg3rCPh",
+      "level": 0,
+      "title": "Fighting Style",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "spells-known",
+        "scale": {
+          "11": {
+            "value": 7
+          },
+          "13": {
+            "value": 8
+          },
+          "15": {
+            "value": 9
+          },
+          "17": {
+            "value": 10
+          },
+          "19": {
+            "value": 11
+          },
+          "2": {
+            "value": 2
+          },
+          "3": {
+            "value": 3
+          },
+          "5": {
+            "value": 4
+          },
+          "7": {
+            "value": 5
+          },
+          "9": {
+            "value": 6
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "FYvhuTSScSJTfYBM",
+      "level": 0,
+      "title": "Spells Known",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "bWqpb3Malvjjk8a6",
+      "level": 4,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "Dr4RKCdMxlKWoHHV",
+      "level": 8,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "zDIECkwBeV96xABF",
+      "level": 12,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "5VCLK1OCRzEZxMy3",
+      "level": 16,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "puDaUsYrlks0z5gm",
+      "level": 19,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "gb53865sgbtx8xr2",
+      "level": 3,
+      "title": "Ranger Archetype",
+      "type": "Subclass",
+      "value": {}
+    }
+  ],
+  "description": "As a ranger, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d10 per ranger level Hit Points at 1st Level: 10 + your Constitution modifier Hit Points at Higher Levels: 1d10 (or 6) + your Constitution modifier per ranger level after 1st\n\nProficiencies\n\nArmor: Light armor, medium armor, shields Weapons: Simple weapons, martial weapons Tools: None Saving Throws: Strength, Dexterity Skills: Choose three from Animal Handling, Athletics, Insight, Investigation, Nature, Perception, Stealth, and Survival\n\nRanger Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\n1st\n\n+2\n\nFavored Enemy, Natural Explorer\n\n2nd\n\n+2\n\nFighting Style, Spellcasting\n\n3rd\n\n+2\n\nRanger Archetype, Primeval Awareness\n\n4th\n\n+2\n\nAbility Score Improvement\n\n5th\n\n+3\n\n2nd Level Spell Slot, Extra Attack\n\n6th\n\n+3\n\nFavored Enemy +1, Natural Explorer improvements\n\n7th\n\n+3\n\nRanger Archetype feature\n\n8th\n\n+3\n\nAbility Score Improvement, Land's Stride\n\n9th\n\n+4\n\n3rd Level Spell Slot\n\n10th\n\n+4\n\nNatural Explorer improvement, Hide in Plain Sight\n\n11th\n\n+4\n\nRanger Archetype feature\n\n12th\n\n+4\n\nAbility Score Improvement\n\n13th\n\n+5\n\n4th Level Spell Slot\n\n14th\n\n+5\n\nFavored Enemy +1, Vanish\n\n15th\n\n+5\n\nRanger Archetype feature\n\n16th\n\n+5\n\nAbility Score Improvement\n\n17th\n\n+6\n\n5th Level Spell Slot\n\n18th\n\n+6\n\nFeral Senses\n\n19th\n\n+6\n\nAbility Score Improvement\n\n20th\n\n+6\n\nFoe Slayer\n\nRanger Archetypes\n\nA classic expression of the ranger ideal is the Hunter.\n\nHunter",
+  "entry_kind": "class",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "favored-enemy"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "natural-explorer"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "fighting-style"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "spellcasting"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "ranger-archetype"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "primeval-awareness"
+    },
+    {
+      "level": 5,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "extra-attack"
+    },
+    {
+      "level": 8,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "lands-stride"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "hide-in-plain-sight"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "vanish"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "feral-senses"
+    },
+    {
+      "level": 20,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "foe-slayer"
+    }
+  ],
+  "hit_die": "d10",
+  "identifier": "ranger",
+  "name": "Ranger",
+  "primary_ability": {
+    "all": true,
+    "value": []
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classes/ranger.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": [
+    "dex",
+    "str"
+  ],
+  "slug": "ranger",
+  "spellcasting": {
+    "ability": "wis",
+    "progression": "half"
+  },
+  "subclass_identifiers": [
+    "hunter"
+  ],
+  "wealth": "5d4 * 10"
+}

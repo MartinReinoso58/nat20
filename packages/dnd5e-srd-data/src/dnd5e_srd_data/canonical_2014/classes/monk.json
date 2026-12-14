@@ -1,0 +1,859 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "ocxNtDFJ7YDaYaK7",
+      "level": 0,
+      "title": "Hit Points",
+      "type": "HitPoints",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim",
+          "weapon:mar:shortsword"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "mmAxx3U7FvXNAcKc",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "tool:art:*",
+              "tool:music:*"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "QPXy59CQGY9HB0c3",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:str",
+          "saves:dex"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "4M8MQ1E64zbcRg6B",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "skills:acr",
+              "skills:ath",
+              "skills:his",
+              "skills:ins",
+              "skills:rel",
+              "skills:ste"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "7HRRCPk80Ng2Evdx",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "di:poison",
+          "ci:diseased",
+          "ci:poisoned"
+        ],
+        "mode": "default"
+      },
+      "hint": "Your mastery of the ki flowing through you makes you immune to disease and poison.",
+      "id": "BQWHr3mt5flvkfIj",
+      "level": 10,
+      "title": "Purity of Body",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.UAvV7N7T4zJhxdfI"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.l50hjTxO2r0iecKw"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.eGxoNmSMWKNzChCO"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "n0q8XyiGA3vLPgpK",
+      "level": 1,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.10b6z2W1txNkrGP7"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.5MwNlVZK7m6VolOH"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.TDglPcxIVEzvVSgK"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.yrSFIGTaQOH2PFRI"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.zCeqyQ8uIPNdYJSW"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "7TyDqpGGi3r3nsp0",
+      "level": 2,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.rtpQdX77dYWbDIOH"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.mzweVbnsJPQiVkAe"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "2sLHTw6k15DSW8WB",
+      "level": 3,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.KQz9bqxVkXjDl8gK"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "Zc1jOZK1b9mIKekq",
+      "level": 4,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.XogoBnFWmCAHXppo"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.pvRc6GAu1ok6zihC"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "j9LeWmxlsENKaMLo",
+      "level": 5,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.7flZKruSSu6dHg6D"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "psobDjMqtA2216Db",
+      "level": 6,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.a4P4DNMmH8CqSNkC"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.ZmC31XKS4YNENnoc"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "K38aFaEMxMqRB0BC",
+      "level": 7,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.bqWA7t9pDELbNRkp"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "eLqmJotmwzlGNrxG",
+      "level": 10,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.XjuGBeB8Y0C3A5D4"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "N0geIQiuofqYgswj",
+      "level": 13,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.7D2EkLdISwShEDlN"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "N1hjizyI82UPp8UI",
+      "level": 14,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.gDH8PMrKvLHaNmEI"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "TcLZS9WzC7bPETSd",
+      "level": 15,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.3jwFt3hSqDswBlOH"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "tRb3a0tA5IpehPs8",
+      "level": 18,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.mQNPg89YIs7g5tG4"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "sEQz9c9XhWYjS9x5",
+      "level": 20,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "die",
+        "scale": {
+          "1": {
+            "faces": 4,
+            "modifiers": [],
+            "number": null
+          },
+          "11": {
+            "faces": 8,
+            "modifiers": [],
+            "number": null
+          },
+          "17": {
+            "faces": 10,
+            "modifiers": [],
+            "number": null
+          },
+          "5": {
+            "faces": 6,
+            "modifiers": [],
+            "number": null
+          }
+        },
+        "type": "dice"
+      },
+      "hint": "",
+      "id": "MXFbf0nxMiyLdPbX",
+      "level": 0,
+      "title": "Martial Arts Die",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": "ft"
+        },
+        "identifier": "unarmored-movement",
+        "scale": {
+          "10": {
+            "value": 20
+          },
+          "14": {
+            "value": 25
+          },
+          "18": {
+            "value": 30
+          },
+          "2": {
+            "value": 10
+          },
+          "6": {
+            "value": 15
+          }
+        },
+        "type": "distance"
+      },
+      "hint": "",
+      "id": "1OzfWDWCquoHMeX5",
+      "level": 0,
+      "title": "Unarmored Movement",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "ofNSUhSHKhhDuPSR",
+      "level": 4,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "s3t9o57hP6iUHirr",
+      "level": 8,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "O24MWOKc1ImsKaml",
+      "level": 12,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "xdqWoLtgO3uyl3nJ",
+      "level": 16,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "puDaUsYrlks0z5gm",
+      "level": 19,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "0awj2yq115ev9u9o",
+      "level": 3,
+      "title": "Monastic Tradition",
+      "type": "Subclass",
+      "value": {}
+    }
+  ],
+  "description": "As a monk, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d8 per monk level Hit Points at 1st Level: 8 + your Constitution modifier Hit Points at Higher Levels: 1d8 (or 5) + your Constitution modifier per monk level after 1st\n\nProficiencies\n\nArmor: None Weapons: Simple weapons, shortswords Tools: Choose one type of artisan's tools or one musical instrument Saving Throws: Strength, Dexterity Skills: Choose two from Acrobatics, Athletics, History, Insight, Religion, and Stealth\n\nMonk Advancement\n\nLevel\n\nProficiency Bonus\n\nMartial Arts\n\nKi Points\n\nUnarmored Movement\n\nFeatures\n\n1st\n\n+2\n\n1d4\n\n\u2014\n\n\u2014\n\nUnarmored Defense, Martial Arts\n\n2nd\n\n+2\n\n1d4\n\n2\n\n+10 ft.\n\nKi, Unarmored Movement\n\n3rd\n\n+2\n\n1d4\n\n3\n\n+10 ft.\n\nMonastic Tradition, Deflect Missiles\n\n4th\n\n+2\n\n1d4\n\n4\n\n+10 ft.\n\nAbility Score Improvement, Slow Fall\n\n5th\n\n+3\n\n1d6\n\n5\n\n+10 ft.\n\nExtra Attack, Stunning Strike\n\n6th\n\n+3\n\n1d6\n\n6\n\n+15 ft.\n\nKi-Empowered Strikes,\n\nMonastic Tradition feature\n\n7th\n\n+3\n\n1d6\n\n7\n\n+15 ft.\n\nEvasion, Stillness of Mind\n\n8th\n\n+3\n\n1d6\n\n8\n\n+15 ft.\n\nAbility Score Improvement\n\n9th\n\n+4\n\n1d6\n\n9\n\n+15 ft.\n\nUnarmored Movement improvement\n\n10th\n\n+4\n\n1d6\n\n10\n\n+20 ft.\n\nPurity of Body\n\n11th\n\n+4\n\n1d8\n\n11\n\n+20 ft.\n\nMonastic Tradition feature\n\n12th\n\n+4\n\n1d8\n\n12\n\n+20 ft.\n\nAbility Score Improvement\n\n13th\n\n+5\n\n1d8\n\n13\n\n+20 ft.\n\nTongue of the Sun and Moon\n\n14th\n\n+5\n\n1d8\n\n14\n\n+25 ft.\n\nDiamond Soul\n\n15th\n\n+5\n\n1d8\n\n15\n\n+25 ft.\n\nTimeless Body\n\n16th\n\n+5\n\n1d8\n\n16\n\n+25 ft.\n\nAbility Score Improvement\n\n17th\n\n+6\n\n1d10\n\n17\n\n+25 ft.\n\nMonastic Tradition feature\n\n18th\n\n+6\n\n1d10\n\n18\n\n+30 ft.\n\nEmpty Body\n\n19th\n\n+6\n\n1d10\n\n19\n\n+30 ft.\n\nAbility Score Improvement\n\n20th\n\n+6\n\n1d10\n\n20\n\n+30 ft.\n\nPerfect Self\n\nMonastic Traditions\n\nThree traditions of monastic pursuit are common in the monasteries scattered across the multiverse. Most monasteries practice one tradition exclusively, but a few honor the three traditions and instruct each monk according to his or her aptitude and interest. All three traditions rely on the same basic techniques, diverging as the student grows more adept. Thus, a monk need choose a tradition only upon reaching 3rd level.\n\nWay of the Open Hand",
+  "entry_kind": "class",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "unarmored-defense"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "martial-arts"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "ki"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "flurry-of-blows"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "patient-defense"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "step-of-the-wind"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "unarmored-movement"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "monastic-tradition"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "deflect-missiles"
+    },
+    {
+      "level": 4,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "slow-fall"
+    },
+    {
+      "level": 5,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "extra-attack"
+    },
+    {
+      "level": 5,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "stunning-strike"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "ki-empowered-strikes"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "evasion"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "stillness-of-mind"
+    },
+    {
+      "level": 10,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "purity-of-body"
+    },
+    {
+      "level": 13,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "tongue-of-the-sun-and-moon"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "diamond-soul"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "timeless-body"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "empty-body"
+    },
+    {
+      "level": 20,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "perfect-self"
+    }
+  ],
+  "hit_die": "d8",
+  "identifier": "monk",
+  "name": "Monk",
+  "primary_ability": {
+    "all": true,
+    "value": []
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classes/monk.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": [
+    "dex",
+    "str"
+  ],
+  "slug": "monk",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  },
+  "subclass_identifiers": [
+    "way-of-the-open-hand"
+  ],
+  "wealth": "5d4"
+}

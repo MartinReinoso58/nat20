@@ -1,0 +1,194 @@
+"""Genera el corpus 2014 (SRD 5.1) en ``canonical_2014/``.
+
+Usa los mismos traductores de Foundry que ``regen.py`` pero sobre los packs
+heredados (2014) de Foundry: ``classes``, ``subclasses`` y ``classfeatures``.
+No toca ``canonical/`` (2024), que sigue intacto.
+
+Ejecutar desde ``packages/dnd5e-srd-data`` después de ``make refresh-upstream``:
+
+    python -m tools.regen_2014
+
+Lo que no está en el SRD 5.1 (subclases de Xanathar, Tasha, etc.) se agrega a
+mano en ``canonical_2014/`` con ``review.known_divergence`` para que la
+regeneración no lo borre.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+from tools import regen
+from tools.translators import foundry
+
+ROOT = Path(__file__).resolve().parent.parent
+CANONICAL_2014 = ROOT / "src" / "dnd5e_srd_data" / "canonical_2014"
+
+# Packs heredados (2014) → tipo de referencia, igual que _INDEX_PACK_REF_TYPE.
+_LEGACY_INDEX: dict[str, str] = {
+    "classfeatures": "feature",
+    "subclasses": "feature",
+    "classes": "feature",
+}
+_LEGACY_FEATURE_PACKS = frozenset({"classfeatures", "subclasses", "classes"})
+
+# Concesiones de Foundry 2014 sin documento traducible.
+_KNOWN_UNRESOLVABLE_2014: dict[str, str] = {
+    "Compendium.dnd5e.classfeatures.eGxoNmSMWKNzChCO": (
+        "Golpe sin armas del monje: es type:weapon, no un rasgo (igual que en 2024)"
+    ),
+}
+
+
+def _only_2014(category_run):
+    """Filtra a documentos con ``system.source.rules == '2014'``."""
+
+    def gate(yaml_path: Path):
+        import yaml
+
+        doc = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
+        source = (doc.get("system") or {}).get("source") or {}
+        decision = category_run(yaml_path)
+        if (source.get("rules") or "") != "2014" and not (doc.get("flags") or {}).get("srd"):
+            from tools.translators.srd_gate import GateDecision
+
+            return GateDecision(is_srd=False, quarantine_reason="not_2014_rules")
+        return decision
+
+    return gate
+
+
+_orig_feature_type_and_source = foundry._feature_type_and_source
+
+
+def _legacy_feature_type_and_source(yaml_path: Path) -> tuple[str, str]:
+    """Packs 2014: ``classfeatures/<clase>/<clase>-features/`` son rasgos de
+    clase; ``classfeatures/<clase>/<subclase>-features/`` son de subclase."""
+    parts = yaml_path.parts
+    if "classfeatures" in parts:
+        i = parts.index("classfeatures")
+        cls = parts[i + 1]
+        folder = parts[i + 2] if len(parts) > i + 3 else ""
+        if folder.endswith("-features") and folder != f"{cls}-features":
+            return "subclass_feature", folder.removesuffix("-features")
+        return "class_feature", cls
+    return _orig_feature_type_and_source(yaml_path)
+
+
+_orig_index_pack = foundry._index_pack
+
+
+def _legacy_index_pack(packs_root: Path, pack: str):
+    """Foundry 2014 referencia rasgos con y sin el segmento ``.Item.``."""
+    out = dict(_orig_index_pack(packs_root, pack))
+    for uuid, ref in list(out.items()):
+        out[uuid.replace(".Item.", ".")] = ref
+    return out
+
+
+def _legacy_feature_slug(doc, yaml_path: Path) -> str:
+    """En 2014 el slug es el nombre del archivo (``ki``, ``flurry-of-blows``,
+    ``deflect-missiles``): Foundry les puso identificadores de 2024
+    (``monks-focus``, ``deflect-attacks``) que confundirían ambas ediciones."""
+    if "classfeatures" in yaml_path.parts:
+        return yaml_path.stem
+    return _orig_feature_slug(doc, yaml_path)
+
+
+_orig_feature_slug = foundry._feature_slug
+
+
+def main() -> int:
+    ingest_date = regen._pinned_ingest_date()
+    foundry._feature_slug = _legacy_feature_slug
+    foundry._feature_type_and_source = _legacy_feature_type_and_source
+    foundry._index_pack = _legacy_index_pack
+    regen.CANONICAL = CANONICAL_2014
+    regen._gate_for_yaml = _only_2014(regen._gate_for_yaml)
+    foundry._INDEX_PACK_REF_TYPE.clear()
+    foundry._INDEX_PACK_REF_TYPE.update(_LEGACY_INDEX)
+    foundry._FEATURE_PACKS = _LEGACY_FEATURE_PACKS
+    CANONICAL_2014.mkdir(parents=True, exist_ok=True)
+
+    # Limpia lo generado antes (conserva lo cargado a mano con known_divergence).
+    for sub in ("classes", "subclasses", "features"):
+        d = CANONICAL_2014 / sub
+        if not d.is_dir():
+            continue
+        for stale in d.glob("*.json"):
+            blob = json.loads(stale.read_text(encoding="utf-8"))
+            if (blob.get("review") or {}).get("known_divergence"):
+                continue
+            stale.unlink()
+
+    excluded: list[dict] = []
+    for pack, sub, fn, kind in (
+        ("classes", "classes", foundry.translate_class_yaml, "class"),
+        ("subclasses", "subclasses", foundry.translate_subclass_yaml, "subclass"),
+        ("classfeatures", "features", foundry.translate_feature_yaml, "feat"),
+    ):
+        a, q, e = regen._run_category(pack, sub, fn, ingest_date, kind)
+        excluded.extend(e)
+        print(f"[regen-2014] {pack}: aceptados={a}, en cuarentena={q}")
+
+    # Marca la edición en la procedencia.
+    for sub in ("classes", "subclasses", "features"):
+        for path in (CANONICAL_2014 / sub).glob("*.json"):
+            blob = json.loads(path.read_text(encoding="utf-8"))
+            prov = blob.get("provenance") or {}
+            if prov.get("srd_version") != ["5.1"]:
+                prov["srd_version"] = ["5.1"]
+                blob["provenance"] = prov
+                path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
+
+    # Índice inverso clase → subclases.
+    index: dict[str, list[str]] = {}
+    for sub_path in sorted((CANONICAL_2014 / "subclasses").glob("*.json")):
+        blob = json.loads(sub_path.read_text(encoding="utf-8"))
+        if blob.get("class_identifier"):
+            index.setdefault(blob["class_identifier"], []).append(blob["slug"])
+    for class_path in sorted((CANONICAL_2014 / "classes").glob("*.json")):
+        blob = json.loads(class_path.read_text(encoding="utf-8"))
+        ident = blob.get("identifier") or blob.get("slug")
+        merged = set(blob.get("subclass_identifiers") or []) | set(index.get(ident, []))
+        blob["subclass_identifiers"] = sorted(merged)
+        class_path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
+
+    # Resuelve las concesiones de rasgos por nivel.
+    from dnd5e_srd_data.schema.refs import GrantRef
+
+    feat_index = foundry.build_feature_index(regen.FOUNDRY_PACKS)
+    for sub in ("classes", "subclasses"):
+        for path in sorted((CANONICAL_2014 / sub).glob("*.json")):
+            data = json.loads(path.read_text(encoding="utf-8"))
+            if (data.get("review") or {}).get("known_divergence"):
+                continue
+            granted: list[GrantRef] = []
+            for entry in data.get("advancement", []):
+                if entry.get("type") != "ItemGrant":
+                    continue
+                level = int(entry.get("level") or 0)
+                for it in (entry.get("configuration") or {}).get("items", []):
+                    uuid = str(it.get("uuid") or "")
+                    ref = feat_index.get(uuid)
+                    if ref is None:
+                        if uuid in _KNOWN_UNRESOLVABLE_2014:
+                            continue
+                        raise RuntimeError(f"{path.name}: concesión sin resolver {uuid}")
+                    target = CANONICAL_2014 / "features" / f"{ref.slug}.json"
+                    if not target.is_file():
+                        raise RuntimeError(f"{path.name}: {ref.slug} no se generó")
+                    granted.append(GrantRef(ref_type="feature", slug=ref.slug, level=level))
+            data["granted_features"] = [g.model_dump() for g in granted]
+            data["feature_choices"] = []
+            path.write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
+
+    (ROOT / "audit" / "non_srd_excluded_2014.json").write_text(
+        json.dumps(excluded, indent=2, sort_keys=True), encoding="utf-8"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

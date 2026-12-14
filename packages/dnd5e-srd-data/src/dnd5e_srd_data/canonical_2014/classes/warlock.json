@@ -1,0 +1,902 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "Xdh0dw6w16k5xFbX",
+      "level": 0,
+      "title": "Hit Points",
+      "type": "HitPoints",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "BTAE9XqCBbyv4O8P",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "25XLH7yn1R41rKlk",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:wis",
+          "saves:cha"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "H0U9QH2KQj0lIrDK",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "skills:arc",
+              "skills:dec",
+              "skills:his",
+              "skills:itm",
+              "skills:inv",
+              "skills:nat",
+              "skills:rel"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "4DBaeL7SR77vUp6F",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.jTXHaK0vvT5DV3uO"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.x6IJZwr6f0SGral7"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "prepared": 0,
+          "uses": {
+            "max": "",
+            "per": "",
+            "requireSlot": false
+          }
+        }
+      },
+      "hint": "",
+      "id": "SikU7aSV7VqT2FPB",
+      "level": 1,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.8MlxM2nEfE3Q0EVk"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "prepared": 0,
+          "uses": {
+            "max": "",
+            "per": "",
+            "requireSlot": false
+          }
+        }
+      },
+      "hint": "",
+      "id": "11NYHMcme54WJHuU",
+      "level": 2,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.QwgfIpCN8VWfoUtX"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "prepared": 0,
+          "uses": {
+            "max": "",
+            "per": "",
+            "requireSlot": false
+          }
+        }
+      },
+      "hint": "",
+      "id": "buIwQBGbWz96fhau",
+      "level": 3,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.zB77V8BcCJvWVxck"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "prepared": 0,
+          "uses": {
+            "max": "",
+            "per": "",
+            "requireSlot": false
+          }
+        }
+      },
+      "hint": "",
+      "id": "eJpkbBgde3FQyJ7s",
+      "level": 11,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.0C04rwyvoknvFYiy"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "prepared": 0,
+          "uses": {
+            "max": "",
+            "per": "",
+            "requireSlot": false
+          }
+        }
+      },
+      "hint": "",
+      "id": "98N1iW9C8krNSPuJ",
+      "level": 20,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "12": {
+            "count": 1,
+            "replacement": false
+          },
+          "15": {
+            "count": 1,
+            "replacement": false
+          },
+          "18": {
+            "count": 1,
+            "replacement": false
+          },
+          "2": {
+            "count": 2,
+            "replacement": false
+          },
+          "5": {
+            "count": 1,
+            "replacement": false
+          },
+          "7": {
+            "count": 1,
+            "replacement": false
+          },
+          "9": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.2fyuw7MiCnocDeAU"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.alUqO6c6OEKFQJdb"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.QEuH5TeBN4PPYT2g"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.61kXR1sniXHjvN17"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.eNvpIaSnJUdF8fHl"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.KygHql3cTj4IRrvZ"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.CFIYXDmbmSP8BXjN"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.Phy02H5x0TKHd7T3"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.3sN91lT1R3oxcDKd"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.QBk1RsuTIEF4GEBC"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.bbUEsCPTLzbbwK6o"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.r01WtcxTg4yTHm9m"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.lEZKbWaVrSljRa9n"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.id0gmGvzNZBEdzbx"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.65ReXU4ZWqcSs3Cm"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.zUIAzBnyt0NDvVXb"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.MhJfdBl1B7PdU4oZ"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.lxfdjLer3uKjyZqU"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.QnRKYXb2bXpnNd2k"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.DjXi0IkCTbJx1gsp"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.k5DU0mMuYVHejiqz"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.KfnUyjUWAk0bAAus"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.8zciiglzEOZo7DDN"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.rdBPd6CwqXT64iJM"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.Xa2MLUJGCReJ28B7"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.dTSV0xZMpY5CxkRk"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.rhbwDZ9XNTmdkX2u"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.pJADgAxxefgcATWr"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.zYIdNAjqRyhS6qWs"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.k5M8gsl7MMcdjOjs"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.gFjxo01hAN4c9hDG"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.snsjxGfmzWfZR5Nh"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "list": [],
+          "subtype": "eldritchInvocation",
+          "type": "class"
+        },
+        "spell": {
+          "ability": [],
+          "prepared": 0,
+          "uses": {
+            "max": "",
+            "per": "",
+            "requireSlot": false
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "If an eldritch invocation has prerequisites, you must meet them to learn it. You can learn the invocation at the same time that you meet its prerequisites. A level prerequisite refers to your level in this class.",
+      "id": "3iQ0rp3fm10XWLJ4",
+      "level": 0,
+      "title": "Eldritch Invocations",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "3": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.9dSSa68mIPoX2ezA"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.Ic1CSjvbWKudVUv9"
+          },
+          {
+            "uuid": "Compendium.dnd5e.classfeatures.MYM908WLZ1lVvA1u"
+          }
+        ],
+        "restriction": {
+          "level": "",
+          "list": [],
+          "subtype": "pact",
+          "type": "class"
+        },
+        "spell": {
+          "ability": [],
+          "prepared": 0,
+          "uses": {
+            "max": "",
+            "per": "",
+            "requireSlot": false
+          }
+        },
+        "type": "feat"
+      },
+      "hint": "",
+      "id": "mwFfObsz7bZQjFl1",
+      "level": 0,
+      "title": "Pact Boon",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "11": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [],
+        "restriction": {
+          "level": "6",
+          "list": [
+            "class:warlock"
+          ],
+          "subtype": "",
+          "type": ""
+        },
+        "spell": {
+          "ability": [],
+          "method": "atwill",
+          "prepared": 0,
+          "uses": {
+            "max": "1",
+            "per": "lr",
+            "requireSlot": false
+          }
+        },
+        "type": "spell"
+      },
+      "hint": "Choose one 6th-level spell from the warlock spell list as this arcanum.",
+      "id": "XtoK5DVOTjQ7PJ3H",
+      "level": 0,
+      "title": "Mystic Arcanum (6th level)",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "13": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [],
+        "restriction": {
+          "level": "7",
+          "list": [
+            "class:warlock"
+          ],
+          "subtype": "",
+          "type": ""
+        },
+        "spell": {
+          "ability": [],
+          "method": "atwill",
+          "prepared": 0,
+          "uses": {
+            "max": "1",
+            "per": "lr",
+            "requireSlot": false
+          }
+        },
+        "type": "spell"
+      },
+      "hint": "Choose one 7th-level spell from the warlock spell list as this arcanum.",
+      "id": "6TfqypKVuWsAprw7",
+      "level": 0,
+      "title": "Mystic Arcanum (7th level)",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "15": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [],
+        "restriction": {
+          "level": "8",
+          "list": [
+            "class:warlock"
+          ],
+          "subtype": "",
+          "type": ""
+        },
+        "spell": {
+          "ability": [],
+          "method": "atwill",
+          "prepared": 0,
+          "uses": {
+            "max": "1",
+            "per": "lr",
+            "requireSlot": false
+          }
+        },
+        "type": "spell"
+      },
+      "hint": "Choose one 8th-level spell from the warlock spell list as this arcanum.",
+      "id": "qFhNGSirvpbXMSwo",
+      "level": 0,
+      "title": "Mystic Arcanum (8th level)",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowDrops": true,
+        "choices": {
+          "17": {
+            "count": 1,
+            "replacement": false
+          }
+        },
+        "pool": [],
+        "restriction": {
+          "level": "9",
+          "list": [
+            "class:warlock"
+          ],
+          "subtype": "",
+          "type": ""
+        },
+        "spell": {
+          "ability": [],
+          "method": "atwill",
+          "prepared": 0,
+          "uses": {
+            "max": "1",
+            "per": "lr",
+            "requireSlot": false
+          }
+        },
+        "type": "spell"
+      },
+      "hint": "Choose one 9th-level spell from the warlock spell list as this arcanum.",
+      "id": "zTE0N2sPRw039qCl",
+      "level": 0,
+      "title": "Mystic Arcanum (9th level)",
+      "type": "ItemChoice",
+      "value": {
+        "added": {},
+        "replaced": {}
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "cantrips-known",
+        "scale": {
+          "1": {
+            "value": 2
+          },
+          "10": {
+            "value": 4
+          },
+          "4": {
+            "value": 3
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "IXXGQe1feA5cBsOH",
+      "level": 0,
+      "title": "Cantrips Known",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "spells-known",
+        "scale": {
+          "1": {
+            "value": 2
+          },
+          "11": {
+            "value": 11
+          },
+          "13": {
+            "value": 12
+          },
+          "15": {
+            "value": 13
+          },
+          "17": {
+            "value": 14
+          },
+          "19": {
+            "value": 15
+          },
+          "2": {
+            "value": 3
+          },
+          "3": {
+            "value": 4
+          },
+          "4": {
+            "value": 5
+          },
+          "5": {
+            "value": 6
+          },
+          "6": {
+            "value": 7
+          },
+          "7": {
+            "value": 8
+          },
+          "8": {
+            "value": 9
+          },
+          "9": {
+            "value": 10
+          }
+        },
+        "type": "number"
+      },
+      "hint": "",
+      "id": "zfiyBsaOuE359vfA",
+      "level": 0,
+      "title": "Spells Known",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2,
+        "recommendation": null
+      },
+      "hint": "",
+      "id": "9tW2ZcVYgy8c3ucN",
+      "level": 4,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2,
+        "recommendation": null
+      },
+      "hint": "",
+      "id": "QH0eaxybQeeDjRan",
+      "level": 8,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2,
+        "recommendation": null
+      },
+      "hint": "",
+      "id": "Gz5OR2HizUVLjnrv",
+      "level": 12,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2,
+        "recommendation": null
+      },
+      "hint": "",
+      "id": "lx0PINdjgWtIMbQU",
+      "level": 16,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2,
+        "recommendation": null
+      },
+      "hint": "",
+      "id": "puDaUsYrlks0z5gm",
+      "level": 19,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "vibumq2vxjl9tmk4",
+      "level": 1,
+      "title": "Otherworldly Patron",
+      "type": "Subclass",
+      "value": {
+        "document": null,
+        "uuid": null
+      }
+    }
+  ],
+  "description": "As a warlock, you gain the following class features.\n\nHit Points\n\nHit Dice: 1d8 per warlock level Hit Points at 1st Level: 8 + your Constitution modifier Hit Points at Higher Levels: 1d8 (or 5) + your Constitution modifier per warlock level after 1st\n\nProficiencies\n\nArmor: Light armor Weapons: Simple weapons Tools: None Saving Throws: Wisdom, Charisma Skills: Choose two skills from Arcana, Deception, History, Intimidation, Investigation, Nature, and Religion\n\nWarlock Advancement\n\nLevel\n\nProficiency Bonus\n\nFeatures\n\nInvocations Known\n\n1st\n\n+2\n\nOtherworldly Patron, Pact Magic\n\n\u0336\n\n2nd\n\n+2\n\nEldritch Invocations\n\n2\n\n3rd\n\n+2\n\nPact Boon\n\n2\n\n4th\n\n+2\n\nAbility Score Improvement\n\n2\n\n5th\n\n+3\n\n3rd Level Spells, +1 Invocation\n\n3\n\n6th\n\n+3\n\nOtherworldly Patron feature\n\n3\n\n7th\n\n+3\n\n4th Level Spells, +1 Invocation\n\n4\n\n8th\n\n+3\n\nAbility Score Improvement\n\n4\n\n9th\n\n+4\n\n5th Level Spells, +1 Invocation\n\n5\n\n10th\n\n+4\n\nOtherworldly Patron feature\n\n5\n\n11th\n\n+4\n\nMystic Arcanum (6th-Level Spell)\n\n5\n\n12th\n\n+4\n\nAbility Score Improvement, +1 Invocation\n\n6\n\n13th\n\n+5\n\nMystic Arcanum (7th-Level Spell)\n\n6\n\n14th\n\n+5\n\nOtherworldly Patron feature\n\n6\n\n15th\n\n+5\n\nMystic Arcanum (8th-Level Spell), +1 Invocation\n\n7\n\n16th\n\n+5\n\nAbility Score Improvement\n\n7\n\n17th\n\n+6\n\nMystic Arcanum (9th-Level Spell)\n\n7\n\n18th\n\n+6\n\n+1 Invocation\n\n8\n\n19th\n\n+6\n\nAbility Score Improvement\n\n8\n\n20th\n\n+6\n\nEldritch Master\n\n8\n\nYour Pact Boon\n\nEach Pact Boon option produces a special creature or an object that reflects your patron's nature.\n\nPact of the Chain. Your familiar is more cunning than a typical familiar. Its default form can be a reflection of your patron, with imps and quasits tied to the Fiend.\n\nPact of the Blade. If you serve the Fiend, your weapon could be an axe made of black metal and adorned with decorative flames.\n\nPact of the Tome. Your Book of Shadows could be a weighty tome bound in demon hide studded with iron, holding spells of conjuration and a wealth of forbidden lore about the sinister regions of the cosmos, a gift of the Fiend.\n\nOtherworldly Patrons\n\nThe beings that serve as patrons for warlocks are mighty inhabitants of other planes of existence\u2014not gods, but almost godlike in their power. Various patrons give their warlocks access to different powers and invocations, and expect significant favors in return.\n\nSome patrons collect warlocks, doling out mystic knowledge relatively freely or boasting of their ability to bind mortals to their will. Other patrons bestow their power only grudgingly, and might make a pact with only one warlock. Warlocks who serve the same patron might view each other as allies, siblings, or rivals.\n\nThe Fiend",
+  "entry_kind": "class",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "otherworldly-patron"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "pact-magic"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "eldritch-invocations"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "pact-boon"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "mystic-arcanum"
+    },
+    {
+      "level": 20,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "eldritch-master"
+    }
+  ],
+  "hit_die": "d8",
+  "identifier": "warlock",
+  "name": "Warlock",
+  "primary_ability": {
+    "all": true,
+    "value": []
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classes/warlock.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": [
+    "cha",
+    "wis"
+  ],
+  "slug": "warlock",
+  "spellcasting": {
+    "ability": "cha",
+    "progression": "pact"
+  },
+  "subclass_identifiers": [
+    "the-fiend"
+  ],
+  "wealth": "4d4 * 10"
+}

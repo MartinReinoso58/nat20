@@ -90,6 +90,7 @@ from dnd5e_engine.activities.actor_stats import (
     skill_ability,
 )
 from dnd5e_engine.activities.attack import (
+    _is_monk_weapon,
     attacker_advantage_flags,
     is_melee_attack,
     sneak_attack_dice,
@@ -194,7 +195,7 @@ from dnd5e_engine.events import (
     TurnStarted,
     Unconscious,
 )
-from dnd5e_engine.lib_loader import get_lib_loader
+from dnd5e_engine.lib_loader import get_lib_loader, is_2014
 from dnd5e_engine.outcome import (
     CombatOutcome,
     DeathRecord,
@@ -5343,6 +5344,7 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
                     # SRD 5.2 Flurry of Blows — strikes still owed lapse at
                     # the actor's own turn start.
                     "flurry_strikes_remaining": 0,
+                    "martial_arts_attack_taken": False,
                     # SRD 5.2 Action Surge — an unspent additional action and
                     # the once-per-turn mark lapse at the actor's turn start.
                     "extra_actions_remaining": 0,
@@ -5515,7 +5517,11 @@ def _emit_apply_damage(
     # still surface the cascade before the Death event.
     caster_chain = live.concentration_chain.get(event.target_id)
     if caster_chain:
-        dc = min(30, max(10, event.amount // 2))
+        # 2014 (PHB, "Concentración"): CD 10 o la mitad del daño, la que sea
+        # mayor, SIN tope. 2024 (SRD 5.2) la limita a 30.
+        dc = max(10, event.amount // 2)
+        if not is_2014():
+            dc = min(30, dc)
         concentrator = _find_combatant(live, event.target_id)
         # The ``else 0`` cannot fire in practice: ``concentration_chain`` is
         # only ever keyed by an entity that is in ``live.initiative``, and the
@@ -8542,7 +8548,129 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
         and _attacks_per_action(live, current) == 1
         and not _offhand_window_open(current)
         and current.flurry_strikes_remaining <= 0
+        and not _monk_2014_bonus_window_open(live, current)
     )
+
+
+# ── PHB 2014: ki del monje ───────────────────────────────────────────────────
+
+_KI: Final = "ki"
+_PATIENT_DEFENSE_2014: Final = "patient-defense"
+_STEP_OF_THE_WIND_2014: Final = "step-of-the-wind"
+_STEP_OF_THE_WIND_CHOICES: Final = frozenset({"dash", "disengage"})
+
+
+def _foreign_pool_cost(caster: Combatant, activity: Any) -> tuple[str, int] | None:
+    """PHB 2014: una actividad que gasta los usos de OTRO rasgo (Ráfaga de golpes
+    → ``ki``): ``(slug de ese rasgo, costo)``. Foundry nombra el rasgo por su
+    UUID; se busca entre los rasgos concedidos al personaje. ``None`` en modo
+    2024 (la reserva propia, como en el original) o si no hay tal objetivo."""
+    if not is_2014():
+        return None
+    for target in activity.consumption.targets:
+        if target.type != "itemUses" or not target.target:
+            continue
+        foundry_id = str(target.target).rsplit(".", 1)[-1]
+        loader = get_lib_loader()
+        for slug in sorted(_granted_feature_slugs(caster)):
+            feature = loader.get_feature(slug)
+            if feature is not None and feature.foundry_id == foundry_id:
+                return slug, max(1, _literal_int(target.value) or 1)
+    return None
+
+
+def _ki_available(live: _LiveCombat, current: Combatant) -> int:
+    """Puntos de ki que le quedan al monje (2014): nivel de monje menos los
+    gastados desde su último descanso. 0 sin el rasgo Ki."""
+    if _KI not in _granted_feature_slugs(current):
+        return 0
+    cap = _feature_use_cap(
+        get_lib_loader().get_feature(_KI), _uses_roll_data(current, _scale_values_of(current))
+    )
+    if cap is None:
+        return 0
+    return max(0, cap - _feature_use_spent(live, current.entity_id, _KI))
+
+
+def _monk_2014_bonus_window_open(live: _LiveCombat, current: Combatant) -> bool:
+    """PHB 2014: tras la acción de Atacar el monje todavía puede gastar su acción
+    adicional en el golpe de Artes marciales o en Ráfaga de golpes, así que el
+    turno sigue abierto (como la ventana del arma ligera) hasta que la use o
+    pase. Siempre False en modo 2024."""
+    if not is_2014() or not current.bonus_action_available:
+        return False
+    if current.martial_arts_attack_taken and _martial_arts_active(current):
+        return True
+    return (
+        _FLURRY_OF_BLOWS_2014[0] in _granted_feature_slugs(current)
+        and _ki_available(live, current) >= 1
+    )
+
+
+def _flurry_2014_failure(current: Combatant, intent: PlayerIntent) -> CombatEvent | None:
+    """PHB 2014 Ráfaga de golpes: solo "inmediatamente después de usar la acción
+    de Atacar en tu turno". Sin la acción de Atacar este turno se rechaza con
+    ``CastFailed(reason="no_action_economy")`` antes de gastar ki."""
+    if (intent.feature_id, intent.activity_id) != _FLURRY_OF_BLOWS_2014:
+        return None
+    if current.attack_action_engaged:
+        return None
+    return CastFailed(actor_id=current.entity_id, spell_id="", reason="no_action_economy")
+
+
+def _handle_ki_bonus_action(live: _LiveCombat, current: Combatant, intent: PlayerIntent) -> bool:
+    """PHB 2014, 1 punto de ki y la acción adicional:
+
+    * Defensa paciente — "realizar la acción de Esquivar como acción adicional";
+    * Paso del viento — "realizar la acción de Destrabarse o de Correr como
+      acción adicional" (``activity_id`` ``"dash"`` o ``"disengage"``). La
+      distancia de salto duplicada no se modela.
+
+    Ninguna termina el turno. Devuelve ``True`` si atendió el intent (también
+    al rechazarlo con ``CastFailed``, sin gastar nada)."""
+    if (
+        not is_2014()
+        or intent.intent_type != "use_feature"
+        or intent.feature_id not in (_PATIENT_DEFENSE_2014, _STEP_OF_THE_WIND_2014)
+        or intent.feature_id not in _granted_feature_slugs(current)
+    ):
+        return False
+    actor_id = current.entity_id
+    if intent.feature_id == _STEP_OF_THE_WIND_2014:
+        choice = intent.activity_id or ""
+        if choice not in _STEP_OF_THE_WIND_CHOICES:
+            _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="activity_not_selected"))
+            return True
+    else:
+        choice = "dodge"
+    if not current.bonus_action_available:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_action_economy"))
+        return True
+    if _ki_available(live, current) < 1:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_uses_remaining"))
+        return True
+    _increment_feature_use(live, actor_id, _KI, 1)
+    if choice == "dodge":
+        _update_combatant(live, actor_id, bonus_action_available=False)
+        _set_dodging(live, actor_id)
+        _emit(live, IntentSubmitted(actor_id=actor_id, intent_type="dodge"))
+    elif choice == "disengage":
+        _update_combatant(live, actor_id, bonus_action_available=False, disengaging_this_turn=True)
+        _emit(live, IntentSubmitted(actor_id=actor_id, intent_type="disengage"))
+    else:
+        new_movement = current.movement_remaining + _effective_speed(current, live)
+        _update_combatant(
+            live, actor_id, bonus_action_available=False, movement_remaining=new_movement
+        )
+        _emit(
+            live,
+            DashTaken(
+                actor_id=actor_id,
+                doubled_movement_remaining=new_movement,
+                budget_consumed="bonus_action",
+            ),
+        )
+    return True
 
 
 def _class_levels(c: Combatant | PartyMemberSpec) -> dict[str, int]:
@@ -8643,6 +8771,10 @@ class _FeatureInvocation:
     # The spellcasting ability of the class granting the feature
     # (``_feature_spellcasting_ability``): a ``spellcasting`` save DC reads it.
     spellcasting_ability: str | None = None
+    # PHB 2014: el rasgo cuya reserva paga esta invocación cuando no es el
+    # propio (Ráfaga de golpes gasta puntos de ``ki``). ``None``: la reserva
+    # del propio rasgo.
+    pool_feature_id: str | None = None
 
 
 def _uses_roll_data(caster: Combatant, scale_values: Mapping[str, int | str]) -> UsesRollData:
@@ -8748,7 +8880,12 @@ def _record_capped_feature_use(
         and feature_invocation.use_cap is not None
         and feature_invocation.use_cost > 0
     ):
-        _increment_feature_use(live, actor_id, feature_id, feature_invocation.use_cost)
+        _increment_feature_use(
+            live,
+            actor_id,
+            feature_invocation.pool_feature_id or feature_id,
+            feature_invocation.use_cost,
+        )
 
 
 def _record_rage_extension(
@@ -9096,7 +9233,12 @@ def _gate_feature_and_item_uses(
         and feature_invocation is not None
         and (
             _feature_pool_request_failure(live, actor_id, intent, feature_invocation)
-            or _feature_uses_exhausted(live, actor_id, intent.feature_id, feature_invocation)
+            or _feature_uses_exhausted(
+                live,
+                actor_id,
+                feature_invocation.pool_feature_id or intent.feature_id,
+                feature_invocation,
+            )
         )
     ):
         return True
@@ -9173,6 +9315,17 @@ _RESOLVED_FEATURE_ACTIVITIES: Final[frozenset[tuple[str, str]]] = frozenset(
         ("second-wind", "zumaUC11cpntqme1"),
         ("wholeness-of-body", "CoatPmjognJHbfZ6"),
         ("wild-shape", "FsDnynyqno8XNHgf"),
+    }
+)
+
+# PHB 2014 (corpus ``canonical_2014``): lo que ``use_feature`` resuelve en modo
+# 2014, además de lo anterior. Ráfaga de golpes y Plenitud corporal (Mano
+# Abierta 6). Defensa paciente y Paso del viento se enrutan como Esquivar /
+# Correr / Destrabarse (``_handle_ki_bonus_action``).
+_RESOLVED_FEATURE_ACTIVITIES_2014: Final[frozenset[tuple[str, str]]] = frozenset(
+    {
+        ("flurry-of-blows", "dnd5eactivity000"),
+        ("wholeness-of-body", "dnd5eactivity000"),
     }
 )
 
@@ -9272,7 +9425,9 @@ def _resolve_feature_invocation(
     activation = getattr(selected.activation, "type", None)
     if activation in _OUT_OF_COMBAT_ACTIVATIONS:
         return "not_in_combat"
-    if (feature_id, selected.id) not in _RESOLVED_FEATURE_ACTIVITIES:
+    if (feature_id, selected.id) not in _RESOLVED_FEATURE_ACTIVITIES and not (
+        is_2014() and (feature_id, selected.id) in _RESOLVED_FEATURE_ACTIVITIES_2014
+    ):
         _LOGGER.warning(
             "feature_activity_unsupported feature_id=%s activity_id=%s", feature_id, selected.id
         )
@@ -9296,6 +9451,17 @@ def _resolve_feature_invocation(
         scaling_value=scaling_value,
         spellcasting_ability=_feature_spellcasting_ability(caster, feature_id),
     )
+    foreign = _foreign_pool_cost(caster, selected)
+    if foreign is not None:
+        pool_slug, pool_cost = foreign
+        invocation = replace(
+            invocation,
+            pool_feature_id=pool_slug,
+            use_cost=pool_cost,
+            use_cap=_feature_use_cap(
+                get_lib_loader().get_feature(pool_slug), _uses_roll_data(caster, scale_values)
+            ),
+        )
     if (feature_id, selected.id) == _FONT_OF_MAGIC_CREATE:
         # A slot the table refuses costs nothing here: ``_feature_activity_failure``
         # refuses it, as ``invalid_slot_level``, before anything is spent.
@@ -11602,6 +11768,10 @@ _UNARMED_STRIKE: Final = "unarmed-strike"
 # Monk's Focus: the Flurry of Blows activity (Foundry id), and the Monk 10
 # feature that adds a third strike to it.
 _FLURRY_OF_BLOWS: Final = ("monks-focus", "2ghJTBhilLrFn9xT")
+# PHB 2014 Ráfaga de golpes: "Inmediatamente después de usar la acción de
+# Atacar en tu turno, puedes gastar 1 punto de ki para hacer dos golpes sin
+# armas como acción adicional."
+_FLURRY_OF_BLOWS_2014: Final = ("flurry-of-blows", "dnd5eactivity000")
 _HEIGHTENED_FOCUS: Final = "heightened-focus"
 
 # SRD 5.2 Font of Magic, as (feature, activity id): "Creating Spell Slots. As a
@@ -11919,6 +12089,12 @@ def _intent_economy_failure(
         return AttackFailed(
             actor_id=current.entity_id, target_id=intent.target_id, reason="no_action_economy"
         )
+    if funding == "martial_arts_bonus" and is_2014() and not current.martial_arts_attack_taken:
+        # PHB 2014: el golpe adicional exige haber usado antes la acción de
+        # Atacar con golpe sin armas o arma de monje este turno.
+        return AttackFailed(
+            actor_id=current.entity_id, target_id=intent.target_id, reason="no_action_economy"
+        )
     if cost.is_free_action or funding != "action":
         return None
     return _action_economy_gate_failure(
@@ -11948,6 +12124,9 @@ def _consume_intent_budget(
         return _consume_action_budget(live, actor_id, cost, intent.intent_type)
     if funding == "action":
         refreshed = _consume_attack_budget(live, actor_id, current)
+        if is_2014() and _martial_arts_active(refreshed) and _is_monk_weapon(weapon):
+            _update_combatant(live, actor_id, martial_arts_attack_taken=True)
+            refreshed = _current_actor(live)
         if (intent.feature_id, intent.activity_id) in _ATTACK_REPLACING_ACTIVITIES:
             live.exhalations.add(actor_id)
         return refreshed
@@ -11968,7 +12147,7 @@ def _grant_flurry_strikes(live: _LiveCombat, actor_id: str, intent: PlayerIntent
     Unarmed Strikes with it instead of two." Called once the invocation is
     committed; the owed strikes are this turn's next Unarmed Strike attacks
     (``_classify_attack_funding``) and lapse at the monk's next turn start."""
-    if (intent.feature_id, intent.activity_id) != _FLURRY_OF_BLOWS:
+    if (intent.feature_id, intent.activity_id) not in (_FLURRY_OF_BLOWS, _FLURRY_OF_BLOWS_2014):
         return
     strikes = 3 if _HEIGHTENED_FOCUS in _granted_feature_slugs(_current_actor(live)) else 2
     _update_combatant(live, actor_id, flurry_strikes_remaining=strikes)
@@ -13162,6 +13341,8 @@ async def _dispatch_turn_nonending_intent(
     routed = _cunning_action_intent(current, intent)
     if routed is not None:
         return await _dispatch_turn_nonending_intent(live, current, routed)
+    if _handle_ki_bonus_action(live, current, intent):
+        return True
     if intent.intent_type == "move_mark":
         await _handle_move_mark(live, current, intent)
         return True
@@ -13436,6 +13617,7 @@ async def submit_player_intent(
         lambda: _feature_target_failure(live, actor_id, intent, feature_invocation),
         lambda: _bardic_inspiration_target_failure(live, actor_id, intent),
         lambda: _granted_die_failure(live, current, intent),
+        lambda: _flurry_2014_failure(current, intent),
         lambda: _conjuration_gate_failure(live, current, intent),
         lambda: _feature_activity_failure(live, current, intent),
         lambda: _feature_out_of_range_failure(live, actor_id, intent, feature_invocation),

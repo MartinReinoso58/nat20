@@ -1,0 +1,840 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "WMbkpELkLBvDaEsL",
+      "level": 0,
+      "title": "Hit Points",
+      "type": "HitPoints",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "OdvmWcuFdpmQa1R9",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim",
+          "weapon:mar:handcrossbow",
+          "weapon:mar:longsword",
+          "weapon:mar:rapier",
+          "weapon:mar:shortsword"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "IAuJ7LQGV2HvMXWB",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "tool:thief"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "ZfLkT5c0hxOmdyti",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:dex",
+          "saves:int"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "ejtwT3eAwBpgvtcw",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "primary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 4,
+            "pool": [
+              "skills:acr",
+              "skills:ath",
+              "skills:dec",
+              "skills:ins",
+              "skills:itm",
+              "skills:inv",
+              "skills:prc",
+              "skills:prf",
+              "skills:per",
+              "skills:slt",
+              "skills:ste"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "rKux16jqNCPEtyDL",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "tool:thief",
+              "skills:*"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "expertise"
+      },
+      "hint": "",
+      "id": "TDHYngxGqDHllgzw",
+      "level": 1,
+      "title": "Expertise",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "skills:*",
+              "tool:thief"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "expertise"
+      },
+      "hint": "",
+      "id": "Iozyk39gsM4Kecex",
+      "level": 6,
+      "title": "Expertise",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "secondary",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "skills:acr",
+              "skills:ath",
+              "skills:dec",
+              "skills:ins",
+              "skills:itm",
+              "skills:inv",
+              "skills:prc",
+              "skills:prf",
+              "skills:per",
+              "skills:slt",
+              "skills:ste"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "CYYQSaGgmuHG7i6z",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.3sYPftQKnbbVnHrh"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.DPN2Gfk8yi1Z5wp7"
+          },
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.ohwfuwnvuoBWlSQr"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "13XHsx4Z3vQ2XYkJ",
+      "level": 1,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.01pcLg6PRu5zGrsb"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "5crdJzGJRQIVhbyr",
+      "level": 2,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.80USV8ZFPIahpLd0"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "9F1ZUcRqNsBCOFNX",
+      "level": 3,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.Mm64SKAHJWYecgXS"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "PvQXh3OhvuLhjVoo",
+      "level": 5,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.a4P4DNMmH8CqSNkC"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "X8G2PrPxOrfWQevi",
+      "level": 7,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.YN9xm6MCvse4Y60u"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "MqV3BlQkAZycZ4Ue",
+      "level": 11,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.fjsBk7zxoAbLf8ZI"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "sI4nacIwT4B8Y7mb",
+      "level": 14,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.V4pwFxlwHtNeB4w9"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "mugszpD8eVZ2jybU",
+      "level": 15,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.L7nJSRosos8sHJH9"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "EOVFTUpweDErdpSz",
+      "level": 18,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "items": [
+          {
+            "optional": false,
+            "uuid": "Compendium.dnd5e.classfeatures.rQhWDaMHMn7iU4f2"
+          }
+        ],
+        "optional": false,
+        "spell": {
+          "ability": [],
+          "preparation": "",
+          "uses": {
+            "max": "",
+            "per": ""
+          }
+        }
+      },
+      "hint": "",
+      "id": "GVuwdOHDEDfQX9cl",
+      "level": 20,
+      "title": "Features",
+      "type": "ItemGrant",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "sneak-attack",
+        "scale": {
+          "1": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 1
+          },
+          "11": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 6
+          },
+          "13": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 7
+          },
+          "15": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 8
+          },
+          "17": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 9
+          },
+          "19": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 10
+          },
+          "3": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 2
+          },
+          "5": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 3
+          },
+          "7": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 4
+          },
+          "9": {
+            "faces": 6,
+            "modifiers": [],
+            "number": 5
+          }
+        },
+        "type": "dice"
+      },
+      "hint": "",
+      "id": "81nHtANt6Ffg9M4V",
+      "level": 0,
+      "title": "Sneak Attack",
+      "type": "ScaleValue",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "smghqQkObY4OOg30",
+      "level": 4,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "WFAAUfKJA9QR46Bw",
+      "level": 8,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "ahuQ3gMqz6sCza0m",
+      "level": 12,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "iVq9vmwTow7KielM",
+      "level": 16,
+      "title": "Ability Score Improvement",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "puDaUsYrlks0z5gm",
+      "level": 19,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 2
+      },
+      "hint": "",
+      "id": "WhAioX7KT2ZULDHU",
+      "level": 10,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "languages:cant"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "3GyyG2fRAwPbKK7n",
+      "level": 1,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "saves:wis"
+        ],
+        "mode": "default"
+      },
+      "hint": "You have acquired greater mental strength. You gain proficiency in Wisdom saving throws.",
+      "id": "nCjIrANeqoEqGbTA",
+      "level": 15,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {},
+      "hint": "",
+      "id": "n0yoxbkyz32yd942",
+      "level": 3,
+      "title": "Roguish Archetype",
+      "type": "Subclass",
+      "value": {}
+    }
+  ],
+  "description": "As a rogue, you have the following class features.\n\nHit Points\n\nHit Dice: 1d8 per rogue level Hit Points at 1st Level: 8 + your Constitution modifier Hit Points at Higher Levels: 1d8 (or 5) + your Constitution modifier per rogue level after 1st\n\nProficiencies\n\nArmor: Light armor Weapons: Simple weapons, hand crossbows, longswords, rapiers, shortswords Tools: Thieves' tools Saving Throws: Dexterity, Intelligence Skills: Choose four from Acrobatics, Athletics, Deception, Insight, Intimidation, Investigation, Perception, Performance, Persuasion, Sleight of Hand, and Stealth\n\nRogue Advancement\n\nLevel\n\nProficiency Bonus\n\nSneak Attack\n\nFeatures\n\n1st\n\n+2\n\n1d6\n\nExpertise, Sneak Attack, Thieves' Cant\n\n2nd\n\n+2\n\n1d6\n\nCunning Action\n\n3rd\n\n+2\n\n2d6\n\nRoguish Archetype\n\n4th\n\n+2\n\n2d6\n\nAbility Score Improvement\n\n5th\n\n+3\n\n3d6\n\nUncanny Dodge\n\n6th\n\n+3\n\n3d6\n\nExpertise improvement\n\n7th\n\n+3\n\n4d6\n\nEvasion\n\n8th\n\n+3\n\n4d6\n\nAbility Score Improvement\n\n9th\n\n+4\n\n5d6\n\nRoguish Archetype feature\n\n10th\n\n+4\n\n5d6\n\nAbility Score Improvement\n\n11th\n\n+4\n\n6d6\n\nReliable Talent\n\n12th\n\n+4\n\n6d6\n\nAbility Score Improvement\n\n13th\n\n+5\n\n7d6\n\nRoguish Archetype feature\n\n14th\n\n+5\n\n7d6\n\nBlindsense\n\n15th\n\n+5\n\n8d6\n\nSlippery Mind\n\n16th\n\n+5\n\n8d6\n\nAbility Score Improvement\n\n17th\n\n+6\n\n9d6\n\nRoguish Archetype feature\n\n18th\n\n+6\n\n9d6\n\nElusive\n\n19th\n\n+6\n\n10d6\n\nAbility Score Improvement\n\n20th\n\n+6\n\n10d6\n\nStroke of Luck\n\nRoguish Archetypes\n\nRogues have many features in common, including their emphasis on perfecting their skills, their precise and deadly approach to combat, and their increasingly quick reflexes. But different rogues steer those talents in varying directions, embodied by the rogue archetypes. Your choice of archetype is a reflection of your focus\u2014not necessarily an indication of your chosen profession, but a description of your preferred techniques.\n\nThief",
+  "entry_kind": "class",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "expertise"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "sneak-attack"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "thieves-cant"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "cunning-action"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "roguish-archetype"
+    },
+    {
+      "level": 5,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "uncanny-dodge"
+    },
+    {
+      "level": 7,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "evasion"
+    },
+    {
+      "level": 11,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "reliable-talent"
+    },
+    {
+      "level": 14,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "blindsense"
+    },
+    {
+      "level": 15,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "slippery-mind"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "elusive"
+    },
+    {
+      "level": 20,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "stroke-of-luck"
+    }
+  ],
+  "hit_die": "d8",
+  "identifier": "rogue",
+  "name": "Rogue",
+  "primary_ability": {
+    "all": true,
+    "value": []
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classes/rogue.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": [
+    "dex",
+    "int"
+  ],
+  "slug": "rogue",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  },
+  "subclass_identifiers": [
+    "thief"
+  ],
+  "wealth": "4d4 * 10"
+}

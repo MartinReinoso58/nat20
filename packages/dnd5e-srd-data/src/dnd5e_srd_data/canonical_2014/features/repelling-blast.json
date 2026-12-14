@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "When you hit a creature with Eldritch Blast, you can push the creature up to 10 feet away from you in a straight line.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "rdBPd6CwqXT64iJM",
+  "name": "Repelling Blast",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classfeatures/warlock/eldritch-invocations/repelling-blast.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "repelling-blast",
+  "source_slug": "warlock",
+  "uses": null
+}

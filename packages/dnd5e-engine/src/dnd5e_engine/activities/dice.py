@@ -130,6 +130,10 @@ def _eval_node(node: d20.ast.Node, rng: random.Random, die_floor: int | None = N
             return left + right
         if node.op == "-":
             return left - right
+        if node.op == "*":
+            # PHB 2014 usa fórmulas como "3 * @classes.monk.levels" (Plenitud
+            # corporal); el producto se aplica a lo ya tirado.
+            return left * right
         raise ValueError(f"Unsupported binary op in dice expression: {node.op!r}")
     if isinstance(node, d20.ast.Parenthetical):
         return _eval_node(node.value, rng, die_floor)

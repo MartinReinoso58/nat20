@@ -74,6 +74,7 @@ from dnd5e_engine.activities.effects import apply_activity_effects
 from dnd5e_engine.activities.formula import resolve_damage_block, resolve_roll_data
 from dnd5e_engine.activities.mastery import apply_mastery_on_hit, apply_mastery_on_miss
 from dnd5e_engine.events import AdvantageMode, AdvantageSource, AttackRolled
+from dnd5e_engine.lib_loader import is_2014
 from dnd5e_engine.rules.conditions import (
     active_condition_names,
     conditions_auto_crit_within_5ft,
@@ -688,6 +689,13 @@ def _is_monk_weapon(weapon: Weapon | None) -> bool:
     corpus files the Unarmed Strike as a Simple Melee weapon."""
     if weapon is None:
         return False
+    if is_2014():
+        # PHB 2014, Artes marciales: "las espadas cortas y cualquier arma
+        # cuerpo a cuerpo sencilla que no tenga la propiedad a dos manos ni
+        # pesada". El golpe sin armas figura como arma sencilla cuerpo a cuerpo.
+        if weapon.weapon_category == "simple_melee":
+            return not ({WeaponProperty.HEAVY, WeaponProperty.TWO_HANDED} & weapon.properties)
+        return weapon.slug == "shortsword"
     if weapon.weapon_category == "simple_melee":
         return True
     return weapon.weapon_category == "martial_melee" and WeaponProperty.LIGHT in weapon.properties

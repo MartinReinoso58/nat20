@@ -383,6 +383,12 @@ class Combatant(BaseModel):
     # Strike attacks spend them instead of any action. Reset to 0 at the
     # actor's own TurnStarted (unused strikes lapse).
     flurry_strikes_remaining: int = 0
+    # PHB 2014 Artes marciales: "Cuando uses la acción de Atacar con un golpe
+    # sin armas o un arma de monje en tu turno, puedes hacer un golpe sin armas
+    # como acción adicional." True una vez que este turno la acción de Atacar
+    # golpeó con golpe sin armas o arma de monje con Artes marciales activas.
+    # Solo se usa en modo 2014; se reinicia en el TurnStarted del propio actor.
+    martial_arts_attack_taken: bool = False
     # SRD 5.2 Action Surge: "On your turn, you can take one additional action,
     # except the Magic action." The additional actions a committed surge left
     # unspent this turn, and whether one was used this turn ("only once on a

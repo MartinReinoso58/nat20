@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "By 3rd level, the divine magic flowing through you makes you immune to disease.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "dY9yrqkyEDuF0CG2",
+  "name": "Divine Health",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/classfeatures/paladin/paladin-features/divine-health.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "divine-health",
+  "source_slug": "paladin",
+  "uses": null
+}

@@ -1,0 +1,7 @@
+[
+  {
+    "path": "raw_sources/foundry/packs/_source/classfeatures/monk/monk-features/unarmed-strike.yml",
+    "reason": "wrong_doc_type:weapon",
+    "slug": "unarmed-strike"
+  }
+]
