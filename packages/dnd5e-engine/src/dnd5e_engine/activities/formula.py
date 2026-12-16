@@ -75,6 +75,7 @@ _TOKEN_MOD: Final = "@mod"
 _TOKEN_SPELL_MOD: Final = "@attributes.spell.mod"
 _TOKEN_SPELL_DC: Final = "@attributes.spell.dc"
 _TOKEN_SCALING: Final = "@scaling"
+_TOKEN_ITEM_LEVEL: Final = "@item.level"
 _TOKEN_WALK_SPEED: Final = "@attributes.movement.walk"
 
 # ``@abilities.<abil>.mod`` — capture the three-letter ability key.
@@ -198,6 +199,14 @@ def _resolve_token(
 
     if token == _TOKEN_SCALING and ctx.scaling_value is not None:
         return ctx.scaling_value
+
+    # ``@item.level``: the level of the slot the spell was cast with (PHB 2014
+    # Spiritual Weapon "1d8 for every two slot levels above the 2nd", Flame
+    # Blade, Aid). Falls back to the spell's own level.
+    if token == _TOKEN_ITEM_LEVEL:
+        level = ctx.slot_level if ctx.slot_level is not None else ctx.base_spell_level
+        if level is not None:
+            return level
 
     class_levels_match = _CLASS_LEVELS_RE.match(token)
     if class_levels_match is not None:

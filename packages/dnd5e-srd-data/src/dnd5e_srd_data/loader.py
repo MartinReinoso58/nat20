@@ -54,6 +54,21 @@ Edition = Literal["2014", "2024"]
 EDITIONS: tuple[str, ...] = ("2014", "2024")
 # Categorías que en modo 2014 se leen solo del corpus 2014 (sin caer a 2024).
 EDITION_OWNED: frozenset[str] = frozenset({"classes", "subclasses", "features", "species"})
+# Entradas del corpus 2024 que no existen en 2014 (conjuros nuevos del Manual
+# 2024, o que en 2014 eran un rasgo o tenían otro nombre): en modo 2014 no caen
+# al corpus 2024.
+ONLY_2024: Mapping[str, frozenset[str]] = {
+    "spells": frozenset(
+        {
+            "arcane-vigor",
+            "divine-smite",  # en 2014 es un rasgo del paladín
+            "elementalism",
+            "sorcerous-burst",
+            "starry-wisp",
+            "tensers-floating-disk",  # en 2014 (SRD 5.1) es floating-disk
+        }
+    ),
+}
 
 
 @runtime_checkable
@@ -313,6 +328,8 @@ class BundledAssetLoader:
         return [extra, self._category_dir(category)]
 
     def _load_json(self, category: Category, slug: str) -> dict[str, Any] | None:
+        if self.edition == "2014" and slug in ONLY_2024.get(category, ()):
+            return None
         path = next(
             (d / f"{slug}.json" for d in self._dirs(category) if (d / f"{slug}.json").is_file()),
             None,
@@ -365,10 +382,18 @@ class BundledAssetLoader:
             return None
         if self._spell_uuid_index is None:
             index: dict[str, str] = {}
-            for candidate_slug in self.list_slugs("spells"):
-                spell = self.get_spell(candidate_slug)
-                if spell is not None and spell.foundry_uuid:
-                    index[spell.foundry_uuid] = candidate_slug
+            visible = set(self.list_slugs("spells"))
+            # En 2014 un objeto del corpus 2024 nombra el conjuro por su UUID
+            # 2024: se indexan ambas copias y el slug resuelve a la versión 2014.
+            for d in reversed(self._dirs("spells")):
+                if not d.is_dir():
+                    continue
+                for path in sorted(d.glob("*.json")):
+                    if path.stem not in visible:
+                        continue
+                    uuid_value = json.loads(path.read_text(encoding="utf-8")).get("foundry_uuid")
+                    if uuid_value:
+                        index[str(uuid_value)] = path.stem
             self._spell_uuid_index = index
         resolved_slug = self._spell_uuid_index.get(uuid)
         return self.get_spell(resolved_slug) if resolved_slug is not None else None
@@ -429,6 +454,8 @@ class BundledAssetLoader:
         for d in self._dirs(category):
             if d.is_dir():
                 slugs.update(p.stem for p in d.glob("*.json"))
+        if self.edition == "2014":
+            slugs -= ONLY_2024.get(category, frozenset())
         return sorted(slugs)
 
     def __contains__(self, key: object) -> bool:

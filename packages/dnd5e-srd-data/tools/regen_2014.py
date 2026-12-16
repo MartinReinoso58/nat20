@@ -210,7 +210,7 @@ def main() -> int:
     CANONICAL_2014.mkdir(parents=True, exist_ok=True)
 
     # Limpia lo generado antes (conserva lo cargado a mano con known_divergence).
-    for sub in ("classes", "subclasses", "features", "species"):
+    for sub in ("classes", "subclasses", "features", "species", "spells"):
         d = CANONICAL_2014 / sub
         if not d.is_dir():
             continue
@@ -227,13 +227,14 @@ def main() -> int:
         ("classfeatures", "features", foundry.translate_feature_yaml, "feat"),
         ("races", "species", foundry.translate_species_yaml, "race"),
         ("races", "features", foundry.translate_feature_yaml, "feat"),
+        ("spells", "spells", foundry.translate_spell_yaml, "spell"),
     ):
         a, q, e = regen._run_category(pack, sub, fn, ingest_date, kind)
         excluded.extend(e)
         print(f"[regen-2014] {pack}: aceptados={a}, en cuarentena={q}")
 
     # Marca la edición en la procedencia.
-    for sub in ("classes", "subclasses", "features", "species"):
+    for sub in ("classes", "subclasses", "features", "species", "spells"):
         for path in (CANONICAL_2014 / sub).glob("*.json"):
             blob = json.loads(path.read_text(encoding="utf-8"))
             prov = blob.get("provenance") or {}

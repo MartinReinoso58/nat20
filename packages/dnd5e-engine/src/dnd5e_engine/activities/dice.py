@@ -75,6 +75,52 @@ def _bump_first_die_count(formula: str, die_increase: int) -> str:
     return re.sub(r"^(\d+)d", _bump, formula, count=1)
 
 
+_FLOOR_RE = re.compile(r"(floor|ceil)\(([0-9+\-*/ ().]+?)\)")
+_PAREN_COUNT_RE = re.compile(r"\(\s*(\d+)\s*\)d")
+
+
+def _int_arith(text: str) -> float:
+    """Evaluate integer arithmetic (``+ - * /`` and parentheses) without eval."""
+    import ast
+    import operator
+
+    ops = {
+        ast.Add: operator.add,
+        ast.Sub: operator.sub,
+        ast.Mult: operator.mul,
+        ast.Div: operator.truediv,
+    }
+
+    def walk(node: ast.AST) -> float:
+        if isinstance(node, ast.Expression):
+            return walk(node.body)
+        if isinstance(node, ast.Constant) and isinstance(node.value, int | float):
+            return node.value
+        if isinstance(node, ast.BinOp) and type(node.op) in ops:
+            return ops[type(node.op)](walk(node.left), walk(node.right))
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -walk(node.operand)
+        raise ValueError(f"Unsupported arithmetic: {text!r}")
+
+    return walk(ast.parse(text, mode="eval"))
+
+
+def _fold_rounding(expr: str) -> str:
+    """Foundry formulas round dice counts with ``floor()``/``ceil()`` (PHB 2014
+    Spiritual Weapon ``(floor(@item.level / 2))d8``, Flame Blade): fold those to
+    integers so ``d20`` can parse the result."""
+    import math
+
+    while True:
+        match = _FLOOR_RE.search(expr)
+        if match is None:
+            break
+        value = _int_arith(match.group(2))
+        rounded = math.floor(value) if match.group(1) == "floor" else math.ceil(value)
+        expr = expr[: match.start()] + str(int(rounded)) + expr[match.end() :]
+    return _PAREN_COUNT_RE.sub(lambda m: f"{m.group(1)}d", expr)
+
+
 def _parse(expr: str) -> d20.Expression:
     """Parse ``expr``, re-raising d20 parse failures as ``ValueError``.
 
@@ -83,6 +129,8 @@ def _parse(expr: str) -> d20.Expression:
     ``d20.RollSyntaxError``, which is not a ``ValueError`` subclass. Callers that
     wire these rolls in catch the stdlib class, so wrap at the single parse site.
     """
+    if "floor(" in expr or "ceil(" in expr:
+        expr = _fold_rounding(expr)
     try:
         return d20.parse(expr)
     except d20.RollError as exc:

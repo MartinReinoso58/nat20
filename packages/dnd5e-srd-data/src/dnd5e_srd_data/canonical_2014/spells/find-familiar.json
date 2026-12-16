@@ -1,0 +1,370 @@
+{
+  "activities": [
+    {
+      "activation": {
+        "condition": "",
+        "override": false,
+        "reaction_conditions": [],
+        "type": "action",
+        "value": null
+      },
+      "applied_effects": [],
+      "bonuses": {
+        "ac": "",
+        "attack_damage": "",
+        "hd": "",
+        "healing": "",
+        "hp": "",
+        "save_damage": ""
+      },
+      "consumption": {
+        "scaling": {
+          "allowed": false,
+          "max": ""
+        },
+        "spell_slot": true,
+        "targets": []
+      },
+      "creature_sizes": [],
+      "creature_types": [
+        "celestial",
+        "fey",
+        "fiend"
+      ],
+      "description": {
+        "chat_flavor": ""
+      },
+      "duration": {
+        "concentration": false,
+        "override": false,
+        "special": "",
+        "units": "inst",
+        "value": null
+      },
+      "effects": [
+        {
+          "id": "ElS7F2Oh06jeZtpi",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
+      "flags": {},
+      "id": "dnd5eactivity000",
+      "img": "",
+      "kind": "summon",
+      "match": {
+        "ability": "",
+        "attacks": false,
+        "disposition": true,
+        "proficiency": false,
+        "saves": false
+      },
+      "name": "",
+      "profiles": [
+        {
+          "count": "",
+          "cr": "",
+          "id": "HShhzdPtYkhNleyj",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.qav2dvMIUiMQCCsy"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "NIHXnk03LvysDp7t",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.hIf83RD3ZVW4Egfi"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "L59Xqchh128r45Rc",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.8RgUhb31VvjUNZU1"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "kaiiJrnUWOqlQHt3",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "Fish",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.nkyCGJ9wXeAZkyyz"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "zGRnQq2EkrfRb14O",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.EZgiprHXA2D7Uyb3"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "n2fhgnH9XTc8MbKt",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.fnkPNfIpS62LqOu4"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "bZJcnv1H2Vjm5XI6",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.I2x01hzOjVN4NUjf"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "aqC42mfjOB5PB5JU",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.3UUNbGiG2Yf1ZPxM"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "9sLcKSCGrnG7gO7O",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.d0prpsGSAorDadec"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "IxXkUKUna11rHprj",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.D5rwVIxmfFrdyyxT"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "0t4KAcZWZ7fY9A5u",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.pozQUPTnLZW8epox"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "op4FTfM9QWefJxOJ",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.LPdX5YLlwci0NDZx"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "1gJGQBWi5LJYjONw",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.FWSDiq9SZsdiBAa8"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "7hgp23Fe02ITFtIw",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.28gU50HtG8Kp7uIz"
+        },
+        {
+          "count": "",
+          "cr": "",
+          "id": "czhL1VUn6ecvG0WV",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "",
+          "types": [],
+          "uuid": "Compendium.dnd5e.monsters.Actor.WOdeacKCYVhgLDuN"
+        }
+      ],
+      "range": {
+        "override": false,
+        "special": "",
+        "units": "self",
+        "value": null
+      },
+      "sort": 0,
+      "summon": {
+        "identifier": "",
+        "mode": "",
+        "prompt": true
+      },
+      "target": {
+        "affects": {
+          "choice": false,
+          "count": "",
+          "special": "",
+          "type": "space"
+        },
+        "override": false,
+        "prompt": true,
+        "template": {
+          "contiguous": false,
+          "count": "",
+          "height": "",
+          "size": "",
+          "stationary": false,
+          "type": "",
+          "units": "any",
+          "width": ""
+        }
+      },
+      "temp_hp": "",
+      "uses": {
+        "max": "",
+        "recovery": [],
+        "spent": 0
+      },
+      "visibility": {
+        "identifier": "",
+        "level": {
+          "max": null,
+          "min": null
+        },
+        "require_attunement": false,
+        "require_identification": false,
+        "require_magic": false
+      }
+    }
+  ],
+  "casting_time": {
+    "condition": "",
+    "unit": "hour",
+    "value": 1
+  },
+  "components": [
+    "M",
+    "S",
+    "V"
+  ],
+  "concentration": false,
+  "description": "You gain the service of a familiar, a spirit that takes an animal form you choose: bat, cat, crab, frog (toad), hawk, lizard, octopus, owl, poisonous snake, fish (quipper), rat, raven, sea horse, spider, or weasel. Appearing in an unoccupied space within range, the familiar has the statistics of the chosen form, though it is a celestial, fey, or fiend (your choice) instead of a beast.\n\nYour familiar acts independently of you, but it always obeys your commands. In combat, it rolls its own initiative and acts on its own turn. A familiar can't attack, but it can take other actions as normal.\n\nWhen the familiar drops to 0 hit points, it disappears, leaving behind no physical form. It reappears after you cast this spell again.\n\nWhile your familiar is within 100 feet of you, you can communicate with it telepathically. Additionally, as an action, you can see through your familiar's eyes and hear what it hears until the start of your next turn, gaining the benefits of any special senses that the familiar has. During this time, you are &amp;reference[deafened apply=false]{Deaf} and &amp;reference[blinded apply=false]{Blind} with regard to your own senses.\n\nAs an action, you can temporarily dismiss your familiar. It disappears into a pocket dimension where it awaits your summons. Alternatively, you can dismiss it forever. As an action while it is temporarily dismissed, you can cause it to reappear in any unoccupied space within 30 feet of you.\n\nYou can't have more than one familiar at a time. If you cast this spell while you already have a familiar, you instead cause it to adopt a new form. Choose one of the forms from the above list. Your familiar transforms into the chosen creature.\n\nFinally, when you cast a spell with a range of touch, your familiar can deliver the spell as if it had cast the spell. Your familiar must be within 100 feet of you, and it must use its reaction to deliver the spell when you cast it. If the spell requires an attack roll, you use your action modifier for the roll.",
+  "duration": {
+    "units": "inst",
+    "value": null
+  },
+  "entry_kind": "spell",
+  "foundry_uuid": "Compendium.dnd5e.spells.Item.JGT5bNqu9REL7Fuz",
+  "level": 1,
+  "materials": {
+    "consumed": true,
+    "cost": 10,
+    "supply": 0,
+    "value": "10 gp worth of charcoal, incense, and herbs that must be consumed by fire in a brass brazier"
+  },
+  "name": "Find Familiar",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "name",
+          "mode": 5,
+          "priority": null,
+          "value": "{} Familiar"
+        }
+      ],
+      "description": "<p>This creature is a @UUID[Compendium.dnd5e.spells.Item.JGT5bNqu9REL7Fuz]{Familiar}. A familiar can't attack, but it can take other actions as normal.</p>",
+      "disabled": false,
+      "duration": null,
+      "id": "ElS7F2Oh06jeZtpi",
+      "name": "Familiar",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
+  "preparation": {
+    "mode": "prepared",
+    "prepared": false
+  },
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/spells/1st-level/find-familiar.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "range": {
+    "special": null,
+    "units": "ft",
+    "value": 10
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "ritual": true,
+  "school": "con",
+  "slug": "find-familiar"
+}
