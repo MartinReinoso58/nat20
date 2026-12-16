@@ -67,6 +67,7 @@ ONLY_2024: Mapping[str, frozenset[str]] = {
             "elementalism",
             "sorcerous-burst",
             "starry-wisp",
+            "summon-dragon",  # Fizban, fuera de los libros cargados
             "tensers-floating-disk",  # en 2014 (SRD 5.1) es floating-disk
         }
     ),

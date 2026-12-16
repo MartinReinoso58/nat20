@@ -18,7 +18,9 @@ from tests.c20_support import act, start, wizard
 L14 = BundledAssetLoader(edition="2014")
 L24 = BundledAssetLoader()
 CORPUS_2014 = Path(dnd5e_srd_data.__file__).parent / "canonical_2014" / "spells"
-CONJUROS_2014 = sorted(p.stem for p in CORPUS_2014.glob("*.json"))
+CONJUROS_2014 = sorted(
+    p.stem for p in CORPUS_2014.glob("*.json") if '"source": "homebrew"' not in p.read_text()
+)
 
 
 @pytest.fixture
@@ -83,7 +85,10 @@ def test_formulas_con_floor(expr: str, minimo: int, maximo: int) -> None:
         assert minimo <= roll_expr(expr, rng) <= maximo
 
 
-@pytest.mark.parametrize("slug", CONJUROS_2014)
+TODOS_2014 = sorted(p.stem for p in CORPUS_2014.glob("*.json"))
+
+
+@pytest.mark.parametrize("slug", TODOS_2014)
 def test_cada_conjuro_2014_se_lanza_sin_romper(edicion_2014: None, slug: str) -> None:
     spell = L14.get_spell(slug)
     assert spell is not None
