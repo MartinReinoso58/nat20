@@ -163,6 +163,12 @@ def _eval_node(node: d20.ast.Node, rng: random.Random, die_floor: int | None = N
         faces = [rng.randint(1, int(node.size)) for _ in range(int(node.num))]
         # A floor (SRD 5.2 Great Weapon Fighting) changes faces, never the number
         # of draws, so the seeded stream is the same with or without it.
+        if die_floor is not None and die_floor < 0:
+            # Piso negativo = PHB 2014 Combate con armas grandes: un 1 o un 2
+            # se vuelve a tirar una vez y queda el nuevo resultado.
+            size = int(node.size)
+            faces = [f if f >= -die_floor else rng.randint(1, size) for f in faces]
+            return sum(faces)
         return sum(faces if die_floor is None else (max(face, die_floor) for face in faces))
     if isinstance(node, d20.ast.UnOp):
         inner = _eval_node(node.value, rng, die_floor)

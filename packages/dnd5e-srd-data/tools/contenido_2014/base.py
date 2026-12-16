@@ -144,6 +144,10 @@ class Raza:
     creature_subtype: str = ""
     creature_type: str = "humanoid"
     extra_movement: dict[str, int] = field(default_factory=dict)
+    # +N a elección (semielfo, humano variante, Mordenkainen...): puntos a
+    # repartir y tope por característica, elegidos con ``species:`` en el build.
+    asi_puntos: int = 0
+    asi_tope: int = 2
 
 
 def escribir_razas(razas: list[Raza]) -> list[Path]:
@@ -200,7 +204,12 @@ def escribir_razas(razas: list[Raza]) -> list[Path]:
                 "advancement": [
                     {
                         "class_restriction": "",
-                        "configuration": {"cap": 2, "fixed": fixed, "locked": [], "points": 0},
+                        "configuration": {
+                            "cap": raza.asi_tope,
+                            "fixed": fixed,
+                            "locked": [],
+                            "points": raza.asi_puntos,
+                        },
                         "hint": "",
                         "id": f"asi{raza.slug[:13]}",
                         "level": 0,

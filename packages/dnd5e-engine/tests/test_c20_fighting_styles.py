@@ -32,9 +32,10 @@ def _bundled_loader() -> Iterator[None]:
 
 
 def test_only_the_four_srd_styles_are_accepted() -> None:
-    """Dueling and the other 2024 styles are not SRD 5.2 content."""
+    """The other 2024 styles are not SRD 5.2 content (Dueling is accepted for
+    the 2014 mode)."""
     with pytest.raises(ValidationError):
-        pc(fighting_style="dueling")
+        pc(fighting_style="blind-fighting")
 
 
 def test_combat_styles_merge_feats_and_the_single_field() -> None:

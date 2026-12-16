@@ -163,6 +163,8 @@ RAZAS = [
         PHB,
         "Humano con la regla opcional: +1 a dos características, una habilidad y una dote.",
         asi={},
+        asi_puntos=2,
+        asi_tope=1,
         languages=["common"],
         rasgos=[
             Rasgo(

@@ -581,24 +581,75 @@ def _ability_scores(
     return scores
 
 
+def _feat_hp_bonus(feats: Sequence[str], level: int) -> int:
+    """Dotes que suben los PG máximos: Duro (``tough``), +2 por nivel."""
+    return 2 * level if "tough" in feats else 0
+
+
+def _feat_speed_bonus(feats: Sequence[str]) -> int:
+    """Dotes que suben la velocidad: Móvil (``mobile``, PHB 2014), +10 pies."""
+    return 10 if "mobile" in feats else 0
+
+
 def _racial_increases_2014(
-    scores: dict[AbilityName, int], species: Species, loader: AssetLoader
+    scores: dict[AbilityName, int],
+    species: Species,
+    loader: AssetLoader,
+    choices: ParsedChoices,
 ) -> dict[AbilityName, int]:
     """PHB 2014: la raza suma puntos fijos a las características (enano de las
-    colinas +2 CON +1 SAB…), sin pasar de 20. Solo con un corpus 2014; en 2024
-    las características suben por el trasfondo. Los +1 a elección (semielfo,
-    humano variante) todavía no se aplican."""
+    colinas +2 CON +1 SAB…), sin pasar de 20, más los puntos a elección
+    (``species:<car>+1,<car>+1``: semielfo, humano variante, razas de
+    Mordenkainen…) dentro del presupuesto de la raza (``points`` / ``cap``), en
+    características que no tengan ya un fijo. Solo con un corpus 2014; en 2024
+    las características suben por el trasfondo."""
     if getattr(loader, "edition", "2024") != "2014":
+        if choices.species is not None:
+            raise ValueError("a species: choice is a 2014 rule (race ability increases)")
         return scores
     out = dict(scores)
+    points, cap, fixed_names = 0, 0, set()
     for entry in species.advancement:
         if entry.type != "AbilityScoreImprovement":
             continue
-        for code, amount in ((entry.configuration or {}).get("fixed") or {}).items():
+        config = entry.configuration or {}
+        points += int(config.get("points") or 0)
+        cap = max(cap, int(config.get("cap") or 0))
+        for code, amount in (config.get("fixed") or {}).items():
             name = ABILITY_NAME_BY_CODE.get(code)
             if name is not None and amount:
+                fixed_names.add(name)
                 out[name] = min(20, out[name] + int(amount))
+    if choices.species is not None:
+        source = f"species {species.slug!r}"
+        validate_increase_budget(
+            choices.species,
+            allowed=set(ABILITY_NAME_BY_CODE.values()) - fixed_names,
+            points=points,
+            cap=cap,
+            source=source,
+        )
+        for name, amount in choices.species.items():
+            out[name] = min(20, out[name] + amount)
     return out
+
+
+# PHB 2014 humano variante y linaje personalizado de Tasha: una dote en el nivel 1.
+_SPECIES_WITH_FEAT_2014: Final = frozenset({"variant-human", "custom-lineage-tce"})
+
+
+def _species_feat_2014(
+    species: Species, choices: ParsedChoices, loader: AssetLoader
+) -> list[str]:
+    """La dote de raza (``species-feat:<dote>``) del humano variante o el
+    linaje personalizado (PHB 2014 / Tasha)."""
+    if choices.species_feat is None:
+        return []
+    if species.slug not in _SPECIES_WITH_FEAT_2014:
+        raise ValueError(f"species {species.slug!r} grants no feat (species-feat: token)")
+    if loader.get_feat(choices.species_feat) is None:
+        raise ValueError(f"unknown feat: {choices.species_feat!r}")
+    return [choices.species_feat]
 
 
 def _asi_level_feats(
@@ -801,8 +852,12 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     changes = _always_on_changes(features, loader)
     used_asi_slots: set[tuple[str, int]] = set()
     scores = _ability_scores(spec, choices, class_docs, background, used_asi_slots)
-    scores = _racial_increases_2014(scores, species, loader)
-    origin_feats = [*_background_feats(background, loader), *picked_feats]
+    scores = _racial_increases_2014(scores, species, loader, choices)
+    origin_feats = [
+        *_background_feats(background, loader),
+        *_species_feat_2014(species, choices, loader),
+        *picked_feats,
+    ]
     feats = [
         *origin_feats,
         *_asi_level_feats(
@@ -853,7 +908,10 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         ability_modifiers=modifiers,
         proficiency_bonus=pb,
         base_speed=(
-            walk + passive.walk_speed_bonus - armor_speed_penalty(worn.body, scores["strength"])
+            walk
+            + passive.walk_speed_bonus
+            - armor_speed_penalty(worn.body, scores["strength"])
+            + _feat_speed_bonus(feats)
         ),
         movement_modes=passive.movement_modes,
         senses=passive.senses,
@@ -886,7 +944,8 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         slotless_casts=slotless_casts,
         spell_slots=derive_multiclass_slots(spec.classes, loader=loader),
         pact_slots=derive_multiclass_pact_slots(spec.classes, loader=loader),
-        hp_max=_hit_points(spec, die_sizes, modifiers["constitution"], changes),
+        hp_max=_hit_points(spec, die_sizes, modifiers["constitution"], changes)
+        + _feat_hp_bonus(feats, spec.level),
         hit_dice=hit_dice_pool(spec.classes, die_sizes),
         ac=armor_class(
             mode,
@@ -895,7 +954,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
             body_armor_bonus=worn.body_bonus,
             shield_bonus=worn.shield_bonus,
         )
-        + defense_ac_bonus(feats, wearing_armor=worn.body is not None),
+        + defense_ac_bonus([*feats, *features], wearing_armor=worn.body is not None),
         ac_calc_mode=mode,
     )
 

@@ -53,7 +53,9 @@ _CATEGORIES: tuple[str, ...] = (
 Edition = Literal["2014", "2024"]
 EDITIONS: tuple[str, ...] = ("2014", "2024")
 # Categorías que en modo 2014 se leen solo del corpus 2014 (sin caer a 2024).
-EDITION_OWNED: frozenset[str] = frozenset({"classes", "subclasses", "features", "species"})
+EDITION_OWNED: frozenset[str] = frozenset(
+    {"classes", "subclasses", "features", "species", "backgrounds", "feats"}
+)
 # Entradas del corpus 2024 que no existen en 2014 (conjuros nuevos del Manual
 # 2024, o que en 2014 eran un rasgo o tenían otro nombre): en modo 2014 no caen
 # al corpus 2024.

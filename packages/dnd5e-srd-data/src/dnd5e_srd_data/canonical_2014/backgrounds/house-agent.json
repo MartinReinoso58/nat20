@@ -1,0 +1,36 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Investigaci\u00f3n, Persuasi\u00f3n.\n\nRasgo: Contactos de la casa: tu casa con marca de drag\u00f3n te da recursos y ayuda.\n\nDos herramientas seg\u00fan la casa a la que serv\u00eds.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "House Agent (Agente de casa)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Eberron: Surgiendo de la \u00daltima Guerra",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Eberron: Surgiendo de la \u00daltima Guerra.",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "inv",
+    "per"
+  ],
+  "slug": "house-agent",
+  "starting_equipment": [],
+  "starting_feat_slug": "",
+  "tool_proficiencies": [
+    "art:*"
+  ],
+  "wealth": ""
+}

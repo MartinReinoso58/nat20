@@ -112,9 +112,46 @@ def _fighting_style_attack_bonus(ctx: ActivityResolutionContext, weapon: Weapon 
     """Archery's +2 on a Ranged weapon's attack roll. It stacks on a host-pinned
     to-hit bonus, like the engine's other situational bonuses (Bless, a magic
     weapon's sidecar): the pin is the character's base bonus, not a total."""
+    bonus = 0
     if "archery" in ctx.caster.fighting_styles and _is_ranged_weapon(weapon):
-        return _ARCHERY_BONUS
-    return 0
+        bonus += _ARCHERY_BONUS
+    if _power_attack_applies(ctx, weapon):
+        bonus -= _POWER_ATTACK_PENALTY
+    return bonus
+
+
+_POWER_ATTACK_PENALTY: Final = 5
+_POWER_ATTACK_DAMAGE: Final = 10
+
+
+def _style_and_feat_damage_bonus(ctx: ActivityResolutionContext, weapon: Weapon | None) -> int:
+    """Daño plano de estilos y dotes 2014: Combate con un arma (Dueling, +2 con
+    un arma cuerpo a cuerpo a una mano, sin agarre a dos manos) y el +10 de
+    Maestro de armas grandes / Tirador de primera."""
+    bonus = 0
+    if (
+        weapon is not None
+        and "dueling" in ctx.caster.fighting_styles
+        and _is_melee_weapon(weapon)
+        and WeaponProperty.TWO_HANDED not in weapon.properties
+        and not ctx.use_versatile_damage
+    ):
+        bonus += _DUELING_BONUS
+    if _power_attack_applies(ctx, weapon):
+        bonus += _POWER_ATTACK_DAMAGE
+    return bonus
+
+
+def _power_attack_applies(ctx: ActivityResolutionContext, weapon: Weapon | None) -> bool:
+    """PHB 2014: Maestro de armas grandes (arma cuerpo a cuerpo pesada) y
+    Tirador de primera (arma a distancia) permiten -5 al ataque para +10 al
+    daño, si la intención lo pide (``power_attack``)."""
+    if not ctx.power_attack or weapon is None:
+        return False
+    feats = ctx.caster.feats
+    if "great-weapon-master" in feats and _is_melee_weapon(weapon):
+        return WeaponProperty.HEAVY in weapon.properties
+    return "sharpshooter" in feats and _is_ranged_weapon(weapon)
 
 
 def resolve_attack(
@@ -968,6 +1005,7 @@ def _resolve_hit_outcome(
 
 # SRD 5.2 Great Weapon Fighting: "you can treat any 1 or 2 on a damage die as a 3".
 _GREAT_WEAPON_FIGHTING_FLOOR: Final = 3
+_DUELING_BONUS: Final = 2
 
 
 def _great_weapon_fighting_floor(
@@ -990,7 +1028,10 @@ def _great_weapon_fighting_floor(
     two_hands = WeaponProperty.TWO_HANDED in weapon.properties or (
         WeaponProperty.VERSATILE in weapon.properties and ctx.use_versatile_damage
     )
-    return _GREAT_WEAPON_FIGHTING_FLOOR if two_hands else None
+    if not two_hands:
+        return None
+    # PHB 2014: se vuelve a tirar el 1 o el 2 (piso negativo, ver dice._eval_node).
+    return -_GREAT_WEAPON_FIGHTING_FLOOR if is_2014() else _GREAT_WEAPON_FIGHTING_FLOOR
 
 
 def _apply_on_hit_damage(
@@ -1103,6 +1144,7 @@ def _apply_on_hit_damage(
             weapon_bonus_expr = ctx.passive_weapon_damage_bonus.get(ctx.caster.entity_id)
             if weapon_bonus_expr:
                 by_type[first_type] += roll_expr(weapon_bonus_expr, ctx.rng)
+            by_type[first_type] += _style_and_feat_damage_bonus(ctx, weapon)
 
         # An untagged ``damage.bonus`` effect restricts itself to no action
         # type, so like its to-hit sibling (``passive_attack_bonus``) it rides

@@ -1,0 +1,36 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Atletismo, Supervivencia.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Errante: record\u00e1s mapas y terrenos y encontr\u00e1s comida y agua para cinco personas cada d\u00eda.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "Outlander (Forastero)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "ath",
+    "sur"
+  ],
+  "slug": "outlander",
+  "starting_equipment": [],
+  "starting_feat_slug": "",
+  "tool_proficiencies": [
+    "music:*"
+  ],
+  "wealth": ""
+}

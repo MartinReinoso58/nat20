@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "3 puntos de suerte por descanso largo: tir\u00e1s un d20 extra en un ataque, prueba o salvaci\u00f3n propia, o en un ataque contra vos, y eleg\u00eds cu\u00e1l vale.",
+  "entry_kind": "feat",
+  "name": "Lucky (Afortunado)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "lucky"
+}

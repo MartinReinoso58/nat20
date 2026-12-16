@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Una habilidad, una herramienta, un idioma y pericia en una habilidad.",
+  "entry_kind": "feat",
+  "name": "Prodigy (Prodigio)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Semielfo, semiorco o humano"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "prodigy"
+}

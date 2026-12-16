@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Eleg\u00ed bardo, cl\u00e9rigo, druida, hechicero, brujo o mago: dos trucos y un conjuro de nivel 1 de esa lista, este \u00faltimo una vez por descanso largo sin gastar espacio.",
+  "entry_kind": "feat",
+  "name": "Magic Initiate (Iniciado en la magia)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "magic-initiate"
+}

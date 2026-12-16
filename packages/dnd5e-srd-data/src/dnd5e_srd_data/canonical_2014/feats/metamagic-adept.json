@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Dos opciones de metamagia y 2 puntos de hechicer\u00eda por descanso largo.",
+  "entry_kind": "feat",
+  "name": "Metamagic Adept (Adepto en metamagia)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Lanzar conjuros o Magia del pacto"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "metamagic-adept"
+}

@@ -499,6 +499,9 @@ class ActivityResolutionContext:
     # instead of ``Weapon.damage_parts`` when this is set. False default keeps
     # every other swing byte-identical to before this field existed.
     use_versatile_damage: bool = False
+    # PHB 2014 Maestro de armas grandes / Tirador de primera (``power_attack``
+    # de la intención): ver ``attack._power_attack_applies``.
+    power_attack: bool = False
     # SRD 5.2 §Weapon Mastery — Vex: "If you hit a creature with
     # this weapon and deal damage to the creature, you have Advantage on your
     # next attack roll against that creature before the end of your next

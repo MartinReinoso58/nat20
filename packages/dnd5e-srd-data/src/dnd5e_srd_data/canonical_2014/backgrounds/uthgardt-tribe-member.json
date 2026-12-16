@@ -1,0 +1,36 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Atletismo, Supervivencia.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Herencia uthgardt: conoc\u00e9s bien la naturaleza del Norte y las tribus te reciben.\n\nHerramienta: un instrumento o unas herramientas de artesano.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "Uthgardt Tribe Member (Miembro de tribu Uthgardt)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Aventurero de la Costa de la Espada",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "ath",
+    "sur"
+  ],
+  "slug": "uthgardt-tribe-member",
+  "starting_equipment": [],
+  "starting_feat_slug": "",
+  "tool_proficiencies": [
+    "music:*"
+  ],
+  "wealth": ""
+}

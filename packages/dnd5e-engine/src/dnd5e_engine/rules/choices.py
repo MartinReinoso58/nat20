@@ -14,6 +14,9 @@ them against the dataset. One token per choice:
 * ``magic-initiate:<list>:<ability>:<cantrip>,<cantrip>:<spell>`` — one Magic
   Initiate's choices: the Cleric, Druid or Wizard list, its spellcasting
   ability (Intelligence, Wisdom or Charisma), two cantrips and a level 1 spell;
+* ``species:<ability>+<n>[,...]`` — PHB 2014: the race's "+1 to two
+  abilities of your choice" (Half-Elf, Variant Human, Mordenkainen races);
+* ``species-feat:<feat>`` — PHB 2014 Variant Human: the feat taken at level 1;
 * ``dr:<damage type>`` — a damage resistance picked from a species trait
   choice (the Dragonborn's Draconic Ancestry);
 * ``<slug>`` — a pick from a class, subclass or species feature-choice pool.
@@ -78,6 +81,8 @@ class ParsedChoices:
     picks: tuple[str, ...] = ()
     magic_initiate: tuple[MagicInitiatePick, ...] = ()
     traits: tuple[str, ...] = ()
+    species: dict[AbilityName, int] | None = None
+    species_feat: str | None = None
 
 
 def _skill(raw: str, token: str) -> Skill:
@@ -157,6 +162,8 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
     magic_initiate: list[MagicInitiatePick] = []
     traits: list[str] = []
     background: dict[AbilityName, int] | None = None
+    species: dict[AbilityName, int] | None = None
+    species_feat: str | None = None
     for token in tokens:
         kind, sep, rest = token.partition(":")
         if not sep:
@@ -171,6 +178,14 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
             if background is not None:
                 raise ValueError(f"selected_choices token {token!r}: more than one background")
             background = _increases(rest, token)
+        elif kind == "species":
+            if species is not None:
+                raise ValueError(f"selected_choices token {token!r}: more than one species")
+            species = _increases(rest, token)
+        elif kind == "species-feat":
+            if species_feat is not None or not _SLUG.match(rest):
+                raise ValueError(f"selected_choices token {token!r}: one feat slug expected")
+            species_feat = rest
         elif kind in ("asi", "feat"):
             parts = token.split(":")
             if len(parts) != 4:
@@ -220,6 +235,8 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
         tuple(picks),
         tuple(magic_initiate),
         tuple(traits),
+        species,
+        species_feat,
     )
 
 

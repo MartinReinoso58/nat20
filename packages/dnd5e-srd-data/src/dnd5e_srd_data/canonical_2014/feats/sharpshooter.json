@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Sin desventaja a distancia larga; ignor\u00e1s la cobertura media y tres cuartos; -5 al ataque para +10 al da\u00f1o con un arma a distancia (power_attack).",
+  "entry_kind": "feat",
+  "name": "Sharpshooter (Tirador de primera)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "sharpshooter"
+}

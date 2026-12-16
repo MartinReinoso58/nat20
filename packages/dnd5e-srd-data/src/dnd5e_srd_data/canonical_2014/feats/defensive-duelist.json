@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Reacci\u00f3n: con un arma sutil en la que sos competente, sum\u00e1s tu competencia a la CA contra un ataque cuerpo a cuerpo.",
+  "entry_kind": "feat",
+  "name": "Defensive Duelist (Duelista defensivo)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "DES 13"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "defensive-duelist"
+}

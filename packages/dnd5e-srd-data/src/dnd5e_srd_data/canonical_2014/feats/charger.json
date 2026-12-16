@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Tras usar la acci\u00f3n de Correr, como acci\u00f3n adicional atac\u00e1s cuerpo a cuerpo (+5 al da\u00f1o) o empuj\u00e1s 10 pies, si te moviste 10 pies en l\u00ednea recta.",
+  "entry_kind": "feat",
+  "name": "Charger (Embestidor)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "charger"
+}

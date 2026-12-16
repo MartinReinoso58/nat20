@@ -1,0 +1,34 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Atletismo, Perspicacia.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Ojo de vigilante: encontr\u00e1s r\u00e1pido el puesto de guardia y los lugares de mala fama de una ciudad. Variante: Investigador (Investigaci\u00f3n en vez de Atletismo).\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "City Watch (Guardia de la ciudad)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Aventurero de la Costa de la Espada",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "ath",
+    "ins"
+  ],
+  "slug": "city-watch",
+  "starting_equipment": [],
+  "starting_feat_slug": "",
+  "tool_proficiencies": [],
+  "wealth": ""
+}

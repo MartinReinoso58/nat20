@@ -371,6 +371,10 @@ class PlayerIntent(BaseModel):
     # actual melee swing (a two-handed grip declared on a thrown/ranged use
     # of the same weapon is ignored, per SRD "to make a melee attack").
     two_handed: bool = False
+    # PHB 2014 Maestro de armas grandes / Tirador de primera: -5 al ataque y
+    # +10 al daño con un arma que cumpla la dote (pesada cuerpo a cuerpo /
+    # a distancia). Sin la dote no tiene efecto.
+    power_attack: bool = False
     # SRD 5.2 §Rituals: "To cast a spell as a Ritual, a spellcaster must have
     # it prepared" — the Ritual version "takes 10 minutes longer to cast than
     # normal, but it doesn't expend a spell slot." The turn economy has no
@@ -5605,7 +5609,7 @@ def _emit_apply_damage(
             if concentrator
             else 0
         )
-        roll = roll_d20_test(live.rng, modifier, AdvantageSources())
+        roll = roll_d20_test(live.rng, modifier, _concentration_sources(concentrator))
         roll_total = roll.total
         succeeded = roll_total >= dc
         # C18 §Monster action economy — Legendary Resistance: the
@@ -7577,6 +7581,20 @@ def _tick_durations_at_turn_end(live: _LiveCombat, actor_id: str) -> None:
 _SECONDS_PER_ROUND = 6
 
 
+def _concentration_sources(concentrator: Combatant | None) -> AdvantageSources:
+    """Ventaja o desventaja en la salvación de concentración. PHB 2014: Lanzador
+    de guerra (``war-caster``) da ventaja; el agotamiento 3 da desventaja en
+    las salvaciones (``project_passive_save_modifiers``)."""
+    if concentrator is None or not is_2014():
+        return AdvantageSources()
+    adv: tuple[AdvantageSource, ...] = ("trait",) if "war-caster" in concentrator.feats else ()
+    save_proj = project_passive_save_modifiers(_condition_names(concentrator))
+    dis: tuple[AdvantageSource, ...] = (
+        ("condition:target",) if "CON" in save_proj.get("passive_save_dis", []) else ()
+    )
+    return AdvantageSources(advantage=adv, disadvantage=dis)
+
+
 def _concentration_max_rounds(spell: Spell | None) -> int | None:
     """SRD 5.2 §Concentration maximum duration, in rounds (6 s each, SRD
     §Duration). ``None`` = no engine-tracked cap: non-concentration spells,
@@ -8013,7 +8031,9 @@ def _build_pc_combatants(
                 melee_reach_ft=pc.reach_ft,
                 class_slug=pc.class_slug,
                 classes=dict(pc.classes),
-                fighting_styles=styles_from_feats(pc.feats, pc.fighting_style),
+                fighting_styles=styles_from_feats(
+                    (*pc.feats, *pc.chosen_features), pc.fighting_style
+                ),
                 feats=tuple(pc.feats),
                 chosen_features=tuple(pc.chosen_features),
                 chosen_traits=tuple(pc.chosen_traits),
@@ -8338,7 +8358,8 @@ def _surprise_effects_2014(
             flags={"until_end_of_next_turn_of": spec.entity_id, "surprised_2014": True},
         )
         for spec in specs
-        if spec.is_surprised
+        # PHB 2014 Alerta: no te pueden sorprender mientras estés consciente.
+        if spec.is_surprised and not (isinstance(spec, PartyMemberSpec) and _ALERT in spec.feats)
     ]
 
 
@@ -8373,7 +8394,8 @@ def _initiative_bonus(spec: PartyMemberSpec | EncounterMemberSpec) -> int:
     Bonus to the roll." Only an engine-rolled Initiative reaches here: a host
     that rolls its own adds the bonus itself."""
     if isinstance(spec, PartyMemberSpec) and _ALERT in spec.feats:
-        return proficiency_bonus(spec.character_level)
+        # PHB 2014 Alerta: +5 a la iniciativa (2024: + bonificador por competencia).
+        return 5 if is_2014() else proficiency_bonus(spec.character_level)
     return 0
 
 
@@ -14384,6 +14406,7 @@ async def submit_player_intent(
             # SRD 5.2 Versatile property — see
             # ``use_versatile_damage`` computation above.
             use_versatile_damage=use_versatile_damage,
+            power_attack=intent.power_attack,
             # SRD 5.2 §Weapon Mastery — Cleave: see the
             # ``cleave_available`` / ``cleave_candidate`` computation above.
             # The monster site does not thread these: a monster attack

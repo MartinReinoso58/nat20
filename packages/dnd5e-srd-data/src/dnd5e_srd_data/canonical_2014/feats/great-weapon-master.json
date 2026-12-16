@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Al hacer un cr\u00edtico o dejar a 0 PG a una criatura con un arma cuerpo a cuerpo, ataque adicional como acci\u00f3n adicional. Antes de atacar con un arma pesada pod\u00e9s aceptar -5 al ataque para +10 al da\u00f1o (power_attack).",
+  "entry_kind": "feat",
+  "name": "Great Weapon Master (Maestro de armas grandes)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "great-weapon-master"
+}

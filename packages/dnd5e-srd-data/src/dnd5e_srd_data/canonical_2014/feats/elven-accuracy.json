@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "+1 DES, INT, SAB o CAR. Con ventaja en un ataque con esas caracter\u00edsticas, volv\u00e9s a tirar uno de los dados.",
+  "entry_kind": "feat",
+  "name": "Elven Accuracy (Precisi\u00f3n \u00e9lfica)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Elfo o semielfo"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "elven-accuracy"
+}

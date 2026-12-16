@@ -233,6 +233,7 @@ def build_activity_context(
     attacker_unseen_by: dict[str, bool] | None = None,
     suppress_positive_ability_damage_mod: bool = False,
     use_versatile_damage: bool = False,
+    power_attack: bool = False,
     target_dodging: dict[str, bool] | None = None,
     attacker_invisibility_pierced_by: dict[str, bool] | None = None,
     target_invisibility_pierced: dict[str, bool] | None = None,
@@ -587,6 +588,7 @@ def build_activity_context(
         healing_minimums=dict(healing_minimums or {}),
         suppress_positive_ability_damage_mod=suppress_positive_ability_damage_mod,
         use_versatile_damage=use_versatile_damage,
+        power_attack=power_attack,
         # SRD 5.2 §Weapon Mastery — Vex / Sap: PRE-RESOLVED
         # per-target vex-grant / per-attacker sap-mark flags, computed by
         # the orchestrator (``live.vex_grants`` / ``live.sap_marks``).

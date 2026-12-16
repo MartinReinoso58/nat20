@@ -42,6 +42,8 @@ def raza(
     rasgo_uses = rasgo_uses or {}
     if libro == MOTM:
         desc += MOTM_ASI
+        kw.setdefault("asi_puntos", 3)
+        kw.setdefault("asi_tope", 2)
     return Raza(
         slug,
         name,
@@ -1161,6 +1163,8 @@ RAZAS: list[Raza] = [
             ),
         ],
         asi={"cha": 2},
+        asi_puntos=1,
+        asi_tope=1,
         languages=["common"],
         creature_subtype="changeling",
     ),
@@ -1340,6 +1344,8 @@ RAZAS: list[Raza] = [
             reuse=("fey-ancestry",),
             darkvision=60,
             asi={"cha": 2},
+            asi_puntos=2,
+            asi_tope=1,
             languages=["common", "elvish"],
             extra_movement=mov,
             creature_subtype="elf",
@@ -1423,6 +1429,8 @@ RAZAS: list[Raza] = [
             ("feat", "Dote", "Una dote a elección."),
         ],
         asi={},
+        asi_puntos=2,
+        asi_tope=2,
         languages=["common"],
     ),
 ]

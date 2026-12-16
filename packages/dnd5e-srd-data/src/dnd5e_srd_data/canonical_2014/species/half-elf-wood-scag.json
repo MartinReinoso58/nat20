@@ -3,7 +3,7 @@
     {
       "class_restriction": "",
       "configuration": {
-        "cap": 2,
+        "cap": 1,
         "fixed": {
           "cha": 2,
           "con": 0,
@@ -13,7 +13,7 @@
           "wis": 0
         },
         "locked": [],
-        "points": 0
+        "points": 2
       },
       "hint": "",
       "id": "asihalf-elf-wood",

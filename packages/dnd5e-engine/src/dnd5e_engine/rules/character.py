@@ -513,6 +513,7 @@ def armor_speed_penalty(body_armor: Armor | None, strength: int) -> int:
 FIGHTING_STYLES: Final[tuple[FightingStyle, ...]] = (
     "archery",
     "defense",
+    "dueling",  # PHB 2014 (en 2024 no es una dote del SRD)
     "great-weapon-fighting",
     "two-weapon-fighting",
 )

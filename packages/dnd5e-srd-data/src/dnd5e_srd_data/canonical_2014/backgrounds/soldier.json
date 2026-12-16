@@ -1,0 +1,37 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Atletismo, Intimidaci\u00f3n.\n\nRasgo: Rango militar: los soldados leales a tu antigua organizaci\u00f3n reconocen tu autoridad.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "Soldier (Soldado)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual del Jugador (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual del Jugador (2014).",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "ath",
+    "itm"
+  ],
+  "slug": "soldier",
+  "starting_equipment": [],
+  "starting_feat_slug": "",
+  "tool_proficiencies": [
+    "game:*",
+    "vehicle:land"
+  ],
+  "wealth": ""
+}
