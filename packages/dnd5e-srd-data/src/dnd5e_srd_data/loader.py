@@ -350,6 +350,8 @@ class BundledAssetLoader:
         # any legacy JSON without the field deserializes as a plain Item.
         kind = raw.get("item_kind", "item")
         if kind == "weapon":
+            if self.edition == "2014":
+                raw = {**raw, "mastery": None}  # la maestría de armas no existe en 2014
             return Weapon.model_validate(raw)
         if kind == "armor":
             return Armor.model_validate(raw)

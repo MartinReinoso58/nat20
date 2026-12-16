@@ -56,7 +56,7 @@ import re
 from collections import deque
 from collections.abc import AsyncIterator, Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, field, replace
-from typing import Any, Final, Literal
+from typing import Any, Final, Literal, cast
 
 from dnd5e_srd_data.schema.common import (
     ActivationBlock,
@@ -3870,6 +3870,10 @@ def _effective_speed(c: Combatant, live: _LiveCombat | None = None) -> int:
     speed = project_speed(walk, _condition_names(c), exhaustion_level_of(c.conditions))
     if live is not None and live.slow_marks.get(c.entity_id):
         speed = max(0, speed - 10)
+    if live is not None and any(
+        eff.flags.get("surprised_2014") for eff in live.active_effects.get(c.entity_id, ())
+    ):
+        speed = 0  # PHB 2014 sorpresa: no puede moverse en su primer turno
     return speed
 
 
@@ -4447,6 +4451,61 @@ def _roll_unarmed_option_save(
     return event
 
 
+def _roll_contest_check(
+    live: _LiveCombat, actor: Combatant, options: Sequence[tuple[Ability, str]], dc: int
+) -> int:
+    """Una prueba de característica de una tirada enfrentada (PHB 2014): el
+    actor usa la mejor de ``options`` (habilidad, competencia); emite el
+    ``CheckRolled`` y devuelve el total. ``dc`` es solo informativo (el total
+    del rival, si ya se tiró)."""
+    ability, skill = max(options, key=lambda o: check_modifier(actor, o[0], o[1]).total)
+    modifier = check_modifier(actor, ability, skill).total + d20_test_penalty(actor.conditions)
+    roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, actor))
+    _emit(
+        live,
+        CheckRolled(
+            actor_id=actor.entity_id,
+            ability=ability,
+            skill=skill,
+            dc=dc,
+            roll_total=roll.total,
+            succeeded=roll.total >= dc,
+            advantage=roll.mode,
+            natural=roll.kept,
+            modifier=roll.modifier,
+            sources=list(roll.sources),
+        ),
+    )
+    return roll.total
+
+
+_ATHLETICS: tuple[tuple[Ability, str], ...] = (("str", "athletics"),)
+_ATHLETICS_OR_ACROBATICS: tuple[tuple[Ability, str], ...] = (
+    ("str", "athletics"),
+    ("dex", "acrobatics"),
+)
+
+
+def _target_resists_unarmed_option(
+    live: _LiveCombat, attacker: Combatant, target: Combatant
+) -> tuple[bool, int]:
+    """¿El objetivo resiste el agarre/empujón? Devuelve (resiste, CD de escape).
+
+    2024: salvación de FUE o DES contra ``8 + FUE + competencia``.
+    PHB 2014: prueba enfrentada de Atletismo del atacante contra Atletismo o
+    Acrobacias del objetivo (el que tenga mejor); en un empate no cambia nada,
+    así que el objetivo resiste. Paralizado, aturdido, petrificado o
+    inconsciente fallan solos la prueba (no pueden actuar)."""
+    if not is_2014():
+        save = _roll_unarmed_option_save(live, attacker, target)
+        return save.succeeded, save.dc
+    attacker_total = _roll_contest_check(live, attacker, _ATHLETICS, 0)
+    if conditions_block_actions(_condition_names(target)):
+        return False, attacker_total
+    target_total = _roll_contest_check(live, target, _ATHLETICS_OR_ACROBATICS, attacker_total)
+    return target_total >= attacker_total, attacker_total
+
+
 def _handle_grapple(live: _LiveCombat, attacker: Combatant, intent: PlayerIntent) -> None:
     """SRD 5.2 Unarmed Strike — Grapple. Rolls the target's save via
     ``_roll_unarmed_option_save`` (shared with ``_handle_shove`` — auto-fail
@@ -4462,8 +4521,8 @@ def _handle_grapple(live: _LiveCombat, attacker: Combatant, intent: PlayerIntent
     target_id = intent.target_id
     target = _find_combatant(live, target_id)
     assert target is not None  # narrowed by the range gate above
-    save = _roll_unarmed_option_save(live, attacker, target)
-    if not save.succeeded:
+    resisted, escape_dc = _target_resists_unarmed_option(live, attacker, target)
+    if not resisted:
         if is_condition_immune(target, "grappled"):
             _LOGGER.info(
                 "condition_immune_suppressed status=%s target_id=%s", "grappled", target_id
@@ -4479,7 +4538,7 @@ def _handle_grapple(live: _LiveCombat, attacker: Combatant, intent: PlayerIntent
             )
             live.active_effects.setdefault(target_id, []).append(effect)
             _emit_grapple_condition_applied(
-                live, target_id, save_dc=save.dc, source_effect_id=effect_id
+                live, target_id, save_dc=escape_dc, source_effect_id=effect_id
             )
     _end_action(live, attacker.entity_id, intent)
 
@@ -4514,8 +4573,8 @@ def _handle_shove(live: _LiveCombat, attacker: Combatant, intent: PlayerIntent) 
     target_id = intent.target_id
     target = _find_combatant(live, target_id)
     assert target is not None  # narrowed by the range gate above
-    save = _roll_unarmed_option_save(live, attacker, target)
-    if not save.succeeded:
+    resisted, _ = _target_resists_unarmed_option(live, attacker, target)
+    if not resisted:
         if intent.shove_push:
             origin_cell = live.actor_zone.get(attacker.entity_id)
             assert origin_cell is not None  # the attacker is on the live grid
@@ -4577,6 +4636,12 @@ def _handle_escape_grapple(live: _LiveCombat, current: Combatant, intent: Player
     assert grappled_ac is not None  # narrowed by the gate above
     assert grappled_ac.save_dc is not None  # ``_escapable_grapple`` picks one storing a DC
     dc = grappled_ac.save_dc
+    if is_2014():
+        # PHB 2014: escapar es una prueba enfrentada contra el Atletismo del
+        # que agarra, tirado ahora (en un empate sigue agarrado).
+        grappler = _find_combatant(live, _condition_source_entity(live, current, "grappled") or "")
+        if grappler is not None:
+            dc = _roll_contest_check(live, grappler, _ATHLETICS, 0) + 1
     athletics_mod = check_modifier(current, "str", "athletics").total
     acrobatics_mod = check_modifier(current, "dex", "acrobatics").total
     if athletics_mod >= acrobatics_mod:
@@ -5351,6 +5416,8 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
                     # the once-per-turn mark lapse at the actor's turn start.
                     "extra_actions_remaining": 0,
                     "action_surge_used_this_turn": False,
+                    "bonus_spell_cast_this_turn": False,
+                    "non_cantrip_spell_cast_this_turn": False,
                 }
             )
             break
@@ -8254,6 +8321,27 @@ def _seeded_incapacitated_ids(active_effects: Sequence[ActiveEffect]) -> frozens
     return frozenset(ids)
 
 
+def _surprise_effects_2014(
+    specs: Sequence[PartyMemberSpec | EncounterMemberSpec],
+) -> list[ActiveEffect]:
+    """PHB 2014 sorpresa: el sorprendido no puede moverse ni actuar en su
+    primer turno, ni usar reacciones hasta que ese turno termine (en 2024 solo
+    tira la iniciativa con desventaja). Se modela como incapacitado hasta el
+    final de su primer turno."""
+    return [
+        ActiveEffect(
+            id=f"effect:surprised:{spec.entity_id}",
+            name="Surprised",
+            origin=f"surprise:{spec.entity_id}",
+            target_id=spec.entity_id,
+            statuses={"incapacitated"},
+            flags={"until_end_of_next_turn_of": spec.entity_id, "surprised_2014": True},
+        )
+        for spec in specs
+        if spec.is_surprised
+    ]
+
+
 def _resolve_initiative(
     spec: PartyMemberSpec | EncounterMemberSpec,
     rng: random.Random,
@@ -8270,7 +8358,7 @@ def _resolve_initiative(
     """
     if spec.initiative is not None:
         return spec.initiative
-    disadvantage = spec.is_surprised or spec.entity_id in seeded_incapacitated
+    disadvantage = (spec.is_surprised and not is_2014()) or spec.entity_id in seeded_incapacitated
     sources = AdvantageSources(disadvantage=("condition:attacker",) if disadvantage else ())
     modifier = ability_modifier(_initiative_dexterity(spec)) + _initiative_bonus(spec)
     return roll_d20_test(rng, modifier, sources).total
@@ -8346,7 +8434,9 @@ async def start_combat(
     # RNG entirely (zero draws — every host-int-initiative caller keeps its
     # exact pre-C14 draw sequence). ``None`` entities roll in SPEC ORDER
     # (party first, then encounter) so results are reproducible per seed.
-    seeded_incapacitated = _seeded_incapacitated_ids(active_effects)
+    if is_2014():
+        active_effects = (*active_effects, *_surprise_effects_2014([*party, *encounter]))
+    seeded_incapacitated = frozenset() if is_2014() else _seeded_incapacitated_ids(active_effects)
     party = [
         p.model_copy(update={"initiative": _resolve_initiative(p, rng, seeded_incapacitated)})
         for p in party
@@ -8592,7 +8682,7 @@ def _pool_remaining(live: _LiveCombat, current: Combatant, pool: str) -> int:
 
 
 def _class_save_dc(current: Combatant, ability: str) -> int:
-    return 8 + proficiency_bonus_of(current) + ability_modifier_of(current, ability)
+    return 8 + proficiency_bonus_of(current) + ability_modifier_of(current, cast(Ability, ability))
 
 
 def _roll_simple_save(
@@ -11766,6 +11856,42 @@ def _spell_out_of_range_failure(
     return CastFailed(actor_id=actor_id, spell_id=intent.spell_id or "", reason="out_of_range")
 
 
+def _bonus_action_spell_2014_failure(
+    current: Combatant, actor_id: str, intent: PlayerIntent, action_cost: _ActionCost
+) -> CombatEvent | None:
+    """PHB 2014, Lanzar un conjuro, "Acción adicional": quien lanza un conjuro
+    como acción adicional no puede lanzar otro conjuro ese turno salvo un
+    truco de 1 acción; y quien ya lanzó un conjuro que no es ese truco no
+    puede lanzar uno como acción adicional. ``CastFailed(no_action_economy)``."""
+    spell = action_cost.cast_spell_for_timing
+    if not is_2014() or intent.intent_type != "cast_spell" or spell is None:
+        return None
+    if action_cost.is_reaction_cast:
+        return None
+    if action_cost.is_bonus_action:
+        blocked = current.non_cantrip_spell_cast_this_turn
+    else:
+        is_action_cantrip = spell.level == 0 and spell.casting_time.unit == CastingTimeUnit.ACTION
+        blocked = current.bonus_spell_cast_this_turn and not is_action_cantrip
+    if not blocked:
+        return None
+    return CastFailed(actor_id=actor_id, spell_id=intent.spell_id or "", reason="no_action_economy")
+
+
+def _record_spell_cast_2014(
+    live: _LiveCombat, current: Combatant, action_cost: _ActionCost
+) -> None:
+    """Anota, en 2014, qué clase de conjuro se lanzó este turno (ver
+    ``_bonus_action_spell_2014_failure``)."""
+    spell = action_cost.cast_spell_for_timing
+    if not is_2014() or spell is None or action_cost.is_reaction_cast:
+        return
+    if action_cost.is_bonus_action:
+        _update_combatant(live, current.entity_id, bonus_spell_cast_this_turn=True)
+    if spell.level > 0 or spell.casting_time.unit != CastingTimeUnit.ACTION:
+        _update_combatant(live, current.entity_id, non_cantrip_spell_cast_this_turn=True)
+
+
 def _hellish_rebuke_target_invalid(current: Combatant, intent: PlayerIntent) -> bool:
     """SRD §Hellish Rebuke — return ``True`` if this is a Hellish Rebuke cast
     whose target is not the most-recent damager tracked on the caster."""
@@ -13970,6 +14096,7 @@ async def submit_player_intent(
         lambda: _feature_out_of_range_failure(live, actor_id, intent, feature_invocation),
         lambda: _feature_damage_type_failure(current, intent, feature_invocation),
         lambda: _second_exhalation_failure(live, current, intent),
+        lambda: _bonus_action_spell_2014_failure(current, actor_id, intent, action_cost),
     )
     for build_pre_resolution_failure in pre_resolution_gates:
         failure = build_pre_resolution_failure()
@@ -13981,6 +14108,7 @@ async def submit_player_intent(
     if action_economy_failure is not None:
         _emit(live, action_economy_failure)
         return
+    _record_spell_cast_2014(live, current, action_cost)
 
     # SRD 5.2 §Actions in Combat — Help, Assist an Attack Roll: "an enemy
     # within 5 feet of you". Gate BEFORE any budget is consumed — same

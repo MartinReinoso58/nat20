@@ -95,14 +95,14 @@ def _int_arith(text: str) -> float:
         if isinstance(node, ast.Expression):
             return walk(node.body)
         if isinstance(node, ast.Constant) and isinstance(node.value, int | float):
-            return node.value
+            return float(node.value)
         if isinstance(node, ast.BinOp) and type(node.op) in ops:
-            return ops[type(node.op)](walk(node.left), walk(node.right))
+            return float(ops[type(node.op)](walk(node.left), walk(node.right)))
         if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
             return -walk(node.operand)
         raise ValueError(f"Unsupported arithmetic: {text!r}")
 
-    return walk(ast.parse(text, mode="eval"))
+    return float(walk(ast.parse(text, mode="eval")))
 
 
 def _fold_rounding(expr: str) -> str:

@@ -196,9 +196,16 @@ def resolve_long_rest(
     Exhaustion untouched. HP-maximum / ability-score restoration still has no
     producer anywhere in the engine to restore.
     """
+    from dnd5e_engine.lib_loader import is_2014
+
+    dice_back = pool.dice_total
+    if is_2014():
+        # PHB 2014 descanso largo: recuperás dados de golpe gastados hasta la
+        # mitad de tu total (mínimo uno).
+        dice_back = min(pool.dice_total, pool.dice_remaining + max(1, pool.dice_total // 2))
     restored_pool = HitDicePool(
         hit_die_size=pool.hit_die_size,
-        dice_remaining=pool.dice_total,
+        dice_remaining=dice_back,
         dice_total=pool.dice_total,
     )
     restored_spell = _restored_pool(spell_slots, spell_slot_max, name="spell_slots")
@@ -207,7 +214,7 @@ def resolve_long_rest(
     return RestOutcome(
         healed=max(0, hp_max - hp_current),
         dice_spent=0,
-        dice_remaining=pool.dice_total,
+        dice_remaining=dice_back,
         rolls=(),
         hp_current=hp_max,
         pool=restored_pool,

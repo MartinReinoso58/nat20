@@ -403,6 +403,11 @@ class Combatant(BaseModel):
     # turn"). Both reset at the actor's own TurnStarted: an unspent one lapses.
     extra_actions_remaining: int = 0
     action_surge_used_this_turn: bool = False
+    # PHB 2014 "Acción adicional" en Lanzar un conjuro: si lanzás un conjuro
+    # como acción adicional, el único otro conjuro de ese turno es un truco de
+    # 1 acción (y al revés). Se resetean en el TurnStarted del propio actor.
+    bonus_spell_cast_this_turn: bool = False
+    non_cantrip_spell_cast_this_turn: bool = False
 
     @model_validator(mode="before")
     @classmethod

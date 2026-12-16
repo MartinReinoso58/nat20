@@ -184,7 +184,25 @@ def active_condition_names(conditions: list[ActiveCondition]) -> list[str]:
         ActiveCondition as _ActiveCondition,  # noqa: F401 (runtime import)
     )
 
-    return [c.condition for c in conditions]
+    names = [c.condition for c in conditions]
+    if _is_2014():
+        # PHB 2014: el agotamiento es una escalera de efectos; los predicados
+        # por nombre leen el nivel como ``exhaustion-1`` ... ``exhaustion-6``.
+        level = exhaustion_level_of(conditions)
+        names.extend(f"exhaustion-{n}" for n in range(1, min(level, 6) + 1))
+    return names
+
+
+def _is_2014() -> bool:
+    from dnd5e_engine.lib_loader import is_2014
+
+    return is_2014()
+
+
+def _exhaustion_2014(active: set[str], level: int) -> bool:
+    """PHB 2014 agotamiento: ¿alcanza ``level``? (lee los marcadores de
+    ``active_condition_names``)."""
+    return f"exhaustion-{level}" in active
 
 
 def apply_condition_with_implies(
@@ -309,6 +327,9 @@ def conditions_grant_disadvantage_on_ability_checks(
     active -= granted_condition_immunities(active)
     if Condition.POISONED.value in active:
         return True
+    # PHB 2014 agotamiento 1: desventaja en las pruebas de característica.
+    if _exhaustion_2014(active, 1):
+        return True
     return Condition.FRIGHTENED.value in active and fear_source_in_sight
 
 
@@ -369,6 +390,9 @@ def conditions_grant_advantage_on_attack(
         disadvantage = True
     if is_condition_active(Condition.RESTRAINED, attacker_conditions):
         disadvantage = True
+    # PHB 2014 agotamiento 3: desventaja en las tiradas de ataque.
+    if _exhaustion_2014({c.lower() for c in attacker_conditions}, 3):
+        disadvantage = True
 
     if is_condition_active(Condition.PARALYZED, target_conditions):
         advantage = True
@@ -414,6 +438,7 @@ def conditions_grant_advantage_on_attack(
     # penalise a swing that might be at the grappler).
     if (
         is_condition_active(Condition.GRAPPLED, attacker_conditions)
+        and not _is_2014()  # PHB 2014 agarrado: solo velocidad 0
         and grappler_id is not None
         and target_id != grappler_id
     ):
@@ -457,6 +482,8 @@ def d20_test_penalty(conditions: list[ActiveCondition]) -> int:
     """The signed flat modifier SRD 5.2 Exhaustion applies to EVERY D20 Test
     (attack rolls, saving throws — death saves included — and ability checks):
     ``-2 x level``; ``0`` when not exhausted."""
+    if _is_2014():
+        return 0  # PHB 2014: el agotamiento da desventaja, no un penalizador
     return -EXHAUSTION_D20_PENALTY_PER_LEVEL * exhaustion_level_of(conditions)
 
 
@@ -470,6 +497,12 @@ def project_speed(base_speed: int, condition_names: list[str], exhaustion_level:
     active = {c.lower() for c in condition_names}
     if active & SPEED_ZERO_CONDITIONS:
         return 0
+    if _is_2014():
+        # PHB 2014 agotamiento: velocidad a la mitad en el nivel 2, 0 en el 5;
+        # aturdido: no puede moverse.
+        if exhaustion_level >= 5 or "stunned" in active:
+            return 0
+        return base_speed // 2 if exhaustion_level >= 2 else base_speed
     return max(0, base_speed - EXHAUSTION_SPEED_PENALTY_PER_LEVEL * exhaustion_level)
 
 
@@ -551,6 +584,11 @@ def project_passive_save_modifiers(conditions: list[str]) -> dict[str, list[str]
     active = {c.lower() for c in conditions}
     if "restrained" in active:
         out["passive_save_dis"].append("DEX")
+    # PHB 2014 agotamiento 3: desventaja en todas las tiradas de salvación.
+    if _exhaustion_2014(active, 3):
+        for code in ("STR", "DEX", "CON", "INT", "WIS", "CHA"):
+            if code not in out["passive_save_dis"]:
+                out["passive_save_dis"].append(code)
     auto_fail_str_dex = {"paralyzed", "stunned", "petrified", "unconscious"}
     if active & auto_fail_str_dex:
         out["passive_save_auto_fail"].extend(("STR", "DEX"))

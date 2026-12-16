@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import os
 
-from dnd5e_srd_data.loader import AssetLoader, BundledAssetLoader
+from dnd5e_srd_data.loader import AssetLoader, BundledAssetLoader, Edition
 
 #: Variable de entorno que elige la edición del corpus por defecto
 #: (``NAT20_EDITION=2014``). Sin ella el motor usa 2024, como el original.
@@ -26,7 +26,8 @@ _LIB_LOADER: AssetLoader | None = None
 def get_lib_loader() -> AssetLoader:
     global _LIB_LOADER
     if _LIB_LOADER is None:
-        _LIB_LOADER = BundledAssetLoader(edition=os.environ.get(EDITION_ENV_VAR) or "2024")
+        edition: Edition = "2014" if os.environ.get(EDITION_ENV_VAR) == "2014" else "2024"
+        _LIB_LOADER = BundledAssetLoader(edition=edition)
     return _LIB_LOADER
 
 

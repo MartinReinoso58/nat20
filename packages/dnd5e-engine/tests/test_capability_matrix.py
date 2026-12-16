@@ -259,7 +259,7 @@ _PROBES: dict[str, tuple[Any, str]] = {
     "Conditions (the 15 SRD conditions)": (
         lambda: (
             '"actor_incapacitated"' in _src("orchestrator.py")
-            and "disadvantage = spec.is_surprised or spec.entity_id in seeded_incapacitated"
+            and "disadvantage = (spec.is_surprised and not is_2014()) or spec.entity_id in seeded_incapacitated"
             in _src("orchestrator.py")
         ),
         "⚠️ Partial",
