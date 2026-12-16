@@ -269,6 +269,9 @@ class ActivityResolutionContext:
     # separately via ``passive_save_adv`` in the hydration payload. Empty
     # default keeps the golden corpus identical (no dodge geometry).
     target_dodging: dict[str, bool] = field(default_factory=dict)
+    # PHB 2014 estilo Protección: objetivos por los que un aliado ya gastó su
+    # reacción para dar desventaja a este ataque.
+    target_protected: dict[str, bool] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the
     # ATTACKER (and line of sight hold) — i.e. does the target pierce the

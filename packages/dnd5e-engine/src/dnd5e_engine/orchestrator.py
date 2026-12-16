@@ -3212,6 +3212,7 @@ def _resolve_monster_attack_activities(
     # resolution draws no dice, so the attack's d20 keeps its seed-stream
     # position. SRD 5.2 Shield answers "being hit by an attack roll": a
     # save action (a Breath Weapon) leaves it readied.
+    protected: dict[str, bool] = {}
     if any(isinstance(a, AttackActivity) for a in activities):
         _drain_targeted_reactions(
             live,
@@ -3219,6 +3220,7 @@ def _resolve_monster_attack_activities(
             triggering_actor_id=actor.entity_id,
             targets=target_list,
         )
+        protected = _protection_2014(live, actor, target_list)
     # The orchestrator owns the per-entity passive sidecars; project them
     # once and hand the two dicts ``build_activity_context`` needs in (it
     # stays pure — no orchestrator import, no double-compute). Mirrors the
@@ -3249,6 +3251,7 @@ def _resolve_monster_attack_activities(
         # is a recorded follow-up.
         spell_book={},
         is_opportunity_attack=is_opportunity_attack,
+        target_protected=protected,
         **_monster_context_kwargs(live, actor, target_list, payload, origin_cell=cover_origin),
     )
     for activity in activities:
@@ -3279,6 +3282,56 @@ def _resolve_monster_attack_activities(
     # cascade-governed only — no timed expiry.
     _record_effect_lifecycle_links(live, actor, pre_event_count)
     _sync_legendary_resistance(live, pre_event_count)
+
+
+def _protector_2014(live: _LiveCombat, attacker: Combatant, target: Combatant) -> Combatant | None:
+    """PHB 2014 estilo Protección: el primer aliado del objetivo que puede
+    usarlo: tiene el estilo y un escudo, su reacción libre, está a 5 pies del
+    objetivo, no es el objetivo y ve al atacante."""
+    target_cell = live.actor_zone.get(target.entity_id)
+    if target_cell is None:
+        return None
+    for ally in live.initiative:
+        cell = live.actor_zone.get(ally.entity_id)
+        if (
+            ally.entity_id != target.entity_id
+            and "protection" in ally.fighting_styles
+            and ally.shield_equipped
+            and ally.reaction_available
+            and ally.is_alive
+            and ally.hp_current > 0
+            and not conditions_block_actions(_condition_names(ally))
+            and not _is_enemy(live, ally.entity_id, target.entity_id)
+            and cell is not None
+            and live.topology.within_range(cell, target_cell, 5)
+            and _combatant_can_see(live, ally, attacker)
+        ):
+            return ally
+    return None
+
+
+def _protection_2014(
+    live: _LiveCombat, attacker: Combatant, targets: Sequence[Combatant]
+) -> dict[str, bool]:
+    """PHB 2014 estilo Protección: cuando una criatura que ves ataca a otro que
+    está a 5 pies de vos, usás tu reacción para darle desventaja a esa tirada
+    (hace falta un escudo). El motor la usa siempre que puede."""
+    if not is_2014():
+        return {}
+    protected: dict[str, bool] = {}
+    for target in targets:
+        ally = _protector_2014(live, attacker, target)
+        if ally is None:
+            continue
+        _update_combatant(live, ally.entity_id, reaction_available=False)
+        _emit(
+            live,
+            ReactionTriggered(
+                actor_id=ally.entity_id, reaction_name="protection", trigger_event_uuid=""
+            ),
+        )
+        protected[target.entity_id] = True
+    return protected
 
 
 def _take_legendary_action(
@@ -4518,6 +4571,16 @@ def _target_resists_unarmed_option(
     return target_total >= attacker_total, attacker_total
 
 
+def _end_unarmed_option(live: _LiveCombat, actor_id: str, intent: PlayerIntent) -> None:
+    """Cierra un agarre o empujón. PHB 2014: es uno de los ataques de la
+    acción de Atacar, así que el turno sigue si quedan ataques (Ataque extra);
+    en 2024 el motor lo trata como la acción completa."""
+    if is_2014() and not _attack_action_is_spent(live, _current_actor(live)):
+        _keep_turn(live)
+        return
+    _end_action(live, actor_id, intent)
+
+
 def _handle_grapple(live: _LiveCombat, attacker: Combatant, intent: PlayerIntent) -> None:
     """SRD 5.2 Unarmed Strike — Grapple. Rolls the target's save via
     ``_roll_unarmed_option_save`` (shared with ``_handle_shove`` — auto-fail
@@ -4552,7 +4615,7 @@ def _handle_grapple(live: _LiveCombat, attacker: Combatant, intent: PlayerIntent
             _emit_grapple_condition_applied(
                 live, target_id, save_dc=escape_dc, source_effect_id=effect_id
             )
-    _end_action(live, attacker.entity_id, intent)
+    _end_unarmed_option(live, attacker.entity_id, intent)
 
 
 # SRD 5.2 Unarmed Strike, "Shove": "The target must succeed on a Strength or
@@ -4593,7 +4656,7 @@ def _handle_shove(live: _LiveCombat, attacker: Combatant, intent: PlayerIntent) 
             push_combatant(live, target_id, origin_cell=origin_cell, distance_ft=5)
         else:
             _emit_condition_applied(live, target, "prone")
-    _end_action(live, attacker.entity_id, intent)
+    _end_unarmed_option(live, attacker.entity_id, intent)
 
 
 def _escapable_grapple(current: Combatant) -> ActiveCondition | None:
@@ -8001,6 +8064,32 @@ def _is_proficient_with_weapon(current: Combatant, weapon: Weapon | None) -> boo
     )
 
 
+def _starting_exhaustion(pc: PartyMemberSpec) -> list[ActiveCondition]:
+    """El agotamiento con el que el personaje entra al combate."""
+    if pc.exhaustion_level <= 0:
+        return []
+    return [
+        ActiveCondition(
+            condition="exhaustion",
+            source_entity_id="implied:scenario",
+            scope="combat",
+            exhaustion_level=pc.exhaustion_level,
+        )
+    ]
+
+
+_EXHAUSTION_HALF_HP_2014: Final = 4
+
+
+def _exhaustion_hp_2014(pc: PartyMemberSpec) -> tuple[int, int]:
+    """PHB 2014 agotamiento 4: los PG máximos quedan a la mitad (los actuales
+    no pueden superarlos). En 2024 el agotamiento no toca los PG."""
+    if not is_2014() or pc.exhaustion_level < _EXHAUSTION_HALF_HP_2014:
+        return pc.hp_max, pc.hp_current
+    hp_max = max(1, pc.hp_max // 2)
+    return hp_max, min(pc.hp_current, hp_max)
+
+
 def _build_pc_combatants(
     party: list[PartyMemberSpec],
     combatants: list[Combatant],
@@ -8018,14 +8107,16 @@ def _build_pc_combatants(
     """
     for pc in party:
         worn_armor, shield_equipped = _worn_armor(pc.equipment)
+        hp_max, hp_current = _exhaustion_hp_2014(pc)
         combatants.append(
             Combatant(
                 entity_id=pc.entity_id,
                 entity_type="Character",
                 name=pc.name,
                 initiative=pc.initiative,
-                hp_current=pc.hp_current,
-                hp_max=pc.hp_max,
+                hp_current=hp_current,
+                hp_max=hp_max,
+                conditions=_starting_exhaustion(pc),
                 ac=pc.ac,
                 # C15 sentinel (mirrors weapon_proficiencies below): ``None``
                 # when the host never explicitly set
@@ -8083,7 +8174,7 @@ def _build_pc_combatants(
             )
         )
         actor_zone[pc.entity_id] = pc.zone_id
-        tracked_hp[pc.entity_id] = pc.hp_current
+        tracked_hp[pc.entity_id] = hp_current
         if pc.spell_slots:
             spell_slots_by_entity[pc.entity_id] = dict(pc.spell_slots)
         if pc.pact_slots:
@@ -12056,6 +12147,10 @@ def _economy_intent_type(intent: PlayerIntent) -> IntentType:
     activity that replaces one attack of the Attack action
     (``_ATTACK_REPLACING_ACTIVITIES``), the intent's own kind otherwise."""
     if (intent.feature_id, intent.activity_id) in _ATTACK_REPLACING_ACTIVITIES:
+        return "attack"
+    if intent.intent_type in ("grapple", "shove") and is_2014():
+        # PHB 2014: agarrar o empujar reemplaza uno de los ataques de la
+        # acción de Atacar (con Ataque extra quedan los demás).
         return "attack"
     return intent.intent_type
 

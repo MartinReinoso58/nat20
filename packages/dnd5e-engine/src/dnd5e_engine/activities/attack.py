@@ -540,6 +540,8 @@ def _attack_roll_sources(
     # attacker)`` before this resolver ever sees the flag (C16b).
     if ctx.target_dodging.get(target.entity_id):
         dis_sources.append("dodge")
+    if ctx.target_protected.get(target.entity_id):
+        dis_sources.append("protection")
     # SRD 5.2 §Range — "Your attack roll has Disadvantage when your
     # target is beyond normal range" (a target beyond a weapon's LONG
     # range is illegal and never reaches this resolver at all — gated

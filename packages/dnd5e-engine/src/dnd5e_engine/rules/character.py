@@ -519,6 +519,7 @@ FIGHTING_STYLES: Final[tuple[FightingStyle, ...]] = (
     "defense",
     "dueling",  # PHB 2014 (en 2024 no es una dote del SRD)
     "great-weapon-fighting",
+    "protection",  # PHB 2014: reacción para dar desventaja (con escudo)
     "two-weapon-fighting",
 )
 

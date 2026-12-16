@@ -72,6 +72,8 @@ AdvantageSource = Literal[
     "dodge",
     "help",
     "trait",
+    # PHB 2014 estilo Protección: un aliado con escudo usa su reacción.
+    "protection",
 ]
 
 EffectExpiryReason = Literal[

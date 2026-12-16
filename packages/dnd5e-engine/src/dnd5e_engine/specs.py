@@ -38,6 +38,10 @@ class PartyMemberSpec(BaseModel):
     # have Disadvantage on its Initiative roll." Only consulted when
     # ``initiative`` is ``None`` (an explicit fixed initiative always wins).
     is_surprised: bool = False
+    # Nivel de agotamiento con el que entra al combate (0 = ninguno). El nivel
+    # 6 es la muerte (PHB 2014 y SRD 5.2), así que no se acepta. En 2014, desde
+    # el nivel 4 los PG máximos quedan a la mitad.
+    exhaustion_level: int = Field(default=0, ge=0, le=5)
     hp_current: int
     hp_max: int
     ac: int = 10
