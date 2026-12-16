@@ -1,0 +1,201 @@
+{
+  "ability_scores": {
+    "cha": 1,
+    "con": 10,
+    "dex": 1,
+    "int": 1,
+    "str": 1,
+    "wis": 3
+  },
+  "ac": 5,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "reaction",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "",
+            "value": ""
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "utility",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "",
+            "value": null
+          },
+          "roll": {
+            "formula": "1d4",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "When bright light or a creature is within 30 feet of the shrieker, it emits a shriek audible within 300 feet of it. The shrieker continues to shriek until the disturbance moves out of range and for 1d4 of the shrieker's turns afterward",
+      "kind": "reaction",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Shriek",
+      "recharge": null,
+      "slug": "shriek",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Unaligned",
+  "condition_immunities": [
+    "blinded",
+    "deafened",
+    "frightened"
+  ],
+  "cr": 0.0,
+  "creature_size": "medium",
+  "creature_type": "plant",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "",
+  "hp": 13,
+  "hp_dice": "3d8",
+  "lair_actions": [],
+  "languages": [],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": 0,
+    "climb": 0,
+    "fly": 0,
+    "hover": false,
+    "swim": 0,
+    "walk": 0
+  },
+  "name": "Shrieker",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/monsters/plant/shrieker.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": 30,
+    "darkvision": null,
+    "passive_perception": 6,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "shrieker",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "While the shrieker remains motionless, it is indistinguishable from an ordinary fungus.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "False Appearance",
+      "recharge": null,
+      "slug": "false-appearance",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

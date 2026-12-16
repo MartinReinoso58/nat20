@@ -1,0 +1,356 @@
+{
+  "ability_scores": {
+    "cha": 8,
+    "con": 13,
+    "dex": 14,
+    "int": 6,
+    "str": 6,
+    "wis": 10
+  },
+  "ac": 12,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "In dim light or darkness",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "bonus",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": ""
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "utility",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "",
+            "value": null
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": "self"
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "While in dim light or darkness, the shadow can take the Hide action as a bonus action.",
+      "kind": "bonus_action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Shadow Stealth",
+      "recharge": null,
+      "slug": "shadow-stealth",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "dex",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 2,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "necrotic"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "",
+            "value": ""
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].\n\nThe target's Strength score is reduced by [[/r 1d4]]. The target dies if this reduces its Strength to 0. Otherwise, the reduction lasts until the target finishes a short or long rest.If a non-evil humanoid dies from this attack, a new shadow rises from the corpse 1d4 hours later.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Strength Drain",
+      "recharge": null,
+      "slug": "strength-drain",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Chaotic Evil",
+  "condition_immunities": [
+    "frightened",
+    "grappled",
+    "paralyzed",
+    "petrified",
+    "poisoned",
+    "prone",
+    "restrained",
+    "exhaustion"
+  ],
+  "cr": 0.5,
+  "creature_size": "medium",
+  "creature_type": "undead",
+  "damage_immunities": [
+    "necrotic",
+    "poison"
+  ],
+  "damage_resistances": [
+    "acid",
+    "bludgeoning",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing",
+    "slashing",
+    "thunder"
+  ],
+  "damage_vulnerabilities": [
+    "radiant"
+  ],
+  "description": "",
+  "hp": 16,
+  "hp_dice": "3d8 + 3",
+  "lair_actions": [],
+  "languages": [],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": 0,
+    "climb": 0,
+    "fly": 0,
+    "hover": false,
+    "swim": 0,
+    "walk": 40
+  },
+  "name": "Shadow",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/monsters/undead/shadow.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": 10,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": 4,
+    "survival": null
+  },
+  "slug": "shadow",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "The shadow can move through a space as narrow as 1 inch wide without squeezing.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Amorphous",
+      "recharge": null,
+      "slug": "amorphous",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "While in sunlight, the shadow has disadvantage on attack rolls, ability checks, and saving throws.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Sunlight Weakness",
+      "recharge": null,
+      "slug": "sunlight-weakness",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

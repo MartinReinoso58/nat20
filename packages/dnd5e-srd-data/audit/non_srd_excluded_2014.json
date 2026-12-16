@@ -173,5 +173,40 @@
     "path": "raw_sources/foundry/packs/_source/races/tiefling/tiefling.yml",
     "reason": "wrong_doc_type:race",
     "slug": "tiefling"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/monsters/summons/arcane-eye.yml",
+    "reason": "unanimous_non_srd",
+    "slug": "arcane-eye"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/monsters/summons/arcane-hand.yml",
+    "reason": "unanimous_non_srd",
+    "slug": "arcane-hand"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/monsters/summons/arcane-sword.yml",
+    "reason": "unanimous_non_srd",
+    "slug": "arcane-sword"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/monsters/summons/dancing-lights-medium.yml",
+    "reason": "unanimous_non_srd",
+    "slug": "dancing-lights-medium"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/monsters/summons/dancing-lights-tiny.yml",
+    "reason": "unanimous_non_srd",
+    "slug": "dancing-lights-tiny"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/monsters/summons/mage-hand.yml",
+    "reason": "unanimous_non_srd",
+    "slug": "mage-hand"
+  },
+  {
+    "path": "raw_sources/foundry/packs/_source/monsters/summons/unseen-servant.yml",
+    "reason": "unanimous_non_srd",
+    "slug": "unseen-servant"
   }
 ]

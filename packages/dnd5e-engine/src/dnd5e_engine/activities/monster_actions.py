@@ -70,6 +70,7 @@ _NUMBER_WORD: dict[str, int] = {
     "four": 4,
     "five": 5,
     "six": 6,
+    "seven": 7,
 }
 
 # Foundry item enricher, in the two joinable shapes the corpus ships:

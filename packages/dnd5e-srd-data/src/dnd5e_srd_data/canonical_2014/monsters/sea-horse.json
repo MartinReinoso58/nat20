@@ -1,0 +1,102 @@
+{
+  "ability_scores": {
+    "cha": 2,
+    "con": 8,
+    "dex": 12,
+    "int": 1,
+    "str": 1,
+    "wis": 10
+  },
+  "ac": 11,
+  "actions": [],
+  "alignment": "Unaligned",
+  "condition_immunities": [],
+  "cr": 0.0,
+  "creature_size": "tiny",
+  "creature_type": "beast",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "",
+  "hp": 1,
+  "hp_dice": "1d4 - 1",
+  "lair_actions": [],
+  "languages": [],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": 0,
+    "climb": 0,
+    "fly": 0,
+    "hover": false,
+    "swim": 20,
+    "walk": 0
+  },
+  "name": "Sea Horse",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/monsters/beast/sea-horse.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": 10,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "sea-horse",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "The sea horse can breathe only underwater.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "water_breathing",
+      "name": "Water Breathing",
+      "recharge": null,
+      "slug": "water-breathing",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

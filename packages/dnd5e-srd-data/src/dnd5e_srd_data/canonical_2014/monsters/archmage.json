@@ -1,0 +1,241 @@
+{
+  "ability_scores": {
+    "cha": 16,
+    "con": 12,
+    "dex": 14,
+    "int": 20,
+    "str": 10,
+    "wis": 15
+  },
+  "ac": 12,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "dex",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 4,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "piercing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "",
+            "value": ""
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "20"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "special": "",
+              "type": "creature"
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Dagger",
+      "recharge": null,
+      "slug": "dagger",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "",
+  "condition_immunities": [],
+  "cr": 12.0,
+  "creature_size": "medium",
+  "creature_type": "humanoid",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "",
+  "hp": 99,
+  "hp_dice": "18d8 + 18",
+  "lair_actions": [],
+  "languages": [
+    "(Any 6 Languages)"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": 0,
+    "climb": 0,
+    "fly": 0,
+    "hover": false,
+    "swim": 0,
+    "walk": 30
+  },
+  "name": "Archmage",
+  "proficiency_bonus": 4,
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/monsters/humanoid/archmage.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": 9,
+    "str": null,
+    "wis": 6
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": 12,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": 13,
+    "athletics": null,
+    "deception": null,
+    "history": 13,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "archmage",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "The archmage is an 18th-level spellcaster. Its spellcasting ability is Intelligence (spell save DC 17, +9 to hit with spell attacks). The archmage can cast [[/item .A3q2gTNqG6fvNGrv]]{disguise self} and [[/item .1N8dDMMgZ1h1YJ3B]]{invisibility} at will and has the following wizard spells prepared:\n\nCantrips (at will): [[/item .EOmsUcFQJTfG2oio]]{fire bolt}, [[/item .Bnn9Nzajixvow9xi]]{light}, [[/item .Utk1OQRwYkMkFRD3]]{mage hand}, [[/item .udsLtG0BugXHR2JQ]]{prestidigitation}, [[/item .XvbiNhNqXXIFisIy]]{shocking grasp}\n\n1st level (4 slots): [[/item .ghXTfe7sgCbgf1Q8]]{detect magic}, [[/item .3OZnNhunvRtPOQmH]]{identify}, [[/item .CKZTpZlxj7hjjo2H]]{mage armor}*, [[/item .41JIhpDyM9Anm7cs]]{magic missile}\n\n2nd level (3 slots): [[/item .ppWAAEul0QHtm4er]]{detect thoughts}, [[/item .X4c8xCkmF8U9HUMz]]{mirror image}, [[/item .wqfAVANuQonNBgnL]]{misty step}\n\n3rd level (3 slots): [[/item .Ek45cBpVXvJdv1Qy]]{counterspell},[[/item .yfbK8gZqESlaoY5t]]{fly}, [[/item .IyikgTEOTv701jgQ]]{lightning bolt}\n\n4th level (3 slots): [[/item .pxpb2eOB6bv4phAf]]{banishment}, [[/item .avD5XUtkBPQQR97c]]{fire shield}, [[/item .ReMbjfeOKoSj3O79]]{stoneskin}*\n\n5th level (3 slots): [[/item .RpKjTlYASrfqUPVA]]{cone of cold}, [[/item .fVbCxFRaORalHB20]]{scrying}, [[/item .o9ZCvuD2B1OTcubb]]{wall of force}\n\n6th level (1 slot): [[/item .WmQpxfjZwF3MGUby]]{globe of invulnerability}\n\n7th level (1 slot): [[/item .L4J89JXqbKs6puEV]]{teleport}\n\n8th level (1 slot): [[/item .bllEWfm9xfEKynhv]]{mind blank}*\n\n9th level (1 slot): [[/item .JYuRBwxpoFhXduvD]]{time stop}*\n\n*-The archmage casts these spells on itself before combat.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Spellcasting",
+      "recharge": null,
+      "slug": "spellcasting",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "The archmage has advantage on saving throws against spells and other magical effects.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "magic_resistance",
+      "name": "Magic Resistance",
+      "recharge": null,
+      "slug": "magic-resistance",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

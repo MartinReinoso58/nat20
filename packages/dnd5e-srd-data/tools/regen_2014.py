@@ -16,6 +16,7 @@ regeneración no lo borre.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -210,6 +211,107 @@ def _fighter_extra_attacks() -> None:
     path.write_text(json.dumps(fighter, indent=2, sort_keys=True), encoding="utf-8")
 
 
+_ITEM_LINK_2014 = re.compile(r"\[\[/item \.(?P<id>[A-Za-z0-9]+)\]\](?:\{[^}]*\})?")
+_USE_THEN_MAKES = re.compile(r" can use its (\[\[/item [^\]]+\]\])\. It then makes ")
+
+
+# Partes de daño sin tipo en Foundry 2014 (monstruo, acción) → tipo del SRD 5.1.
+_DAMAGE_TYPE_2014: dict[tuple[str, str], str] = {
+    ("adult-blue-dragon", "lightning-breath"): "lightning",
+    ("adult-brass-dragon", "tail-attack"): "bludgeoning",
+    ("adult-gold-dragon", "wing-attack"): "bludgeoning",
+    ("adult-white-dragon", "cold-breath"): "cold",
+    ("ancient-gold-dragon", "claw"): "slashing",
+    ("priest", "mace"): "bludgeoning",
+}
+
+
+def _monster_damage_2014(blob: dict, doc: dict) -> bool:
+    """Daño de monstruos 2014 que el traductor pierde:
+
+    - Ataques con daño fijo o con fórmula propia en el arma (murciélago: 1
+      perforante; puño del glabrezu: 2d4 + mod − 3): Foundry los guarda como
+      ``custom`` en ``system.damage.base``.
+    - ``@mod`` en daño de salvación (ataque de alas de los dragones, Abrumar del
+      elemental de agua): Foundry usa la Fuerza del monstruo; se escribe el número.
+    """
+    bases = {
+        str(it.get("name")): ((it.get("system") or {}).get("damage") or {}).get("base") or {}
+        for it in doc.get("items") or []
+    }
+    str_mod = (int(blob["ability_scores"]["str"]) - 10) // 2
+    changed = False
+    for group in ("actions", "legendary_actions", "reactions", "bonus_actions"):
+        for action in blob.get(group) or []:
+            base_custom = (bases.get(action.get("name")) or {}).get("custom") or {}
+            for activity in action.get("activities", []):
+                damage = activity.get("damage") or {}
+                parts = damage.get("parts") or []
+                kept = [
+                    p
+                    for p in parts
+                    if p.get("number")
+                    or p.get("bonus")
+                    or (p.get("custom") or {}).get("formula")
+                    or (activity.get("kind") == "attack" and base_custom.get("formula"))
+                ]
+                if len(kept) != len(parts):
+                    damage["parts"] = parts = kept
+                    changed = True
+                fixed_type = _DAMAGE_TYPE_2014.get((blob["slug"], action.get("slug")))
+                for part in parts:
+                    if fixed_type and not part.get("types"):
+                        part["types"] = [fixed_type]
+                        changed = True
+                    custom = part.get("custom") or {}
+                    if (
+                        activity.get("kind") == "attack"
+                        and not part.get("number")
+                        and not custom.get("formula")
+                        and base_custom.get("formula")
+                    ):
+                        part["custom"] = {"enabled": True, "formula": str(base_custom["formula"])}
+                        changed = True
+                    if activity.get("kind") != "attack":
+                        for key, holder in (("bonus", part), ("formula", part.get("custom") or {})):
+                            if "@mod" in str(holder.get(key) or ""):
+                                holder[key] = str(holder[key]).replace("@mod", str(str_mod))
+                                changed = True
+    return changed
+
+
+def _multiattack_2014() -> None:
+    """Multiataque 2014: Foundry enlaza cada ataque por id (``[[/item .ID]]{claws}``,
+    en plural y minúscula). Se reemplaza por el nombre de la acción
+    (``[[/item Claw]]``) para que el motor una cada parte con su acción, y la
+    forma de los dragones ("puede usar Presencia aterradora. Luego hace tres
+    ataques") se pasa a una sola oración."""
+    import yaml
+
+    for path in sorted((CANONICAL_2014 / "monsters").glob("*.json")):
+        blob = json.loads(path.read_text(encoding="utf-8"))
+        url = (blob.get("provenance") or {}).get("source_url") or ""
+        raw = regen.FOUNDRY_PACKS / url.split("/packs/_source/", 1)[-1]
+        if not raw.is_file():
+            continue
+        doc = yaml.safe_load(raw.read_text(encoding="utf-8"))
+        names = {str(it.get("_id")): str(it.get("name")) for it in doc.get("items") or []}
+        changed = _monster_damage_2014(blob, doc)
+        for action in blob.get("actions", []):
+            if action.get("slug") != "multiattack":
+                continue
+            text = _ITEM_LINK_2014.sub(
+                lambda m, names=names: f"[[/item {names[m['id']]}]]" if m["id"] in names else m[0],
+                action["description"],
+            )
+            text = _USE_THEN_MAKES.sub(r" uses its \1 and makes ", text)
+            if text != action["description"]:
+                action["description"] = text
+                changed = True
+        if changed:
+            path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
+
+
 _orig_feature_slug = foundry._feature_slug
 
 
@@ -226,7 +328,7 @@ def main() -> int:
     CANONICAL_2014.mkdir(parents=True, exist_ok=True)
 
     # Limpia lo generado antes (conserva lo cargado a mano con known_divergence).
-    for sub in ("classes", "subclasses", "features", "species", "spells", "items"):
+    for sub in ("classes", "subclasses", "features", "species", "spells", "items", "monsters"):
         d = CANONICAL_2014 / sub
         if not d.is_dir():
             continue
@@ -245,13 +347,14 @@ def main() -> int:
         ("races", "features", foundry.translate_feature_yaml, "feat"),
         ("spells", "spells", foundry.translate_spell_yaml, "spell"),
         ("items", "items", foundry.translate_generic_item_yaml, _ITEM_DOC_TYPES),
+        ("monsters", "monsters", foundry.translate_monster_yaml, "npc"),
     ):
         a, q, e = regen._run_category(pack, sub, fn, ingest_date, kind)
         excluded.extend(e)
         print(f"[regen-2014] {pack}: aceptados={a}, en cuarentena={q}")
 
     # Marca la edición en la procedencia.
-    for sub in ("classes", "subclasses", "features", "species", "spells", "items"):
+    for sub in ("classes", "subclasses", "features", "species", "spells", "items", "monsters"):
         for path in (CANONICAL_2014 / sub).glob("*.json"):
             blob = json.loads(path.read_text(encoding="utf-8"))
             prov = blob.get("provenance") or {}
@@ -341,6 +444,7 @@ def main() -> int:
 
     _align_activities_with_2024()
     _unarmed_strike()
+    _multiattack_2014()
     _fighter_extra_attacks()
     _divine_smite_dice()
 
