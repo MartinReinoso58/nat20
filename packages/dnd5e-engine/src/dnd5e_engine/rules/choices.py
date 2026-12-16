@@ -17,6 +17,8 @@ them against the dataset. One token per choice:
 * ``species:<ability>+<n>[,...]`` — PHB 2014: the race's "+1 to two
   abilities of your choice" (Half-Elf, Variant Human, Mordenkainen races);
 * ``species-feat:<feat>`` — PHB 2014 Variant Human: the feat taken at level 1;
+* ``feat-ability:<feat>:<ability>`` — PHB 2014: the +1 a "half feat" gives
+  (Athlete, Resilient…) when it lets you choose the ability;
 * ``dr:<damage type>`` — a damage resistance picked from a species trait
   choice (the Dragonborn's Draconic Ancestry);
 * ``<slug>`` — a pick from a class, subclass or species feature-choice pool.
@@ -28,7 +30,7 @@ from __future__ import annotations
 
 import re
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Final, Literal, cast, get_args
 
 from dnd5e_engine.events import Ability
@@ -83,6 +85,7 @@ class ParsedChoices:
     traits: tuple[str, ...] = ()
     species: dict[AbilityName, int] | None = None
     species_feat: str | None = None
+    feat_abilities: dict[str, AbilityName] = field(default_factory=dict)
 
 
 def _skill(raw: str, token: str) -> Skill:
@@ -150,6 +153,19 @@ def _magic_initiate(token: str) -> MagicInitiatePick:
     )
 
 
+def _feat_ability(rest: str, token: str, out: dict[str, AbilityName]) -> None:
+    """``feat-ability:<feat>:<ability>``: the ability a 2014 half feat raises."""
+    feat_slug, _, raw = rest.partition(":")
+    ability = ABILITY_NAME_BY_CODE.get(cast(Ability, raw), raw)
+    if not _SLUG.match(feat_slug) or ability not in _ABILITY_NAMES:
+        raise ValueError(
+            f"selected_choices token {token!r}: expected feat-ability:<feat>:<ability>"
+        )
+    if feat_slug in out:
+        raise ValueError(f"selected_choices token {token!r}: feat chosen twice")
+    out[feat_slug] = cast(AbilityName, ability)
+
+
 def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
     """Parse ``selected_choices`` into typed picks. ``ValueError`` for a malformed
     or repeated token; checks against the character's classes, background and
@@ -164,6 +180,7 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
     background: dict[AbilityName, int] | None = None
     species: dict[AbilityName, int] | None = None
     species_feat: str | None = None
+    feat_abilities: dict[str, AbilityName] = {}
     for token in tokens:
         kind, sep, rest = token.partition(":")
         if not sep:
@@ -182,6 +199,8 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
             if species is not None:
                 raise ValueError(f"selected_choices token {token!r}: more than one species")
             species = _increases(rest, token)
+        elif kind == "feat-ability":
+            _feat_ability(rest, token, feat_abilities)
         elif kind == "species-feat":
             if species_feat is not None or not _SLUG.match(rest):
                 raise ValueError(f"selected_choices token {token!r}: one feat slug expected")
@@ -237,6 +256,7 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
         tuple(traits),
         species,
         species_feat,
+        feat_abilities,
     )
 
 

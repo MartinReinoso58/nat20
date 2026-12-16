@@ -3880,9 +3880,12 @@ def _effective_speed(c: Combatant, live: _LiveCombat | None = None) -> int:
     if live is not None and live.slow_marks.get(c.entity_id):
         speed = max(0, speed - 10)
     if live is not None and any(
-        eff.flags.get("surprised_2014") for eff in live.active_effects.get(c.entity_id, ())
+        eff.flags.get("surprised_2014") or eff.flags.get("speed_zero_2014")
+        for eff in live.active_effects.get(c.entity_id, ())
     ):
-        speed = 0  # PHB 2014 sorpresa: no puede moverse en su primer turno
+        # PHB 2014: el sorprendido no se mueve en su primer turno; Centinela
+        # deja la velocidad en 0 por el resto del turno.
+        speed = 0
     return speed
 
 
@@ -14979,6 +14982,31 @@ def _resolve_opportunity_attack(live: _LiveCombat, reactor: Combatant, mover: Co
     _record_savage_attacker_spent(live, reactor, actx)
     _fold_resolution_outcome(live, reactor, spell=None, actx=actx, pre_event_count=pre_event_count)
     _sync_legendary_resistance(live, pre_event_count)
+    _sentinel_stop_2014(live, reactor, mover, pre_event_count)
+
+
+def _sentinel_stop_2014(
+    live: _LiveCombat, reactor: Combatant, mover: Combatant, pre_event_count: int
+) -> None:
+    """Centinela (PHB 2014): si tu ataque de oportunidad impacta, la velocidad
+    del objetivo baja a 0 por el resto del turno."""
+    if not is_2014() or "sentinel" not in reactor.feats:
+        return
+    hit = any(
+        isinstance(e, AttackRolled) and e.is_hit and e.target_id == mover.entity_id
+        for e in live.event_log[pre_event_count:]
+    )
+    if hit:
+        live.active_effects.setdefault(mover.entity_id, []).append(
+            ActiveEffect(
+                id=f"effect:sentinel:{live.round_number}:{reactor.entity_id}:{mover.entity_id}",
+                name="Sentinel",
+                origin=f"feat:sentinel:{reactor.entity_id}",
+                target_id=mover.entity_id,
+                duration=ActiveEffectDuration(turns=1),
+                flags={"speed_zero_2014": True},
+            )
+        )
 
 
 async def advance_monster_turn(

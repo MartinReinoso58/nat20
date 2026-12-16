@@ -4,7 +4,10 @@ Resúmenes propios de la mecánica (no el texto de los libros). El motor aplica
 en combate: Alerta (+5 iniciativa, sin sorpresa), Duro (+2 PG por nivel), Móvil
 (+10 pies), Lanzador de guerra (ventaja en concentración), Agarrador, Atacante
 salvaje y el -5/+10 de Maestro de armas grandes y Tirador de primera
-(``power_attack`` en la intención de ataque). El resto queda descrito.
+(``power_attack`` en la intención de ataque), el +1 de las medias dotes
+(leído del comienzo de la descripción: ``+1 FUE o DES.``), Resiliente,
+Observador, Maestro en armaduras medias, Tirador de primera, Experto en
+ballestas, Francotirador de conjuros y Centinela. El resto queda descrito.
 
 Ejecutar desde ``packages/dnd5e-srd-data``:
 ``python -m tools.contenido_2014.dotes``.

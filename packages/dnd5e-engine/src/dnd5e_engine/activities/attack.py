@@ -102,6 +102,10 @@ _ARCHERY_BONUS: Final = 2
 # SRD 5.2 feat slugs the attack resolver applies (``Combatant.feats``).
 _GRAPPLER: Final = "grappler"
 _SAVAGE_ATTACKER: Final = "savage-attacker"
+# Dotes 2014 (PHB) que el resolutor aplica.
+_SHARPSHOOTER: Final = "sharpshooter"
+_CROSSBOW_EXPERT: Final = "crossbow-expert"
+_SPELL_SNIPER: Final = "spell-sniper"
 # SRD 5.2 Unarmed Strike: "Instead of using a weapon to make a melee attack,
 # you can use a punch, kick, head-butt, or similar forceful blow" — the corpus
 # files it as a Simple Melee weapon, but it is not a weapon.
@@ -244,7 +248,7 @@ def resolve_attack(
         # natural roll itself is never touched, only this comparison.
         effective_ac = (
             target.ac
-            + cover_bonus(ctx.target_cover.get(target.entity_id, "none"))
+            + cover_bonus(_cover_for(ctx, weapon, target.entity_id, distance_ft))
             + ctx.passive_ac_bonus.get(target.entity_id, 0)
         )
         auto_crit = (
@@ -410,7 +414,7 @@ def _resolve_cleave_chain(
         total += roll_expr(attack_bonus_expr, ctx.rng)
     effective_ac = (
         candidate.ac
-        + cover_bonus(ctx.target_cover.get(cid, "none"))
+        + cover_bonus(_cover_for(ctx, weapon, cid, distance_ft))
         + ctx.passive_ac_bonus.get(cid, 0)
     )
     auto_crit = (
@@ -541,7 +545,8 @@ def _attack_roll_sources(
     # range is illegal and never reaches this resolver at all — gated
     # upstream, ``_pc_attack_out_of_range``). Pre-resolved per-target by
     # the orchestrator (``_target_beyond_normal_range_map``).
-    if ctx.target_beyond_normal_range.get(target.entity_id):
+    sharpshooter_2014 = is_2014() and _SHARPSHOOTER in ctx.caster.feats and weapon is not None
+    if ctx.target_beyond_normal_range.get(target.entity_id) and not sharpshooter_2014:
         dis_sources.append("range:long")
     # SRD 5.2 "Ranged Attacks in Close Combat": "you have
     # Disadvantage on the roll if you are within 5 feet of an enemy who
@@ -551,7 +556,11 @@ def _attack_roll_sources(
     # ``ctx.attacker_ranged_in_melee`` flag; this pure resolver only
     # gates it on the attack itself being effectively ranged (a melee
     # swing, even with a hostile adjacent, is never penalized).
-    if ctx.attacker_ranged_in_melee and _attack_is_effectively_ranged(weapon, distance_ft):
+    if (
+        ctx.attacker_ranged_in_melee
+        and _attack_is_effectively_ranged(weapon, distance_ft)
+        and not (is_2014() and _CROSSBOW_EXPERT in ctx.caster.feats)
+    ):
         dis_sources.append("ranged_in_melee")
     # SRD 5.2 Heavy — no dedicated ``AdvantageSource`` exists, so it
     # reuses ``"trait"``. Ability-invariant
@@ -802,6 +811,27 @@ def _is_ranged_weapon(weapon: Weapon | None) -> bool:
     ``system.bonuses.rwak.damage``.
     """
     return weapon is not None and weapon.weapon_category in _RANGED_CATEGORIES
+
+
+def _cover_for(
+    ctx: ActivityResolutionContext, weapon: Weapon | None, target_id: str, distance_ft: int | None
+) -> str:
+    """La cobertura del objetivo para este ataque. PHB 2014: Tirador de primera
+    ignora la media y la de tres cuartos con armas a distancia; Francotirador
+    de conjuros, con ataques de conjuro."""
+    cover = ctx.target_cover.get(target_id, "none")
+    if cover not in ("half", "three_quarters") or not is_2014():
+        return cover
+    feats = ctx.caster.feats
+    if (
+        weapon is not None
+        and _SHARPSHOOTER in feats
+        and _attack_is_effectively_ranged(weapon, distance_ft)
+    ):
+        return "none"
+    if weapon is None and _SPELL_SNIPER in feats:
+        return "none"
+    return cover
 
 
 def _attack_is_effectively_ranged(weapon: Weapon | None, distance_ft: int | None) -> bool:

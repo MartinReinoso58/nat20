@@ -739,6 +739,97 @@ def _racial_increases_2014(
 _SPECIES_WITH_FEAT_2014: Final = frozenset({"variant-human", "custom-lineage-tce"})
 
 
+_ABILITY_ES: Final[dict[str, AbilityName]] = {
+    "FUE": "strength",
+    "DES": "dexterity",
+    "CON": "constitution",
+    "INT": "intelligence",
+    "SAB": "wisdom",
+    "CAR": "charisma",
+}
+_HALF_FEAT = re.compile(
+    r"^\+1 ((?:FUE|DES|CON|INT|SAB|CAR)(?:(?:, | o )(?:FUE|DES|CON|INT|SAB|CAR))*)\."
+)
+_HALF_FEAT_ANY = re.compile(r"^\+1 a una característica")
+
+
+def _half_feat_options(description: str) -> tuple[AbilityName, ...]:
+    """Las características a las que una "media dote" 2014 suma +1, leídas de la
+    descripción propia (``+1 FUE o DES.``; ``+1 a una característica``)."""
+    if _HALF_FEAT_ANY.match(description):
+        return tuple(_ABILITY_ES.values())
+    match = _HALF_FEAT.match(description)
+    if match is None:
+        return ()
+    return tuple(_ABILITY_ES[c] for c in re.split(r", | o ", match.group(1)))
+
+
+def _half_feat_increases_2014(
+    scores: dict[AbilityName, int],
+    feats: Sequence[str],
+    choices: ParsedChoices,
+    loader: AssetLoader,
+) -> dict[AbilityName, int]:
+    """PHB 2014: las "medias dotes" (Atleta, Resiliente, Observador…) suben en 1
+    una característica, hasta 20. Si la dote deja elegir, la elección va en
+    ``feat-ability:<dote>:<característica>``."""
+    if getattr(loader, "edition", "2024") != "2014":
+        return scores
+    out = dict(scores)
+    for slug in feats:
+        feat = loader.get_feat(slug)
+        options = _half_feat_options(feat.description) if feat is not None else ()
+        if not options:
+            continue
+        chosen = choices.feat_abilities.get(slug)
+        if chosen is None and len(options) == 1:
+            chosen = options[0]
+        if chosen is None or chosen not in options:
+            raise ValueError(
+                f"feat {slug!r} gives +1 to one of {list(options)}: add a "
+                f"feat-ability:{slug}:<ability> token"
+            )
+        out[chosen] = min(20, out[chosen] + 1)
+    for slug in choices.feat_abilities:
+        if slug not in feats:
+            raise ValueError(f"feat-ability:{slug}: the build does not take that feat")
+    return out
+
+
+def _resilient_saves_2014(
+    feats: Sequence[str], choices: ParsedChoices, loader: AssetLoader
+) -> frozenset[Ability]:
+    """Resiliente (PHB 2014): competencia en las salvaciones de la característica
+    elegida (``feat-ability:resilient:<característica>``)."""
+    if getattr(loader, "edition", "2024") != "2014" or "resilient" not in feats:
+        return frozenset()
+    chosen = choices.feat_abilities.get("resilient")
+    codes = {name: code for code, name in ABILITY_NAME_BY_CODE.items()}
+    return frozenset({codes[chosen]}) if chosen else frozenset()
+
+
+def _feat_passive_bonus_2014(feats: Sequence[str], loader: AssetLoader) -> int:
+    """Observador (PHB 2014): +5 a la Percepción pasiva."""
+    if getattr(loader, "edition", "2024") != "2014":
+        return 0
+    return 5 if "observant" in feats else 0
+
+
+def _medium_armor_master_2014(
+    feats: Sequence[str],
+    body: Armor | None,
+    modifiers: Mapping[AbilityName, int],
+    loader: AssetLoader,
+) -> int:
+    """Maestro en armaduras medias (PHB 2014): con armadura media suma hasta +3
+    de DES en lugar de +2."""
+    if getattr(loader, "edition", "2024") != "2014" or "medium-armor-master" not in feats:
+        return 0
+    if body is None or body.armor_category != "medium" or body.dex_bonus_max != 2:
+        return 0
+    return 1 if modifiers["dexterity"] >= 3 else 0
+
+
 def _species_feat_2014(species: Species, choices: ParsedChoices, loader: AssetLoader) -> list[str]:
     """La dote de raza (``species-feat:<dote>``) del humano variante o el
     linaje personalizado (PHB 2014 / Tasha)."""
@@ -953,7 +1044,6 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     used_asi_slots: set[tuple[str, int]] = set()
     scores = _ability_scores(spec, choices, class_docs, background, used_asi_slots)
     scores = _racial_increases_2014(scores, species, loader, choices)
-    scores = _item_ability_scores(scores, item_changes)
     origin_feats = [
         *_background_feats(background, loader),
         *_species_feat_2014(species, choices, loader),
@@ -966,6 +1056,8 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         ),
     ]
     _check_repeats(feats, loader)
+    scores = _half_feat_increases_2014(scores, feats, choices, loader)
+    scores = _item_ability_scores(scores, item_changes)
     spell_abilities, slotless_casts = _magic_initiate_spells(choices.magic_initiate, feats, loader)
     modifiers = {name: ability_modifier(score) for name, score in scores.items()}
     pb = proficiency_bonus(spec.level)
@@ -1021,7 +1113,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         ),
         damage_immunities=passive.immunities,
         condition_immunities=passive.condition_immunities,
-        save_proficiencies=save_proficiencies,
+        save_proficiencies=save_proficiencies | _resilient_saves_2014(feats, choices, loader),
         skill_proficiencies=skills,
         skill_expertise=expertise,
         weapon_proficiencies=grants.weapons | weapon_proficiencies_from_changes(changes),
@@ -1032,7 +1124,8 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
             pb,
             expertise="perception" in expertise,
             jack_of_all_trades=jack,
-        ),
+        )
+        + _feat_passive_bonus_2014(feats, loader),
         jack_of_all_trades=jack,
         reliable_talent=has_flag(changes, "flags.dnd5e.reliableTalent"),
         stealth_disadvantage=bool(worn.body and worn.body.stealth_disadvantage),
@@ -1058,7 +1151,8 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
             shield_bonus=worn.shield_bonus,
         )
         + defense_ac_bonus([*feats, *features], wearing_armor=worn.body is not None)
-        + _item_ac_bonus(item_changes),
+        + _item_ac_bonus(item_changes)
+        + _medium_armor_master_2014(feats, worn.body, modifiers, loader),
         ac_calc_mode=mode,
     )
 
