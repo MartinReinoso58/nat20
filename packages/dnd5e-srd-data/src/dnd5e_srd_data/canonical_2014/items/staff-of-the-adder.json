@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a cleric, druid, or warlock",
+  "cost_gp": null,
+  "description": "Como acci\u00f3n adicional, la punta se vuelve una serpiente viva 1 minuto: ataque cuerpo a cuerpo que hace 1d6 perforante y 3d6 de veneno si falla una salvaci\u00f3n de Constituci\u00f3n CD 15.",
+  "item_kind": "magic_item",
+  "name": "Staff of the Adder (Bast\u00f3n de la v\u00edbora)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "staff-of-the-adder",
+  "uses": null,
+  "weight": 0.0
+}

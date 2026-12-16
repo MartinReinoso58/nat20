@@ -1,845 +1,1116 @@
 # Objetos del modo 2014
 
 Generado por `packages/dnd5e-engine/scripts/objetos_2014.py`. Son los objetos
-del SRD 5.1 (Manual del Jugador y Guía del DM que son de uso libre).
+del SRD 5.1 más los de la Guía del DM, Xanathar, Tasha y Eberron que no
+están en el SRD (columna Libro; descripciones resumidas, no el texto del libro).
 
 Para equipar uno, poné su identificador (columna de la izquierda) en
 `equipment`; si pide sintonía, también en `attuned_items`. Lo que figura en
 **Se aplica solo** se suma a la hoja o al combate sin hacer nada más.
 
-Total: 815 objetos.
+Total: 1085 objetos.
 
-## Armas (277)
+## Armas (328)
 
-| Identificador | Nombre | Rareza | Sintonía | Se aplica solo |
-|---|---|---|---|---|
-| `battleaxe` | Battleaxe | común |  | — |
-| `battleaxe-1` | Battleaxe +1 | poco común |  | +1 ataque y daño |
-| `battleaxe-2` | Battleaxe +2 | rara |  | +2 ataque y daño |
-| `battleaxe-3` | Battleaxe +3 | muy rara |  | +3 ataque y daño |
-| `berserker-battleaxe` | Berserker Battleaxe | rara | sí | +1 ataque y daño |
-| `berserker-greataxe` | Berserker Greataxe | rara | sí | +1 ataque y daño |
-| `berserker-handaxe` | Berserker Handaxe | rara | sí | +1 ataque y daño |
-| `blowgun` | Blowgun | común |  | — |
-| `blowgun-1` | Blowgun +1 | poco común |  | +1 ataque y daño |
-| `blowgun-2` | Blowgun +2 | rara |  | +2 ataque y daño |
-| `blowgun-3` | Blowgun +3 | muy rara |  | +3 ataque y daño |
-| `club` | Club | común |  | — |
-| `club-1` | Club +1 | poco común |  | +1 ataque y daño |
-| `club-2` | Club +2 | rara |  | +2 ataque y daño |
-| `club-3` | Club +3 | muy rara |  | +3 ataque y daño |
-| `dagger` | Dagger | común |  | — |
-| `dagger-1` | Dagger +1 | poco común |  | +1 ataque y daño |
-| `dagger-2` | Dagger +2 | rara |  | +2 ataque y daño |
-| `dagger-3` | Dagger +3 | muy rara |  | +3 ataque y daño |
-| `dagger-of-venom` | Dagger of Venom | rara |  | +1 ataque y daño |
-| `dancing-greatsword` | Dancing Greatsword | muy rara | sí | — |
-| `dancing-longsword` | Dancing Longsword | muy rara | sí | — |
-| `dancing-rapier` | Dancing Rapier | muy rara | sí | — |
-| `dancing-scimitar` | Dancing Scimitar | muy rara | sí | — |
-| `dancing-shortsword` | Dancing Shortsword | muy rara | sí | — |
-| `dart` | Dart | común |  | — |
-| `dart-1` | Dart +1 | poco común |  | +1 ataque y daño |
-| `dart-2` | Dart +2 | rara |  | +2 ataque y daño |
-| `dart-3` | Dart +3 | muy rara |  | +3 ataque y daño |
-| `defender-greatsword` | Defender Greatsword | legendaria | sí | +3 ataque y daño |
-| `defender-longsword` | Defender Longsword | legendaria | sí | +3 ataque y daño |
-| `defender-rapier` | Defender Rapier | legendaria | sí | +3 ataque y daño |
-| `defender-scimitar` | Defender Scimitar | legendaria | sí | +3 ataque y daño |
-| `defender-shortsword` | Defender Shortsword | legendaria | sí | +3 ataque y daño |
-| `dragon-slayer-greatsword` | Dragon Slayer Greatsword | rara |  | +1 ataque y daño |
-| `dragon-slayer-longsword` | Dragon Slayer Longsword | rara |  | +1 ataque y daño |
-| `dragon-slayer-rapier` | Dragon Slayer Rapier | rara |  | +1 ataque y daño |
-| `dragon-slayer-scimitar` | Dragon Slayer Scimitar | rara |  | +1 ataque y daño |
-| `dragon-slayer-shortsword` | Dragon Slayer Shortsword | rara |  | +1 ataque y daño |
-| `dwarven-thrower` | Dwarven Thrower | muy rara | sí | +3 ataque y daño |
-| `flail` | Flail | común |  | — |
-| `flail-1` | Flail +1 | poco común |  | +1 ataque y daño |
-| `flail-2` | Flail +2 | rara |  | +2 ataque y daño |
-| `flail-3` | Flail +3 | muy rara |  | +3 ataque y daño |
-| `flame-tongue-greatsword` | Flame Tongue Greatsword | rara | sí | — |
-| `flame-tongue-longsword` | Flame Tongue Longsword | rara | sí | — |
-| `flame-tongue-rapier` | Flame Tongue Rapier | rara | sí | — |
-| `flame-tongue-scimitar` | Flame Tongue Scimitar | rara | sí | — |
-| `flame-tongue-shortsword` | Flame Tongue Shortsword | rara | sí | — |
-| `frost-brand-greatsword` | Frost Brand Greatsword | muy rara | sí | — |
-| `frost-brand-longsword` | Frost Brand Longsword | muy rara | sí | — |
-| `frost-brand-rapier` | Frost Brand Rapier | muy rara | sí | — |
-| `frost-brand-scimitar` | Frost Brand Scimitar | muy rara | sí | — |
-| `frost-brand-shortsword` | Frost Brand Shortsword | muy rara | sí | — |
-| `giant-slayer-battleaxe` | Giant Slayer Battleaxe | rara |  | +1 ataque y daño |
-| `giant-slayer-greataxe` | Giant Slayer Greataxe | rara |  | +1 ataque y daño |
-| `giant-slayer-greatsword` | Giant Slayer Greatsword | rara |  | +1 ataque y daño |
-| `giant-slayer-handaxe` | Giant Slayer Handaxe | rara |  | +1 ataque y daño |
-| `giant-slayer-longsword` | Giant Slayer Longsword | rara |  | +1 ataque y daño |
-| `giant-slayer-rapier` | Giant Slayer Rapier | rara |  | +1 ataque y daño |
-| `giant-slayer-scimitar` | Giant Slayer Scimitar | rara |  | +1 ataque y daño |
-| `giant-slayer-shortsword` | Giant Slayer Shortsword | rara |  | +1 ataque y daño |
-| `glaive` | Glaive | común |  | — |
-| `glaive-1` | Glaive +1 | poco común |  | +1 ataque y daño |
-| `glaive-2` | Glaive +2 | rara |  | +2 ataque y daño |
-| `glaive-3` | Glaive +3 | muy rara |  | +3 ataque y daño |
-| `greataxe` | Greataxe | común |  | — |
-| `greataxe-1` | Greataxe +1 | poco común |  | +1 ataque y daño |
-| `greataxe-2` | Greataxe +2 | rara |  | +2 ataque y daño |
-| `greataxe-3` | Greataxe +3 | muy rara |  | +3 ataque y daño |
-| `greatclub` | Greatclub | común |  | — |
-| `greatclub-1` | Greatclub +1 | poco común |  | +1 ataque y daño |
-| `greatclub-2` | Greatclub +2 | rara |  | +2 ataque y daño |
-| `greatclub-3` | Greatclub +3 | muy rara |  | +3 ataque y daño |
-| `greatsword` | Greatsword | común |  | — |
-| `greatsword-1` | Greatsword +1 | poco común |  | +1 ataque y daño |
-| `greatsword-2` | Greatsword +2 | rara |  | +2 ataque y daño |
-| `greatsword-3` | Greatsword +3 | muy rara |  | +3 ataque y daño |
-| `greatsword-of-life-stealing` | Greatsword of Life Stealing | rara | sí | — |
-| `greatsword-of-sharpness` | Greatsword of Sharpness | muy rara | sí | — |
-| `greatsword-of-wounding` | Greatsword of Wounding | rara | sí | — |
-| `halberd` | Halberd | común |  | — |
-| `halberd-1` | Halberd +1 | poco común |  | +1 ataque y daño |
-| `halberd-2` | Halberd +2 | rara |  | +2 ataque y daño |
-| `halberd-3` | Halberd +3 | muy rara |  | +3 ataque y daño |
-| `hammer-of-thunderbolts` | Hammer of Thunderbolts | legendaria | sí | +1 ataque y daño, FUE +4 |
-| `hand-crossbow` | Hand Crossbow | común |  | — |
-| `hand-crossbow-1` | Hand Crossbow +1 | poco común |  | +1 ataque y daño |
-| `hand-crossbow-2` | Hand Crossbow +2 | rara |  | +2 ataque y daño |
-| `hand-crossbow-3` | Hand Crossbow +3 | muy rara |  | +3 ataque y daño |
-| `handaxe` | Handaxe | común |  | — |
-| `handaxe-1` | Handaxe +1 | poco común |  | +1 ataque y daño |
-| `handaxe-2` | Handaxe +2 | rara |  | +2 ataque y daño |
-| `handaxe-3` | Handaxe +3 | muy rara |  | +3 ataque y daño |
-| `heavy-crossbow` | Heavy Crossbow | común |  | — |
-| `heavy-crossbow-1` | Heavy Crossbow +1 | poco común |  | +1 ataque y daño |
-| `heavy-crossbow-2` | Heavy Crossbow +2 | rara |  | +2 ataque y daño |
-| `heavy-crossbow-3` | Heavy Crossbow +3 | muy rara |  | +3 ataque y daño |
-| `holy-avenger-greatsword` | Holy Avenger Greatsword | legendaria | sí | +3 ataque y daño |
-| `holy-avenger-longsword` | Holy Avenger Longsword | legendaria | sí | +3 ataque y daño |
-| `holy-avenger-rapier` | Holy Avenger Rapier | legendaria | sí | +3 ataque y daño |
-| `holy-avenger-scimitar` | Holy Avenger Scimitar | legendaria | sí | +3 ataque y daño |
-| `holy-avenger-shortsword` | Holy Avenger Shortsword | legendaria | sí | +3 ataque y daño |
-| `javelin` | Javelin | común |  | — |
-| `javelin-1` | Javelin +1 | poco común |  | +1 ataque y daño |
-| `javelin-2` | Javelin +2 | rara |  | +2 ataque y daño |
-| `javelin-3` | Javelin +3 | muy rara |  | +3 ataque y daño |
-| `javelin-of-lightning` | Javelin of Lightning | poco común |  | — |
-| `lance` | Lance | común |  | — |
-| `lance-1` | Lance +1 | poco común |  | +1 ataque y daño |
-| `lance-2` | Lance +2 | rara |  | +2 ataque y daño |
-| `lance-3` | Lance +3 | muy rara |  | +3 ataque y daño |
-| `light-crossbow` | Light Crossbow | común |  | — |
-| `light-crossbow-1` | Light Crossbow +1 | poco común |  | +1 ataque y daño |
-| `light-crossbow-2` | Light Crossbow +2 | rara |  | +2 ataque y daño |
-| `light-crossbow-3` | Light Crossbow +3 | muy rara |  | +3 ataque y daño |
-| `light-hammer` | Light Hammer | común |  | — |
-| `light-hammer-1` | Light Hammer +1 | poco común |  | +1 ataque y daño |
-| `light-hammer-2` | Light Hammer +2 | rara |  | +2 ataque y daño |
-| `light-hammer-3` | Light Hammer +3 | muy rara |  | +3 ataque y daño |
-| `longbow` | Longbow | común |  | — |
-| `longbow-1` | Longbow +1 | poco común |  | +1 ataque y daño |
-| `longbow-2` | Longbow +2 | rara |  | +2 ataque y daño |
-| `longbow-3` | Longbow +3 | muy rara |  | +3 ataque y daño |
-| `longsword` | Longsword | común |  | — |
-| `longsword-1` | Longsword +1 | poco común |  | +1 ataque y daño |
-| `longsword-2` | Longsword +2 | rara |  | +2 ataque y daño |
-| `longsword-3` | Longsword +3 | muy rara |  | +3 ataque y daño |
-| `longsword-of-life-stealing` | Longsword of Life Stealing | rara | sí | — |
-| `longsword-of-sharpness` | Longsword of Sharpness | muy rara | sí | — |
-| `longsword-of-wounding` | Longsword of Wounding | rara | sí | — |
-| `luck-blade-greatsword` | Luck Blade Greatsword | legendaria | sí | +1 ataque y daño |
-| `luck-blade-longsword` | Luck Blade Longsword | legendaria | sí | +1 ataque y daño |
-| `luck-blade-rapier` | Luck Blade Rapier | legendaria | sí | +1 ataque y daño |
-| `luck-blade-scimitar` | Luck Blade Scimitar | legendaria | sí | +1 ataque y daño |
-| `luck-blade-shortsword` | Luck Blade Shortsword | legendaria | sí | +1 ataque y daño |
-| `mace` | Mace | común |  | — |
-| `mace-1` | Mace +1 | poco común |  | +1 ataque y daño |
-| `mace-2` | Mace +2 | rara |  | +2 ataque y daño |
-| `mace-3` | Mace +3 | muy rara |  | +3 ataque y daño |
-| `mace-of-disruption` | Mace of Disruption | rara | sí | — |
-| `mace-of-smiting` | Mace of Smiting | rara |  | +1 ataque y daño |
-| `mace-of-terror` | Mace of Terror | rara | sí | — |
-| `maul` | Maul | común |  | — |
-| `maul-1` | Maul +1 | poco común |  | +1 ataque y daño |
-| `maul-2` | Maul +2 | rara |  | +2 ataque y daño |
-| `maul-3` | Maul +3 | muy rara |  | +3 ataque y daño |
-| `morningstar` | Morningstar | común |  | — |
-| `morningstar-1` | Morningstar +1 | poco común |  | +1 ataque y daño |
-| `morningstar-2` | Morningstar +2 | rara |  | +2 ataque y daño |
-| `morningstar-3` | Morningstar +3 | muy rara |  | +3 ataque y daño |
-| `net` | Net | común |  | — |
-| `net-1` | Net +1 | poco común |  | +1 ataque y daño |
-| `net-2` | Net +2 | rara |  | +2 ataque y daño |
-| `net-3` | Net +3 | muy rara |  | +3 ataque y daño |
-| `nine-lives-stealer-greatsword` | Nine Lives Stealer Greatsword | muy rara | sí | +2 ataque y daño |
-| `nine-lives-stealer-longsword` | Nine Lives Stealer Longsword | muy rara | sí | +2 ataque y daño |
-| `nine-lives-stealer-rapier` | Nine Lives Stealer Rapier | muy rara | sí | +2 ataque y daño |
-| `nine-lives-stealer-scimitar` | Nine Lives Stealer Scimitar | muy rara | sí | +2 ataque y daño |
-| `nine-lives-stealer-shortsword` | Nine Lives Stealer Shortsword | muy rara | sí | +2 ataque y daño |
-| `oathbow` | Oathbow | muy rara | sí | — |
-| `pike` | Pike | común |  | — |
-| `pike-1` | Pike +1 | poco común |  | +1 ataque y daño |
-| `pike-2` | Pike +2 | rara |  | +2 ataque y daño |
-| `pike-3` | Pike +3 | muy rara |  | +3 ataque y daño |
-| `quarterstaff` | Quarterstaff | común |  | — |
-| `quarterstaff-1` | Quarterstaff +1 | poco común |  | +1 ataque y daño |
-| `quarterstaff-2` | Quarterstaff +2 | rara |  | +2 ataque y daño |
-| `quarterstaff-3` | Quarterstaff +3 | muy rara |  | +3 ataque y daño |
-| `rapier` | Rapier | común |  | — |
-| `rapier-1` | Rapier +1 | poco común |  | +1 ataque y daño |
-| `rapier-2` | Rapier +2 | rara |  | +2 ataque y daño |
-| `rapier-3` | Rapier +3 | muy rara |  | +3 ataque y daño |
-| `rapier-of-life-stealing` | Rapier of Life Stealing | rara | sí | — |
-| `rapier-of-wounding` | Rapier of Wounding | rara | sí | — |
-| `scimitar` | Scimitar | común |  | — |
-| `scimitar-1` | Scimitar +1 | poco común |  | +1 ataque y daño |
-| `scimitar-2` | Scimitar +2 | rara |  | +2 ataque y daño |
-| `scimitar-3` | Scimitar +3 | muy rara |  | +3 ataque y daño |
-| `scimitar-of-life-stealing` | Scimitar of Life Stealing | rara | sí | — |
-| `scimitar-of-sharpness` | Scimitar of Sharpness | muy rara | sí | — |
-| `scimitar-of-speed` | Scimitar of Speed | muy rara | sí | +2 ataque y daño |
-| `scimitar-of-wounding` | Scimitar of Wounding | rara | sí | — |
-| `shortbow` | Shortbow | común |  | — |
-| `shortbow-1` | Shortbow +1 | poco común |  | +1 ataque y daño |
-| `shortbow-2` | Shortbow +2 | rara |  | +2 ataque y daño |
-| `shortbow-3` | Shortbow +3 | muy rara |  | +3 ataque y daño |
-| `shortsword` | Shortsword | común |  | — |
-| `shortsword-1` | Shortsword +1 | poco común |  | +1 ataque y daño |
-| `shortsword-2` | Shortsword +2 | rara |  | +2 ataque y daño |
-| `shortsword-3` | Shortsword +3 | muy rara |  | +3 ataque y daño |
-| `shortsword-of-life-stealing` | Shortsword of Life Stealing | rara | sí | — |
-| `shortsword-of-wounding` | Shortsword of Wounding | rara | sí | — |
-| `sickle` | Sickle | común |  | — |
-| `sickle-1` | Sickle +1 | poco común |  | +1 ataque y daño |
-| `sickle-2` | Sickle +2 | rara |  | +2 ataque y daño |
-| `sickle-3` | Sickle +3 | muy rara |  | +3 ataque y daño |
-| `sling` | Sling | común |  | — |
-| `sling-1` | Sling +1 | poco común |  | +1 ataque y daño |
-| `sling-2` | Sling +2 | rara |  | +2 ataque y daño |
-| `sling-3` | Sling +3 | muy rara |  | +3 ataque y daño |
-| `spear` | Spear | común |  | — |
-| `spear-1` | Spear +1 | poco común |  | +1 ataque y daño |
-| `spear-2` | Spear +2 | rara |  | +2 ataque y daño |
-| `spear-3` | Spear +3 | muy rara |  | +3 ataque y daño |
-| `staff` | Staff | común |  | — |
-| `staff-of-charming` | Staff of Charming | rara | sí | — |
-| `staff-of-fire` | Staff of Fire | muy rara | sí | resistencia fire |
-| `staff-of-frost` | Staff of Frost | muy rara | sí | resistencia cold |
-| `staff-of-healing` | Staff of Healing | muy rara | sí | — |
-| `staff-of-power` | Staff of Power | muy rara | sí | +2 ataque y daño, CA 2, salvaciones 2, ataque de conjuro 2 |
-| `staff-of-striking` | Staff of Striking | muy rara | sí | +3 ataque y daño |
-| `staff-of-swarming-insects` | Staff of Swarming Insects | rara | sí | — |
-| `staff-of-the-magi` | Staff of the Magi | legendaria | sí | +2 ataque y daño, ataque de conjuro 2 |
-| `staff-of-the-python` | Staff of the Python | poco común | sí | — |
-| `staff-of-the-woodlands` | Staff of the Woodlands | rara | sí | +2 ataque y daño, ataque de conjuro 2 |
-| `staff-of-thunder-and-lightning` | Staff of Thunder and Lightning | muy rara | sí | +2 ataque y daño |
-| `staff-of-withering` | Staff of Withering | rara | sí | — |
-| `sun-blade` | Sun Blade | rara | sí | +2 ataque y daño |
-| `trident` | Trident | común |  | — |
-| `trident-1` | Trident +1 | poco común |  | +1 ataque y daño |
-| `trident-2` | Trident +2 | rara |  | +2 ataque y daño |
-| `trident-3` | Trident +3 | muy rara |  | +3 ataque y daño |
-| `trident-of-fish-command` | Trident of Fish Command | poco común | sí | — |
-| `unarmed-strike` | Unarmed Strike | común |  | — |
-| `vicious-battleaxe` | Vicious Battleaxe | rara |  | — |
-| `vicious-blowgun` | Vicious Blowgun | rara |  | — |
-| `vicious-club` | Vicious Club | rara |  | — |
-| `vicious-dagger` | Vicious Dagger | rara |  | — |
-| `vicious-dart` | Vicious Dart | rara |  | — |
-| `vicious-flail` | Vicious Flail | rara |  | — |
-| `vicious-glaive` | Vicious Glaive | rara |  | — |
-| `vicious-greataxe` | Vicious Greataxe | rara |  | — |
-| `vicious-greatclub` | Vicious Greatclub | rara |  | — |
-| `vicious-greatsword` | Vicious Greatsword | rara |  | — |
-| `vicious-halberd` | Vicious Halberd | rara |  | — |
-| `vicious-hand-crossbow` | Vicious Hand Crossbow | rara |  | — |
-| `vicious-handaxe` | Vicious Handaxe | rara |  | — |
-| `vicious-heavy-crossbow` | Vicious Heavy Crossbow | rara |  | — |
-| `vicious-javelin` | Vicious Javelin | rara |  | — |
-| `vicious-lance` | Vicious Lance | rara |  | — |
-| `vicious-light-crossbow` | Vicious Light Crossbow | rara |  | — |
-| `vicious-light-hammer` | Vicious Light Hammer | rara |  | — |
-| `vicious-longbow` | Vicious Longbow | rara |  | — |
-| `vicious-longsword` | Vicious Longsword | rara |  | — |
-| `vicious-mace` | Vicious Mace | rara |  | — |
-| `vicious-maul` | Vicious Maul | rara |  | — |
-| `vicious-morningstar` | Vicious Morningstar | rara |  | — |
-| `vicious-pike` | Vicious Pike | rara |  | — |
-| `vicious-quarterstaff` | Vicious Quarterstaff | rara |  | — |
-| `vicious-rapier` | Vicious Rapier | rara |  | — |
-| `vicious-scimitar` | Vicious Scimitar | rara |  | — |
-| `vicious-shortbow` | Vicious Shortbow | rara |  | — |
-| `vicious-shortsword` | Vicious Shortsword | rara |  | — |
-| `vicious-sickle` | Vicious Sickle | rara |  | — |
-| `vicious-sling` | Vicious Sling | rara |  | — |
-| `vicious-spear` | Vicious Spear | rara |  | — |
-| `vicious-trident` | Vicious Trident | rara |  | — |
-| `vicious-war-pick` | Vicious War Pick | rara |  | — |
-| `vicious-warhammer` | Vicious Warhammer | rara |  | — |
-| `vicious-whip` | Vicious Whip | rara |  | — |
-| `vorpal-greatsword` | Vorpal Greatsword | legendaria | sí | +3 ataque y daño |
-| `vorpal-longsword` | Vorpal Longsword | legendaria | sí | +3 ataque y daño |
-| `vorpal-scimitar` | Vorpal Scimitar | legendaria | sí | +3 ataque y daño |
-| `war-pick` | War Pick | común |  | — |
-| `war-pick-1` | War Pick +1 | poco común |  | +1 ataque y daño |
-| `war-pick-2` | War Pick +2 | rara |  | +2 ataque y daño |
-| `war-pick-3` | War Pick +3 | muy rara |  | +3 ataque y daño |
-| `warhammer` | Warhammer | común |  | — |
-| `warhammer-1` | Warhammer +1 | poco común |  | +1 ataque y daño |
-| `warhammer-2` | Warhammer +2 | rara |  | +2 ataque y daño |
-| `warhammer-3` | Warhammer +3 | muy rara |  | +3 ataque y daño |
-| `whip` | Whip | común |  | — |
-| `whip-1` | Whip +1 | poco común |  | +1 ataque y daño |
-| `whip-2` | Whip +2 | rara |  | +2 ataque y daño |
-| `whip-3` | Whip +3 | muy rara |  | +3 ataque y daño |
-| `wooden-staff` | Wooden Staff | común |  | — |
+| Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
+|---|---|---|---|---|---|
+| `armblade-battleaxe` | Armblade (Filo manual) (Battleaxe) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-club` | Armblade (Filo manual) (Club) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-dagger` | Armblade (Filo manual) (Dagger) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-flail` | Armblade (Filo manual) (Flail) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-handaxe` | Armblade (Filo manual) (Handaxe) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-javelin` | Armblade (Filo manual) (Javelin) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-light-hammer` | Armblade (Filo manual) (Light Hammer) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-longsword` | Armblade (Filo manual) (Longsword) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-mace` | Armblade (Filo manual) (Mace) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-morningstar` | Armblade (Filo manual) (Morningstar) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-quarterstaff` | Armblade (Filo manual) (Quarterstaff) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-rapier` | Armblade (Filo manual) (Rapier) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-scimitar` | Armblade (Filo manual) (Scimitar) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-shortsword` | Armblade (Filo manual) (Shortsword) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-sickle` | Armblade (Filo manual) (Sickle) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-spear` | Armblade (Filo manual) (Spear) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-trident` | Armblade (Filo manual) (Trident) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-war-pick` | Armblade (Filo manual) (War Pick) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-warhammer` | Armblade (Filo manual) (Warhammer) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `armblade-whip` | Armblade (Filo manual) (Whip) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `axe-of-the-dwarvish-lords` | Axe of the Dwarvish Lords (Hacha de los señores enanos) | Guía del Dungeon Master (2014) | artefacto | sí | +3 ataque y daño |
+| `battleaxe` | Battleaxe | SRD 5.1 | común |  | — |
+| `battleaxe-1` | Battleaxe +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `battleaxe-2` | Battleaxe +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `battleaxe-3` | Battleaxe +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `berserker-battleaxe` | Berserker Battleaxe | SRD 5.1 | rara | sí | +1 ataque y daño |
+| `berserker-greataxe` | Berserker Greataxe | SRD 5.1 | rara | sí | +1 ataque y daño |
+| `berserker-handaxe` | Berserker Handaxe | SRD 5.1 | rara | sí | +1 ataque y daño |
+| `blackrazor` | Blackrazor (Navaja negra) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `blowgun` | Blowgun | SRD 5.1 | común |  | — |
+| `blowgun-1` | Blowgun +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `blowgun-2` | Blowgun +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `blowgun-3` | Blowgun +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `club` | Club | SRD 5.1 | común |  | — |
+| `club-1` | Club +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `club-2` | Club +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `club-3` | Club +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `dagger` | Dagger | SRD 5.1 | común |  | — |
+| `dagger-1` | Dagger +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `dagger-2` | Dagger +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `dagger-3` | Dagger +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `dagger-of-venom` | Dagger of Venom | SRD 5.1 | rara |  | +1 ataque y daño |
+| `dancing-greatsword` | Dancing Greatsword | SRD 5.1 | muy rara | sí | — |
+| `dancing-longsword` | Dancing Longsword | SRD 5.1 | muy rara | sí | — |
+| `dancing-rapier` | Dancing Rapier | SRD 5.1 | muy rara | sí | — |
+| `dancing-scimitar` | Dancing Scimitar | SRD 5.1 | muy rara | sí | — |
+| `dancing-shortsword` | Dancing Shortsword | SRD 5.1 | muy rara | sí | — |
+| `dart` | Dart | SRD 5.1 | común |  | — |
+| `dart-1` | Dart +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `dart-2` | Dart +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `dart-3` | Dart +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `defender-greatsword` | Defender Greatsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `defender-longsword` | Defender Longsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `defender-rapier` | Defender Rapier | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `defender-scimitar` | Defender Scimitar | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `defender-shortsword` | Defender Shortsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `devotees-censer` | Devotee's Censer (Incensario del devoto) | Caldero de Tasha para todo | rara | sí | — |
+| `dragon-slayer-greatsword` | Dragon Slayer Greatsword | SRD 5.1 | rara |  | +1 ataque y daño |
+| `dragon-slayer-longsword` | Dragon Slayer Longsword | SRD 5.1 | rara |  | +1 ataque y daño |
+| `dragon-slayer-rapier` | Dragon Slayer Rapier | SRD 5.1 | rara |  | +1 ataque y daño |
+| `dragon-slayer-scimitar` | Dragon Slayer Scimitar | SRD 5.1 | rara |  | +1 ataque y daño |
+| `dragon-slayer-shortsword` | Dragon Slayer Shortsword | SRD 5.1 | rara |  | +1 ataque y daño |
+| `dwarven-thrower` | Dwarven Thrower | SRD 5.1 | muy rara | sí | +3 ataque y daño |
+| `dyrrns-tentacle-whip` | Dyrrn's Tentacle Whip (Látigo tentacular de Dyrrn) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | — |
+| `flail` | Flail | SRD 5.1 | común |  | — |
+| `flail-1` | Flail +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `flail-2` | Flail +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `flail-3` | Flail +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `flame-tongue-greatsword` | Flame Tongue Greatsword | SRD 5.1 | rara | sí | — |
+| `flame-tongue-longsword` | Flame Tongue Longsword | SRD 5.1 | rara | sí | — |
+| `flame-tongue-rapier` | Flame Tongue Rapier | SRD 5.1 | rara | sí | — |
+| `flame-tongue-scimitar` | Flame Tongue Scimitar | SRD 5.1 | rara | sí | — |
+| `flame-tongue-shortsword` | Flame Tongue Shortsword | SRD 5.1 | rara | sí | — |
+| `frost-brand-greatsword` | Frost Brand Greatsword | SRD 5.1 | muy rara | sí | — |
+| `frost-brand-longsword` | Frost Brand Longsword | SRD 5.1 | muy rara | sí | — |
+| `frost-brand-rapier` | Frost Brand Rapier | SRD 5.1 | muy rara | sí | — |
+| `frost-brand-scimitar` | Frost Brand Scimitar | SRD 5.1 | muy rara | sí | — |
+| `frost-brand-shortsword` | Frost Brand Shortsword | SRD 5.1 | muy rara | sí | — |
+| `giant-slayer-battleaxe` | Giant Slayer Battleaxe | SRD 5.1 | rara |  | +1 ataque y daño |
+| `giant-slayer-greataxe` | Giant Slayer Greataxe | SRD 5.1 | rara |  | +1 ataque y daño |
+| `giant-slayer-greatsword` | Giant Slayer Greatsword | SRD 5.1 | rara |  | +1 ataque y daño |
+| `giant-slayer-handaxe` | Giant Slayer Handaxe | SRD 5.1 | rara |  | +1 ataque y daño |
+| `giant-slayer-longsword` | Giant Slayer Longsword | SRD 5.1 | rara |  | +1 ataque y daño |
+| `giant-slayer-rapier` | Giant Slayer Rapier | SRD 5.1 | rara |  | +1 ataque y daño |
+| `giant-slayer-scimitar` | Giant Slayer Scimitar | SRD 5.1 | rara |  | +1 ataque y daño |
+| `giant-slayer-shortsword` | Giant Slayer Shortsword | SRD 5.1 | rara |  | +1 ataque y daño |
+| `glaive` | Glaive | SRD 5.1 | común |  | — |
+| `glaive-1` | Glaive +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `glaive-2` | Glaive +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `glaive-3` | Glaive +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `greataxe` | Greataxe | SRD 5.1 | común |  | — |
+| `greataxe-1` | Greataxe +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `greataxe-2` | Greataxe +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `greataxe-3` | Greataxe +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `greatclub` | Greatclub | SRD 5.1 | común |  | — |
+| `greatclub-1` | Greatclub +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `greatclub-2` | Greatclub +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `greatclub-3` | Greatclub +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `greatsword` | Greatsword | SRD 5.1 | común |  | — |
+| `greatsword-1` | Greatsword +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `greatsword-2` | Greatsword +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `greatsword-3` | Greatsword +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `greatsword-of-life-stealing` | Greatsword of Life Stealing | SRD 5.1 | rara | sí | — |
+| `greatsword-of-sharpness` | Greatsword of Sharpness | SRD 5.1 | muy rara | sí | — |
+| `greatsword-of-wounding` | Greatsword of Wounding | SRD 5.1 | rara | sí | — |
+| `halberd` | Halberd | SRD 5.1 | común |  | — |
+| `halberd-1` | Halberd +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `halberd-2` | Halberd +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `halberd-3` | Halberd +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `hammer-of-thunderbolts` | Hammer of Thunderbolts | SRD 5.1 | legendaria | sí | +1 ataque y daño, FUE +4 |
+| `hand-crossbow` | Hand Crossbow | SRD 5.1 | común |  | — |
+| `hand-crossbow-1` | Hand Crossbow +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `hand-crossbow-2` | Hand Crossbow +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `hand-crossbow-3` | Hand Crossbow +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `handaxe` | Handaxe | SRD 5.1 | común |  | — |
+| `handaxe-1` | Handaxe +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `handaxe-2` | Handaxe +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `handaxe-3` | Handaxe +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `heavy-crossbow` | Heavy Crossbow | SRD 5.1 | común |  | — |
+| `heavy-crossbow-1` | Heavy Crossbow +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `heavy-crossbow-2` | Heavy Crossbow +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `heavy-crossbow-3` | Heavy Crossbow +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `holy-avenger-greatsword` | Holy Avenger Greatsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `holy-avenger-longsword` | Holy Avenger Longsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `holy-avenger-rapier` | Holy Avenger Rapier | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `holy-avenger-scimitar` | Holy Avenger Scimitar | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `holy-avenger-shortsword` | Holy Avenger Shortsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `javelin` | Javelin | SRD 5.1 | común |  | — |
+| `javelin-1` | Javelin +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `javelin-2` | Javelin +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `javelin-3` | Javelin +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `javelin-of-lightning` | Javelin of Lightning | SRD 5.1 | poco común |  | — |
+| `lance` | Lance | SRD 5.1 | común |  | — |
+| `lance-1` | Lance +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `lance-2` | Lance +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `lance-3` | Lance +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `light-crossbow` | Light Crossbow | SRD 5.1 | común |  | — |
+| `light-crossbow-1` | Light Crossbow +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `light-crossbow-2` | Light Crossbow +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `light-crossbow-3` | Light Crossbow +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `light-hammer` | Light Hammer | SRD 5.1 | común |  | — |
+| `light-hammer-1` | Light Hammer +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `light-hammer-2` | Light Hammer +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `light-hammer-3` | Light Hammer +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `longbow` | Longbow | SRD 5.1 | común |  | — |
+| `longbow-1` | Longbow +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `longbow-2` | Longbow +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `longbow-3` | Longbow +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `longsword` | Longsword | SRD 5.1 | común |  | — |
+| `longsword-1` | Longsword +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `longsword-2` | Longsword +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `longsword-3` | Longsword +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `longsword-of-life-stealing` | Longsword of Life Stealing | SRD 5.1 | rara | sí | — |
+| `longsword-of-sharpness` | Longsword of Sharpness | SRD 5.1 | muy rara | sí | — |
+| `longsword-of-wounding` | Longsword of Wounding | SRD 5.1 | rara | sí | — |
+| `luck-blade-greatsword` | Luck Blade Greatsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
+| `luck-blade-longsword` | Luck Blade Longsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
+| `luck-blade-rapier` | Luck Blade Rapier | SRD 5.1 | legendaria | sí | +1 ataque y daño |
+| `luck-blade-scimitar` | Luck Blade Scimitar | SRD 5.1 | legendaria | sí | +1 ataque y daño |
+| `luck-blade-shortsword` | Luck Blade Shortsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
+| `mace` | Mace | SRD 5.1 | común |  | — |
+| `mace-1` | Mace +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `mace-2` | Mace +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `mace-3` | Mace +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `mace-of-disruption` | Mace of Disruption | SRD 5.1 | rara | sí | — |
+| `mace-of-smiting` | Mace of Smiting | SRD 5.1 | rara |  | +1 ataque y daño |
+| `mace-of-terror` | Mace of Terror | SRD 5.1 | rara | sí | — |
+| `maul` | Maul | SRD 5.1 | común |  | — |
+| `maul-1` | Maul +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `maul-2` | Maul +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `maul-3` | Maul +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `moon-sickle-1` | Moon Sickle (Hoz lunar) +1 | Caldero de Tasha para todo | poco común | sí | +1 ataque y daño, ataque de conjuro +1, CD de conjuros +1 |
+| `moon-sickle-2` | Moon Sickle (Hoz lunar) +2 | Caldero de Tasha para todo | rara | sí | +2 ataque y daño, ataque de conjuro +2, CD de conjuros +2 |
+| `moon-sickle-3` | Moon Sickle (Hoz lunar) +3 | Caldero de Tasha para todo | muy rara | sí | +3 ataque y daño, ataque de conjuro +3, CD de conjuros +3 |
+| `moon-touched-sword-greatsword` | Moon-Touched Sword (Espada tocada por la luna) (Greatsword) | Guía de Xanathar para todo | común |  | — |
+| `moon-touched-sword-longsword` | Moon-Touched Sword (Espada tocada por la luna) (Longsword) | Guía de Xanathar para todo | común |  | — |
+| `moon-touched-sword-rapier` | Moon-Touched Sword (Espada tocada por la luna) (Rapier) | Guía de Xanathar para todo | común |  | — |
+| `moon-touched-sword-scimitar` | Moon-Touched Sword (Espada tocada por la luna) (Scimitar) | Guía de Xanathar para todo | común |  | — |
+| `moon-touched-sword-shortsword` | Moon-Touched Sword (Espada tocada por la luna) (Shortsword) | Guía de Xanathar para todo | común |  | — |
+| `moonblade` | Moonblade (Hoja lunar) | Guía del Dungeon Master (2014) | legendaria | sí | +1 ataque y daño |
+| `morningstar` | Morningstar | SRD 5.1 | común |  | — |
+| `morningstar-1` | Morningstar +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `morningstar-2` | Morningstar +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `morningstar-3` | Morningstar +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `net` | Net | SRD 5.1 | común |  | — |
+| `net-1` | Net +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `net-2` | Net +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `net-3` | Net +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `nine-lives-stealer-greatsword` | Nine Lives Stealer Greatsword | SRD 5.1 | muy rara | sí | +2 ataque y daño |
+| `nine-lives-stealer-longsword` | Nine Lives Stealer Longsword | SRD 5.1 | muy rara | sí | +2 ataque y daño |
+| `nine-lives-stealer-rapier` | Nine Lives Stealer Rapier | SRD 5.1 | muy rara | sí | +2 ataque y daño |
+| `nine-lives-stealer-scimitar` | Nine Lives Stealer Scimitar | SRD 5.1 | muy rara | sí | +2 ataque y daño |
+| `nine-lives-stealer-shortsword` | Nine Lives Stealer Shortsword | SRD 5.1 | muy rara | sí | +2 ataque y daño |
+| `oathbow` | Oathbow | SRD 5.1 | muy rara | sí | — |
+| `pike` | Pike | SRD 5.1 | común |  | — |
+| `pike-1` | Pike +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `pike-2` | Pike +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `pike-3` | Pike +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `quarterstaff` | Quarterstaff | SRD 5.1 | común |  | — |
+| `quarterstaff-1` | Quarterstaff +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `quarterstaff-2` | Quarterstaff +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `quarterstaff-3` | Quarterstaff +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `rapier` | Rapier | SRD 5.1 | común |  | — |
+| `rapier-1` | Rapier +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `rapier-2` | Rapier +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `rapier-3` | Rapier +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `rapier-of-life-stealing` | Rapier of Life Stealing | SRD 5.1 | rara | sí | — |
+| `rapier-of-wounding` | Rapier of Wounding | SRD 5.1 | rara | sí | — |
+| `scimitar` | Scimitar | SRD 5.1 | común |  | — |
+| `scimitar-1` | Scimitar +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `scimitar-2` | Scimitar +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `scimitar-3` | Scimitar +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `scimitar-of-life-stealing` | Scimitar of Life Stealing | SRD 5.1 | rara | sí | — |
+| `scimitar-of-sharpness` | Scimitar of Sharpness | SRD 5.1 | muy rara | sí | — |
+| `scimitar-of-speed` | Scimitar of Speed | SRD 5.1 | muy rara | sí | +2 ataque y daño |
+| `scimitar-of-wounding` | Scimitar of Wounding | SRD 5.1 | rara | sí | — |
+| `shortbow` | Shortbow | SRD 5.1 | común |  | — |
+| `shortbow-1` | Shortbow +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `shortbow-2` | Shortbow +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `shortbow-3` | Shortbow +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `shortsword` | Shortsword | SRD 5.1 | común |  | — |
+| `shortsword-1` | Shortsword +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `shortsword-2` | Shortsword +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `shortsword-3` | Shortsword +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `shortsword-of-life-stealing` | Shortsword of Life Stealing | SRD 5.1 | rara | sí | — |
+| `shortsword-of-wounding` | Shortsword of Wounding | SRD 5.1 | rara | sí | — |
+| `sickle` | Sickle | SRD 5.1 | común |  | — |
+| `sickle-1` | Sickle +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `sickle-2` | Sickle +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `sickle-3` | Sickle +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `sling` | Sling | SRD 5.1 | común |  | — |
+| `sling-1` | Sling +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `sling-2` | Sling +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `sling-3` | Sling +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `spear` | Spear | SRD 5.1 | común |  | — |
+| `spear-1` | Spear +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `spear-2` | Spear +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `spear-3` | Spear +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `staff` | Staff | SRD 5.1 | común |  | — |
+| `staff-of-charming` | Staff of Charming | SRD 5.1 | rara | sí | — |
+| `staff-of-fire` | Staff of Fire | SRD 5.1 | muy rara | sí | resistencia fire |
+| `staff-of-frost` | Staff of Frost | SRD 5.1 | muy rara | sí | resistencia cold |
+| `staff-of-healing` | Staff of Healing | SRD 5.1 | muy rara | sí | — |
+| `staff-of-power` | Staff of Power | SRD 5.1 | muy rara | sí | +2 ataque y daño, CA 2, salvaciones 2, ataque de conjuro 2 |
+| `staff-of-striking` | Staff of Striking | SRD 5.1 | muy rara | sí | +3 ataque y daño |
+| `staff-of-swarming-insects` | Staff of Swarming Insects | SRD 5.1 | rara | sí | — |
+| `staff-of-the-magi` | Staff of the Magi | SRD 5.1 | legendaria | sí | +2 ataque y daño, ataque de conjuro 2 |
+| `staff-of-the-python` | Staff of the Python | SRD 5.1 | poco común | sí | — |
+| `staff-of-the-woodlands` | Staff of the Woodlands | SRD 5.1 | rara | sí | +2 ataque y daño, ataque de conjuro 2 |
+| `staff-of-thunder-and-lightning` | Staff of Thunder and Lightning | SRD 5.1 | muy rara | sí | +2 ataque y daño |
+| `staff-of-withering` | Staff of Withering | SRD 5.1 | rara | sí | — |
+| `sun-blade` | Sun Blade | SRD 5.1 | rara | sí | +2 ataque y daño |
+| `sword-of-answering-answerer` | Sword of Answering (Answerer) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-answering-back-talker` | Sword of Answering (Back Talker) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-answering-concluder` | Sword of Answering (Concluder) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-answering-last-quip` | Sword of Answering (Last Quip) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-answering-rebutter` | Sword of Answering (Rebutter) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-answering-replier` | Sword of Answering (Replier) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-answering-retorter` | Sword of Answering (Retorter) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-answering-scather` | Sword of Answering (Scather) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-answering-squelcher` | Sword of Answering (Squelcher) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `sword-of-kas` | Sword of Kas (Espada de Kas) | Guía del Dungeon Master (2014) | artefacto | sí | +3 ataque y daño |
+| `sword-of-vengeance-greatsword` | Sword of Vengeance (Espada de la venganza) (Greatsword) | Guía del Dungeon Master (2014) | poco común | sí | +1 ataque y daño |
+| `sword-of-vengeance-longsword` | Sword of Vengeance (Espada de la venganza) (Longsword) | Guía del Dungeon Master (2014) | poco común | sí | +1 ataque y daño |
+| `sword-of-vengeance-rapier` | Sword of Vengeance (Espada de la venganza) (Rapier) | Guía del Dungeon Master (2014) | poco común | sí | +1 ataque y daño |
+| `sword-of-vengeance-scimitar` | Sword of Vengeance (Espada de la venganza) (Scimitar) | Guía del Dungeon Master (2014) | poco común | sí | +1 ataque y daño |
+| `sword-of-vengeance-shortsword` | Sword of Vengeance (Espada de la venganza) (Shortsword) | Guía del Dungeon Master (2014) | poco común | sí | +1 ataque y daño |
+| `trident` | Trident | SRD 5.1 | común |  | — |
+| `trident-1` | Trident +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `trident-2` | Trident +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `trident-3` | Trident +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `trident-of-fish-command` | Trident of Fish Command | SRD 5.1 | poco común | sí | — |
+| `unarmed-strike` | Unarmed Strike | SRD 5.1 | común |  | — |
+| `vicious-battleaxe` | Vicious Battleaxe | SRD 5.1 | rara |  | — |
+| `vicious-blowgun` | Vicious Blowgun | SRD 5.1 | rara |  | — |
+| `vicious-club` | Vicious Club | SRD 5.1 | rara |  | — |
+| `vicious-dagger` | Vicious Dagger | SRD 5.1 | rara |  | — |
+| `vicious-dart` | Vicious Dart | SRD 5.1 | rara |  | — |
+| `vicious-flail` | Vicious Flail | SRD 5.1 | rara |  | — |
+| `vicious-glaive` | Vicious Glaive | SRD 5.1 | rara |  | — |
+| `vicious-greataxe` | Vicious Greataxe | SRD 5.1 | rara |  | — |
+| `vicious-greatclub` | Vicious Greatclub | SRD 5.1 | rara |  | — |
+| `vicious-greatsword` | Vicious Greatsword | SRD 5.1 | rara |  | — |
+| `vicious-halberd` | Vicious Halberd | SRD 5.1 | rara |  | — |
+| `vicious-hand-crossbow` | Vicious Hand Crossbow | SRD 5.1 | rara |  | — |
+| `vicious-handaxe` | Vicious Handaxe | SRD 5.1 | rara |  | — |
+| `vicious-heavy-crossbow` | Vicious Heavy Crossbow | SRD 5.1 | rara |  | — |
+| `vicious-javelin` | Vicious Javelin | SRD 5.1 | rara |  | — |
+| `vicious-lance` | Vicious Lance | SRD 5.1 | rara |  | — |
+| `vicious-light-crossbow` | Vicious Light Crossbow | SRD 5.1 | rara |  | — |
+| `vicious-light-hammer` | Vicious Light Hammer | SRD 5.1 | rara |  | — |
+| `vicious-longbow` | Vicious Longbow | SRD 5.1 | rara |  | — |
+| `vicious-longsword` | Vicious Longsword | SRD 5.1 | rara |  | — |
+| `vicious-mace` | Vicious Mace | SRD 5.1 | rara |  | — |
+| `vicious-maul` | Vicious Maul | SRD 5.1 | rara |  | — |
+| `vicious-morningstar` | Vicious Morningstar | SRD 5.1 | rara |  | — |
+| `vicious-pike` | Vicious Pike | SRD 5.1 | rara |  | — |
+| `vicious-quarterstaff` | Vicious Quarterstaff | SRD 5.1 | rara |  | — |
+| `vicious-rapier` | Vicious Rapier | SRD 5.1 | rara |  | — |
+| `vicious-scimitar` | Vicious Scimitar | SRD 5.1 | rara |  | — |
+| `vicious-shortbow` | Vicious Shortbow | SRD 5.1 | rara |  | — |
+| `vicious-shortsword` | Vicious Shortsword | SRD 5.1 | rara |  | — |
+| `vicious-sickle` | Vicious Sickle | SRD 5.1 | rara |  | — |
+| `vicious-sling` | Vicious Sling | SRD 5.1 | rara |  | — |
+| `vicious-spear` | Vicious Spear | SRD 5.1 | rara |  | — |
+| `vicious-trident` | Vicious Trident | SRD 5.1 | rara |  | — |
+| `vicious-war-pick` | Vicious War Pick | SRD 5.1 | rara |  | — |
+| `vicious-warhammer` | Vicious Warhammer | SRD 5.1 | rara |  | — |
+| `vicious-whip` | Vicious Whip | SRD 5.1 | rara |  | — |
+| `vorpal-greatsword` | Vorpal Greatsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `vorpal-longsword` | Vorpal Longsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `vorpal-scimitar` | Vorpal Scimitar | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `wand-of-orcus` | Wand of Orcus (Varita de Orcus) | Guía del Dungeon Master (2014) | artefacto | sí | +3 ataque y daño, CA +3 |
+| `war-pick` | War Pick | SRD 5.1 | común |  | — |
+| `war-pick-1` | War Pick +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `war-pick-2` | War Pick +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `war-pick-3` | War Pick +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `warhammer` | Warhammer | SRD 5.1 | común |  | — |
+| `warhammer-1` | Warhammer +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `warhammer-2` | Warhammer +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `warhammer-3` | Warhammer +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `wave` | Wave (Ola) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `whelm` | Whelm (Abrumadora) | Guía del Dungeon Master (2014) | legendaria | sí | +3 ataque y daño |
+| `whip` | Whip | SRD 5.1 | común |  | — |
+| `whip-1` | Whip +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
+| `whip-2` | Whip +2 | SRD 5.1 | rara |  | +2 ataque y daño |
+| `whip-3` | Whip +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `wooden-staff` | Wooden Staff | SRD 5.1 | común |  | — |
 
-## Armaduras y escudos (99)
+## Armaduras y escudos (168)
 
-| Identificador | Nombre | Rareza | Sintonía | Se aplica solo |
-|---|---|---|---|---|
-| `adamantine-breastplate` | Adamantine Breastplate | poco común |  | — |
-| `adamantine-chain-mail` | Adamantine Chain Mail | poco común |  | — |
-| `adamantine-chain-shirt` | Adamantine Chain Shirt | poco común |  | — |
-| `adamantine-half-plate-armor` | Adamantine Half Plate Armor | poco común |  | — |
-| `adamantine-plate-armor` | Adamantine Plate Armor | poco común |  | — |
-| `adamantine-ring-mail` | Adamantine Ring Mail | poco común |  | — |
-| `adamantine-scale-mail` | Adamantine Scale Mail | poco común |  | — |
-| `adamantine-splint-armor` | Adamantine Splint Armor | poco común |  | — |
-| `animated-shield` | Animated Shield | muy rara | sí | — |
-| `armor-of-invulnerability` | Armor of Invulnerability | legendaria | sí | — |
-| `armor-of-vulnerability` | Armor of Vulnerability | rara | sí | — |
-| `arrow-catching-shield` | Arrow-Catching Shield | rara |  | — |
-| `breastplate` | Breastplate | común |  | — |
-| `breastplate-1` | Breastplate +1 | rara |  | +1 CA |
-| `breastplate-2` | Breastplate +2 | muy rara |  | +2 CA |
-| `breastplate-3` | Breastplate +3 | legendaria |  | +3 CA |
-| `breastplate-armor-of-resistance` | Breastplate Armor of Resistance | rara | sí | — |
-| `chain-mail` | Chain Mail | común |  | — |
-| `chain-mail-1` | Chain Mail +1 | rara |  | +1 CA |
-| `chain-mail-2` | Chain Mail +2 | muy rara |  | +2 CA |
-| `chain-mail-3` | Chain Mail +3 | legendaria |  | +3 CA |
-| `chain-mail-armor-of-resistance` | Chain Mail Armor of Resistance | rara | sí | — |
-| `chain-shirt` | Chain Shirt | común |  | — |
-| `chain-shirt-1` | Chain Shirt +1 | rara |  | +1 CA |
-| `chain-shirt-2` | Chain Shirt +2 | muy rara |  | +2 CA |
-| `chain-shirt-3` | Chain Shirt +3 | legendaria |  | +3 CA |
-| `chain-shirt-armor-of-resistance` | Chain Shirt Armor of Resistance | rara | sí | — |
-| `crystal` | Crystal | común |  | — |
-| `demon-armor` | Demon Armor | muy rara | sí | +1 CA |
-| `dragon-scale-mail` | Dragon Scale Mail | muy rara | sí | +1 CA |
-| `dwarven-plate` | Dwarven Plate | muy rara |  | +2 CA |
-| `elven-chain` | Elven Chain | rara |  | +1 CA |
-| `glamoured-studded-leather` | Glamoured Studded Leather | rara |  | — |
-| `half-plate-armor` | Half Plate Armor | común |  | — |
-| `half-plate-armor-1` | Half Plate Armor +1 | rara |  | +1 CA |
-| `half-plate-armor-2` | Half Plate Armor +2 | muy rara |  | +2 CA |
-| `half-plate-armor-3` | Half Plate Armor +3 | legendaria |  | +3 CA |
-| `half-plate-armor-of-resistance` | Half Plate Armor of Resistance | rara | sí | — |
-| `hide-armor` | Hide Armor | común |  | — |
-| `hide-armor-1` | Hide Armor +1 | rara |  | +1 CA |
-| `hide-armor-2` | Hide Armor +2 | muy rara |  | +2 CA |
-| `hide-armor-3` | Hide Armor +3 | legendaria |  | +3 CA |
-| `hide-armor-of-resistance` | Hide Armor of Resistance | rara | sí | — |
-| `leather-armor` | Leather Armor | común |  | — |
-| `leather-armor-1` | Leather Armor +1 | rara |  | +1 CA |
-| `leather-armor-2` | Leather Armor +2 | muy rara |  | +2 CA |
-| `leather-armor-3` | Leather Armor +3 | legendaria |  | +3 CA |
-| `leather-armor-of-resistance` | Leather Armor of Resistance | rara | sí | — |
-| `mithral-breastplate` | Mithral Breastplate | poco común |  | — |
-| `mithral-chain-mail` | Mithral Chain Mail | poco común |  | — |
-| `mithral-chain-shirt` | Mithral Chain Shirt | poco común |  | — |
-| `mithral-half-plate-armor` | Mithral Half Plate Armor | poco común |  | — |
-| `mithral-plate-armor` | Mithral Plate Armor | poco común |  | — |
-| `mithral-ring-mail` | Mithral Ring Mail | poco común |  | — |
-| `mithral-scale-mail` | Mithral Scale Mail | poco común |  | — |
-| `mithral-splint-armor` | Mithral Splint Armor | poco común |  | — |
-| `orb` | Orb | común |  | — |
-| `padded-armor` | Padded Armor | común |  | — |
-| `padded-armor-1` | Padded Armor +1 | rara |  | +1 CA |
-| `padded-armor-2` | Padded Armor +2 | muy rara |  | +2 CA |
-| `padded-armor-3` | Padded Armor +3 | legendaria |  | +3 CA |
-| `padded-armor-of-resistance` | Padded Armor of Resistance | rara | sí | — |
-| `plate-armor` | Plate Armor | común |  | — |
-| `plate-armor-1` | Plate Armor +1 | rara |  | +1 CA |
-| `plate-armor-2` | Plate Armor +2 | muy rara |  | +2 CA |
-| `plate-armor-3` | Plate Armor +3 | legendaria |  | +3 CA |
-| `plate-armor-of-etherealness` | Plate Armor of Etherealness | legendaria | sí | — |
-| `plate-armor-of-resistance` | Plate Armor of Resistance | rara | sí | — |
-| `ring-mail` | Ring Mail | común |  | — |
-| `ring-mail-1` | Ring Mail +1 | rara |  | +1 CA |
-| `ring-mail-2` | Ring Mail +2 | muy rara |  | +2 CA |
-| `ring-mail-3` | Ring Mail +3 | legendaria |  | +3 CA |
-| `ring-mail-armor-of-resistance` | Ring Mail Armor of Resistance | rara | sí | — |
-| `rod` | Rod | común |  | — |
-| `scale-mail` | Scale Mail | común |  | — |
-| `scale-mail-1` | Scale Mail +1 | rara |  | +1 CA |
-| `scale-mail-2` | Scale Mail +2 | muy rara |  | +2 CA |
-| `scale-mail-3` | Scale Mail +3 | legendaria |  | +3 CA |
-| `scale-mail-armor-of-resistance` | Scale Mail Armor of Resistance | rara | sí | — |
-| `shield` | Shield | común |  | — |
-| `shield-1` | Shield +1 | poco común |  | +1 CA |
-| `shield-2` | Shield +2 | rara |  | +2 CA |
-| `shield-3` | Shield +3 | muy rara |  | +3 CA |
-| `shield-of-missile-attraction` | Shield of Missile Attraction | rara | sí | — |
-| `spellguard-shield` | Spellguard Shield | muy rara | sí | — |
-| `splint-armor` | Splint Armor | común |  | — |
-| `splint-armor-1` | Splint Armor +1 | rara |  | +1 CA |
-| `splint-armor-2` | Splint Armor +2 | muy rara |  | +2 CA |
-| `splint-armor-3` | Splint Armor +3 | legendaria |  | +3 CA |
-| `splint-armor-of-resistance` | Splint Armor of Resistance | rara | sí | — |
-| `sprig-of-mistletoe` | Sprig of Mistletoe | común |  | — |
-| `studded-leather-armor` | Studded Leather Armor | común |  | — |
-| `studded-leather-armor-1` | Studded Leather Armor +1 | rara |  | +1 CA |
-| `studded-leather-armor-2` | Studded Leather Armor +2 | muy rara |  | +2 CA |
-| `studded-leather-armor-3` | Studded Leather Armor +3 | legendaria |  | +3 CA |
-| `studded-leather-armor-of-resistance` | Studded Leather Armor of Resistance | rara | sí | — |
-| `totem` | Totem | común |  | — |
-| `wand` | Wand | común |  | — |
-| `yew-wand` | Yew Wand | común |  | — |
+| Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
+|---|---|---|---|---|---|
+| `adamantine-breastplate` | Adamantine Breastplate | SRD 5.1 | poco común |  | — |
+| `adamantine-chain-mail` | Adamantine Chain Mail | SRD 5.1 | poco común |  | — |
+| `adamantine-chain-shirt` | Adamantine Chain Shirt | SRD 5.1 | poco común |  | — |
+| `adamantine-half-plate-armor` | Adamantine Half Plate Armor | SRD 5.1 | poco común |  | — |
+| `adamantine-plate-armor` | Adamantine Plate Armor | SRD 5.1 | poco común |  | — |
+| `adamantine-ring-mail` | Adamantine Ring Mail | SRD 5.1 | poco común |  | — |
+| `adamantine-scale-mail` | Adamantine Scale Mail | SRD 5.1 | poco común |  | — |
+| `adamantine-splint-armor` | Adamantine Splint Armor | SRD 5.1 | poco común |  | — |
+| `animated-shield` | Animated Shield | SRD 5.1 | muy rara | sí | — |
+| `armor-of-gleaming-breastplate` | Armor of Gleaming (Armadura resplandeciente) (Breastplate) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-gleaming-chain-mail` | Armor of Gleaming (Armadura resplandeciente) (Chain Mail) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-gleaming-chain-shirt` | Armor of Gleaming (Armadura resplandeciente) (Chain Shirt) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-gleaming-half-plate-armor` | Armor of Gleaming (Armadura resplandeciente) (Half Plate Armor) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-gleaming-hide-armor` | Armor of Gleaming (Armadura resplandeciente) (Hide Armor) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-gleaming-plate-armor` | Armor of Gleaming (Armadura resplandeciente) (Plate Armor) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-gleaming-ring-mail` | Armor of Gleaming (Armadura resplandeciente) (Ring Mail) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-gleaming-scale-mail` | Armor of Gleaming (Armadura resplandeciente) (Scale Mail) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-gleaming-splint-armor` | Armor of Gleaming (Armadura resplandeciente) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
+| `armor-of-invulnerability` | Armor of Invulnerability | SRD 5.1 | legendaria | sí | — |
+| `armor-of-vulnerability` | Armor of Vulnerability | SRD 5.1 | rara | sí | — |
+| `arrow-catching-shield` | Arrow-Catching Shield | SRD 5.1 | rara |  | — |
+| `breastplate` | Breastplate | SRD 5.1 | común |  | — |
+| `breastplate-1` | Breastplate +1 | SRD 5.1 | rara |  | +1 CA |
+| `breastplate-2` | Breastplate +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `breastplate-3` | Breastplate +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `breastplate-armor-of-resistance` | Breastplate Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `cast-off-armor-breastplate` | Cast-Off Armor (Armadura desmontable) (Breastplate) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-chain-mail` | Cast-Off Armor (Armadura desmontable) (Chain Mail) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-chain-shirt` | Cast-Off Armor (Armadura desmontable) (Chain Shirt) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-crystal` | Cast-Off Armor (Armadura desmontable) (Crystal) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-half-plate-armor` | Cast-Off Armor (Armadura desmontable) (Half Plate Armor) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-hide-armor` | Cast-Off Armor (Armadura desmontable) (Hide Armor) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-leather-armor` | Cast-Off Armor (Armadura desmontable) (Leather Armor) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-orb` | Cast-Off Armor (Armadura desmontable) (Orb) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-padded-armor` | Cast-Off Armor (Armadura desmontable) (Padded Armor) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-plate-armor` | Cast-Off Armor (Armadura desmontable) (Plate Armor) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-ring-mail` | Cast-Off Armor (Armadura desmontable) (Ring Mail) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-rod` | Cast-Off Armor (Armadura desmontable) (Rod) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-scale-mail` | Cast-Off Armor (Armadura desmontable) (Scale Mail) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-splint-armor` | Cast-Off Armor (Armadura desmontable) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-sprig-of-mistletoe` | Cast-Off Armor (Armadura desmontable) (Sprig of Mistletoe) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-studded-leather-armor` | Cast-Off Armor (Armadura desmontable) (Studded Leather Armor) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-totem` | Cast-Off Armor (Armadura desmontable) (Totem) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-wand` | Cast-Off Armor (Armadura desmontable) (Wand) | Guía de Xanathar para todo | común |  | — |
+| `cast-off-armor-yew-wand` | Cast-Off Armor (Armadura desmontable) (Yew Wand) | Guía de Xanathar para todo | común |  | — |
+| `chain-mail` | Chain Mail | SRD 5.1 | común |  | — |
+| `chain-mail-1` | Chain Mail +1 | SRD 5.1 | rara |  | +1 CA |
+| `chain-mail-2` | Chain Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `chain-mail-3` | Chain Mail +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `chain-mail-armor-of-resistance` | Chain Mail Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `chain-shirt` | Chain Shirt | SRD 5.1 | común |  | — |
+| `chain-shirt-1` | Chain Shirt +1 | SRD 5.1 | rara |  | +1 CA |
+| `chain-shirt-2` | Chain Shirt +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `chain-shirt-3` | Chain Shirt +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `chain-shirt-armor-of-resistance` | Chain Shirt Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `crystal` | Crystal | SRD 5.1 | común |  | — |
+| `demon-armor` | Demon Armor | SRD 5.1 | muy rara | sí | +1 CA |
+| `dragon-scale-mail` | Dragon Scale Mail | SRD 5.1 | muy rara | sí | +1 CA |
+| `dwarven-plate` | Dwarven Plate | SRD 5.1 | muy rara |  | +2 CA |
+| `efreeti-chain-chain-mail` | Efreeti Chain (Malla de ifrit) (Chain Mail) | Guía del Dungeon Master (2014) | legendaria | sí | +3 CA |
+| `elven-chain` | Elven Chain | SRD 5.1 | rara |  | +1 CA |
+| `glamoured-studded-leather` | Glamoured Studded Leather | SRD 5.1 | rara |  | — |
+| `half-plate-armor` | Half Plate Armor | SRD 5.1 | común |  | — |
+| `half-plate-armor-1` | Half Plate Armor +1 | SRD 5.1 | rara |  | +1 CA |
+| `half-plate-armor-2` | Half Plate Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `half-plate-armor-3` | Half Plate Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `half-plate-armor-of-resistance` | Half Plate Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `hide-armor` | Hide Armor | SRD 5.1 | común |  | — |
+| `hide-armor-1` | Hide Armor +1 | SRD 5.1 | rara |  | +1 CA |
+| `hide-armor-2` | Hide Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `hide-armor-3` | Hide Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `hide-armor-of-resistance` | Hide Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `leather-armor` | Leather Armor | SRD 5.1 | común |  | — |
+| `leather-armor-1` | Leather Armor +1 | SRD 5.1 | rara |  | +1 CA |
+| `leather-armor-2` | Leather Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `leather-armor-3` | Leather Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `leather-armor-of-resistance` | Leather Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `mariners-armor-breastplate` | Mariner's Armor (Armadura de marinero) (Breastplate) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-chain-mail` | Mariner's Armor (Armadura de marinero) (Chain Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-chain-shirt` | Mariner's Armor (Armadura de marinero) (Chain Shirt) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-crystal` | Mariner's Armor (Armadura de marinero) (Crystal) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-half-plate-armor` | Mariner's Armor (Armadura de marinero) (Half Plate Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-hide-armor` | Mariner's Armor (Armadura de marinero) (Hide Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-leather-armor` | Mariner's Armor (Armadura de marinero) (Leather Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-orb` | Mariner's Armor (Armadura de marinero) (Orb) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-padded-armor` | Mariner's Armor (Armadura de marinero) (Padded Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-plate-armor` | Mariner's Armor (Armadura de marinero) (Plate Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-ring-mail` | Mariner's Armor (Armadura de marinero) (Ring Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-rod` | Mariner's Armor (Armadura de marinero) (Rod) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-scale-mail` | Mariner's Armor (Armadura de marinero) (Scale Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-splint-armor` | Mariner's Armor (Armadura de marinero) (Splint Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-sprig-of-mistletoe` | Mariner's Armor (Armadura de marinero) (Sprig of Mistletoe) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-studded-leather-armor` | Mariner's Armor (Armadura de marinero) (Studded Leather Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-totem` | Mariner's Armor (Armadura de marinero) (Totem) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-wand` | Mariner's Armor (Armadura de marinero) (Wand) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mariners-armor-yew-wand` | Mariner's Armor (Armadura de marinero) (Yew Wand) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `mithral-breastplate` | Mithral Breastplate | SRD 5.1 | poco común |  | — |
+| `mithral-chain-mail` | Mithral Chain Mail | SRD 5.1 | poco común |  | — |
+| `mithral-chain-shirt` | Mithral Chain Shirt | SRD 5.1 | poco común |  | — |
+| `mithral-half-plate-armor` | Mithral Half Plate Armor | SRD 5.1 | poco común |  | — |
+| `mithral-plate-armor` | Mithral Plate Armor | SRD 5.1 | poco común |  | — |
+| `mithral-ring-mail` | Mithral Ring Mail | SRD 5.1 | poco común |  | — |
+| `mithral-scale-mail` | Mithral Scale Mail | SRD 5.1 | poco común |  | — |
+| `mithral-splint-armor` | Mithral Splint Armor | SRD 5.1 | poco común |  | — |
+| `orb` | Orb | SRD 5.1 | común |  | — |
+| `padded-armor` | Padded Armor | SRD 5.1 | común |  | — |
+| `padded-armor-1` | Padded Armor +1 | SRD 5.1 | rara |  | +1 CA |
+| `padded-armor-2` | Padded Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `padded-armor-3` | Padded Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `padded-armor-of-resistance` | Padded Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `plate-armor` | Plate Armor | SRD 5.1 | común |  | — |
+| `plate-armor-1` | Plate Armor +1 | SRD 5.1 | rara |  | +1 CA |
+| `plate-armor-2` | Plate Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `plate-armor-3` | Plate Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `plate-armor-of-etherealness` | Plate Armor of Etherealness | SRD 5.1 | legendaria | sí | — |
+| `plate-armor-of-resistance` | Plate Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `ring-mail` | Ring Mail | SRD 5.1 | común |  | — |
+| `ring-mail-1` | Ring Mail +1 | SRD 5.1 | rara |  | +1 CA |
+| `ring-mail-2` | Ring Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `ring-mail-3` | Ring Mail +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `ring-mail-armor-of-resistance` | Ring Mail Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `rod` | Rod | SRD 5.1 | común |  | — |
+| `scale-mail` | Scale Mail | SRD 5.1 | común |  | — |
+| `scale-mail-1` | Scale Mail +1 | SRD 5.1 | rara |  | +1 CA |
+| `scale-mail-2` | Scale Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `scale-mail-3` | Scale Mail +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `scale-mail-armor-of-resistance` | Scale Mail Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `sentinel-shield` | Sentinel Shield (Escudo centinela) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `shield` | Shield | SRD 5.1 | común |  | — |
+| `shield-1` | Shield +1 | SRD 5.1 | poco común |  | +1 CA |
+| `shield-2` | Shield +2 | SRD 5.1 | rara |  | +2 CA |
+| `shield-3` | Shield +3 | SRD 5.1 | muy rara |  | +3 CA |
+| `shield-of-expression` | Shield of Expression (Escudo de expresión) | Guía de Xanathar para todo | común |  | — |
+| `shield-of-missile-attraction` | Shield of Missile Attraction | SRD 5.1 | rara | sí | — |
+| `smoldering-armor-breastplate` | Smoldering Armor (Armadura ardiente) (Breastplate) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-chain-mail` | Smoldering Armor (Armadura ardiente) (Chain Mail) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-chain-shirt` | Smoldering Armor (Armadura ardiente) (Chain Shirt) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-crystal` | Smoldering Armor (Armadura ardiente) (Crystal) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-half-plate-armor` | Smoldering Armor (Armadura ardiente) (Half Plate Armor) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-hide-armor` | Smoldering Armor (Armadura ardiente) (Hide Armor) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-leather-armor` | Smoldering Armor (Armadura ardiente) (Leather Armor) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-orb` | Smoldering Armor (Armadura ardiente) (Orb) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-padded-armor` | Smoldering Armor (Armadura ardiente) (Padded Armor) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-plate-armor` | Smoldering Armor (Armadura ardiente) (Plate Armor) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-ring-mail` | Smoldering Armor (Armadura ardiente) (Ring Mail) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-rod` | Smoldering Armor (Armadura ardiente) (Rod) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-scale-mail` | Smoldering Armor (Armadura ardiente) (Scale Mail) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-splint-armor` | Smoldering Armor (Armadura ardiente) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-sprig-of-mistletoe` | Smoldering Armor (Armadura ardiente) (Sprig of Mistletoe) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-studded-leather-armor` | Smoldering Armor (Armadura ardiente) (Studded Leather Armor) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-totem` | Smoldering Armor (Armadura ardiente) (Totem) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-wand` | Smoldering Armor (Armadura ardiente) (Wand) | Guía de Xanathar para todo | común |  | — |
+| `smoldering-armor-yew-wand` | Smoldering Armor (Armadura ardiente) (Yew Wand) | Guía de Xanathar para todo | común |  | — |
+| `spellguard-shield` | Spellguard Shield | SRD 5.1 | muy rara | sí | — |
+| `splint-armor` | Splint Armor | SRD 5.1 | común |  | — |
+| `splint-armor-1` | Splint Armor +1 | SRD 5.1 | rara |  | +1 CA |
+| `splint-armor-2` | Splint Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `splint-armor-3` | Splint Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `splint-armor-of-resistance` | Splint Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `sprig-of-mistletoe` | Sprig of Mistletoe | SRD 5.1 | común |  | — |
+| `studded-leather-armor` | Studded Leather Armor | SRD 5.1 | común |  | — |
+| `studded-leather-armor-1` | Studded Leather Armor +1 | SRD 5.1 | rara |  | +1 CA |
+| `studded-leather-armor-2` | Studded Leather Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
+| `studded-leather-armor-3` | Studded Leather Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
+| `studded-leather-armor-of-resistance` | Studded Leather Armor of Resistance | SRD 5.1 | rara | sí | — |
+| `totem` | Totem | SRD 5.1 | común |  | — |
+| `wand` | Wand | SRD 5.1 | común |  | — |
+| `yew-wand` | Yew Wand | SRD 5.1 | común |  | — |
 
-## Objetos mágicos (287)
+## Objetos mágicos (437)
 
-| Identificador | Nombre | Rareza | Sintonía | Se aplica solo |
-|---|---|---|---|---|
-| `acid-vial` | Acid (vial) | común |  | — |
-| `alchemists-fire` | Alchemist's Fire | común |  | — |
-| `alchemy-jug` | Alchemy Jug | poco común |  | — |
-| `amulet-of-health` | Amulet of Health | rara | sí | CON 19 |
-| `amulet-of-proof-against-detection-and-location` | Amulet of Proof against Detection and Location | poco común | sí | — |
-| `amulet-of-the-planes` | Amulet of the Planes | muy rara | sí | — |
-| `antitoxin` | Antitoxin | común |  | — |
-| `apparatus-of-the-crab` | Apparatus of the Crab | legendaria |  | — |
-| `arrow-1` | Arrow +1 | poco común |  | — |
-| `arrow-2` | Arrow +2 | rara |  | — |
-| `arrow-3` | Arrow +3 | muy rara |  | — |
-| `arrow-of-slaying` | Arrow of Slaying | muy rara |  | — |
-| `bag-of-beans` | Bag of Beans | rara |  | — |
-| `bag-of-devouring` | Bag of Devouring | muy rara |  | — |
-| `bag-of-holding` | Bag of Holding | poco común |  | — |
-| `bag-of-tricks-grey` | Bag of Tricks (Grey) | poco común |  | — |
-| `bag-of-tricks-rust` | Bag of Tricks (Rust) | poco común |  | — |
-| `bag-of-tricks-tan` | Bag of Tricks (Tan) | poco común |  | — |
-| `bead-of-force` | Bead of Force | rara |  | — |
-| `belt-of-cloud-giant-strength` | Belt of Cloud Giant Strength | legendaria | sí | FUE 27 |
-| `belt-of-dwarvenkind` | Belt of Dwarvenkind | rara | sí | CON +2, visión en la oscuridad 60 |
-| `belt-of-fire-giant-strength` | Belt of Fire Giant Strength | muy rara | sí | FUE 25 |
-| `belt-of-frost-giant-strength` | Belt of Frost Giant Strength | muy rara | sí | FUE 23 |
-| `belt-of-hill-giant-strength` | Belt of Hill Giant Strength | rara | sí | FUE 21 |
-| `belt-of-stone-giant-strength` | Belt of Stone Giant Strength | muy rara | sí | FUE 23 |
-| `belt-of-storm-giant-strength` | Belt of Storm Giant Strength | legendaria | sí | FUE 29 |
-| `bolt-of-slaying` | Bolt of Slaying | muy rara |  | — |
-| `book-of-shadows` | Book of Shadows | muy rara |  | — |
-| `boots-of-elvenkind` | Boots of Elvenkind | poco común |  | — |
-| `boots-of-levitation` | Boots of Levitation | rara | sí | — |
-| `boots-of-speed` | Boots of Speed | rara | sí | — |
-| `boots-of-striding-and-springing` | Boots of Striding and Springing | poco común | sí | velocidad walk |
-| `boots-of-the-winterlands` | Boots of the Winterlands | poco común | sí | resistencia cold |
-| `bowl-of-commanding-water-elementals` | Bowl of Commanding Water Elementals | rara |  | — |
-| `bracers-of-archery` | Bracers of Archery | poco común | sí | — |
-| `bracers-of-defense` | Bracers of Defense | rara | sí | CA 2 |
-| `brass-horn-of-valhalla` | Brass Horn of Valhalla | rara |  | — |
-| `brazier-of-commanding-fire-elementals` | Brazier of Commanding Fire Elementals | rara |  | — |
-| `bronze-horn-of-valhalla` | Bronze Horn of Valhalla | muy rara |  | — |
-| `brooch-of-shielding` | Brooch of Shielding | poco común | sí | — |
-| `broom-of-flying` | Broom of Flying | poco común |  | — |
-| `candle-of-invocation` | Candle of Invocation | muy rara | sí | — |
-| `cape-of-the-mountebank` | Cape of the Mountebank | rara |  | — |
-| `carpet-of-flying-3x5` | Carpet of Flying (3x5) | muy rara |  | — |
-| `carpet-of-flying-4x6` | Carpet of Flying (4x6) | muy rara |  | — |
-| `carpet-of-flying-5x7` | Carpet of Flying (5x7) | muy rara |  | — |
-| `carpet-of-flying-6x9` | Carpet of Flying (6x9) | muy rara |  | — |
-| `censer-of-controlling-air-elementals` | Censer of Controlling Air Elementals | rara |  | — |
-| `chime-of-opening` | Chime of Opening | rara |  | — |
-| `circlet-of-blasting` | Circlet of Blasting | poco común |  | — |
-| `cloak-of-arachnida` | Cloak of Arachnida | muy rara | sí | resistencia poison, velocidad climb |
-| `cloak-of-displacement` | Cloak of Displacement | rara | sí | — |
-| `cloak-of-elvenkind` | Cloak of Elvenkind | poco común | sí | — |
-| `cloak-of-protection` | Cloak of Protection | poco común | sí | CA +1, salvaciones +1 |
-| `cloak-of-the-bat` | Cloak of the Bat | rara | sí | — |
-| `cloak-of-the-manta-ray` | Cloak of the Manta Ray | poco común |  | — |
-| `crossbow-bolt-1` | Crossbow Bolt +1 | poco común |  | — |
-| `crossbow-bolt-2` | Crossbow Bolt +2 | rara |  | — |
-| `crossbow-bolt-3` | Crossbow Bolt +3 | muy rara |  | — |
-| `crystal-ball` | Crystal Ball | muy rara | sí | — |
-| `crystal-ball-of-mind-reading` | Crystal Ball of Mind Reading | legendaria | sí | — |
-| `crystal-ball-of-telepathy` | Crystal Ball of Telepathy | legendaria | sí | — |
-| `crystal-ball-of-true-seeing` | Crystal Ball of True Seeing | legendaria | sí | — |
-| `cube-of-force` | Cube of Force | rara | sí | — |
-| `cubic-gate` | Cubic Gate | legendaria |  | — |
-| `decanter-of-endless-water` | Decanter of Endless Water | poco común |  | — |
-| `deck-of-illusions` | Deck of Illusions | poco común |  | — |
-| `deck-of-many-things` | Deck of Many Things | legendaria |  | — |
-| `dimensional-shackles` | Dimensional Shackles | rara |  | — |
-| `dust-of-disappearance` | Dust of Disappearance | poco común |  | — |
-| `dust-of-dryness` | Dust of Dryness | poco común |  | — |
-| `dust-of-sneezing-and-choking` | Dust of Sneezing and Choking | poco común |  | — |
-| `efficient-quiver` | Efficient Quiver | poco común |  | — |
-| `efreeti-bottle` | Efreeti Bottle | muy rara |  | — |
-| `elemental-gem-of-air` | Elemental Gem of Air | poco común |  | — |
-| `elemental-gem-of-earth` | Elemental Gem of Earth | poco común |  | — |
-| `elemental-gem-of-fire` | Elemental Gem of Fire | poco común |  | — |
-| `elemental-gem-of-water` | Elemental Gem of Water | poco común |  | — |
-| `eversmoking-bottle` | Eversmoking Bottle | poco común |  | — |
-| `eyes-of-charming` | Eyes of Charming | poco común | sí | — |
-| `eyes-of-minute-seeing` | Eyes of Minute Seeing | poco común |  | — |
-| `eyes-of-the-eagle` | Eyes of the Eagle | poco común | sí | — |
-| `feather-token-anchor` | Feather Token Anchor | rara |  | — |
-| `feather-token-bird` | Feather Token Bird | rara |  | — |
-| `feather-token-fan` | Feather Token Fan | rara |  | — |
-| `feather-token-swan-boat` | Feather Token Swan Boat | rara |  | — |
-| `feather-token-tree` | Feather Token Tree | rara |  | — |
-| `feather-token-whip` | Feather Token Whip | rara |  | — |
-| `figurine-of-wondrous-power-bronze-griffon` | Figurine of Wondrous Power (Bronze Griffon) | rara |  | — |
-| `figurine-of-wondrous-power-ebony-fly` | Figurine of Wondrous Power (Ebony Fly) | rara |  | — |
-| `figurine-of-wondrous-power-golden-lions` | Figurine of Wondrous Power (Golden Lions) | rara |  | — |
-| `figurine-of-wondrous-power-ivory-goat-of-terror` | Figurine of Wondrous Power (Ivory Goat of Terror) | rara |  | — |
-| `figurine-of-wondrous-power-ivory-goat-of-travail` | Figurine of Wondrous Power (Ivory Goat of Travail) | rara |  | — |
-| `figurine-of-wondrous-power-ivory-goat-of-traveling` | Figurine of Wondrous Power (Ivory Goat of Traveling) | rara |  | — |
-| `figurine-of-wondrous-power-marble-elephant` | Figurine of Wondrous Power (Marble Elephant) | rara |  | — |
-| `figurine-of-wondrous-power-obsidian-steed` | Figurine of Wondrous Power (Obsidian Steed) | muy rara |  | — |
-| `figurine-of-wondrous-power-onyx-dog` | Figurine of Wondrous Power (Onyx Dog) | rara |  | — |
-| `figurine-of-wondrous-power-serpentine-owl` | Figurine of Wondrous Power (Serpentine Owl) | rara |  | — |
-| `figurine-of-wondrous-power-silver-raven` | Figurine of Wondrous Power (Silver Raven) | poco común |  | — |
-| `flask-of-holy-water` | Flask of Holy Water | común |  | — |
-| `folding-boat` | Folding Boat | rara |  | — |
-| `gauntlets-of-ogre-power` | Gauntlets of Ogre Power | poco común | sí | FUE 19 |
-| `gem-of-brightness` | Gem of Brightness | poco común |  | — |
-| `gem-of-seeing` | Gem of Seeing | rara | sí | — |
-| `gloves-of-missile-snaring` | Gloves of Missile Snaring | poco común | sí | — |
-| `gloves-of-swimming-and-climbing` | Gloves of Swimming and Climbing | poco común | sí | velocidad climb, velocidad swim |
-| `goggles-of-night` | Goggles of Night | poco común |  | — |
-| `handy-haversack` | Handy Haversack | rara |  | — |
-| `hat-of-disguise` | Hat of Disguise | poco común | sí | — |
-| `headband-of-intellect` | Headband of Intellect | poco común | sí | — |
-| `helm-of-brilliance` | Helm of Brilliance | muy rara | sí | — |
-| `helm-of-comprehending-languages` | Helm of Comprehending Languages | poco común |  | — |
-| `helm-of-telepathy` | Helm of Telepathy | poco común | sí | — |
-| `helm-of-teleportation` | Helm of Teleportation | rara | sí | — |
-| `horn-of-blasting` | Horn of Blasting | rara |  | — |
-| `horseshoes-of-a-zephyr` | Horseshoes of a Zephyr | muy rara |  | — |
-| `horseshoes-of-speed` | Horseshoes of Speed | rara |  | — |
-| `immovable-rod` | Immovable Rod | poco común |  | — |
-| `instant-fortress` | Instant Fortress | rara |  | — |
-| `ioun-stone-of-absorption` | Ioun Stone of Absorption | muy rara | sí | — |
-| `ioun-stone-of-agility` | Ioun Stone of Agility | muy rara | sí | DES +2 |
-| `ioun-stone-of-awareness` | Ioun Stone of Awareness | rara | sí | — |
-| `ioun-stone-of-fortitude` | Ioun Stone of Fortitude | muy rara | sí | CON +2 |
-| `ioun-stone-of-greater-absorption` | Ioun Stone of Greater Absorption | muy rara | sí | — |
-| `ioun-stone-of-insight` | Ioun Stone of Insight | muy rara | sí | SAB +2 |
-| `ioun-stone-of-intellect` | Ioun Stone of Intellect | muy rara | sí | INT +2 |
-| `ioun-stone-of-leadership` | Ioun Stone of Leadership | muy rara | sí | CAR +2 |
-| `ioun-stone-of-mastery` | Ioun Stone of Mastery | legendaria | sí | — |
-| `ioun-stone-of-protection` | Ioun Stone of Protection | rara | sí | CA +1 |
-| `ioun-stone-of-regeneration` | Ioun Stone of Regeneration | legendaria | sí | — |
-| `ioun-stone-of-reserve` | Ioun Stone of Reserve | rara | sí | — |
-| `ioun-stone-of-strength` | Ioun Stone of Strength | muy rara | sí | FUE +2 |
-| `ioun-stone-of-sustenance` | Ioun Stone of Sustenance | rara | sí | — |
-| `iron-bands-of-binding` | Iron Bands of Binding | rara |  | — |
-| `iron-flask` | Iron Flask | legendaria |  | — |
-| `iron-horn-of-valhalla` | Iron Horn of Valhalla | legendaria |  | — |
-| `lantern-of-revealing` | Lantern of Revealing | poco común |  | — |
-| `mantle-of-spell-resistance` | Mantle of Spell Resistance | rara | sí | — |
-| `manual-of-bodily-health` | Manual of Bodily Health | muy rara |  | — |
-| `manual-of-gainful-exercise` | Manual of Gainful Exercise | muy rara |  | — |
-| `manual-of-golems` | Manual of Golems | muy rara |  | — |
-| `manual-of-quickness-of-action` | Manual of Quickness of Action | muy rara |  | — |
-| `marvelous-pigments` | Marvelous Pigments | muy rara |  | — |
-| `medallion-of-thoughts` | Medallion of Thoughts | poco común | sí | — |
-| `mirror-of-life-trapping` | Mirror of Life Trapping | poco común |  | — |
-| `necklace-of-adaptation` | Necklace of Adaptation | poco común | sí | — |
-| `necklace-of-fireballs` | Necklace of Fireballs | rara |  | — |
-| `necklace-of-prayer-beads` | Necklace of Prayer Beads | rara | sí | — |
-| `oil-of-etherealness` | Oil of Etherealness | rara |  | — |
-| `oil-of-sharpness` | Oil of Sharpness | muy rara |  | — |
-| `oil-of-slipperiness` | Oil of Slipperiness | poco común |  | — |
-| `orb-of-dragonkind` | Orb of Dragonkind | artefacto | sí | — |
-| `pearl-of-power` | Pearl of Power | poco común | sí | — |
-| `periapt-of-health` | Periapt of Health | poco común |  | — |
-| `periapt-of-proof-against-poison` | Periapt of Proof against Poison | rara |  | — |
-| `periapt-of-wound-closure` | Periapt of Wound Closure | rara | sí | — |
-| `philter-of-love` | Philter of Love | poco común |  | — |
-| `pipes-of-haunting` | Pipes of Haunting | poco común |  | — |
-| `pipes-of-the-sewers` | Pipes of the Sewers | poco común | sí | — |
-| `portable-hole` | Portable Hole | rara |  | — |
-| `potion-of-acid-resistance` | Potion of Acid Resistance | poco común |  | — |
-| `potion-of-animal-friendship` | Potion of Animal Friendship | poco común |  | — |
-| `potion-of-clairvoyance` | Potion of Clairvoyance | rara |  | — |
-| `potion-of-climbing` | Potion of Climbing | común |  | — |
-| `potion-of-cloud-giant-strength` | Potion of Cloud Giant Strength | muy rara |  | — |
-| `potion-of-cold-resistance` | Potion of Cold Resistance | poco común |  | — |
-| `potion-of-diminution` | Potion of Diminution | rara |  | — |
-| `potion-of-fire-giant-strength` | Potion of Fire Giant Strength | rara |  | — |
-| `potion-of-fire-resistance` | Potion of Fire Resistance | poco común |  | — |
-| `potion-of-flying` | Potion of Flying | muy rara |  | velocidad fly, velocidad hover |
-| `potion-of-force-resistance` | Potion of Force Resistance | poco común |  | — |
-| `potion-of-frost-giant-strength` | Potion of Frost Giant Strength | rara |  | — |
-| `potion-of-gaseous-form` | Potion of Gaseous Form | rara |  | — |
-| `potion-of-greater-healing` | Potion of Greater Healing | poco común |  | — |
-| `potion-of-growth` | Potion of Growth | poco común |  | — |
-| `potion-of-healing` | Potion of Healing | común |  | — |
-| `potion-of-heroism` | Potion of Heroism | rara |  | — |
-| `potion-of-hill-giant-strength` | Potion of Hill Giant Strength | poco común |  | — |
-| `potion-of-invisibility` | Potion of Invisibility | muy rara |  | — |
-| `potion-of-lightning-resistance` | Potion of Lightning Resistance | poco común |  | — |
-| `potion-of-mind-reading` | Potion of Mind Reading | rara |  | — |
-| `potion-of-necrotic-resistance` | Potion of Necrotic Resistance | poco común |  | — |
-| `potion-of-poison` | Potion of Poison | poco común |  | — |
-| `potion-of-poison-resistance` | Potion of Poison Resistance | poco común |  | — |
-| `potion-of-psychic-resistance` | Potion of Psychic Resistance | poco común |  | — |
-| `potion-of-radiant-resistance` | Potion of Radiant Resistance | poco común |  | — |
-| `potion-of-speed` | Potion of Speed | muy rara |  | — |
-| `potion-of-stone-giant-strength` | Potion of Stone Giant Strength | rara |  | — |
-| `potion-of-storm-giant-strength` | Potion of Storm Giant Strength | legendaria |  | — |
-| `potion-of-superior-healing` | Potion of Superior Healing | rara |  | — |
-| `potion-of-supreme-healing` | Potion of Supreme Healing | muy rara |  | — |
-| `potion-of-thunder-resistance` | Potion of Thunder Resistance | poco común |  | — |
-| `potion-of-water-breathing` | Potion of Water Breathing | poco común |  | — |
-| `restorative-ointment` | Restorative Ointment | poco común |  | — |
-| `ring-of-acid-resistance` | Ring of Acid Resistance | rara | sí | resistencia acid |
-| `ring-of-air-elemental-command` | Ring of Air Elemental Command | legendaria | sí | — |
-| `ring-of-animal-influence` | Ring of Animal Influence | rara |  | — |
-| `ring-of-cold-resistance` | Ring of Cold Resistance | rara | sí | resistencia cold |
-| `ring-of-djinni-summoning` | Ring of Djinni Summoning | legendaria | sí | — |
-| `ring-of-earth-elemental-command` | Ring of Earth Elemental Command | legendaria | sí | — |
-| `ring-of-evasion` | Ring of Evasion | rara | sí | — |
-| `ring-of-feather-falling` | Ring of Feather Falling | rara | sí | — |
-| `ring-of-fire-elemental-command` | Ring of Fire Elemental Command | legendaria | sí | — |
-| `ring-of-fire-resistance` | Ring of Fire Resistance | rara | sí | resistencia fire |
-| `ring-of-force-resistance` | Ring of Force Resistance | rara | sí | resistencia force |
-| `ring-of-free-action` | Ring of Free Action | rara | sí | — |
-| `ring-of-invisibility` | Ring of Invisibility | legendaria | sí | — |
-| `ring-of-jumping` | Ring of Jumping | poco común | sí | — |
-| `ring-of-lightning-resistance` | Ring of Lightning Resistance | rara | sí | resistencia lightning |
-| `ring-of-mind-shielding` | Ring of Mind Shielding | poco común | sí | — |
-| `ring-of-necrotic-resistance` | Ring of Necrotic Resistance | rara | sí | resistencia necrotic |
-| `ring-of-poison-resistance` | Ring of Poison Resistance | rara | sí | resistencia poison |
-| `ring-of-protection` | Ring of Protection | rara | sí | CA +1, salvaciones +1 |
-| `ring-of-psychic-resistance` | Ring of Psychic Resistance | rara | sí | resistencia psychic |
-| `ring-of-radiant-resistance` | Ring of Radiant Resistance | rara | sí | resistencia radiant |
-| `ring-of-regeneration` | Ring of Regeneration | muy rara | sí | — |
-| `ring-of-shooting-stars` | Ring of Shooting Stars | muy rara | sí | — |
-| `ring-of-spell-storing` | Ring of Spell Storing | rara | sí | — |
-| `ring-of-spell-turning` | Ring of Spell Turning | legendaria | sí | — |
-| `ring-of-swimming` | Ring of Swimming | poco común |  | velocidad swim |
-| `ring-of-telekinesis` | Ring of Telekinesis | muy rara | sí | — |
-| `ring-of-the-ram` | Ring of the Ram | rara | sí | — |
-| `ring-of-three-wishes` | Ring of Three Wishes | legendaria |  | — |
-| `ring-of-thunder-resistance` | Ring of Thunder Resistance | rara | sí | resistencia thunder |
-| `ring-of-warmth` | Ring of Warmth | poco común | sí | resistencia cold |
-| `ring-of-water-elemental-command` | Ring of Water Elemental Command | legendaria | sí | — |
-| `ring-of-water-walking` | Ring of Water Walking | poco común |  | — |
-| `ring-of-x-ray-vision` | Ring of X-ray Vision | rara | sí | — |
-| `robe-of-eyes` | Robe of Eyes | rara | sí | — |
-| `robe-of-scintillating-colors` | Robe of Scintillating Colors | muy rara | sí | — |
-| `robe-of-stars` | Robe of Stars | muy rara | sí | — |
-| `robe-of-the-archmagi` | Robe of the Archmagi | legendaria | sí | — |
-| `robe-of-useful-items` | Robe of Useful Items | poco común |  | — |
-| `rod-of-absorption` | Rod of Absorption | legendaria | sí | — |
-| `rod-of-alertness` | Rod of Alertness | muy rara | sí | — |
-| `rod-of-lordly-might` | Rod of Lordly Might | legendaria | sí | — |
-| `rod-of-rulership` | Rod of Rulership | rara | sí | — |
-| `rod-of-security` | Rod of Security | muy rara |  | — |
-| `rope-of-climbing` | Rope of Climbing | poco común |  | — |
-| `rope-of-entanglement` | Rope of Entanglement | rara |  | — |
-| `scarab-of-protection` | Scarab of Protection | legendaria | sí | — |
-| `silver-horn-of-valhalla` | Silver Horn of Valhalla | rara |  | — |
-| `sling-bullet-1` | Sling Bullet +1 | poco común |  | — |
-| `sling-bullet-2` | Sling Bullet +2 | rara |  | — |
-| `sling-bullet-3` | Sling Bullet +3 | muy rara |  | — |
-| `sling-bullet-of-slaying` | Sling Bullet of Slaying | muy rara |  | — |
-| `slippers-of-spider-climbing` | Slippers of Spider Climbing | poco común | sí | — |
-| `sovereign-glue` | Sovereign Glue | legendaria |  | — |
-| `spell-scroll-1st-level` | Spell Scroll 1st Level | común |  | — |
-| `spell-scroll-2nd-level` | Spell Scroll 2nd Level | poco común |  | — |
-| `spell-scroll-3rd-level` | Spell Scroll 3rd Level | poco común |  | — |
-| `spell-scroll-4th-level` | Spell Scroll 4th Level | rara |  | — |
-| `spell-scroll-5th-level` | Spell Scroll 5th Level | rara |  | — |
-| `spell-scroll-6th-level` | Spell Scroll 6th Level | muy rara |  | — |
-| `spell-scroll-7th-level` | Spell Scroll 7th Level | muy rara |  | — |
-| `spell-scroll-8th-level` | Spell Scroll 8th Level | muy rara |  | — |
-| `spell-scroll-9th-level` | Spell Scroll 9th Level | legendaria |  | — |
-| `spell-scroll-cantrip` | Spell Scroll Cantrip | común |  | — |
-| `sphere-of-annihilation` | Sphere of Annihilation | legendaria |  | — |
-| `stone-of-controlling-earth-elementals` | Stone of Controlling Earth Elementals | rara |  | — |
-| `stone-of-good-luck-luckstone` | Stone of Good Luck (Luckstone) | poco común | sí | salvaciones +1, pruebas +1 |
-| `talisman-of-pure-good` | Talisman of Pure Good | legendaria | sí | — |
-| `talisman-of-the-sphere` | Talisman of the Sphere | legendaria | sí | — |
-| `talisman-of-ultimate-evil` | Talisman of Ultimate Evil | legendaria | sí | — |
-| `tome-of-clear-thought` | Tome of Clear Thought | muy rara |  | — |
-| `tome-of-leadership-and-influence` | Tome of Leadership and Influence | muy rara |  | — |
-| `tome-of-understanding` | Tome of Understanding | muy rara |  | — |
-| `universal-solvent` | Universal Solvent | legendaria |  | — |
-| `wand-of-binding` | Wand of Binding | rara | sí | — |
-| `wand-of-enemy-detection` | Wand of Enemy Detection | rara | sí | — |
-| `wand-of-fear` | Wand of Fear | rara | sí | — |
-| `wand-of-fireballs` | Wand of Fireballs | rara | sí | — |
-| `wand-of-lightning-bolts` | Wand of Lightning Bolts | rara | sí | — |
-| `wand-of-magic-detection` | Wand of Magic Detection | poco común |  | — |
-| `wand-of-magic-missiles` | Wand of Magic Missiles | poco común |  | — |
-| `wand-of-paralysis` | Wand of Paralysis | rara | sí | — |
-| `wand-of-polymorph` | Wand of Polymorph | muy rara | sí | — |
-| `wand-of-secrets` | Wand of Secrets | poco común |  | — |
-| `wand-of-the-war-mage-1` | Wand of the War Mage +1 | poco común | sí | ataque de conjuro 1 |
-| `wand-of-the-war-mage-2` | Wand of the War Mage +2 | rara | sí | ataque de conjuro 2 |
-| `wand-of-the-war-mage-3` | Wand of the War Mage +3 | muy rara | sí | ataque de conjuro 3 |
-| `wand-of-web` | Wand of Web | poco común | sí | — |
-| `wand-of-wonder` | Wand of Wonder | rara | sí | — |
-| `well-of-many-worlds` | Well of Many Worlds | legendaria |  | — |
-| `wind-fan` | Wind Fan | poco común |  | — |
-| `winged-boots` | Winged Boots | poco común | sí | — |
-| `wings-of-flying` | Wings of Flying | rara | sí | — |
+| Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
+|---|---|---|---|---|---|
+| `absorbing-tattoo` | Absorbing Tattoo (Tatuaje absorbente) | Caldero de Tasha para todo | muy rara | sí | — |
+| `acid-vial` | Acid (vial) | SRD 5.1 | común |  | — |
+| `alchemical-compendium` | Alchemical Compendium (Compendio alquímico) | Caldero de Tasha para todo | rara | sí | — |
+| `alchemists-fire` | Alchemist's Fire | SRD 5.1 | común |  | — |
+| `alchemy-jug` | Alchemy Jug | SRD 5.1 | poco común |  | — |
+| `all-purpose-tool-1` | All-Purpose Tool (Herramienta multiusos) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
+| `all-purpose-tool-2` | All-Purpose Tool (Herramienta multiusos) +2 | Caldero de Tasha para todo | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
+| `all-purpose-tool-3` | All-Purpose Tool (Herramienta multiusos) +3 | Caldero de Tasha para todo | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
+| `amulet-of-health` | Amulet of Health | SRD 5.1 | rara | sí | CON 19 |
+| `amulet-of-proof-against-detection-and-location` | Amulet of Proof against Detection and Location | SRD 5.1 | poco común | sí | — |
+| `amulet-of-the-devout-1` | Amulet of the Devout (Amuleto del devoto) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
+| `amulet-of-the-devout-2` | Amulet of the Devout (Amuleto del devoto) +2 | Caldero de Tasha para todo | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
+| `amulet-of-the-devout-3` | Amulet of the Devout (Amuleto del devoto) +3 | Caldero de Tasha para todo | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
+| `amulet-of-the-planes` | Amulet of the Planes | SRD 5.1 | muy rara | sí | — |
+| `antitoxin` | Antitoxin | SRD 5.1 | común |  | — |
+| `apparatus-of-the-crab` | Apparatus of the Crab | SRD 5.1 | legendaria |  | — |
+| `arcane-grimoire-1` | Arcane Grimoire (Grimorio arcano) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
+| `arcane-grimoire-2` | Arcane Grimoire (Grimorio arcano) +2 | Caldero de Tasha para todo | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
+| `arcane-grimoire-3` | Arcane Grimoire (Grimorio arcano) +3 | Caldero de Tasha para todo | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
+| `arcane-propulsion-arm` | Arcane Propulsion Arm (Brazo propulsor arcano) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | — |
+| `arrow-1` | Arrow +1 | SRD 5.1 | poco común |  | — |
+| `arrow-2` | Arrow +2 | SRD 5.1 | rara |  | — |
+| `arrow-3` | Arrow +3 | SRD 5.1 | muy rara |  | — |
+| `arrow-of-slaying` | Arrow of Slaying | SRD 5.1 | muy rara |  | — |
+| `astral-shard` | Astral Shard (Cristal astral) | Caldero de Tasha para todo | rara | sí | — |
+| `astromancy-archive` | Astromancy Archive (Archivo de astromancia) | Caldero de Tasha para todo | poco común | sí | — |
+| `atlas-of-endless-horizons` | Atlas of Endless Horizons (Atlas de horizontes infinitos) | Caldero de Tasha para todo | poco común | sí | — |
+| `baba-yagas-mortar-and-pestle` | Baba Yaga's Mortar and Pestle (Mortero y maja de Baba Yaga) | Caldero de Tasha para todo | artefacto | sí | — |
+| `bag-of-beans` | Bag of Beans | SRD 5.1 | rara |  | — |
+| `bag-of-devouring` | Bag of Devouring | SRD 5.1 | muy rara |  | — |
+| `bag-of-holding` | Bag of Holding | SRD 5.1 | poco común |  | — |
+| `bag-of-tricks-grey` | Bag of Tricks (Grey) | SRD 5.1 | poco común |  | — |
+| `bag-of-tricks-rust` | Bag of Tricks (Rust) | SRD 5.1 | poco común |  | — |
+| `bag-of-tricks-tan` | Bag of Tricks (Tan) | SRD 5.1 | poco común |  | — |
+| `barrier-tattoo` | Barrier Tattoo (Tatuaje de barrera) | Caldero de Tasha para todo | poco común | sí | — |
+| `bead-of-force` | Bead of Force | SRD 5.1 | rara |  | — |
+| `bead-of-nourishment` | Bead of Nourishment (Cuenta de alimentación) | Guía de Xanathar para todo | común |  | — |
+| `bead-of-refreshment` | Bead of Refreshment (Cuenta de refrescamiento) | Guía de Xanathar para todo | común |  | — |
+| `belashyrras-beholder-crown` | Belashyrra's Beholder Crown (Corona contempladora de Belashyrra) | Eberron: Surgiendo de la Última Guerra | legendaria | sí | — |
+| `bell-branch` | Bell Branch (Rama sonaja) | Caldero de Tasha para todo | rara | sí | — |
+| `belt-of-cloud-giant-strength` | Belt of Cloud Giant Strength | SRD 5.1 | legendaria | sí | FUE 27 |
+| `belt-of-dwarvenkind` | Belt of Dwarvenkind | SRD 5.1 | rara | sí | CON +2, visión en la oscuridad 60 |
+| `belt-of-fire-giant-strength` | Belt of Fire Giant Strength | SRD 5.1 | muy rara | sí | FUE 25 |
+| `belt-of-frost-giant-strength` | Belt of Frost Giant Strength | SRD 5.1 | muy rara | sí | FUE 23 |
+| `belt-of-hill-giant-strength` | Belt of Hill Giant Strength | SRD 5.1 | rara | sí | FUE 21 |
+| `belt-of-stone-giant-strength` | Belt of Stone Giant Strength | SRD 5.1 | muy rara | sí | FUE 23 |
+| `belt-of-storm-giant-strength` | Belt of Storm Giant Strength | SRD 5.1 | legendaria | sí | FUE 29 |
+| `blood-fury-tattoo` | Blood Fury Tattoo (Tatuaje de furia sangrienta) | Caldero de Tasha para todo | legendaria | sí | — |
+| `bloodwell-vial-1` | Bloodwell Vial (Vial de reserva de sangre) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
+| `bloodwell-vial-2` | Bloodwell Vial (Vial de reserva de sangre) +2 | Caldero de Tasha para todo | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
+| `bloodwell-vial-3` | Bloodwell Vial (Vial de reserva de sangre) +3 | Caldero de Tasha para todo | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
+| `bolt-of-slaying` | Bolt of Slaying | SRD 5.1 | muy rara |  | — |
+| `book-of-exalted-deeds` | Book of Exalted Deeds (Libro de las hazañas sublimes) | Guía del Dungeon Master (2014) | artefacto | sí | SAB +2 |
+| `book-of-shadows` | Book of Shadows | SRD 5.1 | muy rara |  | — |
+| `book-of-vile-darkness` | Book of Vile Darkness (Libro de la oscuridad vil) | Guía del Dungeon Master (2014) | artefacto | sí | — |
+| `boots-of-elvenkind` | Boots of Elvenkind | SRD 5.1 | poco común |  | — |
+| `boots-of-false-tracks` | Boots of False Tracks (Botas de pistas falsas) | Guía de Xanathar para todo | común |  | — |
+| `boots-of-levitation` | Boots of Levitation | SRD 5.1 | rara | sí | — |
+| `boots-of-speed` | Boots of Speed | SRD 5.1 | rara | sí | — |
+| `boots-of-striding-and-springing` | Boots of Striding and Springing | SRD 5.1 | poco común | sí | velocidad walk |
+| `boots-of-the-winterlands` | Boots of the Winterlands | SRD 5.1 | poco común | sí | resistencia cold |
+| `bowl-of-commanding-water-elementals` | Bowl of Commanding Water Elementals | SRD 5.1 | rara |  | — |
+| `bracers-of-archery` | Bracers of Archery | SRD 5.1 | poco común | sí | — |
+| `bracers-of-defense` | Bracers of Defense | SRD 5.1 | rara | sí | CA 2 |
+| `brass-horn-of-valhalla` | Brass Horn of Valhalla | SRD 5.1 | rara |  | — |
+| `brazier-of-commanding-fire-elementals` | Brazier of Commanding Fire Elementals | SRD 5.1 | rara |  | — |
+| `bronze-horn-of-valhalla` | Bronze Horn of Valhalla | SRD 5.1 | muy rara |  | — |
+| `brooch-of-shielding` | Brooch of Shielding | SRD 5.1 | poco común | sí | — |
+| `broom-of-flying` | Broom of Flying | SRD 5.1 | poco común |  | — |
+| `candle-of-invocation` | Candle of Invocation | SRD 5.1 | muy rara | sí | — |
+| `candle-of-the-deep` | Candle of the Deep (Vela de las profundidades) | Guía de Xanathar para todo | común |  | — |
+| `cap-of-water-breathing` | Cap of Water Breathing (Gorro de respirar bajo el agua) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `cape-of-the-mountebank` | Cape of the Mountebank | SRD 5.1 | rara |  | — |
+| `carpet-of-flying-3x5` | Carpet of Flying (3x5) | SRD 5.1 | muy rara |  | — |
+| `carpet-of-flying-4x6` | Carpet of Flying (4x6) | SRD 5.1 | muy rara |  | — |
+| `carpet-of-flying-5x7` | Carpet of Flying (5x7) | SRD 5.1 | muy rara |  | — |
+| `carpet-of-flying-6x9` | Carpet of Flying (6x9) | SRD 5.1 | muy rara |  | — |
+| `cauldron-of-rebirth` | Cauldron of Rebirth (Caldero del renacer) | Caldero de Tasha para todo | muy rara | sí | — |
+| `censer-of-controlling-air-elementals` | Censer of Controlling Air Elementals | SRD 5.1 | rara |  | — |
+| `charlatans-die` | Charlatan's Die (Dado de charlatán) | Guía de Xanathar para todo | común | sí | — |
+| `chime-of-opening` | Chime of Opening | SRD 5.1 | rara |  | — |
+| `circlet-of-blasting` | Circlet of Blasting | SRD 5.1 | poco común |  | — |
+| `cleansing-stone` | Cleansing Stone (Piedra limpiadora) | Eberron: Surgiendo de la Última Guerra | común |  | — |
+| `cloak-of-arachnida` | Cloak of Arachnida | SRD 5.1 | muy rara | sí | resistencia poison, velocidad climb |
+| `cloak-of-billowing` | Cloak of Billowing (Capa de hinchazón) | Guía de Xanathar para todo | común |  | — |
+| `cloak-of-displacement` | Cloak of Displacement | SRD 5.1 | rara | sí | — |
+| `cloak-of-elvenkind` | Cloak of Elvenkind | SRD 5.1 | poco común | sí | — |
+| `cloak-of-invisibility` | Cloak of Invisibility (Capa de invisibilidad) | Guía del Dungeon Master (2014) | legendaria | sí | — |
+| `cloak-of-many-fashions` | Cloak of Many Fashions (Capa de muchos estilos) | Guía de Xanathar para todo | común |  | — |
+| `cloak-of-protection` | Cloak of Protection | SRD 5.1 | poco común | sí | CA +1, salvaciones +1 |
+| `cloak-of-the-bat` | Cloak of the Bat | SRD 5.1 | rara | sí | — |
+| `cloak-of-the-manta-ray` | Cloak of the Manta Ray | SRD 5.1 | poco común |  | — |
+| `clockwork-amulet` | Clockwork Amulet (Amuleto de relojería) | Guía de Xanathar para todo | común |  | — |
+| `clothes-of-mending` | Clothes of Mending (Ropa de remendado) | Guía de Xanathar para todo | común |  | — |
+| `coiling-grasp-tattoo` | Coiling Grasp Tattoo (Tatuaje de agarre enrollado) | Caldero de Tasha para todo | poco común | sí | — |
+| `crook-of-rao` | Crook of Rao (Cayado de Rao) | Caldero de Tasha para todo | artefacto | sí | — |
+| `crossbow-bolt-1` | Crossbow Bolt +1 | SRD 5.1 | poco común |  | — |
+| `crossbow-bolt-2` | Crossbow Bolt +2 | SRD 5.1 | rara |  | — |
+| `crossbow-bolt-3` | Crossbow Bolt +3 | SRD 5.1 | muy rara |  | — |
+| `crystal-ball` | Crystal Ball | SRD 5.1 | muy rara | sí | — |
+| `crystal-ball-of-mind-reading` | Crystal Ball of Mind Reading | SRD 5.1 | legendaria | sí | — |
+| `crystal-ball-of-telepathy` | Crystal Ball of Telepathy | SRD 5.1 | legendaria | sí | — |
+| `crystal-ball-of-true-seeing` | Crystal Ball of True Seeing | SRD 5.1 | legendaria | sí | — |
+| `crystalline-chronicle` | Crystalline Chronicle (Crónica cristalina) | Caldero de Tasha para todo | muy rara | sí | — |
+| `cube-of-force` | Cube of Force | SRD 5.1 | rara | sí | — |
+| `cubic-gate` | Cubic Gate | SRD 5.1 | legendaria |  | — |
+| `dark-shard-amulet` | Dark Shard Amulet (Amuleto de esquirla oscura) | Guía de Xanathar para todo | común | sí | — |
+| `decanter-of-endless-water` | Decanter of Endless Water | SRD 5.1 | poco común |  | — |
+| `deck-of-illusions` | Deck of Illusions | SRD 5.1 | poco común |  | — |
+| `deck-of-many-things` | Deck of Many Things | SRD 5.1 | legendaria |  | — |
+| `demonomicon-of-iggwilv` | Demonomicon of Iggwilv (Demonomicón de Iggwilv) | Caldero de Tasha para todo | artefacto | sí | — |
+| `dimensional-shackles` | Dimensional Shackles | SRD 5.1 | rara |  | — |
+| `docent` | Docent (Docente) | Eberron: Surgiendo de la Última Guerra | rara | sí | — |
+| `dread-helm` | Dread Helm (Yelmo del terror) | Guía de Xanathar para todo | común |  | — |
+| `driftglobe` | Driftglobe (Globo flotante) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `duplicitous-manuscript` | Duplicitous Manuscript (Manuscrito engañoso) | Caldero de Tasha para todo | rara | sí | — |
+| `dust-of-disappearance` | Dust of Disappearance | SRD 5.1 | poco común |  | — |
+| `dust-of-dryness` | Dust of Dryness | SRD 5.1 | poco común |  | — |
+| `dust-of-sneezing-and-choking` | Dust of Sneezing and Choking | SRD 5.1 | poco común |  | — |
+| `ear-horn-of-hearing` | Ear Horn of Hearing (Cuerno de la audición) | Guía de Xanathar para todo | común |  | — |
+| `earworm` | Earworm (Gusanoído) | Eberron: Surgiendo de la Última Guerra | poco común | sí | — |
+| `efficient-quiver` | Efficient Quiver | SRD 5.1 | poco común |  | — |
+| `efreeti-bottle` | Efreeti Bottle | SRD 5.1 | muy rara |  | — |
+| `eldritch-claw-tattoo` | Eldritch Claw Tattoo (Tatuaje de garra sobrenatural) | Caldero de Tasha para todo | poco común | sí | — |
+| `elemental-essence-shard` | Elemental Essence Shard (Cristal de esencia elemental) | Caldero de Tasha para todo | rara | sí | — |
+| `elemental-gem-of-air` | Elemental Gem of Air | SRD 5.1 | poco común |  | — |
+| `elemental-gem-of-earth` | Elemental Gem of Earth | SRD 5.1 | poco común |  | — |
+| `elemental-gem-of-fire` | Elemental Gem of Fire | SRD 5.1 | poco común |  | — |
+| `elemental-gem-of-water` | Elemental Gem of Water | SRD 5.1 | poco común |  | — |
+| `elixir-of-health` | Elixir of Health (Elixir de salud) | Guía del Dungeon Master (2014) | rara |  | — |
+| `enduring-spellbook` | Enduring Spellbook (Libro duradero) | Guía de Xanathar para todo | común |  | — |
+| `ersatz-eye` | Ersatz Eye (Ojo de imitación) | Guía de Xanathar para todo | común | sí | — |
+| `everbright-lantern` | Everbright Lantern (Linterna siemprebrillante) | Eberron: Surgiendo de la Última Guerra | común |  | — |
+| `eversmoking-bottle` | Eversmoking Bottle | SRD 5.1 | poco común |  | — |
+| `eye-of-vecna` | Eye of Vecna (Ojo de Vecna) | Guía del Dungeon Master (2014) | artefacto | sí | — |
+| `eyes-of-charming` | Eyes of Charming | SRD 5.1 | poco común | sí | — |
+| `eyes-of-minute-seeing` | Eyes of Minute Seeing | SRD 5.1 | poco común |  | — |
+| `eyes-of-the-eagle` | Eyes of the Eagle | SRD 5.1 | poco común | sí | — |
+| `far-realm-shard` | Far Realm Shard (Cristal del Reino Lejano) | Caldero de Tasha para todo | rara | sí | — |
+| `feather-token-anchor` | Feather Token Anchor | SRD 5.1 | rara |  | — |
+| `feather-token-bird` | Feather Token Bird | SRD 5.1 | rara |  | — |
+| `feather-token-erlw` | Feather Token (Ficha de pluma) | Eberron: Surgiendo de la Última Guerra | común |  | — |
+| `feather-token-fan` | Feather Token Fan | SRD 5.1 | rara |  | — |
+| `feather-token-swan-boat` | Feather Token Swan Boat | SRD 5.1 | rara |  | — |
+| `feather-token-tree` | Feather Token Tree | SRD 5.1 | rara |  | — |
+| `feather-token-whip` | Feather Token Whip | SRD 5.1 | rara |  | — |
+| `feywild-shard` | Feywild Shard (Cristal del Feywild) | Caldero de Tasha para todo | poco común | sí | — |
+| `figurine-of-wondrous-power-bronze-griffon` | Figurine of Wondrous Power (Bronze Griffon) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-ebony-fly` | Figurine of Wondrous Power (Ebony Fly) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-golden-lions` | Figurine of Wondrous Power (Golden Lions) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-ivory-goat-of-terror` | Figurine of Wondrous Power (Ivory Goat of Terror) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-ivory-goat-of-travail` | Figurine of Wondrous Power (Ivory Goat of Travail) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-ivory-goat-of-traveling` | Figurine of Wondrous Power (Ivory Goat of Traveling) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-marble-elephant` | Figurine of Wondrous Power (Marble Elephant) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-obsidian-steed` | Figurine of Wondrous Power (Obsidian Steed) | SRD 5.1 | muy rara |  | — |
+| `figurine-of-wondrous-power-onyx-dog` | Figurine of Wondrous Power (Onyx Dog) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-serpentine-owl` | Figurine of Wondrous Power (Serpentine Owl) | SRD 5.1 | rara |  | — |
+| `figurine-of-wondrous-power-silver-raven` | Figurine of Wondrous Power (Silver Raven) | SRD 5.1 | poco común |  | — |
+| `finders-goggles` | Finder's Goggles (Gafas de hallador) | Eberron: Surgiendo de la Última Guerra | poco común | sí | — |
+| `flask-of-holy-water` | Flask of Holy Water | SRD 5.1 | común |  | — |
+| `folding-boat` | Folding Boat | SRD 5.1 | rara |  | — |
+| `fulminating-treatise` | Fulminating Treatise (Tratado fulminante) | Caldero de Tasha para todo | rara | sí | — |
+| `gauntlets-of-ogre-power` | Gauntlets of Ogre Power | SRD 5.1 | poco común | sí | FUE 19 |
+| `gem-of-brightness` | Gem of Brightness | SRD 5.1 | poco común |  | — |
+| `gem-of-seeing` | Gem of Seeing | SRD 5.1 | rara | sí | — |
+| `ghost-step-tattoo` | Ghost Step Tattoo (Tatuaje de paso fantasmal) | Caldero de Tasha para todo | muy rara | sí | — |
+| `glamerweave` | Glamerweave (Hilo ilusorio) | Eberron: Surgiendo de la Última Guerra | común |  | — |
+| `gloves-of-missile-snaring` | Gloves of Missile Snaring | SRD 5.1 | poco común | sí | — |
+| `gloves-of-swimming-and-climbing` | Gloves of Swimming and Climbing | SRD 5.1 | poco común | sí | velocidad climb, velocidad swim |
+| `gloves-of-thievery` | Gloves of Thievery (Guantes de ladrón) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `goggles-of-night` | Goggles of Night | SRD 5.1 | poco común |  | — |
+| `guardian-emblem` | Guardian Emblem (Emblema guardián) | Caldero de Tasha para todo | poco común | sí | — |
+| `hand-of-vecna` | Hand of Vecna (Mano de Vecna) | Guía del Dungeon Master (2014) | artefacto | sí | FUE +20 |
+| `handy-haversack` | Handy Haversack | SRD 5.1 | rara |  | — |
+| `hat-of-disguise` | Hat of Disguise | SRD 5.1 | poco común | sí | — |
+| `hat-of-vermin` | Hat of Vermin (Sombrero de alimañas) | Guía de Xanathar para todo | común |  | — |
+| `hat-of-wizardry` | Hat of Wizardry (Sombrero de magia) | Guía de Xanathar para todo | común | sí | — |
+| `headband-of-intellect` | Headband of Intellect | SRD 5.1 | poco común | sí | — |
+| `heart-weavers-primer` | Heart Weaver's Primer (Manual del tejedor de corazones) | Caldero de Tasha para todo | muy rara | sí | — |
+| `helm-of-brilliance` | Helm of Brilliance | SRD 5.1 | muy rara | sí | — |
+| `helm-of-comprehending-languages` | Helm of Comprehending Languages | SRD 5.1 | poco común |  | — |
+| `helm-of-telepathy` | Helm of Telepathy | SRD 5.1 | poco común | sí | — |
+| `helm-of-teleportation` | Helm of Teleportation | SRD 5.1 | rara | sí | — |
+| `hewards-handy-spice-pouch` | Heward's Handy Spice Pouch (Bolsa práctica de especias de Heward) | Guía de Xanathar para todo | común |  | — |
+| `horn-of-blasting` | Horn of Blasting | SRD 5.1 | rara |  | — |
+| `horn-of-silent-alarm` | Horn of Silent Alarm (Cuerno de alarma silenciosa) | Guía de Xanathar para todo | común |  | — |
+| `horseshoes-of-a-zephyr` | Horseshoes of a Zephyr | SRD 5.1 | muy rara |  | — |
+| `horseshoes-of-speed` | Horseshoes of Speed | SRD 5.1 | rara |  | — |
+| `illuminators-tattoo` | Illuminator's Tattoo (Tatuaje del iluminador) | Caldero de Tasha para todo | común | sí | — |
+| `imbued-wood-focus` | Imbued Wood Focus (Canalizador de madera imbuido) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `immovable-rod` | Immovable Rod | SRD 5.1 | poco común |  | — |
+| `instant-fortress` | Instant Fortress | SRD 5.1 | rara |  | — |
+| `instrument-of-illusions` | Instrument of Illusions (Instrumento de ilusiones) | Guía de Xanathar para todo | común | sí | — |
+| `instrument-of-scribing` | Instrument of Scribing (Instrumento de escritura) | Guía de Xanathar para todo | común | sí | — |
+| `instrument-of-the-bards-anstruth-harp` | Instrument of the Bards (Anstruth Harp) | Guía del Dungeon Master (2014) | muy rara | sí | — |
+| `instrument-of-the-bards-canaith-mandolin` | Instrument of the Bards (Canaith Mandolin) | Guía del Dungeon Master (2014) | rara | sí | — |
+| `instrument-of-the-bards-cli-lyre` | Instrument of the Bards (Cli Lyre) | Guía del Dungeon Master (2014) | rara | sí | — |
+| `instrument-of-the-bards-doss-lute` | Instrument of the Bards (Doss Lute) | Guía del Dungeon Master (2014) | poco común | sí | — |
+| `instrument-of-the-bards-fochlucan-bandore` | Instrument of the Bards (Fochlucan Bandore) | Guía del Dungeon Master (2014) | poco común | sí | — |
+| `instrument-of-the-bards-mac-fuirmidh-cittern` | Instrument of the Bards (Mac-Fuirmidh Cittern) | Guía del Dungeon Master (2014) | poco común | sí | — |
+| `instrument-of-the-bards-ollamh-harp` | Instrument of the Bards (Ollamh Harp) | Guía del Dungeon Master (2014) | legendaria | sí | — |
+| `ioun-stone-of-absorption` | Ioun Stone of Absorption | SRD 5.1 | muy rara | sí | — |
+| `ioun-stone-of-agility` | Ioun Stone of Agility | SRD 5.1 | muy rara | sí | DES +2 |
+| `ioun-stone-of-awareness` | Ioun Stone of Awareness | SRD 5.1 | rara | sí | — |
+| `ioun-stone-of-fortitude` | Ioun Stone of Fortitude | SRD 5.1 | muy rara | sí | CON +2 |
+| `ioun-stone-of-greater-absorption` | Ioun Stone of Greater Absorption | SRD 5.1 | muy rara | sí | — |
+| `ioun-stone-of-insight` | Ioun Stone of Insight | SRD 5.1 | muy rara | sí | SAB +2 |
+| `ioun-stone-of-intellect` | Ioun Stone of Intellect | SRD 5.1 | muy rara | sí | INT +2 |
+| `ioun-stone-of-leadership` | Ioun Stone of Leadership | SRD 5.1 | muy rara | sí | CAR +2 |
+| `ioun-stone-of-mastery` | Ioun Stone of Mastery | SRD 5.1 | legendaria | sí | — |
+| `ioun-stone-of-protection` | Ioun Stone of Protection | SRD 5.1 | rara | sí | CA +1 |
+| `ioun-stone-of-regeneration` | Ioun Stone of Regeneration | SRD 5.1 | legendaria | sí | — |
+| `ioun-stone-of-reserve` | Ioun Stone of Reserve | SRD 5.1 | rara | sí | — |
+| `ioun-stone-of-strength` | Ioun Stone of Strength | SRD 5.1 | muy rara | sí | FUE +2 |
+| `ioun-stone-of-sustenance` | Ioun Stone of Sustenance | SRD 5.1 | rara | sí | — |
+| `iron-bands-of-binding` | Iron Bands of Binding | SRD 5.1 | rara |  | — |
+| `iron-flask` | Iron Flask | SRD 5.1 | legendaria |  | — |
+| `iron-horn-of-valhalla` | Iron Horn of Valhalla | SRD 5.1 | legendaria |  | — |
+| `keycharm` | Keycharm (Amuleto llave) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `kyrzins-ooze` | Kyrzin's Ooze (Cieno de Kyrzin) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | — |
+| `lantern-of-revealing` | Lantern of Revealing | SRD 5.1 | poco común |  | — |
+| `libram-of-souls-and-flesh` | Libram of Souls and Flesh (Libram de almas y carne) | Caldero de Tasha para todo | poco común | sí | — |
+| `lifewell-tattoo` | Lifewell Tattoo (Tatuaje de reserva de vida) | Caldero de Tasha para todo | rara | sí | — |
+| `living-armor` | Living Armor (Armadura viva) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | CA +1 |
+| `living-gloves` | Living Gloves (Guantes vivos) | Eberron: Surgiendo de la Última Guerra | poco común | sí | — |
+| `lock-of-trickery` | Lock of Trickery (Candado de trucos) | Guía de Xanathar para todo | común |  | — |
+| `lubas-tarokka-of-souls` | Luba's Tarokka of Souls (Tarokka de las almas de Luba) | Caldero de Tasha para todo | artefacto | sí | — |
+| `lyre-of-building` | Lyre of Building (Lira de construcción) | Caldero de Tasha para todo | poco común | sí | — |
+| `mantle-of-spell-resistance` | Mantle of Spell Resistance | SRD 5.1 | rara | sí | — |
+| `manual-of-bodily-health` | Manual of Bodily Health | SRD 5.1 | muy rara |  | — |
+| `manual-of-gainful-exercise` | Manual of Gainful Exercise | SRD 5.1 | muy rara |  | — |
+| `manual-of-golems` | Manual of Golems | SRD 5.1 | muy rara |  | — |
+| `manual-of-quickness-of-action` | Manual of Quickness of Action | SRD 5.1 | muy rara |  | — |
+| `marvelous-pigments` | Marvelous Pigments | SRD 5.1 | muy rara |  | — |
+| `masquerade-tattoo` | Masquerade Tattoo (Tatuaje de mascarada) | Caldero de Tasha para todo | común | sí | — |
+| `medallion-of-thoughts` | Medallion of Thoughts | SRD 5.1 | poco común | sí | — |
+| `mighty-servant-of-leuk-o` | Mighty Servant of Leuk-o (Sirviente poderoso de Leuk-o) | Caldero de Tasha para todo | artefacto | sí | — |
+| `mirror-of-life-trapping` | Mirror of Life Trapping | SRD 5.1 | poco común |  | — |
+| `mystery-key` | Mystery Key (Llave misteriosa) | Guía de Xanathar para todo | común |  | — |
+| `natures-mantle` | Nature's Mantle (Manto de la naturaleza) | Caldero de Tasha para todo | poco común | sí | — |
+| `necklace-of-adaptation` | Necklace of Adaptation | SRD 5.1 | poco común | sí | — |
+| `necklace-of-fireballs` | Necklace of Fireballs | SRD 5.1 | rara |  | — |
+| `necklace-of-prayer-beads` | Necklace of Prayer Beads | SRD 5.1 | rara | sí | — |
+| `oil-of-etherealness` | Oil of Etherealness | SRD 5.1 | rara |  | — |
+| `oil-of-sharpness` | Oil of Sharpness | SRD 5.1 | muy rara |  | — |
+| `oil-of-slipperiness` | Oil of Slipperiness | SRD 5.1 | poco común |  | — |
+| `orb-of-direction` | Orb of Direction (Orbe de dirección) | Guía de Xanathar para todo | común |  | — |
+| `orb-of-dragonkind` | Orb of Dragonkind | SRD 5.1 | artefacto | sí | — |
+| `orb-of-shielding` | Orb of Shielding (Orbe de escudo) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `orb-of-time` | Orb of Time (Orbe del tiempo) | Guía de Xanathar para todo | común |  | — |
+| `outer-essence-shard` | Outer Essence Shard (Cristal de esencia exterior) | Caldero de Tasha para todo | rara | sí | — |
+| `pearl-of-power` | Pearl of Power | SRD 5.1 | poco común | sí | — |
+| `perfume-of-bewitching` | Perfume of Bewitching (Perfume de embrujo) | Guía de Xanathar para todo | común |  | — |
+| `periapt-of-health` | Periapt of Health | SRD 5.1 | poco común |  | — |
+| `periapt-of-proof-against-poison` | Periapt of Proof against Poison | SRD 5.1 | rara |  | — |
+| `periapt-of-wound-closure` | Periapt of Wound Closure | SRD 5.1 | rara | sí | — |
+| `philter-of-love` | Philter of Love | SRD 5.1 | poco común |  | — |
+| `pipe-of-smoke-monsters` | Pipe of Smoke Monsters (Pipa de monstruos de humo) | Guía de Xanathar para todo | común |  | — |
+| `pipes-of-haunting` | Pipes of Haunting | SRD 5.1 | poco común |  | — |
+| `pipes-of-the-sewers` | Pipes of the Sewers | SRD 5.1 | poco común | sí | — |
+| `planecallers-codex` | Planecaller's Codex (Códice del llamaplanos) | Caldero de Tasha para todo | muy rara | sí | — |
+| `pole-of-angling` | Pole of Angling (Vara de pesca) | Guía de Xanathar para todo | común |  | — |
+| `pole-of-collapsing` | Pole of Collapsing (Vara de colapso) | Guía de Xanathar para todo | común |  | — |
+| `portable-hole` | Portable Hole | SRD 5.1 | rara |  | — |
+| `pot-of-awakening` | Pot of Awakening (Maceta del despertar) | Guía de Xanathar para todo | común |  | — |
+| `potion-of-acid-resistance` | Potion of Acid Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-animal-friendship` | Potion of Animal Friendship | SRD 5.1 | poco común |  | — |
+| `potion-of-clairvoyance` | Potion of Clairvoyance | SRD 5.1 | rara |  | — |
+| `potion-of-climbing` | Potion of Climbing | SRD 5.1 | común |  | — |
+| `potion-of-cloud-giant-strength` | Potion of Cloud Giant Strength | SRD 5.1 | muy rara |  | — |
+| `potion-of-cold-resistance` | Potion of Cold Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-diminution` | Potion of Diminution | SRD 5.1 | rara |  | — |
+| `potion-of-fire-breath` | Potion of Fire Breath (Poción de aliento de fuego) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `potion-of-fire-giant-strength` | Potion of Fire Giant Strength | SRD 5.1 | rara |  | — |
+| `potion-of-fire-resistance` | Potion of Fire Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-flying` | Potion of Flying | SRD 5.1 | muy rara |  | velocidad fly, velocidad hover |
+| `potion-of-force-resistance` | Potion of Force Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-frost-giant-strength` | Potion of Frost Giant Strength | SRD 5.1 | rara |  | — |
+| `potion-of-gaseous-form` | Potion of Gaseous Form | SRD 5.1 | rara |  | — |
+| `potion-of-greater-healing` | Potion of Greater Healing | SRD 5.1 | poco común |  | — |
+| `potion-of-growth` | Potion of Growth | SRD 5.1 | poco común |  | — |
+| `potion-of-healing` | Potion of Healing | SRD 5.1 | común |  | — |
+| `potion-of-heroism` | Potion of Heroism | SRD 5.1 | rara |  | — |
+| `potion-of-hill-giant-strength` | Potion of Hill Giant Strength | SRD 5.1 | poco común |  | — |
+| `potion-of-invisibility` | Potion of Invisibility | SRD 5.1 | muy rara |  | — |
+| `potion-of-lightning-resistance` | Potion of Lightning Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-longevity` | Potion of Longevity (Poción de longevidad) | Guía del Dungeon Master (2014) | muy rara |  | — |
+| `potion-of-mind-reading` | Potion of Mind Reading | SRD 5.1 | rara |  | — |
+| `potion-of-necrotic-resistance` | Potion of Necrotic Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-poison` | Potion of Poison | SRD 5.1 | poco común |  | — |
+| `potion-of-poison-resistance` | Potion of Poison Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-psychic-resistance` | Potion of Psychic Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-radiant-resistance` | Potion of Radiant Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-speed` | Potion of Speed | SRD 5.1 | muy rara |  | — |
+| `potion-of-stone-giant-strength` | Potion of Stone Giant Strength | SRD 5.1 | rara |  | — |
+| `potion-of-storm-giant-strength` | Potion of Storm Giant Strength | SRD 5.1 | legendaria |  | — |
+| `potion-of-superior-healing` | Potion of Superior Healing | SRD 5.1 | rara |  | — |
+| `potion-of-supreme-healing` | Potion of Supreme Healing | SRD 5.1 | muy rara |  | — |
+| `potion-of-thunder-resistance` | Potion of Thunder Resistance | SRD 5.1 | poco común |  | — |
+| `potion-of-vitality` | Potion of Vitality (Poción de vitalidad) | Guía del Dungeon Master (2014) | muy rara |  | — |
+| `potion-of-water-breathing` | Potion of Water Breathing | SRD 5.1 | poco común |  | — |
+| `prosthetic-limb` | Prosthetic Limb (Extremidad prostética) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `prosthetic-limb-tce` | Prosthetic Limb (Extremidad prostética) | Caldero de Tasha para todo | común |  | — |
+| `protective-verses` | Protective Verses (Versos protectores) | Caldero de Tasha para todo | rara | sí | — |
+| `restorative-ointment` | Restorative Ointment | SRD 5.1 | poco común |  | — |
+| `revelers-concertina` | Reveler's Concertina (Concertina del juerguista) | Caldero de Tasha para todo | poco común | sí | CD de conjuros +2 |
+| `rhythm-makers-drum-1` | Rhythm-Maker's Drum (Tambor del percusionista) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
+| `rhythm-makers-drum-2` | Rhythm-Maker's Drum (Tambor del percusionista) +2 | Caldero de Tasha para todo | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
+| `rhythm-makers-drum-3` | Rhythm-Maker's Drum (Tambor del percusionista) +3 | Caldero de Tasha para todo | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
+| `ring-of-acid-resistance` | Ring of Acid Resistance | SRD 5.1 | rara | sí | resistencia acid |
+| `ring-of-air-elemental-command` | Ring of Air Elemental Command | SRD 5.1 | legendaria | sí | — |
+| `ring-of-animal-influence` | Ring of Animal Influence | SRD 5.1 | rara |  | — |
+| `ring-of-cold-resistance` | Ring of Cold Resistance | SRD 5.1 | rara | sí | resistencia cold |
+| `ring-of-djinni-summoning` | Ring of Djinni Summoning | SRD 5.1 | legendaria | sí | — |
+| `ring-of-earth-elemental-command` | Ring of Earth Elemental Command | SRD 5.1 | legendaria | sí | — |
+| `ring-of-evasion` | Ring of Evasion | SRD 5.1 | rara | sí | — |
+| `ring-of-feather-falling` | Ring of Feather Falling | SRD 5.1 | rara | sí | — |
+| `ring-of-fire-elemental-command` | Ring of Fire Elemental Command | SRD 5.1 | legendaria | sí | — |
+| `ring-of-fire-resistance` | Ring of Fire Resistance | SRD 5.1 | rara | sí | resistencia fire |
+| `ring-of-force-resistance` | Ring of Force Resistance | SRD 5.1 | rara | sí | resistencia force |
+| `ring-of-free-action` | Ring of Free Action | SRD 5.1 | rara | sí | — |
+| `ring-of-invisibility` | Ring of Invisibility | SRD 5.1 | legendaria | sí | — |
+| `ring-of-jumping` | Ring of Jumping | SRD 5.1 | poco común | sí | — |
+| `ring-of-lightning-resistance` | Ring of Lightning Resistance | SRD 5.1 | rara | sí | resistencia lightning |
+| `ring-of-mind-shielding` | Ring of Mind Shielding | SRD 5.1 | poco común | sí | — |
+| `ring-of-necrotic-resistance` | Ring of Necrotic Resistance | SRD 5.1 | rara | sí | resistencia necrotic |
+| `ring-of-poison-resistance` | Ring of Poison Resistance | SRD 5.1 | rara | sí | resistencia poison |
+| `ring-of-protection` | Ring of Protection | SRD 5.1 | rara | sí | CA +1, salvaciones +1 |
+| `ring-of-psychic-resistance` | Ring of Psychic Resistance | SRD 5.1 | rara | sí | resistencia psychic |
+| `ring-of-radiant-resistance` | Ring of Radiant Resistance | SRD 5.1 | rara | sí | resistencia radiant |
+| `ring-of-regeneration` | Ring of Regeneration | SRD 5.1 | muy rara | sí | — |
+| `ring-of-shooting-stars` | Ring of Shooting Stars | SRD 5.1 | muy rara | sí | — |
+| `ring-of-spell-storing` | Ring of Spell Storing | SRD 5.1 | rara | sí | — |
+| `ring-of-spell-turning` | Ring of Spell Turning | SRD 5.1 | legendaria | sí | — |
+| `ring-of-swimming` | Ring of Swimming | SRD 5.1 | poco común |  | velocidad swim |
+| `ring-of-telekinesis` | Ring of Telekinesis | SRD 5.1 | muy rara | sí | — |
+| `ring-of-the-ram` | Ring of the Ram | SRD 5.1 | rara | sí | — |
+| `ring-of-three-wishes` | Ring of Three Wishes | SRD 5.1 | legendaria |  | — |
+| `ring-of-thunder-resistance` | Ring of Thunder Resistance | SRD 5.1 | rara | sí | resistencia thunder |
+| `ring-of-warmth` | Ring of Warmth | SRD 5.1 | poco común | sí | resistencia cold |
+| `ring-of-water-elemental-command` | Ring of Water Elemental Command | SRD 5.1 | legendaria | sí | — |
+| `ring-of-water-walking` | Ring of Water Walking | SRD 5.1 | poco común |  | — |
+| `ring-of-x-ray-vision` | Ring of X-ray Vision | SRD 5.1 | rara | sí | — |
+| `robe-of-eyes` | Robe of Eyes | SRD 5.1 | rara | sí | — |
+| `robe-of-scintillating-colors` | Robe of Scintillating Colors | SRD 5.1 | muy rara | sí | — |
+| `robe-of-stars` | Robe of Stars | SRD 5.1 | muy rara | sí | — |
+| `robe-of-the-archmagi` | Robe of the Archmagi | SRD 5.1 | legendaria | sí | — |
+| `robe-of-useful-items` | Robe of Useful Items | SRD 5.1 | poco común |  | — |
+| `rod-of-absorption` | Rod of Absorption | SRD 5.1 | legendaria | sí | — |
+| `rod-of-alertness` | Rod of Alertness | SRD 5.1 | muy rara | sí | — |
+| `rod-of-lordly-might` | Rod of Lordly Might | SRD 5.1 | legendaria | sí | — |
+| `rod-of-resurrection` | Rod of Resurrection (Vara de la resurrección) | Guía del Dungeon Master (2014) | legendaria | sí | — |
+| `rod-of-rulership` | Rod of Rulership | SRD 5.1 | rara | sí | — |
+| `rod-of-security` | Rod of Security | SRD 5.1 | muy rara |  | — |
+| `rod-of-the-pact-keeper-1` | Rod of the Pact Keeper (Vara del guardián del pacto) +1 | Guía del Dungeon Master (2014) | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
+| `rod-of-the-pact-keeper-2` | Rod of the Pact Keeper (Vara del guardián del pacto) +2 | Guía del Dungeon Master (2014) | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
+| `rod-of-the-pact-keeper-3` | Rod of the Pact Keeper (Vara del guardián del pacto) +3 | Guía del Dungeon Master (2014) | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
+| `rope-of-climbing` | Rope of Climbing | SRD 5.1 | poco común |  | — |
+| `rope-of-entanglement` | Rope of Entanglement | SRD 5.1 | rara |  | — |
+| `rope-of-mending` | Rope of Mending (Cuerda de remendado) | Guía de Xanathar para todo | común |  | — |
+| `ruby-of-the-war-mage` | Ruby of the War Mage (Rubí del mago guerrero) | Guía de Xanathar para todo | común | sí | — |
+| `saddle-of-the-cavalier` | Saddle of the Cavalier (Silla de monta del caballero) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `scarab-of-protection` | Scarab of Protection | SRD 5.1 | legendaria | sí | — |
+| `scribes-pen` | Scribe's Pen (Pluma de escriba) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `scroll-of-protection` | Scroll of Protection (Pergamino de protección) | Guía del Dungeon Master (2014) | rara |  | — |
+| `shadowfell-brand-tattoo` | Shadowfell Brand Tattoo (Tatuaje de marca del Shadowfell) | Caldero de Tasha para todo | muy rara | sí | — |
+| `shadowfell-shard` | Shadowfell Shard (Cristal del Shadowfell) | Caldero de Tasha para todo | rara | sí | — |
+| `shiftweave` | Shiftweave (Hilo cambiante) | Eberron: Surgiendo de la Última Guerra | común |  | — |
+| `silver-horn-of-valhalla` | Silver Horn of Valhalla | SRD 5.1 | rara |  | — |
+| `sling-bullet-1` | Sling Bullet +1 | SRD 5.1 | poco común |  | — |
+| `sling-bullet-2` | Sling Bullet +2 | SRD 5.1 | rara |  | — |
+| `sling-bullet-3` | Sling Bullet +3 | SRD 5.1 | muy rara |  | — |
+| `sling-bullet-of-slaying` | Sling Bullet of Slaying | SRD 5.1 | muy rara |  | — |
+| `slippers-of-spider-climbing` | Slippers of Spider Climbing | SRD 5.1 | poco común | sí | — |
+| `sovereign-glue` | Sovereign Glue | SRD 5.1 | legendaria |  | — |
+| `speaking-stone` | Speaking Stone (Piedra parlante) | Eberron: Surgiendo de la Última Guerra | muy rara |  | — |
+| `spell-scroll-1st-level` | Spell Scroll 1st Level | SRD 5.1 | común |  | — |
+| `spell-scroll-2nd-level` | Spell Scroll 2nd Level | SRD 5.1 | poco común |  | — |
+| `spell-scroll-3rd-level` | Spell Scroll 3rd Level | SRD 5.1 | poco común |  | — |
+| `spell-scroll-4th-level` | Spell Scroll 4th Level | SRD 5.1 | rara |  | — |
+| `spell-scroll-5th-level` | Spell Scroll 5th Level | SRD 5.1 | rara |  | — |
+| `spell-scroll-6th-level` | Spell Scroll 6th Level | SRD 5.1 | muy rara |  | — |
+| `spell-scroll-7th-level` | Spell Scroll 7th Level | SRD 5.1 | muy rara |  | — |
+| `spell-scroll-8th-level` | Spell Scroll 8th Level | SRD 5.1 | muy rara |  | — |
+| `spell-scroll-9th-level` | Spell Scroll 9th Level | SRD 5.1 | legendaria |  | — |
+| `spell-scroll-cantrip` | Spell Scroll Cantrip | SRD 5.1 | común |  | — |
+| `spellshard` | Spellshard (Cristal de conjuros) | Eberron: Surgiendo de la Última Guerra | común |  | — |
+| `spellwrought-tattoo` | Spellwrought Tattoo (Tatuaje de conjuro incrustado) | Caldero de Tasha para todo | común |  | — |
+| `sphere-of-annihilation` | Sphere of Annihilation | SRD 5.1 | legendaria |  | — |
+| `staff-of-adornment` | Staff of Adornment (Bastón de adornos) | Guía de Xanathar para todo | común |  | — |
+| `staff-of-birdcalls` | Staff of Birdcalls (Bastón de cantos de aves) | Guía de Xanathar para todo | común |  | — |
+| `staff-of-flowers` | Staff of Flowers (Bastón de flores) | Guía de Xanathar para todo | común |  | — |
+| `staff-of-the-adder` | Staff of the Adder (Bastón de la víbora) | Guía del Dungeon Master (2014) | poco común | sí | — |
+| `stone-of-controlling-earth-elementals` | Stone of Controlling Earth Elementals | SRD 5.1 | rara |  | — |
+| `stone-of-good-luck-luckstone` | Stone of Good Luck (Luckstone) | SRD 5.1 | poco común | sí | salvaciones +1, pruebas +1 |
+| `talisman-of-pure-good` | Talisman of Pure Good | SRD 5.1 | legendaria | sí | — |
+| `talisman-of-the-sphere` | Talisman of the Sphere | SRD 5.1 | legendaria | sí | — |
+| `talisman-of-ultimate-evil` | Talisman of Ultimate Evil | SRD 5.1 | legendaria | sí | — |
+| `talking-doll` | Talking Doll (Muñeca parlante) | Guía de Xanathar para todo | común | sí | — |
+| `tankard-of-sobriety` | Tankard of Sobriety (Jarra de la sobriedad) | Guía de Xanathar para todo | común |  | — |
+| `teeth-of-dahlver-nar` | Teeth of Dahlver-Nar (Dientes de Dahlver-Nar) | Caldero de Tasha para todo | artefacto | sí | — |
+| `tentacle-rod` | Tentacle Rod (Vara tentacular) | Guía del Dungeon Master (2014) | rara | sí | — |
+| `tome-of-clear-thought` | Tome of Clear Thought | SRD 5.1 | muy rara |  | — |
+| `tome-of-leadership-and-influence` | Tome of Leadership and Influence | SRD 5.1 | muy rara |  | — |
+| `tome-of-the-stilled-tongue` | Tome of the Stilled Tongue (Tomo de la lengua detenida) | Guía del Dungeon Master (2014) | artefacto | sí | — |
+| `tome-of-understanding` | Tome of Understanding | SRD 5.1 | muy rara |  | — |
+| `unbreakable-arrow` | Unbreakable Arrow (Flecha irrompible) | Guía de Xanathar para todo | común |  | — |
+| `universal-solvent` | Universal Solvent | SRD 5.1 | legendaria |  | — |
+| `ventilating-lungs` | Ventilating Lungs (Pulmones de ventilación) | Eberron: Surgiendo de la Última Guerra | rara | sí | — |
+| `veterans-cane` | Veteran's Cane (Caña de veterano) | Guía de Xanathar para todo | común |  | — |
+| `walloping-ammunition` | Walloping Ammunition (Munición de embestida) | Guía de Xanathar para todo | común |  | — |
+| `wand-of-binding` | Wand of Binding | SRD 5.1 | rara | sí | — |
+| `wand-of-conducting` | Wand of Conducting (Varita de conducción) | Guía de Xanathar para todo | común |  | — |
+| `wand-of-enemy-detection` | Wand of Enemy Detection | SRD 5.1 | rara | sí | — |
+| `wand-of-fear` | Wand of Fear | SRD 5.1 | rara | sí | — |
+| `wand-of-fireballs` | Wand of Fireballs | SRD 5.1 | rara | sí | — |
+| `wand-of-lightning-bolts` | Wand of Lightning Bolts | SRD 5.1 | rara | sí | — |
+| `wand-of-magic-detection` | Wand of Magic Detection | SRD 5.1 | poco común |  | — |
+| `wand-of-magic-missiles` | Wand of Magic Missiles | SRD 5.1 | poco común |  | — |
+| `wand-of-paralysis` | Wand of Paralysis | SRD 5.1 | rara | sí | — |
+| `wand-of-polymorph` | Wand of Polymorph | SRD 5.1 | muy rara | sí | — |
+| `wand-of-pyrotechnics` | Wand of Pyrotechnics (Varita de pirotecnia) | Guía de Xanathar para todo | común |  | — |
+| `wand-of-scowls` | Wand of Scowls (Varita de ceños fruncidos) | Guía de Xanathar para todo | común |  | — |
+| `wand-of-secrets` | Wand of Secrets | SRD 5.1 | poco común |  | — |
+| `wand-of-smiles` | Wand of Smiles (Varita de sonrisas) | Guía de Xanathar para todo | común |  | — |
+| `wand-of-the-war-mage-1` | Wand of the War Mage +1 | SRD 5.1 | poco común | sí | ataque de conjuro 1 |
+| `wand-of-the-war-mage-2` | Wand of the War Mage +2 | SRD 5.1 | rara | sí | ataque de conjuro 2 |
+| `wand-of-the-war-mage-3` | Wand of the War Mage +3 | SRD 5.1 | muy rara | sí | ataque de conjuro 3 |
+| `wand-of-web` | Wand of Web | SRD 5.1 | poco común | sí | — |
+| `wand-of-wonder` | Wand of Wonder | SRD 5.1 | rara | sí | — |
+| `wand-sheath` | Wand Sheath (Funda para varitas) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
+| `weapon-of-warning` | Weapon of Warning (Arma de advertencia) | Guía del Dungeon Master (2014) | poco común | sí | — |
+| `well-of-many-worlds` | Well of Many Worlds | SRD 5.1 | legendaria |  | — |
+| `wheel-of-wind-and-water` | Wheel of Wind and Water (Rueda de viento y agua) | Eberron: Surgiendo de la Última Guerra | poco común |  | — |
+| `wind-fan` | Wind Fan | SRD 5.1 | poco común |  | — |
+| `winged-boots` | Winged Boots | SRD 5.1 | poco común | sí | — |
+| `wings-of-flying` | Wings of Flying | SRD 5.1 | rara | sí | — |
 
 ## Equipo, herramientas y otros (152)
 
-| Identificador | Nombre | Rareza | Sintonía | Se aplica solo |
-|---|---|---|---|---|
-| `abacus` | Abacus | común |  | — |
-| `alchemists-supplies` | Alchemist's Supplies | común |  | — |
-| `alms-box` | Alms Box | común |  | — |
-| `amulet` | Amulet | común |  | — |
-| `arrow` | Arrow | común |  | — |
-| `backpack` | Backpack | común |  | — |
-| `bag-of-sand` | Bag of Sand | común |  | — |
-| `bagpipes` | Bagpipes | común |  | — |
-| `ball-bearings` | Ball Bearings | común |  | — |
-| `barrel` | Barrel | común |  | — |
-| `basic-poison` | Basic Poison | común |  | — |
-| `basket` | Basket | común |  | — |
-| `bedroll` | Bedroll | común |  | — |
-| `bell` | Bell | común |  | — |
-| `bit-and-bridle` | Bit and Bridle | común |  | — |
-| `blanket` | Blanket | común |  | — |
-| `block-and-tackle` | Block and Tackle | común |  | — |
-| `block-of-incense` | Block of Incense | común |  | — |
-| `blowgun-needle` | Blowgun Needle | común |  | — |
-| `book` | Book | común |  | — |
-| `book-of-lore` | Book of Lore | común |  | — |
-| `brewers-supplies` | Brewer's Supplies | común |  | — |
-| `bucket` | Bucket | común |  | — |
-| `bullseye-lantern` | Bullseye Lantern | común |  | — |
-| `burglars-pack` | Burglar's Pack | común |  | — |
-| `calligraphers-supplies` | Calligrapher's Supplies | común |  | — |
-| `caltrops` | Caltrops | común |  | — |
-| `candle` | Candle | común |  | — |
-| `carpenters-tools` | Carpenter's Tools | común |  | — |
-| `cartographers-tools` | Cartographer's Tools | común |  | — |
-| `censer` | Censer | común |  | — |
-| `chain-10-feet` | Chain (10 feet) | común |  | — |
-| `chalk` | Chalk | común |  | — |
-| `chess-set` | Chess Set | común |  | — |
-| `chest` | Chest | común |  | — |
-| `climbers-kit` | Climber's Kit | común |  | — |
-| `cobblers-tools` | Cobbler's Tools | común |  | — |
-| `common-clothes` | Common Clothes | común |  | — |
-| `component-pouch` | Component Pouch | común |  | — |
-| `cooks-utensils` | Cook's Utensils | común |  | — |
-| `costume-clothes` | Costume Clothes | común |  | — |
-| `crossbow-bolt` | Crossbow Bolt | común |  | — |
-| `crossbow-bolt-case` | Crossbow Bolt Case | común |  | — |
-| `crowbar` | Crowbar | común |  | — |
-| `dice-set` | Dice Set | común |  | — |
-| `diplomats-pack` | Diplomat's Pack | común |  | — |
-| `disguise-kit` | Disguise Kit | común |  | — |
-| `drum` | Drum | común |  | — |
-| `dulcimer` | Dulcimer | común |  | — |
-| `dungeoneers-pack` | Dungeoneer's Pack | común |  | — |
-| `emblem` | Emblem | común |  | — |
-| `entertainers-pack` | Entertainer's Pack | común |  | — |
-| `exotic-saddle` | Exotic Saddle | común |  | — |
-| `explorers-pack` | Explorer's Pack | común |  | — |
-| `feed` | Feed | común |  | — |
-| `fine-clothes` | Fine Clothes | común |  | — |
-| `fishing-tackle` | Fishing Tackle | común |  | — |
-| `flask` | Flask | común |  | — |
-| `flute` | Flute | común |  | — |
-| `forgery-kit` | Forgery Kit | común |  | — |
-| `glass-bottle` | Glass Bottle | común |  | — |
-| `glassblowers-tools` | Glassblower's Tools | común |  | — |
-| `grappling-hook` | Grappling Hook | común |  | — |
-| `hammer` | Hammer | común |  | — |
-| `healers-kit` | Healer's Kit | común |  | — |
-| `hempen-rope-50-ft` | Hempen Rope (50 ft.) | común |  | — |
-| `herbalism-kit` | Herbalism Kit | común |  | — |
-| `hooded-lantern` | Hooded Lantern | común |  | — |
-| `horn` | Horn | común |  | — |
-| `hourglass` | Hourglass | común |  | — |
-| `hunting-trap` | Hunting Trap | común |  | — |
-| `ink-bottle` | Ink Bottle | común |  | — |
-| `ink-pen` | Ink Pen | común |  | — |
-| `iron-pot` | Iron Pot | común |  | — |
-| `iron-spike` | Iron Spike | común |  | — |
-| `jewelers-tools` | Jeweler's Tools | común |  | — |
-| `jug` | Jug | común |  | — |
-| `ladder-10-foot` | Ladder (10-foot) | común |  | — |
-| `lamp` | Lamp | común |  | — |
-| `leatherworkers-tools` | Leatherworker's Tools | común |  | — |
-| `lock` | Lock | común |  | — |
-| `lute` | Lute | común |  | — |
-| `lyre` | Lyre | común |  | — |
-| `magnifying-glass` | Magnifying Glass | común |  | — |
-| `manacles` | Manacles | común |  | — |
-| `map-case` | Map Case | común |  | — |
-| `map-or-scroll-case` | Map or Scroll Case | común |  | — |
-| `masons-tools` | Mason's Tools | común |  | — |
-| `merchants-scale` | Merchant's Scale | común |  | — |
-| `mess-kit` | Mess Kit | común |  | — |
-| `military-saddle` | Military Saddle | común |  | — |
-| `miners-pick` | Miner's Pick | común |  | — |
-| `navigators-tools` | Navigator's Tools | común |  | — |
-| `oil-flask` | Oil Flask | común |  | — |
-| `pack-saddle` | Pack Saddle | común |  | — |
-| `painters-supplies` | Painter's Supplies | común |  | — |
-| `pan-flute` | Pan Flute | común |  | — |
-| `paper` | Paper | común |  | — |
-| `parchment` | Parchment | común |  | — |
-| `perfume` | Perfume | común |  | — |
-| `pitcher` | Pitcher | común |  | — |
-| `piton` | Piton | común |  | — |
-| `playing-cards-set` | Playing Cards Set | común |  | — |
-| `poisoners-kit` | Poisoner's Kit | común |  | — |
-| `pole` | Pole | común |  | — |
-| `portable-ram` | Portable Ram | común |  | — |
-| `potters-tools` | Potter's Tools | común |  | — |
-| `pouch` | Pouch | común |  | — |
-| `prayer-book` | Prayer Book | común |  | — |
-| `prayer-wheel` | Prayer Wheel | común |  | — |
-| `priests-pack` | Priest's Pack | común |  | — |
-| `quiver` | Quiver | común |  | — |
-| `rations` | Rations | común |  | — |
-| `reliquary` | Reliquary | común |  | — |
-| `riding-saddle` | Riding Saddle | común |  | — |
-| `robes` | Robes | común |  | — |
-| `sack` | Sack | común |  | — |
-| `saddlebags` | Saddlebags | común |  | — |
-| `scholars-pack` | Scholar's Pack | común |  | — |
-| `scroll-case` | Scroll Case | común |  | — |
-| `sealing-wax` | Sealing Wax | común |  | — |
-| `shawm` | Shawm | común |  | — |
-| `shovel` | Shovel | común |  | — |
-| `signal-whistle` | Signal Whistle | común |  | — |
-| `signet-ring` | Signet Ring | común |  | — |
-| `silk-rope-50-ft` | Silk Rope (50 ft.) | común |  | — |
-| `sledgehammer` | Sledgehammer | común |  | — |
-| `sling-bullet` | Sling Bullet | común |  | — |
-| `small-knife` | Small Knife | común |  | — |
-| `smiths-tools` | Smith's Tools | común |  | — |
-| `soap` | Soap | común |  | — |
-| `spellbook` | Spellbook | común |  | — |
-| `spyglass` | Spyglass | común |  | — |
-| `steel-mirror` | Steel Mirror | común |  | — |
-| `stick-of-incense` | Stick of Incense | común |  | — |
-| `string-10-ft` | String, 10 ft. | común |  | — |
-| `tankard` | Tankard | común |  | — |
-| `thieves-tools` | Thieves' Tools | común |  | — |
-| `tinderbox` | Tinderbox | común |  | — |
-| `tinkers-tools` | Tinker's Tools | común |  | — |
-| `torch` | Torch | común |  | — |
-| `travelers-clothes` | Traveler's Clothes | común |  | — |
-| `trinket` | Trinket | común |  | — |
-| `truth-serum` | Truth Serum | común |  | — |
-| `two-person-tent` | Two-Person Tent | común |  | — |
-| `vestments` | Vestments | común |  | — |
-| `vial` | Vial | común |  | — |
-| `viol` | Viol | común |  | — |
-| `waterskin` | Waterskin | común |  | — |
-| `weavers-tools` | Weaver's Tools | común |  | — |
-| `whetstone` | Whetstone | común |  | — |
-| `woodcarvers-tools` | Woodcarver's Tools | común |  | — |
+| Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
+|---|---|---|---|---|---|
+| `abacus` | Abacus | SRD 5.1 | común |  | — |
+| `alchemists-supplies` | Alchemist's Supplies | SRD 5.1 | común |  | — |
+| `alms-box` | Alms Box | SRD 5.1 | común |  | — |
+| `amulet` | Amulet | SRD 5.1 | común |  | — |
+| `arrow` | Arrow | SRD 5.1 | común |  | — |
+| `backpack` | Backpack | SRD 5.1 | común |  | — |
+| `bag-of-sand` | Bag of Sand | SRD 5.1 | común |  | — |
+| `bagpipes` | Bagpipes | SRD 5.1 | común |  | — |
+| `ball-bearings` | Ball Bearings | SRD 5.1 | común |  | — |
+| `barrel` | Barrel | SRD 5.1 | común |  | — |
+| `basic-poison` | Basic Poison | SRD 5.1 | común |  | — |
+| `basket` | Basket | SRD 5.1 | común |  | — |
+| `bedroll` | Bedroll | SRD 5.1 | común |  | — |
+| `bell` | Bell | SRD 5.1 | común |  | — |
+| `bit-and-bridle` | Bit and Bridle | SRD 5.1 | común |  | — |
+| `blanket` | Blanket | SRD 5.1 | común |  | — |
+| `block-and-tackle` | Block and Tackle | SRD 5.1 | común |  | — |
+| `block-of-incense` | Block of Incense | SRD 5.1 | común |  | — |
+| `blowgun-needle` | Blowgun Needle | SRD 5.1 | común |  | — |
+| `book` | Book | SRD 5.1 | común |  | — |
+| `book-of-lore` | Book of Lore | SRD 5.1 | común |  | — |
+| `brewers-supplies` | Brewer's Supplies | SRD 5.1 | común |  | — |
+| `bucket` | Bucket | SRD 5.1 | común |  | — |
+| `bullseye-lantern` | Bullseye Lantern | SRD 5.1 | común |  | — |
+| `burglars-pack` | Burglar's Pack | SRD 5.1 | común |  | — |
+| `calligraphers-supplies` | Calligrapher's Supplies | SRD 5.1 | común |  | — |
+| `caltrops` | Caltrops | SRD 5.1 | común |  | — |
+| `candle` | Candle | SRD 5.1 | común |  | — |
+| `carpenters-tools` | Carpenter's Tools | SRD 5.1 | común |  | — |
+| `cartographers-tools` | Cartographer's Tools | SRD 5.1 | común |  | — |
+| `censer` | Censer | SRD 5.1 | común |  | — |
+| `chain-10-feet` | Chain (10 feet) | SRD 5.1 | común |  | — |
+| `chalk` | Chalk | SRD 5.1 | común |  | — |
+| `chess-set` | Chess Set | SRD 5.1 | común |  | — |
+| `chest` | Chest | SRD 5.1 | común |  | — |
+| `climbers-kit` | Climber's Kit | SRD 5.1 | común |  | — |
+| `cobblers-tools` | Cobbler's Tools | SRD 5.1 | común |  | — |
+| `common-clothes` | Common Clothes | SRD 5.1 | común |  | — |
+| `component-pouch` | Component Pouch | SRD 5.1 | común |  | — |
+| `cooks-utensils` | Cook's Utensils | SRD 5.1 | común |  | — |
+| `costume-clothes` | Costume Clothes | SRD 5.1 | común |  | — |
+| `crossbow-bolt` | Crossbow Bolt | SRD 5.1 | común |  | — |
+| `crossbow-bolt-case` | Crossbow Bolt Case | SRD 5.1 | común |  | — |
+| `crowbar` | Crowbar | SRD 5.1 | común |  | — |
+| `dice-set` | Dice Set | SRD 5.1 | común |  | — |
+| `diplomats-pack` | Diplomat's Pack | SRD 5.1 | común |  | — |
+| `disguise-kit` | Disguise Kit | SRD 5.1 | común |  | — |
+| `drum` | Drum | SRD 5.1 | común |  | — |
+| `dulcimer` | Dulcimer | SRD 5.1 | común |  | — |
+| `dungeoneers-pack` | Dungeoneer's Pack | SRD 5.1 | común |  | — |
+| `emblem` | Emblem | SRD 5.1 | común |  | — |
+| `entertainers-pack` | Entertainer's Pack | SRD 5.1 | común |  | — |
+| `exotic-saddle` | Exotic Saddle | SRD 5.1 | común |  | — |
+| `explorers-pack` | Explorer's Pack | SRD 5.1 | común |  | — |
+| `feed` | Feed | SRD 5.1 | común |  | — |
+| `fine-clothes` | Fine Clothes | SRD 5.1 | común |  | — |
+| `fishing-tackle` | Fishing Tackle | SRD 5.1 | común |  | — |
+| `flask` | Flask | SRD 5.1 | común |  | — |
+| `flute` | Flute | SRD 5.1 | común |  | — |
+| `forgery-kit` | Forgery Kit | SRD 5.1 | común |  | — |
+| `glass-bottle` | Glass Bottle | SRD 5.1 | común |  | — |
+| `glassblowers-tools` | Glassblower's Tools | SRD 5.1 | común |  | — |
+| `grappling-hook` | Grappling Hook | SRD 5.1 | común |  | — |
+| `hammer` | Hammer | SRD 5.1 | común |  | — |
+| `healers-kit` | Healer's Kit | SRD 5.1 | común |  | — |
+| `hempen-rope-50-ft` | Hempen Rope (50 ft.) | SRD 5.1 | común |  | — |
+| `herbalism-kit` | Herbalism Kit | SRD 5.1 | común |  | — |
+| `hooded-lantern` | Hooded Lantern | SRD 5.1 | común |  | — |
+| `horn` | Horn | SRD 5.1 | común |  | — |
+| `hourglass` | Hourglass | SRD 5.1 | común |  | — |
+| `hunting-trap` | Hunting Trap | SRD 5.1 | común |  | — |
+| `ink-bottle` | Ink Bottle | SRD 5.1 | común |  | — |
+| `ink-pen` | Ink Pen | SRD 5.1 | común |  | — |
+| `iron-pot` | Iron Pot | SRD 5.1 | común |  | — |
+| `iron-spike` | Iron Spike | SRD 5.1 | común |  | — |
+| `jewelers-tools` | Jeweler's Tools | SRD 5.1 | común |  | — |
+| `jug` | Jug | SRD 5.1 | común |  | — |
+| `ladder-10-foot` | Ladder (10-foot) | SRD 5.1 | común |  | — |
+| `lamp` | Lamp | SRD 5.1 | común |  | — |
+| `leatherworkers-tools` | Leatherworker's Tools | SRD 5.1 | común |  | — |
+| `lock` | Lock | SRD 5.1 | común |  | — |
+| `lute` | Lute | SRD 5.1 | común |  | — |
+| `lyre` | Lyre | SRD 5.1 | común |  | — |
+| `magnifying-glass` | Magnifying Glass | SRD 5.1 | común |  | — |
+| `manacles` | Manacles | SRD 5.1 | común |  | — |
+| `map-case` | Map Case | SRD 5.1 | común |  | — |
+| `map-or-scroll-case` | Map or Scroll Case | SRD 5.1 | común |  | — |
+| `masons-tools` | Mason's Tools | SRD 5.1 | común |  | — |
+| `merchants-scale` | Merchant's Scale | SRD 5.1 | común |  | — |
+| `mess-kit` | Mess Kit | SRD 5.1 | común |  | — |
+| `military-saddle` | Military Saddle | SRD 5.1 | común |  | — |
+| `miners-pick` | Miner's Pick | SRD 5.1 | común |  | — |
+| `navigators-tools` | Navigator's Tools | SRD 5.1 | común |  | — |
+| `oil-flask` | Oil Flask | SRD 5.1 | común |  | — |
+| `pack-saddle` | Pack Saddle | SRD 5.1 | común |  | — |
+| `painters-supplies` | Painter's Supplies | SRD 5.1 | común |  | — |
+| `pan-flute` | Pan Flute | SRD 5.1 | común |  | — |
+| `paper` | Paper | SRD 5.1 | común |  | — |
+| `parchment` | Parchment | SRD 5.1 | común |  | — |
+| `perfume` | Perfume | SRD 5.1 | común |  | — |
+| `pitcher` | Pitcher | SRD 5.1 | común |  | — |
+| `piton` | Piton | SRD 5.1 | común |  | — |
+| `playing-cards-set` | Playing Cards Set | SRD 5.1 | común |  | — |
+| `poisoners-kit` | Poisoner's Kit | SRD 5.1 | común |  | — |
+| `pole` | Pole | SRD 5.1 | común |  | — |
+| `portable-ram` | Portable Ram | SRD 5.1 | común |  | — |
+| `potters-tools` | Potter's Tools | SRD 5.1 | común |  | — |
+| `pouch` | Pouch | SRD 5.1 | común |  | — |
+| `prayer-book` | Prayer Book | SRD 5.1 | común |  | — |
+| `prayer-wheel` | Prayer Wheel | SRD 5.1 | común |  | — |
+| `priests-pack` | Priest's Pack | SRD 5.1 | común |  | — |
+| `quiver` | Quiver | SRD 5.1 | común |  | — |
+| `rations` | Rations | SRD 5.1 | común |  | — |
+| `reliquary` | Reliquary | SRD 5.1 | común |  | — |
+| `riding-saddle` | Riding Saddle | SRD 5.1 | común |  | — |
+| `robes` | Robes | SRD 5.1 | común |  | — |
+| `sack` | Sack | SRD 5.1 | común |  | — |
+| `saddlebags` | Saddlebags | SRD 5.1 | común |  | — |
+| `scholars-pack` | Scholar's Pack | SRD 5.1 | común |  | — |
+| `scroll-case` | Scroll Case | SRD 5.1 | común |  | — |
+| `sealing-wax` | Sealing Wax | SRD 5.1 | común |  | — |
+| `shawm` | Shawm | SRD 5.1 | común |  | — |
+| `shovel` | Shovel | SRD 5.1 | común |  | — |
+| `signal-whistle` | Signal Whistle | SRD 5.1 | común |  | — |
+| `signet-ring` | Signet Ring | SRD 5.1 | común |  | — |
+| `silk-rope-50-ft` | Silk Rope (50 ft.) | SRD 5.1 | común |  | — |
+| `sledgehammer` | Sledgehammer | SRD 5.1 | común |  | — |
+| `sling-bullet` | Sling Bullet | SRD 5.1 | común |  | — |
+| `small-knife` | Small Knife | SRD 5.1 | común |  | — |
+| `smiths-tools` | Smith's Tools | SRD 5.1 | común |  | — |
+| `soap` | Soap | SRD 5.1 | común |  | — |
+| `spellbook` | Spellbook | SRD 5.1 | común |  | — |
+| `spyglass` | Spyglass | SRD 5.1 | común |  | — |
+| `steel-mirror` | Steel Mirror | SRD 5.1 | común |  | — |
+| `stick-of-incense` | Stick of Incense | SRD 5.1 | común |  | — |
+| `string-10-ft` | String, 10 ft. | SRD 5.1 | común |  | — |
+| `tankard` | Tankard | SRD 5.1 | común |  | — |
+| `thieves-tools` | Thieves' Tools | SRD 5.1 | común |  | — |
+| `tinderbox` | Tinderbox | SRD 5.1 | común |  | — |
+| `tinkers-tools` | Tinker's Tools | SRD 5.1 | común |  | — |
+| `torch` | Torch | SRD 5.1 | común |  | — |
+| `travelers-clothes` | Traveler's Clothes | SRD 5.1 | común |  | — |
+| `trinket` | Trinket | SRD 5.1 | común |  | — |
+| `truth-serum` | Truth Serum | SRD 5.1 | común |  | — |
+| `two-person-tent` | Two-Person Tent | SRD 5.1 | común |  | — |
+| `vestments` | Vestments | SRD 5.1 | común |  | — |
+| `vial` | Vial | SRD 5.1 | común |  | — |
+| `viol` | Viol | SRD 5.1 | común |  | — |
+| `waterskin` | Waterskin | SRD 5.1 | común |  | — |
+| `weavers-tools` | Weaver's Tools | SRD 5.1 | común |  | — |
+| `whetstone` | Whetstone | SRD 5.1 | común |  | — |
+| `woodcarvers-tools` | Woodcarver's Tools | SRD 5.1 | común |  | — |

@@ -1,0 +1,58 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a wizard",
+  "cost_gp": null,
+  "description": "Libro de conjuros y foco: +3 al ataque y CD de conjuros. Con Recuperaci\u00f3n arcana recuperas un nivel de espacio m\u00e1s.",
+  "item_kind": "magic_item",
+  "name": "Arcane Grimoire (Grimorio arcano) +3",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.msak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+3"
+        },
+        {
+          "key": "system.bonuses.rsak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+3"
+        },
+        {
+          "key": "system.bonuses.spell.dc",
+          "mode": 2,
+          "priority": null,
+          "value": "+3"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "0a66f9e13b2b2b47",
+      "name": "Arcane Grimoire (Grimorio arcano) +3",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "arcane-grimoire-3",
+  "uses": null,
+  "weight": 0.0
+}

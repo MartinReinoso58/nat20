@@ -1,0 +1,35 @@
+{
+  "activities": [],
+  "armor_category": "heavy",
+  "attunement_constraint": null,
+  "base_ac": 18,
+  "cost_gp": null,
+  "description": "Velocidad nadando igual a la caminando. Si empiezas tu turno bajo el agua con 0 PG, subes 60 pies hacia la superficie.",
+  "dex_bonus_max": 0,
+  "item_kind": "armor",
+  "magical": true,
+  "magical_bonus": 0,
+  "name": "Mariner's Armor (Armadura de marinero) (Plate Armor)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "mariners-armor-plate-armor",
+  "stealth_disadvantage": true,
+  "strength_min": 15,
+  "uses": null,
+  "weight": 65.0
+}

@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Como acci\u00f3n adicional, cambia su aspecto.",
+  "item_kind": "magic_item",
+  "name": "Cloak of Many Fashions (Capa de muchos estilos)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "common",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "cloak-of-many-fashions",
+  "uses": null,
+  "weight": 0.0
+}

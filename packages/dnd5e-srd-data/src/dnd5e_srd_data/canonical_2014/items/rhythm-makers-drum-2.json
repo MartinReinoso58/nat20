@@ -1,0 +1,58 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a bard",
+  "cost_gp": null,
+  "description": "Foco: +2 al ataque y CD de conjuros. Una vez por d\u00eda recuperas un uso de Inspiraci\u00f3n b\u00e1rdica.",
+  "item_kind": "magic_item",
+  "name": "Rhythm-Maker's Drum (Tambor del percusionista) +2",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.msak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        },
+        {
+          "key": "system.bonuses.rsak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        },
+        {
+          "key": "system.bonuses.spell.dc",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "275dabb8647d2fce",
+      "name": "Rhythm-Maker's Drum (Tambor del percusionista) +2",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "rhythm-makers-drum-2",
+  "uses": null,
+  "weight": 0.0
+}

@@ -190,14 +190,17 @@ def resolve_attack(
     # signed-dice-expr sum as the Bless/Bane bonus above so both draws land in
     # one roll_expr call, keeping the seeded stream shape unchanged when
     # neither sidecar is populated (the default/empty case).
-    if weapon is not None:
-        weapon_attack_bonus_expr = ctx.passive_weapon_attack_bonus.get(ctx.caster.entity_id)
-        if weapon_attack_bonus_expr:
-            attack_bonus_expr = (
-                f"{attack_bonus_expr} + {weapon_attack_bonus_expr}"
-                if attack_bonus_expr
-                else weapon_attack_bonus_expr
-            )
+    category_bonus_expr = (
+        ctx.passive_weapon_attack_bonus.get(ctx.caster.entity_id)
+        if weapon is not None
+        else ctx.passive_spell_attack_bonus.get(ctx.caster.entity_id)
+    )
+    if category_bonus_expr:
+        attack_bonus_expr = (
+            f"{attack_bonus_expr} + {category_bonus_expr}"
+            if attack_bonus_expr
+            else category_bonus_expr
+        )
 
     # SRD §Advantage and Disadvantage — the attacker's own
     # ``flags.advantage.attack`` / ``flags.disadvantage.attack`` override

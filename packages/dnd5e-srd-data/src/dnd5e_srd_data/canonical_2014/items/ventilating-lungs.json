@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Simbionte: respiras en cualquier ambiente y lanzas r\u00e1faga de viento.",
+  "item_kind": "magic_item",
+  "name": "Ventilating Lungs (Pulmones de ventilaci\u00f3n)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Eberron: Surgiendo de la \u00daltima Guerra",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Eberron: Surgiendo de la \u00daltima Guerra.",
+    "requires_user_decision": false
+  },
+  "slug": "ventilating-lungs",
+  "uses": null,
+  "weight": 0.0
+}

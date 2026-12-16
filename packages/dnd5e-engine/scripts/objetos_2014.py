@@ -60,10 +60,17 @@ def _efectos(item) -> str:
     return texto or "—"
 
 
+def _libro(item) -> str:
+    url = item.provenance.source_url or ""
+    return url.removeprefix("libro:") if url.startswith("libro:") else "SRD 5.1"
+
+
 def _fila(item) -> str:
     rareza = _RAREZA.get(str(getattr(item, "rarity", "") or ""), "")
     sinton = "sí" if item.requires_attunement else ""
-    return f"| `{item.slug}` | {item.name} | {rareza} | {sinton} | {_efectos(item)} |"
+    return (
+        f"| `{item.slug}` | {item.name} | {_libro(item)} | {rareza} | {sinton} | {_efectos(item)} |"
+    )
 
 
 def main() -> None:
@@ -81,7 +88,8 @@ def main() -> None:
         "# Objetos del modo 2014",
         "",
         "Generado por `packages/dnd5e-engine/scripts/objetos_2014.py`. Son los objetos",
-        "del SRD 5.1 (Manual del Jugador y Guía del DM que son de uso libre).",
+        "del SRD 5.1 más los de la Guía del DM, Xanathar, Tasha y Eberron que no",
+        "están en el SRD (columna Libro; descripciones resumidas, no el texto del libro).",
         "",
         "Para equipar uno, poné su identificador (columna de la izquierda) en",
         "`equipment`; si pide sintonía, también en `attuned_items`. Lo que figura en",
@@ -94,8 +102,8 @@ def main() -> None:
             "",
             f"## {titulo} ({len(grupo)})",
             "",
-            "| Identificador | Nombre | Rareza | Sintonía | Se aplica solo |",
-            "|---|---|---|---|---|",
+            "| Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |",
+            "|---|---|---|---|---|---|",
             *(_fila(i) for i in sorted(grupo, key=lambda i: i.slug)),
         ]
     OUT.write_text("\n".join(lineas) + "\n", encoding="utf-8")

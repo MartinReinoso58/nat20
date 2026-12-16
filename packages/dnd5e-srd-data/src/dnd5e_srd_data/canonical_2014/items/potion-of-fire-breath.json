@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Durante 1 hora, como acci\u00f3n adicional, escupes fuego a una criatura a 30 pies: 4d6 de fuego, salvaci\u00f3n de Destreza CD 13 para la mitad. Tres usos.",
+  "item_kind": "magic_item",
+  "name": "Potion of Fire Breath (Poci\u00f3n de aliento de fuego)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "potion-of-fire-breath",
+  "uses": null,
+  "weight": 0.0
+}

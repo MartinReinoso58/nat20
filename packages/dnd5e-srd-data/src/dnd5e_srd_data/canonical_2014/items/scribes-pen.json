@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a creature with the Mark of Scribing",
+  "cost_gp": null,
+  "description": "Escribe sin tinta en cualquier superficie.",
+  "item_kind": "magic_item",
+  "name": "Scribe's Pen (Pluma de escriba)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Eberron: Surgiendo de la \u00daltima Guerra",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "common",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Eberron: Surgiendo de la \u00daltima Guerra.",
+    "requires_user_decision": false
+  },
+  "slug": "scribes-pen",
+  "uses": null,
+  "weight": 0.0
+}

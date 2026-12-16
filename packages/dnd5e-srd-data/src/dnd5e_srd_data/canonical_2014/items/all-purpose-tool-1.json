@@ -1,0 +1,58 @@
+{
+  "activities": [],
+  "attunement_constraint": "by an artificer",
+  "cost_gp": null,
+  "description": "Se vuelve cualquier herramienta de artesano. Foco: +1 al ataque y CD de conjuros. Una vez por d\u00eda aprendes un truco temporal.",
+  "item_kind": "magic_item",
+  "name": "All-Purpose Tool (Herramienta multiusos) +1",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.msak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+1"
+        },
+        {
+          "key": "system.bonuses.rsak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+1"
+        },
+        {
+          "key": "system.bonuses.spell.dc",
+          "mode": 2,
+          "priority": null,
+          "value": "+1"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "3414c5a7c8d5c96b",
+      "name": "All-Purpose Tool (Herramienta multiusos) +1",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "all-purpose-tool-1",
+  "uses": null,
+  "weight": 0.0
+}

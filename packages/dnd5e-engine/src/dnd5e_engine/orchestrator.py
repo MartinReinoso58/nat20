@@ -6198,6 +6198,10 @@ _FOUNDRY_ATTACK_BONUS_KEYS = frozenset(
     }
 )
 
+_FOUNDRY_SPELL_ATTACK_BONUS_KEYS = frozenset(
+    {"system.bonuses.msak.attack", "system.bonuses.rsak.attack"}
+)
+
 # Foundry-native attack-CATEGORY damage-bonus change keys (Rage's Rage Damage
 # rides ``mwak``; 's ranged analog rides ``rwak``; melee/ranged SPELL
 # attack damage bonuses ride ``msak``/``rsak``). A creature attacks in exactly
@@ -6345,6 +6349,11 @@ def _fold_active_effect_changes(
         # the action-agnostic ``passive_to_hit_bonus`` would quadruple
         # the modifier. Fold the attack bonus once per effect.
         attack_bonus_folded = False
+        # Un efecto que solo trae ``msak``/``rsak`` (Vara del guardián del pacto,
+        # Varita del mago de guerra, focos +N) sube los ataques de CONJURO, no
+        # los de arma.
+        attack_keys = {c.key for c in active_effect.changes} & _FOUNDRY_ATTACK_BONUS_KEYS
+        spell_only = bool(attack_keys) and attack_keys <= _FOUNDRY_SPELL_ATTACK_BONUS_KEYS
         for change in active_effect.changes:
             # Rage's ``system.traits.dr.value`` resistance change.
             # Foundry ``mode=2`` on this key means "add to the resistance SET"
@@ -6437,7 +6446,13 @@ def _fold_active_effect_changes(
                 # the branch already existed, the key never matched).
                 key = "ac.bonus"
             if key == "attack.roll.bonus":
-                field = "passive_weapon_to_hit_bonus" if weapon_only else "passive_to_hit_bonus"
+                field = (
+                    "passive_spell_to_hit_bonus"
+                    if spell_only
+                    else "passive_weapon_to_hit_bonus"
+                    if weapon_only
+                    else "passive_to_hit_bonus"
+                )
                 existing = per_target_dmg.get(field)
                 per_target_dmg[field] = (
                     f"{existing} {signed_str}" if existing else signed_str.lstrip("+")

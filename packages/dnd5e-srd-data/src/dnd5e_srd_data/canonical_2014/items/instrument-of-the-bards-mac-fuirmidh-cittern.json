@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a bard",
+  "cost_gp": null,
+  "description": "Instrumento de bardo que lanza, una vez al d\u00eda cada uno, volar, invisibilidad, levitar y protecci\u00f3n contra el bien y el mal, adem\u00e1s de: piel de corteza, curar heridas, fuego fe\u00e9rico. Quien no sea bardo y lo toque debe superar una salvaci\u00f3n o quedar hechizado.",
+  "item_kind": "magic_item",
+  "name": "Instrument of the Bards (Mac-Fuirmidh Cittern)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "instrument-of-the-bards-mac-fuirmidh-cittern",
+  "uses": null,
+  "weight": 0.0
+}

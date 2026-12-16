@@ -147,6 +147,10 @@ class ActivityResolutionContext:
     # with ``passive_weapon_damage_bonus``. Absent attacker → +0. Empty
     # default keeps the golden corpus identical.
     passive_weapon_attack_bonus: dict[str, str] = field(default_factory=dict)
+    # Per-ATTACKER to-hit bonus for SPELL attacks only (Rod of the Pact Keeper,
+    # focos +N de Tasha): ``passive_spell_to_hit_bonus``; attack.py lo suma
+    # cuando no hay arma.
+    passive_spell_attack_bonus: dict[str, str] = field(default_factory=dict)
     # Per-ATTACKER additive MELEE-WEAPON damage bonus, keyed entity_id -> a signed
     # numeric/dice STRING (Rage's ``+2`` at L5; stacked sources pre-joined). The
     # melee-damage analogue of ``passive_attack_bonus``: Foundry's

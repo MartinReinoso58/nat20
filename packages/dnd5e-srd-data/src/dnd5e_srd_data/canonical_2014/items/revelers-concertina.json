@@ -1,0 +1,46 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a bard",
+  "cost_gp": null,
+  "description": "Foco: +2 a la CD de tus conjuros de bardo. Lanza Risa horrible de Tasha (1/d\u00eda).",
+  "item_kind": "magic_item",
+  "name": "Reveler's Concertina (Concertina del juerguista)",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.spell.dc",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "256b82cb70919be0",
+      "name": "Reveler's Concertina (Concertina del juerguista)",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "revelers-concertina",
+  "uses": null,
+  "weight": 0.0
+}

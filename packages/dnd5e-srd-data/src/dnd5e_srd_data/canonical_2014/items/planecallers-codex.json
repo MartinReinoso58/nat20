@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a wizard",
+  "cost_gp": null,
+  "description": "Libro de conjuros con conjuros de invocaci\u00f3n; las criaturas invocadas tienen PG m\u00e1ximos extra.",
+  "item_kind": "magic_item",
+  "name": "Planecaller's Codex (C\u00f3dice del llamaplanos)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "planecallers-codex",
+  "uses": null,
+  "weight": 0.0
+}

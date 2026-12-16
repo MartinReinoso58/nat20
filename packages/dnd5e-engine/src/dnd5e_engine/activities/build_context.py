@@ -379,6 +379,9 @@ def build_activity_context(
     # attacks); lift it into its own typed sidecar so attack.py can add it to
     # any weapon swing, symmetric with ``passive_weapon_damage_bonus``.
     passive_weapon_attack_bonus: dict[str, str] = {}
+    # Per-attacker SPELL-ONLY to-hit bonus (Rod of the Pact Keeper, focos +N):
+    # ``passive_damage_modifiers[id]["passive_spell_to_hit_bonus"]``.
+    passive_spell_attack_bonus: dict[str, str] = {}
     # Per-attacker MELEE-WEAPON damage bonus (Rage +2). The orchestrator fold
     # lands it on ``passive_damage_modifiers[id]["passive_melee_damage_bonus"]``
     # (a signed numeric/dice string); lift it into its own typed sidecar so
@@ -411,6 +414,9 @@ def build_activity_context(
         any_attack_dmg: object = dmg_entry.get("passive_damage_bonus")
         if isinstance(any_attack_dmg, str) and any_attack_dmg:
             passive_damage_bonus[entity_id] = any_attack_dmg
+        spell_to_hit: object = dmg_entry.get("passive_spell_to_hit_bonus")
+        if isinstance(spell_to_hit, str) and spell_to_hit:
+            passive_spell_attack_bonus[entity_id] = spell_to_hit
         weapon_to_hit: object = dmg_entry.get("passive_weapon_to_hit_bonus")
         if isinstance(weapon_to_hit, str) and weapon_to_hit:
             passive_weapon_attack_bonus[entity_id] = weapon_to_hit
@@ -519,6 +525,7 @@ def build_activity_context(
         passive_attack_bonus=passive_attack_bonus,
         passive_damage_bonus=passive_damage_bonus,
         passive_weapon_attack_bonus=passive_weapon_attack_bonus,
+        passive_spell_attack_bonus=passive_spell_attack_bonus,
         passive_melee_damage_bonus=passive_melee_damage_bonus,
         passive_weapon_damage_bonus=passive_weapon_damage_bonus,
         passive_ranged_damage_bonus=passive_ranged_damage_bonus,

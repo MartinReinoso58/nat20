@@ -1,0 +1,58 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a sorcerer",
+  "cost_gp": null,
+  "description": "Foco: +2 al ataque y CD de conjuros. Al gastar dados de golpe en un descanso corto recuperas 5 puntos de hechicer\u00eda (1/d\u00eda).",
+  "item_kind": "magic_item",
+  "name": "Bloodwell Vial (Vial de reserva de sangre) +2",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.msak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        },
+        {
+          "key": "system.bonuses.rsak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        },
+        {
+          "key": "system.bonuses.spell.dc",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "23abac134b3a9946",
+      "name": "Bloodwell Vial (Vial de reserva de sangre) +2",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "bloodwell-vial-2",
+  "uses": null,
+  "weight": 0.0
+}

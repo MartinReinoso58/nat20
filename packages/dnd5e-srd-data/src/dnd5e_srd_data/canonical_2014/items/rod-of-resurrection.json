@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a cleric, druid, or paladin",
+  "cost_gp": null,
+  "description": "5 cargas. Como acci\u00f3n: curar (1 carga) o resurrecci\u00f3n (5 cargas). Recupera 1 carga al amanecer.",
+  "item_kind": "magic_item",
+  "name": "Rod of Resurrection (Vara de la resurrecci\u00f3n)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "legendary",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "rod-of-resurrection",
+  "uses": null,
+  "weight": 0.0
+}

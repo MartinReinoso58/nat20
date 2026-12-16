@@ -1,0 +1,35 @@
+{
+  "activities": [],
+  "armor_category": "medium",
+  "attunement_constraint": null,
+  "base_ac": 12,
+  "cost_gp": null,
+  "description": "Te la quitas con una acci\u00f3n.",
+  "dex_bonus_max": 2,
+  "item_kind": "armor",
+  "magical": true,
+  "magical_bonus": 0,
+  "name": "Cast-Off Armor (Armadura desmontable) (Hide Armor)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda de Xanathar para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "common",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda de Xanathar para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "cast-off-armor-hide-armor",
+  "stealth_disadvantage": false,
+  "strength_min": null,
+  "uses": null,
+  "weight": 12.0
+}

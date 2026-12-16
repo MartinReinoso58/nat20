@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a sorcerer",
+  "cost_gp": null,
+  "description": "Foco: al usar Metamagia curas o da\u00f1as a una criatura seg\u00fan el plano.",
+  "item_kind": "magic_item",
+  "name": "Outer Essence Shard (Cristal de esencia exterior)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "outer-essence-shard",
+  "uses": null,
+  "weight": 0.0
+}

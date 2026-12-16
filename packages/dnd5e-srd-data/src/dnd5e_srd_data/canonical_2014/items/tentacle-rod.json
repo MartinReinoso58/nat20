@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Como acci\u00f3n, tres tent\u00e1culos atacan a una criatura a 15 pies (+9, 1d6 contundente cada uno). Si impactan los tres, la velocidad del objetivo se reduce a la mitad, tiene desventaja en salvaciones de Destreza y no puede usar reacciones.",
+  "item_kind": "magic_item",
+  "name": "Tentacle Rod (Vara tentacular)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "tentacle-rod",
+  "uses": null,
+  "weight": 0.0
+}

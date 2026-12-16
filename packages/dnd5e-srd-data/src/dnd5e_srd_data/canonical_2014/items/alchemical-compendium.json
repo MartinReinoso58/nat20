@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a wizard",
+  "cost_gp": null,
+  "description": "Libro de conjuros de transmutaci\u00f3n; convierte objetos no m\u00e1gicos y prepara un conjuro extra.",
+  "item_kind": "magic_item",
+  "name": "Alchemical Compendium (Compendio alqu\u00edmico)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "alchemical-compendium",
+  "uses": null,
+  "weight": 0.0
+}

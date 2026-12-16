@@ -1,0 +1,46 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Reemplaza tu mano. Fuerza 20, ataque de toque que hace 2d8 de fr\u00edo y conjuros como dedo de la muerte, dormir y teletransporte.",
+  "item_kind": "magic_item",
+  "name": "Hand of Vecna (Mano de Vecna)",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.abilities.str.value",
+          "mode": 5,
+          "priority": null,
+          "value": "+20"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "dd378d0d5308bd36",
+      "name": "Hand of Vecna (Mano de Vecna)",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "artifact",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "hand-of-vecna",
+  "uses": null,
+  "weight": 0.0
+}

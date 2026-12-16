@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Visi\u00f3n en la oscuridad, ventaja en Sigilo y reacci\u00f3n para reducir el da\u00f1o a la mitad.",
+  "item_kind": "magic_item",
+  "name": "Shadowfell Brand Tattoo (Tatuaje de marca del Shadowfell)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "shadowfell-brand-tattoo",
+  "uses": null,
+  "weight": 0.0
+}

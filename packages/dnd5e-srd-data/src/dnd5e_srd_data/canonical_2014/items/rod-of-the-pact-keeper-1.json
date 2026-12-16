@@ -1,0 +1,58 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a warlock",
+  "cost_gp": null,
+  "description": "+1 a las tiradas de ataque de conjuro y a la CD de tus conjuros de brujo. Una vez por descanso largo, como acci\u00f3n, recuperas un espacio de Magia del pacto.",
+  "item_kind": "magic_item",
+  "name": "Rod of the Pact Keeper (Vara del guardi\u00e1n del pacto) +1",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.msak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+1"
+        },
+        {
+          "key": "system.bonuses.rsak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+1"
+        },
+        {
+          "key": "system.bonuses.spell.dc",
+          "mode": 2,
+          "priority": null,
+          "value": "+1"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "c2ebc258ab7f6bd2",
+      "name": "Rod of the Pact Keeper (Vara del guardi\u00e1n del pacto) +1",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "rod-of-the-pact-keeper-1",
+  "uses": null,
+  "weight": 0.0
+}
