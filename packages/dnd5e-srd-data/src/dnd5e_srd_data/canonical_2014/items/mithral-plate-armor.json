@@ -1,0 +1,35 @@
+{
+  "activities": [],
+  "armor_category": "heavy",
+  "attunement_constraint": null,
+  "base_ac": 18,
+  "cost_gp": 400.0,
+  "description": "Mithral is a light, flexible metal. A mithral chain shirt or breastplate can be worn under normal clothes. If the armor normally imposes disadvantage on Dexterity (Stealth) checks or has a Strength requirement, the mithral version of the armor doesn't.",
+  "dex_bonus_max": 0,
+  "item_kind": "armor",
+  "magical": true,
+  "magical_bonus": 0,
+  "name": "Mithral Plate Armor",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/items/armor/mithral-plate-armor.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "mithral-plate-armor",
+  "stealth_disadvantage": false,
+  "strength_min": null,
+  "uses": null,
+  "weight": 65.0
+}

@@ -7,6 +7,7 @@ A host's character builder or a test fixture produces these. Resolution
 from __future__ import annotations
 
 import logging
+import re
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, cast
@@ -581,6 +582,68 @@ def _ability_scores(
     return scores
 
 
+def _equipped_item_changes(
+    spec: CharacterBuildSpec, loader: AssetLoader
+) -> list[PassiveEffectChange]:
+    """Modo 2014: los efectos pasivos de los objetos equipados (los que piden
+    sintonía, solo si están sintonizados): Anillo y Capa de protección,
+    Guanteletes de poder de ogro, Cinturón de fuerza de gigante, anillos de
+    resistencia, Brazales de defensa... En 2024 el motor original no los
+    aplica en la hoja, así que se deja igual."""
+    if getattr(loader, "edition", "2024") != "2014":
+        return []
+    changes: list[PassiveEffectChange] = []
+    for slug in spec.equipment:
+        item = loader.get_item(slug)
+        if item is None or (item.requires_attunement and slug not in spec.attuned_items):
+            continue
+        for passive in item.passive_effects:
+            if passive.transfer and not passive.disabled:
+                changes.extend(passive.changes)
+    return changes
+
+
+_ITEM_ABILITY_KEY = re.compile(r"^system\.abilities\.(str|dex|con|int|wis|cha)\.value$")
+
+
+def _item_ability_scores(
+    scores: dict[AbilityName, int], changes: Sequence[PassiveEffectChange]
+) -> dict[AbilityName, int]:
+    """Características que fijan o suben los objetos: ``upgrade`` (Guanteletes
+    de poder de ogro: FUE 19 si era menor), ``override`` y ``add`` (Piedra
+    Ioun: +2, hasta 20)."""
+    out = dict(scores)
+    for change in changes:
+        match = _ITEM_ABILITY_KEY.match(change.key)
+        if match is None:
+            continue
+        try:
+            value = int(str(change.value).lstrip("+"))
+        except ValueError:
+            continue
+        name = ABILITY_NAME_BY_CODE[cast(Ability, match.group(1))]
+        if change.mode == 4:
+            out[name] = max(out[name], value)
+        elif change.mode == 5:
+            out[name] = value
+        elif change.mode == 2:
+            out[name] = min(20, out[name] + value) if out[name] < 20 else out[name]
+    return out
+
+
+def _item_ac_bonus(changes: Sequence[PassiveEffectChange]) -> int:
+    """``system.attributes.ac.bonus`` de los objetos (Anillo de protección +1,
+    Brazales de defensa +2)."""
+    total = 0
+    for change in changes:
+        if change.key == "system.attributes.ac.bonus" and change.mode == 2:
+            try:
+                total += int(str(change.value).lstrip("+"))
+            except ValueError:
+                continue
+    return total
+
+
 def _feat_hp_bonus(feats: Sequence[str], level: int) -> int:
     """Dotes que suben los PG máximos: Duro (``tough``), +2 por nivel."""
     return 2 * level if "tough" in feats else 0
@@ -638,9 +701,7 @@ def _racial_increases_2014(
 _SPECIES_WITH_FEAT_2014: Final = frozenset({"variant-human", "custom-lineage-tce"})
 
 
-def _species_feat_2014(
-    species: Species, choices: ParsedChoices, loader: AssetLoader
-) -> list[str]:
+def _species_feat_2014(species: Species, choices: ParsedChoices, loader: AssetLoader) -> list[str]:
     """La dote de raza (``species-feat:<dote>``) del humano variante o el
     linaje personalizado (PHB 2014 / Tasha)."""
     if choices.species_feat is None:
@@ -849,10 +910,12 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     picked_features, picked_feats = _split_picks(choices.picks, _choice_options(level_sources))
     traits = _trait_choices(choices.traits, species)
     features = list(dict.fromkeys([*leveled_feature_slugs(level_sources), *picked_features]))
-    changes = _always_on_changes(features, loader)
+    item_changes = _equipped_item_changes(spec, loader)
+    changes = [*_always_on_changes(features, loader), *item_changes]
     used_asi_slots: set[tuple[str, int]] = set()
     scores = _ability_scores(spec, choices, class_docs, background, used_asi_slots)
     scores = _racial_increases_2014(scores, species, loader, choices)
+    scores = _item_ability_scores(scores, item_changes)
     origin_feats = [
         *_background_feats(background, loader),
         *_species_feat_2014(species, choices, loader),
@@ -954,7 +1017,8 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
             body_armor_bonus=worn.body_bonus,
             shield_bonus=worn.shield_bonus,
         )
-        + defense_ac_bonus([*feats, *features], wearing_armor=worn.body is not None),
+        + defense_ac_bonus([*feats, *features], wearing_armor=worn.body is not None)
+        + _item_ac_bonus(item_changes),
         ac_calc_mode=mode,
     )
 

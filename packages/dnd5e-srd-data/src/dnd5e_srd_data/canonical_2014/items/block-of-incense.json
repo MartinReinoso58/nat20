@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": 1.0,
+  "description": "Frequently used by the rich and religious alike to scent the air for purposes of pleasure or ritual.",
+  "item_kind": "item",
+  "name": "Block of Incense",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/items/loot/block-of-incense.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "common",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "block-of-incense",
+  "uses": null,
+  "weight": 0.5
+}

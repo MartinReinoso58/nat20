@@ -33,6 +33,10 @@ _LEGACY_INDEX: dict[str, str] = {
     "subclasses": "feature",
     "classes": "feature",
 }
+# Tipos de documento del pack ``items`` 2014 (armas, armaduras, objetos
+# mágicos, equipo, herramientas…); ``_run_category`` deriva armas y armaduras a
+# su traductor.
+_ITEM_DOC_TYPES = ("Item", "consumable", "container", "equipment", "loot", "tool", "weapon")
 _LEGACY_FEATURE_PACKS = frozenset({"classfeatures", "subclasses", "classes", "races"})
 
 # Concesiones de Foundry 2014 sin documento traducible.
@@ -155,6 +159,18 @@ def _align_activities_with_2024() -> None:
             path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
 
 
+def _unarmed_strike() -> None:
+    """El golpe sin armas no está en el pack ``items`` 2014 (en Foundry 2014 es
+    una regla, no un objeto): se copia el del corpus 2024, que hace lo mismo
+    (1 + FUE contundente), sin maestría."""
+    modern = regen.ROOT / "src" / "dnd5e_srd_data" / "canonical" / "items" / "unarmed-strike.json"
+    blob = json.loads(modern.read_text(encoding="utf-8"))
+    blob["mastery"] = None
+    (CANONICAL_2014 / "items" / "unarmed-strike.json").write_text(
+        json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8"
+    )
+
+
 def _divine_smite_dice() -> None:
     """Golpe divino 2014: una sola actividad de 2d8 radiante que suma 1d8 por
     nivel de espacio (el motor pasa el nivel ya topado y con el +1 contra muertos
@@ -210,7 +226,7 @@ def main() -> int:
     CANONICAL_2014.mkdir(parents=True, exist_ok=True)
 
     # Limpia lo generado antes (conserva lo cargado a mano con known_divergence).
-    for sub in ("classes", "subclasses", "features", "species", "spells"):
+    for sub in ("classes", "subclasses", "features", "species", "spells", "items"):
         d = CANONICAL_2014 / sub
         if not d.is_dir():
             continue
@@ -228,13 +244,14 @@ def main() -> int:
         ("races", "species", foundry.translate_species_yaml, "race"),
         ("races", "features", foundry.translate_feature_yaml, "feat"),
         ("spells", "spells", foundry.translate_spell_yaml, "spell"),
+        ("items", "items", foundry.translate_generic_item_yaml, _ITEM_DOC_TYPES),
     ):
         a, q, e = regen._run_category(pack, sub, fn, ingest_date, kind)
         excluded.extend(e)
         print(f"[regen-2014] {pack}: aceptados={a}, en cuarentena={q}")
 
     # Marca la edición en la procedencia.
-    for sub in ("classes", "subclasses", "features", "species", "spells"):
+    for sub in ("classes", "subclasses", "features", "species", "spells", "items"):
         for path in (CANONICAL_2014 / sub).glob("*.json"):
             blob = json.loads(path.read_text(encoding="utf-8"))
             prov = blob.get("provenance") or {}
@@ -323,6 +340,7 @@ def main() -> int:
             path.write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
 
     _align_activities_with_2024()
+    _unarmed_strike()
     _fighter_extra_attacks()
     _divine_smite_dice()
 

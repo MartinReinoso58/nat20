@@ -1,0 +1,52 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a spellcaster",
+  "cost_gp": 40000.0,
+  "description": "Wand (requires attunement by a spellcaster)\n\nWhile holding this wand, you gain a bonus to spell attack rolls of +3. In addition, you ignore half cover when making a spell attack.",
+  "item_kind": "magic_item",
+  "name": "Wand of the War Mage +3",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.msak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "3"
+        },
+        {
+          "key": "system.bonuses.rsak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "3"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "57wol3ftCtHAGwV5",
+      "name": "Wand of the War Mage +3",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/items/wand/wand-of-the-war-mage-3.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "wand-of-the-war-mage-3",
+  "uses": null,
+  "weight": 1.0
+}

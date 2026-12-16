@@ -1,0 +1,58 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": 4000.0,
+  "description": "Wondrous item (requires attunement)\n\nWhile wearing this belt, you gain the following benefits:\n\nYour Constitution score increases by 2, to a maximum of 20.\n\nYou have advantage on Charisma (Persuasion) checks made to interact with dwarves.\n\nIn addition, while attuned to the belt, you have a 50 percent chance each day at dawn of growing a full beard if you're capable of growing one, or a visibly thicker beard if you already have one. If you aren't a dwarf, you gain the following additional benefits while wearing the belt:\n\nYou have advantage on saving throws against poison, and you have resistance against poison damage.\n\nYou have darkvision out to a range of 60 feet.\n\nYou can speak, read, and write Dwarvish.",
+  "item_kind": "magic_item",
+  "name": "Belt of Dwarvenkind",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.abilities.con.value",
+          "mode": 2,
+          "priority": null,
+          "value": "2"
+        },
+        {
+          "key": "system.attributes.senses.darkvision",
+          "mode": 4,
+          "priority": null,
+          "value": "60"
+        },
+        {
+          "key": "system.traits.languages.value",
+          "mode": 2,
+          "priority": null,
+          "value": "dwarvish"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "uuh2qSmWVNoHcqTc",
+      "name": "Belt of Dwarvenkind",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/items/equipment/belt-of-dwarvenkind.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "belt-of-dwarvenkind",
+  "uses": null,
+  "weight": 1.0
+}

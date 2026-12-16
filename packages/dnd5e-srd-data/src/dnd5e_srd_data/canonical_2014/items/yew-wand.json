@@ -1,0 +1,35 @@
+{
+  "activities": [],
+  "armor_category": "light",
+  "attunement_constraint": null,
+  "base_ac": 10,
+  "cost_gp": 10.0,
+  "description": "This wand or scepter has been carved from yew or another special wood and inscribed with powerful runes to invoke the power of nature by those who heed its call.\n\nSpellcasting Focus. A druidic focus is a special item designed to channel the power of spells from the druid's spell list. A druid can use such an item as a spellcasting focus, using it in place of any material component which does not list a cost.",
+  "dex_bonus_max": null,
+  "item_kind": "armor",
+  "magical": false,
+  "magical_bonus": 0,
+  "name": "Yew Wand",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/items/spellcasting-focus/yew-wand.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "common",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "yew-wand",
+  "stealth_disadvantage": false,
+  "strength_min": null,
+  "uses": null,
+  "weight": 1.0
+}

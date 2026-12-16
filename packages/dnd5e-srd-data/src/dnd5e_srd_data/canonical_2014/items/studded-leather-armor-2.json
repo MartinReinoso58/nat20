@@ -1,0 +1,35 @@
+{
+  "activities": [],
+  "armor_category": "light",
+  "attunement_constraint": null,
+  "base_ac": 12,
+  "cost_gp": 40000.0,
+  "description": "This armor has been embellished with powerful runes, crafted in sorcerous fires, blessed by a powerful being, or some other event has seen it bequeathed with enhanced protection for the wearer.\n\nYou have a bonus to AC while wearing this armor.",
+  "dex_bonus_max": null,
+  "item_kind": "armor",
+  "magical": true,
+  "magical_bonus": 2,
+  "name": "Studded Leather Armor +2",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/items/armor/studded-leather-armor-2.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "studded-leather-armor-2",
+  "stealth_disadvantage": false,
+  "strength_min": null,
+  "uses": null,
+  "weight": 13.0
+}

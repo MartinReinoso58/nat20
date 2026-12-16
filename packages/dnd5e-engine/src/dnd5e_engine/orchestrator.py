@@ -247,7 +247,12 @@ from dnd5e_engine.turn_lifecycle import (
 )
 from dnd5e_engine.types.combat import BehaviorProfile, Combatant, MonsterActionUses, WornArmor
 from dnd5e_engine.types.conditions import ActiveCondition
-from dnd5e_engine.types.effects import ActiveEffect, ActiveEffectChange, ActiveEffectDuration
+from dnd5e_engine.types.effects import (
+    ActiveEffect,
+    ActiveEffectChange,
+    ActiveEffectDuration,
+    ChangeMode,
+)
 from dnd5e_engine.views import LiveCombatView
 
 _LOGGER = logging.getLogger(__name__)
@@ -8341,6 +8346,66 @@ def _seeded_incapacitated_ids(active_effects: Sequence[ActiveEffect]) -> frozens
     return frozenset(ids)
 
 
+# Claves de los efectos de objetos que solo importan en combate (la hoja ya
+# aplica CA, características, resistencias, velocidad y sentidos).
+_ITEM_COMBAT_KEYS_2014: Final = frozenset(
+    {
+        "system.bonuses.abilities.save",
+        "system.bonuses.abilities.check",
+        "system.bonuses.mwak.attack",
+        "system.bonuses.rwak.attack",
+        "system.bonuses.msak.attack",
+        "system.bonuses.rsak.attack",
+        "system.bonuses.mwak.damage",
+        "system.bonuses.rwak.damage",
+        "system.bonuses.msak.damage",
+        "system.bonuses.rsak.damage",
+        "system.bonuses.spell.dc",
+    }
+)
+_FOUNDRY_CHANGE_MODES: Final[dict[int, ChangeMode]] = {
+    0: "custom",
+    1: "multiply",
+    2: "add",
+    3: "downgrade",
+    4: "upgrade",
+    5: "override",
+}
+
+
+def _equipped_item_effects_2014(party: Sequence[PartyMemberSpec]) -> list[ActiveEffect]:
+    """Modo 2014: los bonificadores de combate de los objetos equipados (y
+    sintonizados si lo piden): +1 a las salvaciones del Anillo o la Capa de
+    protección, +N a los ataques de conjuro de la Varita del mago de guerra…"""
+    loader = get_lib_loader()
+    effects: list[ActiveEffect] = []
+    for pc in party:
+        for slug in dict.fromkeys(pc.equipment):
+            item = loader.get_item(slug)
+            if item is None or (item.requires_attunement and slug not in pc.attuned_items):
+                continue
+            changes = [
+                ActiveEffectChange(
+                    key=change.key, mode=_FOUNDRY_CHANGE_MODES[change.mode], value=change.value
+                )
+                for passive in item.passive_effects
+                if passive.transfer and not passive.disabled
+                for change in passive.changes
+                if change.key in _ITEM_COMBAT_KEYS_2014 and change.mode in _FOUNDRY_CHANGE_MODES
+            ]
+            if changes:
+                effects.append(
+                    ActiveEffect(
+                        id=f"effect:item:{slug}:{pc.entity_id}",
+                        name=item.name,
+                        origin=f"item:{slug}:{pc.entity_id}",
+                        target_id=pc.entity_id,
+                        changes=changes,
+                    )
+                )
+    return effects
+
+
 def _surprise_effects_2014(
     specs: Sequence[PartyMemberSpec | EncounterMemberSpec],
 ) -> list[ActiveEffect]:
@@ -8457,7 +8522,11 @@ async def start_combat(
     # exact pre-C14 draw sequence). ``None`` entities roll in SPEC ORDER
     # (party first, then encounter) so results are reproducible per seed.
     if is_2014():
-        active_effects = (*active_effects, *_surprise_effects_2014([*party, *encounter]))
+        active_effects = (
+            *active_effects,
+            *_surprise_effects_2014([*party, *encounter]),
+            *_equipped_item_effects_2014(party),
+        )
     seeded_incapacitated = frozenset() if is_2014() else _seeded_incapacitated_ids(active_effects)
     party = [
         p.model_copy(update={"initiative": _resolve_initiative(p, rng, seeded_incapacitated)})

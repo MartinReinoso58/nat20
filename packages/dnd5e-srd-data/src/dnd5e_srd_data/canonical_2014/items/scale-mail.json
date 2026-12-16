@@ -1,0 +1,35 @@
+{
+  "activities": [],
+  "armor_category": "medium",
+  "attunement_constraint": null,
+  "base_ac": 14,
+  "cost_gp": 50.0,
+  "description": "This armor consists of a coat and leggings (and perhaps a separate skirt) of leather covered with overlapping pieces of metal, much like the scales of a fish. The suit includes gauntlets.",
+  "dex_bonus_max": 2,
+  "item_kind": "armor",
+  "magical": false,
+  "magical_bonus": 0,
+  "name": "Scale Mail",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/items/armor/scale-mail.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "common",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "scale-mail",
+  "stealth_disadvantage": true,
+  "strength_min": null,
+  "uses": null,
+  "weight": 45.0
+}

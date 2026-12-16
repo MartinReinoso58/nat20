@@ -1,0 +1,134 @@
+{
+  "activities": [
+    {
+      "activation": {
+        "condition": "",
+        "override": false,
+        "reaction_conditions": [],
+        "type": "action",
+        "value": 1
+      },
+      "applied_effects": [],
+      "consumption": {
+        "scaling": {
+          "allowed": false,
+          "max": ""
+        },
+        "spell_slot": true,
+        "targets": [
+          {
+            "scaling": {
+              "formula": "",
+              "mode": ""
+            },
+            "target": "",
+            "type": "itemUses",
+            "value": "1"
+          }
+        ]
+      },
+      "damage": {
+        "on_save": "half",
+        "parts": []
+      },
+      "description": {
+        "chat_flavor": ""
+      },
+      "duration": {
+        "concentration": false,
+        "override": false,
+        "special": "",
+        "units": "",
+        "value": ""
+      },
+      "effects": [],
+      "flags": {},
+      "id": "dnd5eactivity000",
+      "img": "",
+      "kind": "save",
+      "name": "",
+      "range": {
+        "override": false,
+        "special": "",
+        "units": "ft",
+        "value": "30"
+      },
+      "save": {
+        "ability": [
+          "int"
+        ],
+        "dc": {
+          "calculation": "",
+          "formula": "15"
+        },
+        "ignore_cover": false
+      },
+      "sort": 0,
+      "target": {
+        "affects": {
+          "choice": false,
+          "count": "",
+          "special": "",
+          "type": ""
+        },
+        "override": false,
+        "prompt": true,
+        "template": {
+          "contiguous": false,
+          "count": "",
+          "height": "",
+          "size": "",
+          "stationary": false,
+          "type": "",
+          "units": "",
+          "width": ""
+        }
+      },
+      "uses": {
+        "max": "",
+        "recovery": [],
+        "spent": 0
+      },
+      "visibility": {
+        "identifier": "",
+        "level": {
+          "max": null,
+          "min": null
+        },
+        "require_attunement": false,
+        "require_identification": false,
+        "require_magic": true
+      }
+    }
+  ],
+  "attunement_constraint": null,
+  "cost_gp": 400.0,
+  "description": "Wondrous item\n\nThis box contains a set of parchment cards. A full deck has 34 cards. A deck found as treasure is usually missing 1d20 \u2212 1 cards. The magic of the deck functions only if cards are drawn at random (you can use an altered deck of playing cards to simulate the deck). You can use an action to draw a card at random from the deck and throw it to the ground at a point within 30 feet of you.\n\nAn illusion of one or more creatures forms over the thrown card and remains until dispelled. An illusory creature appears real, of the appropriate size, and behaves as if it were a real creature except that it can do no harm. While you are within 120 feet of the illusory creature and can see it, you can use an action to move it magically anywhere within 30 feet of its card. Any physical interaction with the illusory creature reveals it to be an illusion, because objects pass through it. Someone who uses an action to visually inspect the creature identifies it as illusory with a successful DC 15 Intelligence (Investigation) check. The creature then appears translucent.\n\nThe illusion lasts until its card is moved or the illusion is dispelled. When the illusion ends, the image on its card disappears, and that card can't be used again.\n\nPlaying Card\n\nIllusion\n\nAce of hearts\n\nAdult Red Dragon\n\nKing of hearts\n\nKnight and four Guards\n\nQueen of hearts\n\nSuccubus or Incubus\n\nJack of hearts\n\nDruid\n\nTen of hearts\n\nCloud Giant\n\nNine of hearts\n\nEttin\n\nEight of hearts\n\nBugbear\n\nTwo of hearts\n\nGoblin\n\nAce of diamonds\n\nBeholder\n\nKing of diamonds\n\nArchmage and Mage Apprentice\n\nQueen of diamonds\n\nNight Hag\n\nJack of Diamonds\n\nAssassin\n\nTen of diamonds\n\nFire Giant\n\nNine of diamonds\n\nOgre Mage\n\nEight of diamonds\n\nGnoll\n\nTwo of diamonds\n\nKobold\n\nAce of spades\n\nLich\n\nKing of spades\n\nPriest and two Acolytes\n\nJack of spades\n\nVeteran\n\nTen of spades\n\nFrost Giant\n\nNine of spades\n\nTroll\n\nEight of spades\n\nHobgoblin\n\nTwo of spades\n\nGoblin\n\nAce of clubs\n\nIron Golem\n\nKing of clubs\n\nBandit Captain and three Bandits\n\nQueen of clubs\n\nErinyes\n\nJack of clubs\n\nBerserker\n\nTen of clubs\n\nHill Giant\n\nNine of clubs\n\nOgre\n\nEight of clubs\n\nOrc\n\nTwo of clubs\n\nKobold\n\nJoker (2)\n\nYou (the deck's owner)",
+  "item_kind": "magic_item",
+  "name": "Deck of Illusions",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-05-30",
+    "ingest_version": "foundry-translator-v1",
+    "license_tag": "CC-BY-4.0",
+    "source": "foundry",
+    "source_url": "https://github.com/foundryvtt/dnd5e/blob/965ad2d0cf5d063dac675ba078b5bd3c3c0dd449/packs/_source/items/trinket/deck-of-illusions.yml",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": null,
+    "requires_user_decision": false
+  },
+  "slug": "deck-of-illusions",
+  "uses": {
+    "auto_destroy": true,
+    "max": "36",
+    "recovery": [],
+    "spent": 0
+  },
+  "weight": 0.1
+}
