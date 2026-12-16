@@ -13072,9 +13072,20 @@ def _resolve_caster_spellcasting_ability(caster: Combatant) -> str | None:
     if not caster.class_slug:
         return None
     cls = get_lib_loader().get_class(caster.class_slug)
-    if cls is None or not cls.spellcasting.ability:
+    if cls is not None and cls.spellcasting.ability:
+        return cls.spellcasting.ability
+    return _subclass_spellcasting_ability(caster)
+
+
+def _subclass_spellcasting_ability(caster: Combatant) -> str | None:
+    """PHB 2014: el Caballero arcano y el Embaucador arcano lanzan con la
+    característica de su subclase (INT), no de su clase."""
+    if not caster.subclass_slug:
         return None
-    return cls.spellcasting.ability
+    sub = get_lib_loader().get_subclass(caster.subclass_slug)
+    if sub is None or not sub.spellcasting.ability:
+        return None
+    return sub.spellcasting.ability
 
 
 def _spellcasting_ability_for(caster: Combatant, spell_slug: str) -> str | None:
@@ -13096,6 +13107,9 @@ def _spellcasting_abilities_of(user: Combatant) -> tuple[str, ...]:
         cls = loader.get_class(class_slug)
         if cls is not None and cls.spellcasting.ability:
             found.append(cls.spellcasting.ability)
+    sub_ability = _subclass_spellcasting_ability(user)
+    if sub_ability:
+        found.append(sub_ability)
     found.extend(user.spell_abilities.values())
     return tuple(dict.fromkeys(found))
 

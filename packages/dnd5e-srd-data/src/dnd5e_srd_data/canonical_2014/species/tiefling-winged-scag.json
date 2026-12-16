@@ -52,7 +52,7 @@
   "movement": {
     "burrow": null,
     "climb": null,
-    "fly": null,
+    "fly": 30,
     "hover": false,
     "swim": null,
     "walk": 30

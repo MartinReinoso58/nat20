@@ -65,6 +65,7 @@ from dnd5e_engine.spellcasting import (
     SpellcastingProgression,
     derive_pact_slots,
     derive_spell_slots,
+    effective_caster_level,
     multiclass_caster_level,
     slots_for_caster_level,
 )
@@ -248,7 +249,7 @@ def make_build_spec(
 
 
 def _progressions(
-    classes: Mapping[str, int], loader: AssetLoader
+    classes: Mapping[str, int], loader: AssetLoader, subclass_slug: str | None = None
 ) -> dict[str, tuple[SpellcastingProgression, int]]:
     out: dict[str, tuple[SpellcastingProgression, int]] = {}
     for slug, lvl in classes.items():
@@ -256,11 +257,21 @@ def _progressions(
         if cls is None:
             raise ValueError(f"unknown class: {slug!r}")
         out[slug] = (cast(SpellcastingProgression, str(cls.spellcasting.progression)), lvl)
+    sub = loader.get_subclass(subclass_slug) if subclass_slug else None
+    if sub is not None and sub.class_identifier in out:
+        progression = str(sub.spellcasting.progression)
+        level = out[sub.class_identifier][1]
+        # Caballero arcano / Embaucador arcano: lanzadores de un tercio desde el nivel 3.
+        if progression != "none" and level >= 3:
+            out[sub.class_identifier] = (cast(SpellcastingProgression, progression), level)
     return out
 
 
 def derive_multiclass_slots(
-    classes: Mapping[str, int], *, loader: AssetLoader | None = None
+    classes: Mapping[str, int],
+    *,
+    loader: AssetLoader | None = None,
+    subclass_slug: str | None = None,
 ) -> dict[int, int]:
     """Multiclass Spellcasting-feature slots for a ``{class_slug: level}`` map.
 
@@ -273,7 +284,34 @@ def derive_multiclass_slots(
         from dnd5e_engine.lib_loader import get_lib_loader
 
         loader = get_lib_loader()
-    return slots_for_caster_level(multiclass_caster_level(_progressions(classes, loader)))
+    progressions = _progressions(classes, loader, subclass_slug)
+    if getattr(loader, "edition", "2024") == "2014":
+        return _slots_2014(progressions)
+    return slots_for_caster_level(multiclass_caster_level(progressions))
+
+
+def _slots_2014(progressions: Mapping[str, tuple[SpellcastingProgression, int]]) -> dict[int, int]:
+    """PHB 2014. Con una sola clase lanzadora se usa la tabla de esa clase
+    (paladín y explorador: sin espacios en el nivel 1, y nivel / 2 redondeado
+    hacia arriba desde el 2). Con varias, la tabla de multiclase: niveles
+    completos, la mitad de paladín y explorador redondeando hacia abajo, un
+    tercio de Caballero arcano y Embaucador arcano hacia abajo, y la mitad del
+    artífice hacia arriba."""
+    casters = [(p, lvl) for p, lvl in progressions.values() if p not in ("none", "pact")]
+    if len(casters) == 1:
+        progression, level = casters[0]
+        if progression == "half" and level == 1:
+            return {}
+        if progression == "third":
+            return slots_for_caster_level(-(-level // 3))
+        return slots_for_caster_level(effective_caster_level(progression, level))
+    total = 0
+    for progression, level in casters:
+        if progression == "half":
+            total += level // 2
+        else:
+            total += effective_caster_level(progression, level)
+    return slots_for_caster_level(total)
 
 
 def derive_multiclass_pact_slots(
@@ -1005,7 +1043,9 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         chosen_traits=traits,
         spell_abilities=spell_abilities,
         slotless_casts=slotless_casts,
-        spell_slots=derive_multiclass_slots(spec.classes, loader=loader),
+        spell_slots=derive_multiclass_slots(
+            spec.classes, loader=loader, subclass_slug=spec.subclass_slug
+        ),
         pact_slots=derive_multiclass_pact_slots(spec.classes, loader=loader),
         hp_max=_hit_points(spec, die_sizes, modifiers["constitution"], changes)
         + _feat_hp_bonus(feats, spec.level),

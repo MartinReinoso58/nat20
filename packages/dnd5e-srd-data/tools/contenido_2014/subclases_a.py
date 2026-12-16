@@ -1318,6 +1318,12 @@ SUBCLASES = [
                 "Disparo siempre listo",
                 "Si empiezas iniciativa sin Disparo arcano, recuperas uno.",
             ),
+            (
+                18,
+                "improved-arcane-shot",
+                "Disparo arcano mejorado",
+                "El daño extra de tus opciones de Disparo arcano pasa a su versión mayor.",
+            ),
         ],
         {"arcane-shot": uses("2", "sr")},
     ),

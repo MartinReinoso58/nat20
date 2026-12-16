@@ -1272,6 +1272,8 @@ RAZAS: list[Raza] = [
             ),
         ],
         asi={"con": 2},
+        asi_puntos=1,
+        asi_tope=1,
         languages=["common"],
         trait_grants=["dr:poison"],
         creature_subtype="warforged",
@@ -1385,6 +1387,7 @@ RAZAS: list[Raza] = [
             languages=["common", "infernal"],
             trait_grants=["dr:fire"],
             creature_subtype="tiefling",
+            extra_movement={"fly": 30} if var == "winged" else {},
         )
         for var, nombre, texto, asi in [
             (

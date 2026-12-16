@@ -54,7 +54,7 @@
   },
   "slug": "arcane-trickster",
   "spellcasting": {
-    "ability": "",
-    "progression": "none"
+    "ability": "int",
+    "progression": "third"
   }
 }

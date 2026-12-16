@@ -34,6 +34,12 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "arcane-archer-ever-ready-shot"
+    },
+    {
+      "level": 18,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "arcane-archer-improved-arcane-shot"
     }
   ],
   "identifier": "arcane-archer",

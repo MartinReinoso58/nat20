@@ -40,6 +40,10 @@ class Subclase:
     rasgos: list[Rasgo]
 
 
+# Subclases lanzadoras de un tercio (PHB 2014): conjuros de mago con INT.
+_TERCIO_INT = frozenset({"eldritch-knight", "arcane-trickster"})
+
+
 def _provenance(libro: str) -> dict[str, Any]:
     return {
         "source": "homebrew",
@@ -101,7 +105,11 @@ def escribir(subclases: list[Subclase]) -> list[Path]:
                 "description": sub.description,
                 "identifier": sub.slug,
                 "class_identifier": sub.class_identifier,
-                "spellcasting": {"ability": "", "progression": "none"},
+                "spellcasting": (
+                    {"ability": "int", "progression": "third"}
+                    if sub.slug in _TERCIO_INT
+                    else {"ability": "", "progression": "none"}
+                ),
                 "granted_features": [
                     {"ref_type": "feature", "slug": r.slug, "level": r.level, "optional": False}
                     for r in sub.rasgos

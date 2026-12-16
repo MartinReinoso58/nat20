@@ -60,7 +60,7 @@
   },
   "slug": "eldritch-knight",
   "spellcasting": {
-    "ability": "",
-    "progression": "none"
+    "ability": "int",
+    "progression": "third"
   }
 }
