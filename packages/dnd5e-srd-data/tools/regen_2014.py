@@ -280,6 +280,71 @@ def _monster_damage_2014(blob: dict, doc: dict) -> bool:
     return changed
 
 
+# Daño extra de armas mágicas que solo vale contra ciertos tipos de criatura:
+# prefijo del slug → (tipos, dados). El motor lee ``activation.condition``
+# ``vs:<tipo>,<tipo>`` y descarta el daño contra otros objetivos.
+_RIDERS_VS_2014: dict[str, tuple[str, str | None]] = {
+    "dragon-slayer-": ("dragon", "3d6"),
+    "giant-slayer-": ("giant", "2d6"),
+    "holy-avenger-": ("fiend,undead", "2d10"),
+    "mace-of-disruption": ("fiend,undead", "2d6"),
+}
+# Daño extra con un 20 natural: va al ``critical.bonus`` del ataque.
+_RIDERS_NAT20_2014 = ("-of-sharpness", "-of-life-stealing", "mace-of-smiting")
+# Daño extra que cuesta cargas o una decisión: solo si el ataque lo pide por id.
+_RIDERS_OPCIONALES_2014 = ("staff-of-power", "staff-of-withering")
+
+
+def _weapon_riders_2014() -> None:
+    """Daño extra de armas mágicas 2014 que Foundry deja como actividad aparte
+    (y el motor sumaba en cada golpe): se limita al tipo de criatura, se pasa al
+    crítico o queda opcional."""
+    for path in sorted((CANONICAL_2014 / "items").glob("*.json")):
+        blob = json.loads(path.read_text(encoding="utf-8"))
+        slug = blob["slug"]
+        if blob.get("item_kind") != "weapon":
+            continue
+        acts = blob.get("activities") or []
+        attack = next((a for a in acts if a["kind"] == "attack"), None)
+        riders = [a for a in acts if a["kind"] != "attack" and not a["activation"]["type"]]
+        if attack is None or not riders:
+            continue
+        changed = False
+        vs = next((v for k, v in _RIDERS_VS_2014.items() if slug.startswith(k)), None)
+        if vs is not None:
+            tipos, dados = vs
+            for r in riders:
+                r["activation"]["condition"] = f"vs:{tipos}"
+                if r["kind"] == "save" and dados and r["damage"]["parts"]:
+                    r["kind"] = "damage"
+                    r["damage"] = {
+                        "critical": {"allow": True, "bonus": ""},
+                        "parts": r["damage"]["parts"],
+                    }
+                    for k in ("save",):
+                        r.pop(k, None)
+                for part in (r.get("damage") or {}).get("parts") or []:
+                    if dados:
+                        n, d = dados.split("d")
+                        part["number"], part["denomination"] = int(n), int(d)
+            changed = True
+        elif any(t in slug for t in _RIDERS_NAT20_2014):
+            extra = []
+            for r in riders:
+                for part in (r.get("damage") or {}).get("parts") or []:
+                    extra.append(f"{part['number']}d{part['denomination']}")
+            if extra:
+                attack["damage"]["critical"]["bonus"] = " + ".join(extra)
+                blob["activities"] = [a for a in acts if a not in riders]
+                changed = True
+        elif slug.startswith(_RIDERS_OPCIONALES_2014):
+            for r in riders:
+                r["activation"]["condition"] = "opcional"
+            changed = True
+        if changed:
+            path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
+
+
 def _multiattack_2014() -> None:
     """Multiataque 2014: Foundry enlaza cada ataque por id (``[[/item .ID]]{claws}``,
     en plural y minúscula). Se reemplaza por el nombre de la acción
@@ -445,6 +510,7 @@ def main() -> int:
     _align_activities_with_2024()
     _unarmed_strike()
     _multiattack_2014()
+    _weapon_riders_2014()
     _fighter_extra_attacks()
     _divine_smite_dice()
 

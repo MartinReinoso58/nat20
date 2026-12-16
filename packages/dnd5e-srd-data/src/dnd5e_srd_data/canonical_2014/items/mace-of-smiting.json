@@ -31,7 +31,7 @@
       },
       "damage": {
         "critical": {
-          "bonus": ""
+          "bonus": "2d6"
         },
         "include_base": true,
         "parts": []
@@ -163,107 +163,6 @@
       "img": "",
       "kind": "attack",
       "name": "Attack vs Construct",
-      "range": {
-        "override": false,
-        "special": "",
-        "units": "self",
-        "value": null
-      },
-      "sort": 0,
-      "target": {
-        "affects": {
-          "choice": false,
-          "count": "",
-          "special": "",
-          "type": ""
-        },
-        "override": false,
-        "prompt": true,
-        "template": {
-          "contiguous": false,
-          "count": "",
-          "height": "",
-          "size": "",
-          "stationary": false,
-          "type": "",
-          "units": "ft",
-          "width": ""
-        }
-      },
-      "uses": {
-        "max": "",
-        "recovery": [],
-        "spent": 0
-      },
-      "visibility": {
-        "identifier": "",
-        "level": {
-          "max": null,
-          "min": null
-        },
-        "require_attunement": false,
-        "require_identification": false,
-        "require_magic": true
-      }
-    },
-    {
-      "activation": {
-        "condition": "When you roll a 20 on an attack roll made with this weapon",
-        "override": false,
-        "reaction_conditions": [],
-        "type": "",
-        "value": null
-      },
-      "applied_effects": [],
-      "consumption": {
-        "scaling": {
-          "allowed": false,
-          "max": ""
-        },
-        "spell_slot": true,
-        "targets": []
-      },
-      "damage": {
-        "critical": {
-          "allow": true,
-          "bonus": ""
-        },
-        "parts": [
-          {
-            "bonus": "",
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "denomination": 6,
-            "number": 2,
-            "scaling": {
-              "formula": "",
-              "mode": "",
-              "number": 1
-            },
-            "types": [
-              "bludgeoning"
-            ]
-          }
-        ]
-      },
-      "description": {
-        "chat_flavor": ""
-      },
-      "duration": {
-        "concentration": false,
-        "override": false,
-        "special": "",
-        "units": "inst",
-        "value": null
-      },
-      "effects": [],
-      "flags": {},
-      "id": "AItO0vg7UJqWWDdP",
-      "img": "",
-      "kind": "damage",
-      "name": "Natural 20 Damage",
       "range": {
         "override": false,
         "special": "",

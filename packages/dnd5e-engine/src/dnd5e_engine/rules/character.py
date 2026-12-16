@@ -400,7 +400,11 @@ def weapon_proficiencies_from_changes(changes: Iterable[PassiveEffectChange]) ->
     return frozenset(
         w
         for value in _values(changes, _WEAPON_PROF_KEY)
-        for w in _WEAPON_CATEGORY_TOKENS.get(value, ())
+        for w in _WEAPON_CATEGORY_TOKENS.get(
+            # Brazales de arquería: un arma concreta (``longbow``), no una categoría.
+            value,
+            (FOUNDRY_WEAPON_ID_TO_SLUG.get(value, value),) if value.isalpha() else (),
+        )
     )
 
 

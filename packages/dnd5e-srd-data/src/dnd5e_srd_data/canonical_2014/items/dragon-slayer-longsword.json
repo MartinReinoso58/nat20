@@ -97,7 +97,7 @@
     },
     {
       "activation": {
-        "condition": "",
+        "condition": "vs:dragon",
         "override": false,
         "reaction_conditions": [],
         "type": "",
@@ -124,8 +124,8 @@
               "enabled": false,
               "formula": ""
             },
-            "denomination": 10,
-            "number": 2,
+            "denomination": 6,
+            "number": 3,
             "scaling": {
               "formula": "",
               "mode": "",

@@ -13129,6 +13129,51 @@ def _spellcasting_abilities_of(user: Combatant) -> tuple[str, ...]:
     return tuple(dict.fromkeys(found))
 
 
+def _activation_condition(activity: Any) -> str:
+    activation = getattr(activity, "activation", None)
+    return str(getattr(activation, "condition", "") or "")
+
+
+def _swing_activities(activities: list[Any], activity_id: str | None) -> list[Any]:
+    """Un arma con varios ataques alternativos (Lengua de fuego encendida o no,
+    Martillo de los truenos lanzado) resuelve uno solo: el que el intento nombra
+    por ``activity_id``, si no el primero. El daño extra marcado ``opcional``
+    (gasta cargas: Bastón de poder) solo entra si el intento lo nombra."""
+    attacks = [a for a in activities if a.kind == "attack"]
+    chosen = next((a for a in attacks if a.id == activity_id), attacks[0] if attacks else None)
+    return [
+        a
+        for a in activities
+        if (a.kind != "attack" or a is chosen)
+        and (_activation_condition(a) != "opcional" or a.id == activity_id)
+    ]
+
+
+def _creature_type_of(live: _LiveCombat, c: Combatant) -> str:
+    """El tipo de criatura del combatiente, o el de su plantilla de monstruo."""
+    if c.creature_type:
+        return c.creature_type.lower()
+    slug = live.monster_slug_by_entity.get(c.entity_id)
+    monster = get_lib_loader().get_monster(slug) if slug else None
+    return str(monster.creature_type.value).lower() if monster is not None else ""
+
+
+def _vs_creature_types(
+    live: _LiveCombat, activities: list[Any], targets: list[Combatant]
+) -> list[Any]:
+    """Daño extra contra ciertos tipos de criatura (``activation.condition``
+    ``vs:dragon``; Matadragones, Vengadora sagrada): fuera si el objetivo no es
+    de ese tipo."""
+    tipos_objetivo = {_creature_type_of(live, t) for t in targets}
+    out = []
+    for a in activities:
+        cond = _activation_condition(a)
+        if cond.startswith("vs:") and not (set(cond[3:].split(",")) & tipos_objetivo):
+            continue
+        out.append(a)
+    return out
+
+
 def _rides_the_swing(activity: Any) -> bool:
     """Whether an ``attack`` with this activity's weapon fires it. SRD 5.2
     §Making an Attack: the swing fires the weapon's attacks and the riders the
@@ -13178,7 +13223,10 @@ def _resolve_intent_activities(
         fetched_weapon = get_lib_loader().get_weapon(intent.weapon_id)
         if fetched_weapon is not None:
             fetched_weapon = _wielded(fetched_weapon, caster)
-            activities = [a for a in fetched_weapon.activities if _rides_the_swing(a)]
+            activities = _swing_activities(
+                [a for a in fetched_weapon.activities if _rides_the_swing(a)],
+                intent.activity_id,
+            )
             # SRD §Weapon Attacks — most mundane weapons ship the AttackActivity
             # on ``Weapon.activities``; a handful of magic weapons whose attack
             # rides their base weapon ship empty activities. Synthesize one from
@@ -14383,6 +14431,8 @@ async def submit_player_intent(
     # carries a template resolves against the creatures that area affects
     # (``_area_targets``); any other intent resolves against its named target.
     targets = _resolve_targets(live, current, intent, activities, cast_spell)
+    if intent.intent_type == "attack":
+        activities = _vs_creature_types(live, activities, targets)
 
     # SRD §Reactions — drain any pending target-owned reactions (Shield)
     # BEFORE the sidecar projection below, so a just-applied reaction effect

@@ -27,6 +27,7 @@ from pydantic import BaseModel, ConfigDict
 # Foundry CONST.ACTIVE_EFFECT_MODES values the senses allowlist honors.
 _MODE_ADD = 2
 _MODE_UPGRADE = 4  # "max" semantics
+_MODE_OVERRIDE = 5  # fija el valor
 
 # Allowlisted senses change-key suffixes → CombatantSenses field name.
 _SENSE_KEYS = {
@@ -150,6 +151,9 @@ def _resolve_movement_modes(
             move_values[field] = literal if current is None else max(current, literal)
         elif mode == _MODE_ADD:
             move_values[field] = literal if current is None else current + literal
+        elif mode == _MODE_OVERRIDE:
+            # Anillo de natación (velocidad nadando 40): fija la velocidad.
+            move_values[field] = literal
         else:
             skipped.append(f"system.attributes.movement.{field}")
     return move_values
@@ -180,6 +184,7 @@ def interpret_passive_stats(
     # buffered and resolved *after* the loop, once walk_speed_bonus is known, so
     # a ``@attributes.movement.walk`` token sees the boosted speed.
     walk_speed_bonus = 0
+    walk_floor = 0
     mode_changes: list[tuple[str, str, int]] = []
 
     # Species trait_grants: dr:<t> -> resistance, di:<t> -> immunity,
@@ -224,6 +229,9 @@ def interpret_passive_stats(
             literal = _parse_literal_int(change.value)
             if literal is not None and change.mode == _MODE_ADD:
                 walk_speed_bonus += literal
+            elif literal is not None and change.mode == _MODE_UPGRADE:
+                # Botas de zancadas y brincos: velocidad mínima 30.
+                walk_floor = max(walk_floor, literal)
             else:
                 skipped.append(key)
         elif key in _MOVE_MODE_KEYS:
@@ -232,6 +240,8 @@ def interpret_passive_stats(
         else:
             # Any non-allowlisted key (ci, bonuses, hp, ...) -> deferred.
             skipped.append(key)
+
+    walk_speed_bonus = max(walk_speed_bonus, walk_floor - species_base_speed)
 
     # Merge species senses by max (mode-4 / upgrade semantics).
     if species_senses is not None:

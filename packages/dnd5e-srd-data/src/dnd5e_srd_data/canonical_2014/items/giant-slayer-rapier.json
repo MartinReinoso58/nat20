@@ -97,7 +97,7 @@
     },
     {
       "activation": {
-        "condition": "",
+        "condition": "vs:giant",
         "override": false,
         "reaction_conditions": [],
         "type": "",
@@ -113,7 +113,10 @@
         "targets": []
       },
       "damage": {
-        "on_save": "full",
+        "critical": {
+          "allow": true,
+          "bonus": ""
+        },
         "parts": [
           {
             "bonus": "",
@@ -148,23 +151,13 @@
       "flags": {},
       "id": "pyfZl6LF9gpRxncA",
       "img": "",
-      "kind": "save",
+      "kind": "damage",
       "name": "",
       "range": {
         "override": false,
         "special": "",
         "units": "ft",
         "value": "5"
-      },
-      "save": {
-        "ability": [
-          "str"
-        ],
-        "dc": {
-          "calculation": "",
-          "formula": "15"
-        },
-        "ignore_cover": false
       },
       "sort": 0,
       "target": {

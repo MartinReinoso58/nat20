@@ -207,7 +207,7 @@
     },
     {
       "activation": {
-        "condition": "When you hit with an attack using the staff",
+        "condition": "opcional",
         "override": false,
         "reaction_conditions": [],
         "type": "",

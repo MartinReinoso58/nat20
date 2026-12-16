@@ -31,7 +31,7 @@
       },
       "damage": {
         "critical": {
-          "bonus": ""
+          "bonus": "4d6"
         },
         "include_base": true,
         "parts": []
@@ -93,107 +93,6 @@
         "require_attunement": false,
         "require_identification": false,
         "require_magic": false
-      }
-    },
-    {
-      "activation": {
-        "condition": "When you attack a creature with this weapon and roll a 20 on the attack roll",
-        "override": false,
-        "reaction_conditions": [],
-        "type": "",
-        "value": null
-      },
-      "applied_effects": [],
-      "consumption": {
-        "scaling": {
-          "allowed": false,
-          "max": ""
-        },
-        "spell_slot": true,
-        "targets": []
-      },
-      "damage": {
-        "critical": {
-          "allow": false,
-          "bonus": ""
-        },
-        "parts": [
-          {
-            "bonus": "",
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "denomination": 6,
-            "number": 4,
-            "scaling": {
-              "formula": "",
-              "mode": "",
-              "number": 1
-            },
-            "types": [
-              "slashing"
-            ]
-          }
-        ]
-      },
-      "description": {
-        "chat_flavor": ""
-      },
-      "duration": {
-        "concentration": false,
-        "override": false,
-        "special": "",
-        "units": "inst",
-        "value": null
-      },
-      "effects": [],
-      "flags": {},
-      "id": "q3i57l0zxELku4X2",
-      "img": "",
-      "kind": "damage",
-      "name": "Natural 20 Damage",
-      "range": {
-        "override": false,
-        "special": "",
-        "units": "self",
-        "value": null
-      },
-      "sort": 0,
-      "target": {
-        "affects": {
-          "choice": false,
-          "count": "",
-          "special": "",
-          "type": ""
-        },
-        "override": false,
-        "prompt": true,
-        "template": {
-          "contiguous": false,
-          "count": "",
-          "height": "",
-          "size": "",
-          "stationary": false,
-          "type": "",
-          "units": "ft",
-          "width": ""
-        }
-      },
-      "uses": {
-        "max": "",
-        "recovery": [],
-        "spent": 0
-      },
-      "visibility": {
-        "identifier": "",
-        "level": {
-          "max": null,
-          "min": null
-        },
-        "require_attunement": false,
-        "require_identification": false,
-        "require_magic": true
       }
     }
   ],

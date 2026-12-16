@@ -97,7 +97,7 @@
     },
     {
       "activation": {
-        "condition": "",
+        "condition": "vs:fiend,undead",
         "override": false,
         "reaction_conditions": [],
         "type": "",
@@ -187,7 +187,7 @@
     },
     {
       "activation": {
-        "condition": "",
+        "condition": "vs:fiend,undead",
         "override": false,
         "reaction_conditions": [],
         "type": "",
