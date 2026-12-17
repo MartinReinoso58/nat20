@@ -1596,7 +1596,7 @@ SUBCLASES = [
                 3,
                 "channel-divinity",
                 "Canalizar divinidad",
-                "Desafío del campeón (enemigos a 30 pies no pueden alejarse) o Recuperar la ventaja (cura 2d8 + nivel a aliados a 0 PG… a menos de la mitad).",
+                "Desafío del campeón (salvación SAB: no pueden alejarse más de 30 pies de ti) o Recuperar la ventaja (acción adicional: aliados a 30 pies con la mitad de PG o menos recuperan 1d6 + CAR).",
             ),
             (
                 7,

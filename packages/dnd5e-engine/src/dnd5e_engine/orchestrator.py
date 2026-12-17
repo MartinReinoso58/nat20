@@ -90,6 +90,7 @@ from dnd5e_engine.activities.actor_stats import (
     save_modifier,
     skill_ability,
 )
+from dnd5e_engine.activities.apply import _apply_modifiers
 from dnd5e_engine.activities.attack import (
     _is_monk_weapon,
     attacker_advantage_flags,
@@ -120,7 +121,7 @@ from dnd5e_engine.activities.conjuration import (
 )
 from dnd5e_engine.activities.context import ActivityResolutionContext
 from dnd5e_engine.activities.d20 import AdvantageSources, roll_d20_test
-from dnd5e_engine.activities.dice import roll_damage_part
+from dnd5e_engine.activities.dice import roll_damage_part, roll_expr
 from dnd5e_engine.activities.effects import is_condition_immune
 from dnd5e_engine.activities.forced_movement import FORCED_MOVEMENT_RIDERS
 from dnd5e_engine.activities.monster_actions import (
@@ -1157,6 +1158,12 @@ def _target_help_advantage_map(
             continue
         helpers = live.help_grants.get(target.entity_id)
         if helpers and any(h in allies for h in helpers):
+            out[target.entity_id] = True
+        elif any(
+            effect.id == _VOW_OF_ENMITY_ID and (effect.origin or "").endswith(f":{attacker_id}")
+            for effect in live.active_effects.get(target.entity_id, ())
+        ):
+            # PHB 2014 Voto de enemistad: ventaja contra esa criatura 1 minuto.
             out[target.entity_id] = True
     return out
 
@@ -9132,16 +9139,29 @@ def _turn_undead_2014(live: _LiveCombat, current: Combatant) -> None:
     minuto o hasta recibir daño (el motor lo modela como asustado de ti, que lo
     aleja). Con Destruir muertos vivientes, si su VD no supera el umbral de tu
     nivel de clérigo, queda destruido."""
-    actor_id = current.entity_id
-    dc = _class_save_dc(current, "wis")
     cleric_level = _class_levels(current).get("cleric", 0)
     threshold = None
     if _DESTROY_UNDEAD_2014 in _granted_feature_slugs(current):
         threshold = next((cr for lvl, cr in _DESTROY_UNDEAD_CR if cleric_level >= lvl), None)
+    _turn_creatures_2014(live, current, frozenset({"undead"}), "wis", threshold)
+
+
+def _turn_creatures_2014(
+    live: _LiveCombat,
+    current: Combatant,
+    kinds: frozenset[str],
+    ability: str,
+    threshold: float | None = None,
+) -> None:
+    """Expulsar (2014): cada criatura de esos tipos a 30 pies salva SAB contra
+    la CD de ``ability``; si falla queda expulsada 1 minuto o hasta recibir
+    daño (asustada de ti), o destruida si su VD no pasa ``threshold``."""
+    actor_id = current.entity_id
+    dc = _class_save_dc(current, ability)
     for target in list(live.initiative):
         if (
             target.entity_id == actor_id
-            or (target.creature_type or "") != "undead"
+            or (target.creature_type or "") not in kinds
             or live.tracked_hp.get(target.entity_id, 0) <= 0
             or not _within_ft(live, actor_id, target.entity_id, 30)
         ):
@@ -9202,22 +9222,317 @@ def _preserve_life_2014(live: _LiveCombat, current: Combatant, intent: PlayerInt
             pool -= amount
 
 
+# PHB 2014 opciones de Canalizar divinidad de las subclases: rasgo ->
+# (subclase, clase, nivel, acción adicional).
+_CHANNEL_OPTIONS_2014: Final[dict[str, tuple[str, str, int, bool]]] = {
+    "light-domain-radiance-of-the-dawn": ("light-domain", "cleric", 2, False),
+    "nature-domain-charm-animals-and-plants": ("nature-domain", "cleric", 2, False),
+    "trickery-domain-cloak-of-shadows": ("trickery-domain", "cleric", 6, False),
+    "arcana-domain-arcane-abjuration": ("arcana-domain", "cleric", 2, False),
+    "order-domain-orders-demand": ("order-domain", "cleric", 2, False),
+    "channel-divinity-sacred-weapon": ("oath-of-devotion", "paladin", 3, False),
+    "channel-divinity-turn-the-unholy": ("oath-of-devotion", "paladin", 3, False),
+    "oath-of-the-ancients-natures-wrath": ("oath-of-the-ancients", "paladin", 3, False),
+    "oath-of-the-ancients-turn-the-faithless": ("oath-of-the-ancients", "paladin", 3, False),
+    "oath-of-vengeance-abjure-enemy": ("oath-of-vengeance", "paladin", 3, False),
+    "oath-of-vengeance-vow-of-enmity": ("oath-of-vengeance", "paladin", 3, True),
+    "oath-of-the-crown-turn-the-tide": ("oath-of-the-crown", "paladin", 3, True),
+    "oath-of-conquest-conquering-presence": ("oath-of-conquest", "paladin", 3, False),
+    "oath-of-the-watchers-abjure-the-extraplanar": ("oath-of-the-watchers", "paladin", 3, False),
+}
+# Tipos de criatura que expulsa cada opción.
+_TURN_KINDS_2014: Final[dict[str, frozenset[str]]] = {
+    "channel-divinity-turn-the-unholy": frozenset({"fiend", "undead"}),
+    "oath-of-the-ancients-turn-the-faithless": frozenset({"fey", "fiend"}),
+    "arcana-domain-arcane-abjuration": frozenset({"celestial", "elemental", "fey", "fiend"}),
+    "oath-of-the-watchers-abjure-the-extraplanar": frozenset(
+        {"aberration", "celestial", "elemental", "fey", "fiend"}
+    ),
+}
+_VOW_OF_ENMITY_ID: Final = "effect:vow-of-enmity"
+_ONE_MINUTE_ROUNDS: Final = 10
+
+
+def _channel_option_ready(current: Combatant, option: str) -> bool:
+    subclass, class_slug, level, _ = _CHANNEL_OPTIONS_2014[option]
+    return _subclass_class_level(current, subclass, class_slug) >= level
+
+
+def _hostiles_within(live: _LiveCombat, current: Combatant, feet: int) -> list[Combatant]:
+    allies = _allied_ids(live, current.entity_id)
+    return [
+        c
+        for c in list(live.initiative)
+        if c.entity_id not in allies
+        and live.tracked_hp.get(c.entity_id, 0) > 0
+        and _within_ft(live, current.entity_id, c.entity_id, feet)
+    ]
+
+
+def _intent_targets(live: _LiveCombat, intent: PlayerIntent) -> list[Combatant]:
+    ids = intent.target_ids or ((intent.target_id,) if intent.target_id else ())
+    return [c for c in (_find_combatant(live, i) for i in ids) if c is not None]
+
+
+def _channel_condition_2014(
+    live: _LiveCombat,
+    current: Combatant,
+    target: Combatant,
+    option: str,
+    condition: str,
+    *,
+    repeat: str | None = None,
+    flags: dict[str, Any] | None = None,
+    rounds: int = _ONE_MINUTE_ROUNDS,
+) -> None:
+    """Aplica el estado de una opción de Canalizar divinidad a ``target`` (que
+    ya falló la salvación). ``repeat`` = característica con la que repite la
+    salvación al final de cada turno suyo."""
+    effect_id = f"effect:channel:{option}"
+    origin = f"channel:{option}:{current.entity_id}"
+    if repeat is not None:
+        live.repeat_save_on_turn_end.setdefault((target.entity_id, effect_id, origin), []).append(
+            {
+                "ability": repeat,
+                "dc": _class_save_dc(current, _channel_ability(current)),
+                "effect_name": option,
+                "condition": condition,
+                "caster_id": current.entity_id,
+            }
+        )
+    _emit(
+        live,
+        EffectApplied(
+            effect=ActiveEffect(
+                id=effect_id,
+                name=option,
+                origin=origin,
+                target_id=target.entity_id,
+                duration=ActiveEffectDuration(rounds=rounds),
+                statuses={condition},
+                flags=flags or {},
+            )
+        ),
+    )
+    _emit(live, ConditionApplied(target_id=target.entity_id, condition=condition))
+
+
+def _channel_ability(current: Combatant) -> str:
+    return "wis" if current.subclass_slug and "domain" in current.subclass_slug else "cha"
+
+
+def _channel_save_all(
+    live: _LiveCombat,
+    current: Combatant,
+    targets: Sequence[Combatant],
+    ability: Ability,
+    option: str,
+    condition: str,
+    *,
+    repeat: str | None = None,
+    flags: dict[str, Any] | None = None,
+    rounds: int = _ONE_MINUTE_ROUNDS,
+) -> None:
+    dc = _class_save_dc(current, _channel_ability(current))
+    for target in targets:
+        if not _roll_simple_save(live, target, ability, dc).succeeded:
+            _channel_condition_2014(
+                live, current, target, option, condition, repeat=repeat, flags=flags, rounds=rounds
+            )
+
+
+def _radiance_of_the_dawn_2014(live: _LiveCombat, current: Combatant) -> None:
+    """Resplandor del alba: enemigos a 30 pies, CON o 2d10 + nivel de clérigo
+    radiante (mitad si salva)."""
+    dc = _class_save_dc(current, "wis")
+    level = _class_levels(current).get("cleric", 0)
+    for target in _hostiles_within(live, current, 30):
+        amount = roll_expr("2d10", live.rng) + level
+        if _roll_simple_save(live, target, "con", dc).succeeded:
+            amount //= 2
+        _emit_channel_damage(live, current, target, amount, "radiant")
+
+
+def _emit_channel_damage(
+    live: _LiveCombat, current: Combatant, target: Combatant, amount: int, damage_type: str
+) -> None:
+    final = _apply_modifiers(
+        amount,
+        cast(DamageType, damage_type),
+        set(target.damage_resistances),
+        set(target.damage_immunities),
+        set(target.damage_vulnerabilities),
+    )
+    if final > 0:
+        _emit(
+            live,
+            DamageApplied(
+                target_id=target.entity_id,
+                amount=final,
+                damage_type=damage_type,
+                is_overkill=final > live.tracked_hp.get(target.entity_id, 0),
+                source_id=current.entity_id,
+            ),
+            dealer_id=current.entity_id,
+        )
+
+
+def _turn_the_tide_2014(live: _LiveCombat, current: Combatant) -> None:
+    """Recuperar la ventaja (Corona): cada aliado a 30 pies con la mitad de sus
+    PG o menos recupera 1d6 + CAR (mínimo 1)."""
+    allies = _allied_ids(live, current.entity_id)
+    for ally in list(live.initiative):
+        hp = live.tracked_hp.get(ally.entity_id, ally.hp_current)
+        if (
+            ally.entity_id in allies
+            and hp <= ally.hp_max // 2
+            and _within_ft(live, current.entity_id, ally.entity_id, 30)
+        ):
+            amount = max(1, roll_expr("1d6", live.rng) + ability_modifier_of(current, "cha"))
+            _emit(live, HealingApplied(target_id=ally.entity_id, amount=amount))
+
+
+def _self_effect_2014(
+    live: _LiveCombat,
+    current: Combatant,
+    option: str,
+    *,
+    statuses: set[str] | None = None,
+    changes: list[ActiveEffectChange] | None = None,
+    flags: dict[str, Any] | None = None,
+    duration: ActiveEffectDuration | None = None,
+) -> None:
+    _emit(
+        live,
+        EffectApplied(
+            effect=ActiveEffect(
+                id=f"effect:channel:{option}",
+                name=option,
+                origin=f"channel:{option}:{current.entity_id}",
+                target_id=current.entity_id,
+                duration=duration or ActiveEffectDuration(rounds=_ONE_MINUTE_ROUNDS),
+                statuses=statuses or set(),
+                changes=changes or [],
+                flags=flags or {},
+            )
+        ),
+    )
+
+
+def _channel_option_2014(
+    live: _LiveCombat, current: Combatant, intent: PlayerIntent, option: str
+) -> None:
+    """Resuelve una opción de Canalizar divinidad de subclase (2014)."""
+    if option in _TURN_KINDS_2014:
+        _turn_creatures_2014(live, current, _TURN_KINDS_2014[option], _channel_ability(current))
+    elif option == "light-domain-radiance-of-the-dawn":
+        _radiance_of_the_dawn_2014(live, current)
+    elif option == "nature-domain-charm-animals-and-plants":
+        beasts = [
+            c
+            for c in _hostiles_within(live, current, 30)
+            if (c.creature_type or "") in ("beast", "plant")
+        ]
+        _channel_save_all(
+            live, current, beasts, "wis", option, "charmed", flags={"ends_on_damage": True}
+        )
+    elif option == "order-domain-orders-demand":
+        _channel_save_all(
+            live, current, _hostiles_within(live, current, 30), "wis", option, "charmed", rounds=1
+        )
+    elif option == "oath-of-conquest-conquering-presence":
+        _channel_save_all(
+            live,
+            current,
+            _hostiles_within(live, current, 30),
+            "wis",
+            option,
+            "frightened",
+            repeat="wis",
+        )
+    elif option == "oath-of-the-ancients-natures-wrath":
+        for target in _intent_targets(live, intent)[:1]:
+            ability: Ability = "str" if target.strength >= target.dexterity else "dex"
+            _channel_save_all(
+                live, current, [target], ability, option, "restrained", repeat=ability
+            )
+    elif option == "oath-of-vengeance-abjure-enemy":
+        for target in _intent_targets(live, intent)[:1]:
+            _channel_save_all(
+                live,
+                current,
+                [target],
+                "wis",
+                option,
+                "frightened",
+                flags={"ends_on_damage": True, "speed_zero_2014": True},
+            )
+    elif option == "oath-of-vengeance-vow-of-enmity":
+        for target in _intent_targets(live, intent)[:1]:
+            _emit(
+                live,
+                EffectApplied(
+                    effect=ActiveEffect(
+                        id=_VOW_OF_ENMITY_ID,
+                        name="Vow of Enmity",
+                        origin=f"channel:{option}:{current.entity_id}",
+                        target_id=target.entity_id,
+                        duration=ActiveEffectDuration(rounds=_ONE_MINUTE_ROUNDS),
+                    )
+                ),
+            )
+    elif option == "oath-of-the-crown-turn-the-tide":
+        _turn_the_tide_2014(live, current)
+    elif option == "channel-divinity-sacred-weapon":
+        bonus = str(max(1, ability_modifier_of(current, "cha")))
+        _self_effect_2014(
+            live,
+            current,
+            option,
+            changes=[
+                ActiveEffectChange(key=f"system.bonuses.{kind}.attack", mode="add", value=bonus)
+                for kind in ("mwak", "rwak")
+            ],
+        )
+    elif option == "trickery-domain-cloak-of-shadows":
+        _self_effect_2014(
+            live,
+            current,
+            option,
+            statuses={"invisible"},
+            flags={"until_end_of_next_turn_of": current.entity_id},
+            duration=ActiveEffectDuration(),
+        )
+
+
 def _handle_channel_divinity_2014(
     live: _LiveCombat, current: Combatant, intent: PlayerIntent
 ) -> bool:
     """Modo 2014: Expulsar muertos vivientes y Preservar la vida. Gastan un uso
     de Canalizar divinidad y la acción (o una acción extra de Oleada). Devuelve
     ``True`` si atendió el intent, también al rechazarlo sin gastar nada."""
-    if (
-        not is_2014()
-        or intent.intent_type != "use_feature"
-        or intent.feature_id not in (_TURN_UNDEAD_2014, _PRESERVE_LIFE_2014)
-        or intent.feature_id not in _granted_feature_slugs(current)
-    ):
+    if not is_2014() or intent.intent_type != "use_feature" or intent.feature_id is None:
         return False
+    option = intent.feature_id
+    if option in _CHANNEL_OPTIONS_2014:
+        if not _channel_option_ready(current, option):
+            return False
+        bonus_action = _CHANNEL_OPTIONS_2014[option][3]
+    elif option not in (
+        _TURN_UNDEAD_2014,
+        _PRESERVE_LIFE_2014,
+    ) or option not in _granted_feature_slugs(current):
+        return False
+    else:
+        bonus_action = False
     actor_id = current.entity_id
     pool = _channel_divinity_pool(current)
-    payment = _action_payment(current, "use_feature")
+    if bonus_action:
+        payment: dict[str, Any] = (
+            {"bonus_action_available": False} if current.bonus_action_available else {}
+        )
+    else:
+        payment = _action_payment(current, "use_feature")
     if not payment:
         _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_action_economy"))
         return True
@@ -9227,11 +9542,14 @@ def _handle_channel_divinity_2014(
     _increment_feature_use(live, actor_id, pool, 1)
     _update_combatant(live, actor_id, **payment)
     _emit(live, IntentSubmitted(actor_id=actor_id, intent_type="use_feature"))
-    if intent.feature_id == _TURN_UNDEAD_2014:
+    if option == _TURN_UNDEAD_2014:
         _turn_undead_2014(live, current)
-    else:
+    elif option == _PRESERVE_LIFE_2014:
         _preserve_life_2014(live, current, intent)
-    _end_action(live, actor_id, intent)
+    else:
+        _channel_option_2014(live, current, intent, option)
+    if not bonus_action:
+        _end_action(live, actor_id, intent)
     return True
 
 
