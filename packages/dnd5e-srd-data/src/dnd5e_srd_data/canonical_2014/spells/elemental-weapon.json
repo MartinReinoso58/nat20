@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "7927fa163988c289",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -108,7 +118,45 @@
     "value": ""
   },
   "name": "Elemental Weapon (Arma elemental)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.mwak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "1"
+        },
+        {
+          "key": "system.bonuses.rwak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "1"
+        },
+        {
+          "key": "system.bonuses.mwak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "1d4[fire]"
+        },
+        {
+          "key": "system.bonuses.rwak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "1d4[fire]"
+        }
+      ],
+      "description": "El arma se vuelve +1 y hace 1d4 extra de un tipo elemental. Mejora con espacios m\u00e1s altos.",
+      "disabled": true,
+      "duration": {
+        "seconds": 3600
+      },
+      "id": "7927fa163988c289",
+      "name": "Elemental Weapon (Arma elemental)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

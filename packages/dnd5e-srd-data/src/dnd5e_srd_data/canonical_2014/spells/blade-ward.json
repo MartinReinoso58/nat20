@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "d99b0f2758b0a48d",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -108,7 +118,39 @@
     "value": ""
   },
   "name": "Blade Ward (Custodia de cuchillas)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "bludgeoning"
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "piercing"
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "slashing"
+        }
+      ],
+      "description": "Hasta tu siguiente turno, resistencia al da\u00f1o contundente, perforante y cortante de ataques con armas.",
+      "disabled": true,
+      "duration": {
+        "seconds": 6
+      },
+      "id": "d99b0f2758b0a48d",
+      "name": "Blade Ward (Custodia de cuchillas)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "c06a25e187d445dc",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -109,7 +119,27 @@
     "value": ""
   },
   "name": "Shadow of Moil (Sombra de Moil)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "radiant"
+        }
+      ],
+      "description": "Sombras: resistencia a radiante y quien te golpee recibe 2d8 necr\u00f3tico.",
+      "disabled": true,
+      "duration": {
+        "seconds": 60
+      },
+      "id": "c06a25e187d445dc",
+      "name": "Shadow of Moil (Sombra de Moil)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

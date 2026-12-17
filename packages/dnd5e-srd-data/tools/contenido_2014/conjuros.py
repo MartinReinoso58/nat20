@@ -266,6 +266,88 @@ def _marca(doc: dict[str, Any]) -> dict[str, Any]:
     return doc
 
 
+# Conjuros que te dan un efecto propio mientras duran: claves de Foundry que
+# el motor ya aplica (resistencias, bonos al ataque y daño con tipo) y su
+# duración en segundos. Solo mecánicas, resumidas.
+_DR = "system.traits.dr.value"
+_MEJORAS: dict[str, tuple[list[tuple[str, str]], int]] = {
+    "blade-ward": ([(_DR, "bludgeoning"), (_DR, "piercing"), (_DR, "slashing")], 6),
+    "elemental-weapon": (
+        [
+            ("system.bonuses.mwak.attack", "1"),
+            ("system.bonuses.rwak.attack", "1"),
+            ("system.bonuses.mwak.damage", "1d4[fire]"),
+            ("system.bonuses.rwak.damage", "1d4[fire]"),
+        ],
+        3600,
+    ),
+    "holy-weapon": (
+        [
+            ("system.bonuses.mwak.damage", "2d8[radiant]"),
+            ("system.bonuses.rwak.damage", "2d8[radiant]"),
+        ],
+        3600,
+    ),
+    "spirit-shroud": (
+        [
+            ("system.bonuses.mwak.damage", "1d8[radiant]"),
+            ("system.bonuses.rwak.damage", "1d8[radiant]"),
+            ("system.bonuses.msak.damage", "1d8[radiant]"),
+            ("system.bonuses.rsak.damage", "1d8[radiant]"),
+        ],
+        60,
+    ),
+    "crusaders-mantle": (
+        [
+            ("system.bonuses.mwak.damage", "1d4[radiant]"),
+            ("system.bonuses.rwak.damage", "1d4[radiant]"),
+        ],
+        60,
+    ),
+    "intellect-fortress": ([(_DR, "psychic")], 3600),
+    "investiture-of-stone": (
+        [(_DR, "bludgeoning"), (_DR, "piercing"), (_DR, "slashing")],
+        600,
+    ),
+    "shadow-of-moil": ([(_DR, "radiant")], 60),
+}
+
+
+def _mejora(doc: dict[str, Any]) -> dict[str, Any]:
+    """Convierte un conjuro de la tabla ``_MEJORAS`` en un efecto sobre el
+    lanzador; Armadura de Agathys da 5 PG temporales por nivel del espacio."""
+    if doc["slug"] == "armor-of-agathys":
+        act = copy.deepcopy(_plantilla("false-life")["activities"][0])
+        act["healing"].update({"bonus": "4", "denomination": 1, "number": 1, "types": ["temphp"]})
+        act["healing"]["scaling"] = {"formula": "5", "mode": "whole", "number": None}
+        act["activation"] = doc["activities"][0]["activation"]
+        act["target"]["affects"] = {"choice": False, "count": "", "special": "", "type": "self"}
+        doc["activities"] = [act]
+        return doc
+    if doc["slug"] not in _MEJORAS:
+        return doc
+    cambios, segundos = _MEJORAS[doc["slug"]]
+    eid = _id(f"{doc['slug']}-mejora")
+    act = doc["activities"][0]
+    act["effects"] = [
+        {"id": eid, "level": {"max": None, "min": None}, "on_save": None, "riders": None}
+    ]
+    act["target"]["affects"] = {"choice": False, "count": "", "special": "", "type": "self"}
+    doc["passive_effects"] = [
+        {
+            "changes": [{"key": k, "mode": 2, "priority": None, "value": v} for k, v in cambios],
+            "description": doc["description"],
+            "disabled": True,
+            "duration": {"seconds": segundos},
+            "id": eid,
+            "name": doc["name"],
+            "statuses": [],
+            "transfer": False,
+        }
+    ]
+    return doc
+
+
 def C(  # noqa: N802  (atajo corto para la tabla de datos)
     slug: str,
     name: str,
@@ -2344,7 +2426,7 @@ def escribir_conjuros(conjuros: list[Conjuro]) -> list[Path]:
             previo = json.loads(path.read_text(encoding="utf-8"))
             if (previo.get("provenance") or {}).get("source") != "homebrew":
                 raise ValueError(f"{c.slug} pisaría un conjuro del SRD")
-        spell = Spell.model_validate(_marca(_documento(c)))
+        spell = Spell.model_validate(_mejora(_marca(_documento(c))))
         path.write_text(
             json.dumps(spell.model_dump(mode="json"), indent=2, sort_keys=True),
             encoding="utf-8",

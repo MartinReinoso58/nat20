@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "f6411001ff75101a",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -108,7 +118,33 @@
     "value": ""
   },
   "name": "Holy Weapon (Arma sagrada)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.mwak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "2d8[radiant]"
+        },
+        {
+          "key": "system.bonuses.rwak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "2d8[radiant]"
+        }
+      ],
+      "description": "El arma hace 2d8 radiante extra; al terminar estalla y ciega.",
+      "disabled": true,
+      "duration": {
+        "seconds": 3600
+      },
+      "id": "f6411001ff75101a",
+      "name": "Holy Weapon (Arma sagrada)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

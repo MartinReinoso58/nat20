@@ -27,11 +27,38 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "fYF3Na2tHtDcgC6j",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
+      "healing": {
+        "bonus": "4",
+        "custom": {
+          "enabled": false,
+          "formula": ""
+        },
+        "denomination": 1,
+        "number": 1,
+        "scaling": {
+          "formula": "5",
+          "mode": "whole",
+          "number": null
+        },
+        "types": [
+          "temphp"
+        ]
+      },
       "id": "dnd5eactivity000",
       "img": "",
-      "kind": "utility",
+      "kind": "heal",
       "name": "Cast",
       "range": {
         "override": false,
@@ -39,19 +66,13 @@
         "units": "self",
         "value": null
       },
-      "roll": {
-        "formula": "",
-        "name": "",
-        "prompt": false,
-        "visible": false
-      },
       "sort": 0,
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,

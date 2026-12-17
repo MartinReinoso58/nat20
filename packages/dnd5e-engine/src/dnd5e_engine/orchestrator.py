@@ -15013,6 +15013,12 @@ _SMITES_2014: Final[dict[str, tuple[int, int, int, str, bool, tuple[str, str] | 
     "blinding-smite": (3, 8, 0, "radiant", True, ("con", "blinded")),
     "staggering-smite": (4, 6, 0, "psychic", True, None),
     "banishing-smite": (5, 10, 0, "force", False, None),
+    # Conjuros de los libros que también cargan el próximo golpe con arma.
+    # Golpe atrapador: el daño por turno del apresado se suma de una vez.
+    "ensnaring-strike": (1, 6, 1, "piercing", False, ("str", "restrained")),
+    "hail-of-thorns": (1, 10, 1, "piercing", False, None),
+    "zephyr-strike": (1, 8, 0, "force", False, None),
+    "lightning-arrow": (4, 8, 1, "lightning", False, None),
 }
 _SMITE_EFFECT_PREFIX: Final = "effect:smite:"
 

@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "6e1890be51d2b993",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -107,7 +117,33 @@
     "value": ""
   },
   "name": "Crusader's Mantle (Manto del cruzado)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.mwak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "1d4[radiant]"
+        },
+        {
+          "key": "system.bonuses.rwak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "1d4[radiant]"
+        }
+      ],
+      "description": "T\u00fa y tus aliados a 30 pies hacen 1d4 radiante extra con sus armas.",
+      "disabled": true,
+      "duration": {
+        "seconds": 60
+      },
+      "id": "6e1890be51d2b993",
+      "name": "Crusader's Mantle (Manto del cruzado)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

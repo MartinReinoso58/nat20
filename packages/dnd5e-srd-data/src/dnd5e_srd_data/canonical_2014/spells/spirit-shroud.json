@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "6ac8356923ce72ee",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -108,7 +118,45 @@
     "value": ""
   },
   "name": "Spirit Shroud (Sudario espiritual)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.mwak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "1d8[radiant]"
+        },
+        {
+          "key": "system.bonuses.rwak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "1d8[radiant]"
+        },
+        {
+          "key": "system.bonuses.msak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "1d8[radiant]"
+        },
+        {
+          "key": "system.bonuses.rsak.damage",
+          "mode": 2,
+          "priority": null,
+          "value": "1d8[radiant]"
+        }
+      ],
+      "description": "Tus impactos a 10 pies hacen 1d8 radiante, necr\u00f3tico o fr\u00edo extra y el objetivo no se cura.",
+      "disabled": true,
+      "duration": {
+        "seconds": 60
+      },
+      "id": "6ac8356923ce72ee",
+      "name": "Spirit Shroud (Sudario espiritual)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

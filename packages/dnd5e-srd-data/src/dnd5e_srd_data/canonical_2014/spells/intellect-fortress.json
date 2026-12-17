@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "38ddd702f80cb8b7",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -107,7 +117,27 @@
     "value": ""
   },
   "name": "Intellect Fortress (Fortaleza intelectual)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "psychic"
+        }
+      ],
+      "description": "Resistencia a ps\u00edquico y ventaja en salvaciones de Inteligencia, Sabidur\u00eda y Carisma.",
+      "disabled": true,
+      "duration": {
+        "seconds": 3600
+      },
+      "id": "38ddd702f80cb8b7",
+      "name": "Intellect Fortress (Fortaleza intelectual)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false
