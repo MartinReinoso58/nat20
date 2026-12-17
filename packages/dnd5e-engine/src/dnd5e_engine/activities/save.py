@@ -46,6 +46,7 @@ from collections import defaultdict
 from typing import TYPE_CHECKING, Final, get_args
 
 from dnd5e_engine.activities.apply import apply_damage
+from dnd5e_engine.activities.context import add_spell_damage_bonus
 from dnd5e_engine.activities.dice import roll_damage_part, roll_expr
 from dnd5e_engine.activities.effects import apply_activity_effects
 from dnd5e_engine.activities.formula import resolve_damage_block, resolve_roll_data
@@ -238,6 +239,13 @@ def _roll_shared_damage(
             base_level=ctx.base_spell_level,
         )
         parts.append((damage_type, raw_part))
+    if ctx.base_spell_level is not None:
+        for index, (kind, amount) in enumerate(parts):
+            bucket = {kind: 0}
+            add_spell_damage_bonus(ctx, bucket)
+            if bucket[kind]:
+                parts[index] = (kind, amount + bucket[kind])
+                break
     return parts
 
 

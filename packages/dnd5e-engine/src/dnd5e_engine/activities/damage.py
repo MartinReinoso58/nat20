@@ -39,6 +39,7 @@ from collections import defaultdict
 from typing import TYPE_CHECKING
 
 from dnd5e_engine.activities.apply import apply_damage
+from dnd5e_engine.activities.context import add_spell_damage_bonus
 from dnd5e_engine.activities.dice import roll_damage_part, roll_expr
 from dnd5e_engine.activities.effects import apply_activity_effects
 from dnd5e_engine.activities.formula import resolve_damage_block, resolve_roll_data
@@ -109,6 +110,8 @@ def resolve_damage(activity: DamageActivity, ctx: ActivityResolutionContext) -> 
     if is_crit and critical.bonus and first_type is not None:
         by_type[first_type] += _resolve_critical_bonus(critical.bonus, ctx)
 
+    if ctx.base_spell_level is not None:
+        add_spell_damage_bonus(ctx, by_type)
     shared = dict(by_type)
     cast_level = ctx.slot_level or ctx.base_spell_level or 0
     for target in ctx.targets:

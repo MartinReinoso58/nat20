@@ -2,7 +2,7 @@
 
 Generado por `packages/dnd5e-engine/scripts/cobertura_2014.py`.
 
-Rasgos de clase: 📄 76, ✅ 29, ⬜ 25.
+Rasgos de clase: 📄 76, ✅ 34, ⬜ 20.
 
 ✅ el motor lo resuelve · 🟡 algunas opciones · ⬜ el motor lo rechaza (`unsupported_activity`) · 📄 rasgo sin acción propia (pasivo o solo descrito; puede no tener efecto en el motor)
 
@@ -38,7 +38,7 @@ Subclases: Alchemist (Alquimista), Armorer (Armero), Artillerist (Artillero), Ba
 | 5 | Fast Movement | 📄 |
 | 7 | Feral Instinct | 📄 |
 | 9 | Brutal Critical | 📄 |
-| 11 | Relentless Rage | ⬜ |
+| 11 | Relentless Rage | ✅ |
 | 15 | Persistent Rage | 📄 |
 | 18 | Indomitable Might | ⬜ |
 | 20 | Primal Champion | 📄 |
@@ -98,7 +98,7 @@ Subclases: Circle of Dreams (Círculo de los Sueños), Circle of Spores (Círcul
 | 2 | Action Surge | ✅ |
 | 3 | Martial Archetype | 📄 |
 | 5 | Extra Attack | ✅ |
-| 9 | Indomitable | ⬜ |
+| 9 | Indomitable | ✅ |
 | 11 | Extra Attack (2) | ✅ |
 | 20 | Extra Attack (3) | ✅ |
 
@@ -116,7 +116,7 @@ Subclases: Arcane Archer (Arquero Arcano), Battle Master (Maestro de Batalla), C
 | 2 | Step of the Wind | ✅ |
 | 2 | Unarmored Movement | ✅ |
 | 3 | Monastic Tradition | 📄 |
-| 3 | Deflect Missiles | ⬜ |
+| 3 | Deflect Missiles | ✅ |
 | 4 | Slow Fall | ⬜ |
 | 5 | Extra Attack | ✅ |
 | 5 | Stunning Strike | ✅ |
@@ -147,7 +147,7 @@ Subclases: Way of Mercy (Camino de la Misericordia), Way of Shadow (Camino de la
 | 5 | Extra Attack | ✅ |
 | 6 | Aura of Protection | 📄 |
 | 10 | Aura of Courage | 📄 |
-| 11 | Improved Divine Smite | ⬜ |
+| 11 | Improved Divine Smite | ✅ |
 | 14 | Cleansing Touch | ⬜ |
 
 Subclases: Oath of Conquest (Juramento de Conquista), Oath of Devotion, Oath of Glory (Juramento de Gloria), Oath of Redemption (Juramento de Redención), Oath of the Ancients (Juramento de los Antiguos), Oath of the Crown (Juramento de la Corona), Oath of the Watchers (Juramento de los Vigilantes), Oath of Vengeance (Juramento de Venganza).
@@ -180,7 +180,7 @@ Subclases: Beast Master (Señor de las Bestias), Fey Wanderer (Errante Feérico)
 | 1 | Thieves' Cant | 📄 |
 | 2 | Cunning Action | ✅ |
 | 3 | Roguish Archetype | 📄 |
-| 5 | Uncanny Dodge | ⬜ |
+| 5 | Uncanny Dodge | ✅ |
 | 7 | Evasion | 📄 |
 | 11 | Reliable Talent | 📄 |
 | 14 | Blindsense | 📄 |
@@ -267,7 +267,7 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Half-Elf, Drow Descent (Costa de la Espada) | fey-ancestry 📄, half-elf-drow-scag-heritage 📄 |
 | Half-Elf, Moon/Sun Elf Descent (Costa de la Espada) | fey-ancestry 📄, half-elf-moon-sun-scag-heritage 📄 |
 | Half-Elf, Wood Elf Descent (Costa de la Espada) | fey-ancestry 📄, half-elf-wood-scag-heritage 📄 |
-| Half-Orc | relentless-endurance ⬜, savage-attacks 📄 |
+| Half-Orc | relentless-endurance ✅, savage-attacks 📄 |
 | Harengon (Mordenkainen) | harengon-motm-hare-trigger 📄, harengon-motm-leporine-senses 📄, harengon-motm-lucky-footwork 📄, harengon-motm-rabbit-hop 📄 |
 | High Elf | fey-ancestry 📄, trance 📄 |
 | Hill Dwarf | dwarven-resilience 📄, stonecunning 📄 |

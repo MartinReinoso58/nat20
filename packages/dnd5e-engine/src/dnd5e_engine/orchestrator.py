@@ -78,6 +78,7 @@ from dnd5e_srd_data.schema.spell import (
     SpellComponent,
     SpellDurationUnits,
     SpellRangeUnits,
+    SpellSchool,
 )
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -5582,13 +5583,19 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
     # turn, not only the attacker's own: an opportunity attack on another
     # creature's turn can use them again.
     for idx, c in enumerate(live.initiative):
-        if c.sneak_attack_spent_this_turn or c.savage_attacker_spent_this_turn:
+        if (
+            c.sneak_attack_spent_this_turn
+            or c.savage_attacker_spent_this_turn
+            or c.divine_strike_spent_this_turn
+        ):
             live.initiative[idx] = c.model_copy(
                 update={
                     "sneak_attack_spent_this_turn": False,
                     "savage_attacker_spent_this_turn": False,
+                    "divine_strike_spent_this_turn": False,
                 }
             )
+    _survivor_2014(live, event.actor_id)
     # SRD 5.2 §Actions in Combat — Help: "This benefit expires at the start
     # of your next turn" — the HELPER's own next turn, not the helped-
     # against target's. Strip this actor's entity_id out of every grant
@@ -5853,6 +5860,8 @@ def _emit_apply_damage(
             _emit_legendary_resistance_used(live, event.target_id, lr_remaining)
         if not succeeded:
             _drop_concentration(live, event.target_id)
+    if new_hp <= 0 < tracked:
+        _dark_ones_blessing_2014(live, dealer_id, event.target_id)
     if knocked_out:
         _knock_out(live, event.target_id, attacker_id=dealer_id)
     elif new_hp <= 0 and event.target_id not in live.dead_ids:
@@ -14399,6 +14408,139 @@ def _pending_smite_2014(live: _LiveCombat, attacker: Combatant) -> tuple[str, st
     return str(effect.flags["smite_2014"]), str(effect.flags["smite_type"]), melee_only
 
 
+# PHB 2014 Golpe divino (clérigo 8, 2d8 en 14): dominio -> tipo de daño
+# (None = el del arma, dominio de la Guerra). Naturaleza elige frío, fuego o
+# relámpago: el motor usa frío salvo que ``chosen_traits`` diga
+# ``divine-strike:<tipo>``.
+_DIVINE_STRIKE_2014: Final[dict[str, str | None]] = {
+    "life-domain": "radiant",
+    "nature-domain": "cold",
+    "tempest-domain": "thunder",
+    "trickery-domain": "poison",
+    "war-domain": None,
+    "forge-domain": "fire",
+    "order-domain": "psychic",
+    "twilight-domain": "radiant",
+}
+_DIVINE_STRIKE_LEVEL: Final = 8
+_DIVINE_STRIKE_UPGRADE: Final = 14
+# PHB 2014 Lanzamiento potente (clérigo 8): +SAB al daño de los trucos.
+_POTENT_SPELLCASTING_2014: Final = frozenset(
+    {"knowledge-domain", "light-domain", "arcana-domain", "grave-domain", "peace-domain"}
+)
+_POTENT_SPELLCASTING_LEVEL: Final = 8
+_EMPOWERED_EVOCATION_LEVEL: Final = 10
+_ELEMENTAL_AFFINITY_LEVEL: Final = 6
+_IMPROVED_CRITICAL_LEVEL: Final = 3
+_SUPERIOR_CRITICAL_LEVEL: Final = 15
+_SURVIVOR_LEVEL: Final = 18
+
+
+def _subclass_class_level(c: Combatant, subclass: str | frozenset[str], class_slug: str) -> int:
+    """Nivel de ``class_slug`` si ``c`` tiene esa subclase (o una de ellas)."""
+    names = {subclass} if isinstance(subclass, str) else subclass
+    if c.subclass_slug not in names:
+        return 0
+    return _class_levels(c).get(class_slug, 0)
+
+
+def _weapon_crit_threshold_2014(c: Combatant) -> int | None:
+    """PHB 2014 Campeón: Crítico mejorado (19) y superior (18, nivel 15)."""
+    level = _subclass_class_level(c, "champion", "fighter") if is_2014() else 0
+    if level >= _SUPERIOR_CRITICAL_LEVEL:
+        return 18
+    return 19 if level >= _IMPROVED_CRITICAL_LEVEL else None
+
+
+def _divine_strike_2014(live: _LiveCombat, c: Combatant) -> tuple[str, str | None] | None:
+    """PHB 2014 Golpe divino: una vez en cada uno de sus turnos, el clérigo
+    suma 1d8 (2d8 en nivel 14) al golpe con arma."""
+    if (
+        not is_2014()
+        or c.divine_strike_spent_this_turn
+        or live.current_actor_id != c.entity_id
+        or c.subclass_slug not in _DIVINE_STRIKE_2014
+    ):
+        return None
+    level = _class_levels(c).get("cleric", 0)
+    if level < _DIVINE_STRIKE_LEVEL:
+        return None
+    damage_type = _DIVINE_STRIKE_2014[c.subclass_slug]
+    if c.subclass_slug == "nature-domain":
+        chosen = [t for t in c.chosen_traits if t.startswith("divine-strike:")]
+        if chosen:
+            damage_type = chosen[0].removeprefix("divine-strike:")
+    return ("2d8" if level >= _DIVINE_STRIKE_UPGRADE else "1d8"), damage_type
+
+
+def _record_divine_strike_2014(
+    live: _LiveCombat, caster: Combatant, actx: ActivityResolutionContext
+) -> None:
+    if actx.divine_strike_hit:
+        _update_combatant(live, caster.entity_id, divine_strike_spent_this_turn=True)
+
+
+def _spell_damage_bonus_2014(
+    c: Combatant, spell: Spell | None, spellcasting_ability: str | None
+) -> tuple[int, frozenset[str] | None] | None:
+    """PHB 2014 bonos de subclase o invocación al daño de un conjuro:
+    Explosión agonizante (+CAR a Explosión sobrenatural), Lanzamiento potente
+    (+SAB a los trucos de clérigo), Evocación potenciada (+INT a las
+    evocaciones de mago, nivel 10) y Afinidad elemental (hechicero dracónico
+    6: +CAR al daño del tipo de su ancestro, ``chosen_traits`` ``dr:<tipo>``)."""
+    if not is_2014() or spell is None:
+        return None
+    if spell.slug == "eldritch-blast" and "agonizing-blast" in c.chosen_features:
+        return ability_modifier_of(c, "cha"), None
+    if (
+        spell.level == 0
+        and spellcasting_ability == "wis"
+        and _subclass_class_level(c, _POTENT_SPELLCASTING_2014, "cleric")
+        >= _POTENT_SPELLCASTING_LEVEL
+    ):
+        return ability_modifier_of(c, "wis"), None
+    if (
+        spell.school == SpellSchool.EVOCATION
+        and spellcasting_ability == "int"
+        and _subclass_class_level(c, "school-of-evocation", "wizard") >= _EMPOWERED_EVOCATION_LEVEL
+    ):
+        return ability_modifier_of(c, "int"), None
+    if _subclass_class_level(c, "draconic-bloodline", "sorcerer") >= _ELEMENTAL_AFFINITY_LEVEL:
+        kinds = frozenset(t.removeprefix("dr:") for t in c.chosen_traits if t.startswith("dr:"))
+        if kinds:
+            return ability_modifier_of(c, "cha"), kinds
+    return None
+
+
+def _survivor_2014(live: _LiveCombat, actor_id: str) -> None:
+    """PHB 2014 Superviviente (Campeón 18): al empezar su turno, con al menos
+    1 PG y no más de la mitad, recupera 5 + CON."""
+    c = _find_combatant(live, actor_id)
+    if (
+        c is None
+        or not is_2014()
+        or _subclass_class_level(c, "champion", "fighter") < (_SURVIVOR_LEVEL)
+    ):
+        return
+    hp = live.tracked_hp.get(actor_id, c.hp_current)
+    if 0 < hp <= c.hp_max // 2:
+        amount = min(c.hp_max - hp, 5 + ability_modifier_of(c, "con"))
+        if amount > 0:
+            _emit(live, HealingApplied(target_id=actor_id, amount=amount))
+
+
+def _dark_ones_blessing_2014(live: _LiveCombat, dealer_id: str | None, target_id: str) -> None:
+    """PHB 2014 Bendición del Oscuro (brujo del Infernal): al dejar a 0 PG a
+    una criatura hostil gana PG temporales = CAR + nivel de brujo (mínimo 1)."""
+    dealer = _find_combatant(live, dealer_id) if dealer_id and is_2014() else None
+    if dealer is None or target_id in _allied_ids(live, dealer.entity_id):
+        return
+    level = _subclass_class_level(dealer, "the-fiend", "warlock")
+    if level:
+        amount = max(1, ability_modifier_of(dealer, "cha") + level)
+        _emit(live, TempHpApplied(target_id=dealer.entity_id, amount=amount))
+
+
 def _consume_smite_2014(
     live: _LiveCombat, attacker: Combatant, actx: ActivityResolutionContext | None
 ) -> None:
@@ -14520,6 +14662,8 @@ def _pc_attack_context_kwargs(
         "target_distance_ft": _target_distance_map(live, current.entity_id, geometry_targets),
         "mark_damage": _mark_damage_2014(live, current, geometry_targets),
         "pending_smite": _pending_smite_2014(live, current),
+        "weapon_crit_threshold": _weapon_crit_threshold_2014(current),
+        "divine_strike": _divine_strike_2014(live, current),
         # SRD 5.2 §Actions in Combat — Dodge: per-target dodge-benefit flag
         # folded into attack disadvantage (attack.py). C16b: *"any attack roll
         # made against you has Disadvantage if you can see the attacker"* —
@@ -15061,6 +15205,7 @@ async def submit_player_intent(
             knock_out=intent.knock_out and intent.intent_type == "attack",
             knock_out_exempt_ids=frozenset(live.summons),
             polearm_butt=funding == "polearm_bonus",
+            spell_damage_bonus=_spell_damage_bonus_2014(current, cast_spell, spellcasting_ability),
             damage_type_choices=_feature_damage_type_choices(current, intent, feature_invocation),
             healing_minimums=_feature_healing_minimums(intent, feature_invocation),
             **_pc_attack_context_kwargs(
@@ -15168,6 +15313,8 @@ async def submit_player_intent(
     )
     _sync_legendary_resistance(live, pre_event_count)
     _consume_smite_2014(live, current, actx)
+    if actx is not None:
+        _record_divine_strike_2014(live, current, actx)
 
     # SRD §Hold Person / §Hold Monster — *"At the end of each of its turns,
     # the target repeats the save."* This runs as the ``engine:repeat-save``

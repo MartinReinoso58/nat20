@@ -37,6 +37,13 @@ _PASIVOS_DEL_MOTOR = {
     "sneak-attack",
     "diamond-soul",
     "ki",
+    # Los aplica el motor solo, sin acción propia.
+    "relentless-rage",
+    "indomitable",
+    "deflect-missiles",
+    "uncanny-dodge",
+    "relentless-endurance",
+    "improved-divine-smite",
 }
 
 

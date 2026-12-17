@@ -240,6 +240,9 @@ def build_activity_context(
     mark_damage: dict[str, list[tuple[str, str | None, bool]]] | None = None,
     pending_smite: tuple[str, str, bool] | None = None,
     polearm_butt: bool = False,
+    weapon_crit_threshold: int | None = None,
+    divine_strike: tuple[str, str | None] | None = None,
+    spell_damage_bonus: tuple[int, frozenset[str] | None] | None = None,
     attacker_invisibility_pierced_by: dict[str, bool] | None = None,
     target_invisibility_pierced: dict[str, bool] | None = None,
     attacker_fear_source_in_sight: bool = True,
@@ -560,6 +563,9 @@ def build_activity_context(
         mark_damage=dict(mark_damage or {}),
         pending_smite=pending_smite,
         polearm_butt=polearm_butt,
+        weapon_crit_threshold=weapon_crit_threshold,
+        divine_strike=divine_strike,
+        spell_damage_bonus=spell_damage_bonus,
         # C16b — SRD 5.2 Invisible "can somehow see you" carve-out: the two
         # PRE-RESOLVED per-target piercing maps, computed by the orchestrator
         # (``_invisibility_pierced_maps``, spatial-seam access there). Absent

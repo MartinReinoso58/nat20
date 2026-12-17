@@ -68,6 +68,7 @@ from dnd5e_srd_data.schema.item import WeaponProperty
 from dnd5e_srd_data.schema.monster import MonsterTraitMechanic
 
 from dnd5e_engine.activities.apply import apply_damage
+from dnd5e_engine.activities.context import add_spell_damage_bonus
 from dnd5e_engine.activities.d20 import AdvantageSources, roll_d20_test
 from dnd5e_engine.activities.dice import roll_damage_part, roll_expr, roll_typed_expr
 from dnd5e_engine.activities.effects import apply_activity_effects
@@ -306,7 +307,12 @@ def resolve_attack(
             and conditions_auto_crit_within_5ft(ctx.target_conditions.get(target.entity_id, []))
         )
         is_crit, is_hit = _resolve_hit_outcome(
-            natural, total, effective_ac, activity, auto_crit_on_hit=auto_crit
+            natural,
+            total,
+            effective_ac,
+            activity,
+            auto_crit_on_hit=auto_crit,
+            crit_threshold=_weapon_crit_threshold(ctx, weapon),
         )
 
         # SRD 5.2 Bardic Inspiration: "Once within the next hour when the
@@ -321,12 +327,22 @@ def resolve_attack(
             ctx.granted_die_rolls.append(inspiration)
             total += inspiration
             is_crit, is_hit = _resolve_hit_outcome(
-                natural, total, effective_ac, activity, auto_crit_on_hit=auto_crit
+                natural,
+                total,
+                effective_ac,
+                activity,
+                auto_crit_on_hit=auto_crit,
+                crit_threshold=_weapon_crit_threshold(ctx, weapon),
             )
         if not is_hit and (lucky := _lucky_reroll(ctx, natural, total)) is not None:
             natural, total = lucky
             is_crit, is_hit = _resolve_hit_outcome(
-                natural, total, effective_ac, activity, auto_crit_on_hit=auto_crit
+                natural,
+                total,
+                effective_ac,
+                activity,
+                auto_crit_on_hit=auto_crit,
+                crit_threshold=_weapon_crit_threshold(ctx, weapon),
             )
 
         ctx.event_emitter(
@@ -477,7 +493,12 @@ def _resolve_cleave_chain(
         and conditions_auto_crit_within_5ft(candidate_conditions)
     )
     is_crit, is_hit = _resolve_hit_outcome(
-        roll.kept, total, effective_ac, activity, auto_crit_on_hit=auto_crit
+        roll.kept,
+        total,
+        effective_ac,
+        activity,
+        auto_crit_on_hit=auto_crit,
+        crit_threshold=_weapon_crit_threshold(ctx, weapon),
     )
     ctx.event_emitter(
         AttackRolled(
@@ -1063,6 +1084,12 @@ def _forced_d20(ctx: ActivityResolutionContext, target_index: int) -> int | None
     return None
 
 
+def _weapon_crit_threshold(ctx: ActivityResolutionContext, weapon: Weapon | None) -> int | None:
+    """PHB 2014 Crítico mejorado/superior (Campeón): crítico con 19 (18 en
+    nivel 15) en los ataques con arma."""
+    return ctx.weapon_crit_threshold if weapon is not None else None
+
+
 def _resolve_hit_outcome(
     natural: int,
     total: int,
@@ -1070,6 +1097,7 @@ def _resolve_hit_outcome(
     activity: AttackActivity,
     *,
     auto_crit_on_hit: bool = False,
+    crit_threshold: int | None = None,
 ) -> tuple[bool, bool]:
     """Derive ``(is_crit, is_hit)`` per SRD §Rolling 1 or 20 / §Making an Attack.
 
@@ -1083,7 +1111,7 @@ def _resolve_hit_outcome(
     """
     if natural == 1:
         return False, False
-    threshold = activity.attack.critical.threshold or 20
+    threshold = min(activity.attack.critical.threshold or 20, crit_threshold or 20)
     if natural >= threshold:
         return True, True
     is_hit = total >= target_ac
@@ -1146,8 +1174,9 @@ def _fold_marks(
     is_crit: bool,
 ) -> None:
     """PHB 2014 Marca del cazador (1d6 en cada golpe con arma) y Maleficio
-    (1d6 necrótico en cada golpe) del atacante sobre este objetivo. Los dados
-    se duplican con un crítico."""
+    (1d6 necrótico en cada golpe) del atacante sobre este objetivo, el castigo
+    preparado, Golpe divino (una vez por turno) y el bono de subclase al daño
+    de conjuros. Los dados se duplican con un crítico."""
     for dice, damage_type, weapon_only in ctx.mark_damage.get(target.entity_id, ()):
         if weapon_only and weapon is None:
             continue
@@ -1161,6 +1190,15 @@ def _fold_marks(
         if not (melee_only and _attack_is_effectively_ranged(weapon, distance)):
             by_type[damage_type] += roll_expr(dice, ctx.rng, crit=is_crit)
             ctx.smite_hit.append(target.entity_id)
+    strike = ctx.divine_strike
+    if strike is not None and weapon is not None and not ctx.divine_strike_hit:
+        dice, strike_type = strike
+        kind = strike_type or first_type
+        if kind is not None:
+            by_type[kind] += roll_expr(dice, ctx.rng, crit=is_crit)
+            ctx.divine_strike_hit.append(target.entity_id)
+    if weapon is None and ctx.base_spell_level is not None:
+        add_spell_damage_bonus(ctx, by_type)
 
 
 def _reduce_damage(by_type: dict[str, int], reduction: int) -> dict[str, int]:

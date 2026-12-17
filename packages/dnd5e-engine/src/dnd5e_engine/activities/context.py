@@ -289,6 +289,14 @@ class ActivityResolutionContext:
     # extremo del arma hace 1d4 contundente.
     polearm_butt: bool = False
     smite_hit: list[str] = field(default_factory=list)
+    # PHB 2014 rasgos de subclase: umbral de crítico con arma (Campeón: 19,
+    # 18 en nivel 15), Golpe divino (dados y tipo, o None = el del arma; una
+    # vez por turno, ``divine_strike_hit`` avisa al orquestador) y bono al
+    # daño de conjuros (cantidad y tipos que lo reciben, o None = cualquiera).
+    weapon_crit_threshold: int | None = None
+    divine_strike: tuple[str, str | None] | None = None
+    divine_strike_hit: list[str] = field(default_factory=list)
+    spell_damage_bonus: tuple[int, frozenset[str] | None] | None = None
     defensive_reactions_used: dict[str, str] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the
@@ -648,3 +656,17 @@ class ActivityResolutionContext:
 
     def ability_mod(self, ability: str) -> int:
         return (self.caster_abilities.get(ability, 10) - 10) // 2
+
+
+def add_spell_damage_bonus(ctx: ActivityResolutionContext, by_type: dict[str, int]) -> None:
+    """PHB 2014: suma ``ctx.spell_damage_bonus`` (Lanzamiento potente,
+    Evocación potenciada, Afinidad elemental, Explosión agonizante) una vez a
+    la tirada de daño del conjuro, en el primer tipo que lo admite."""
+    bonus = ctx.spell_damage_bonus
+    if bonus is None:
+        return
+    amount, kinds = bonus
+    for damage_type in list(by_type):
+        if kinds is None or damage_type in kinds:
+            by_type[damage_type] += amount
+            return

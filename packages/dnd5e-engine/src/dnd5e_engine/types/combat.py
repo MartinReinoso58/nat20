@@ -277,6 +277,8 @@ class Combatant(BaseModel):
     # TurnStarted, any creature's, as Sneak Attack's is: an opportunity attack
     # on another creature's turn can use it again.
     savage_attacker_spent_this_turn: bool = False
+    # PHB 2014 Golpe divino (clérigo 8): una vez en cada uno de sus turnos.
+    divine_strike_spent_this_turn: bool = False
     # SRD §Extra Attack — "you can attack twice, instead of once, whenever
     # you take the Attack action on your turn" (and thrice/four-times at
     # higher tiers). The remaining main-hand swings this Action; refreshed
