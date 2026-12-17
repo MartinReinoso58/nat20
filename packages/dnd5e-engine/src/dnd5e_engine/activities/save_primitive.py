@@ -150,6 +150,12 @@ def roll_save(
         # PHB 2014 Indomable: repite la salvación fallida y usa la nueva.
         roll = _roll_save_d20(ctx, target, ability, modifier, target_index=1)
         total = roll.total + _passive_save_bonus(ctx, target)
+    if total < dc and _spend_lucky(ctx, target):
+        # PHB 2014 Afortunado: otro d20 y se queda con el mejor.
+        again = _roll_save_d20(ctx, target, ability, modifier, target_index=1)
+        again_total = again.total + _passive_save_bonus(ctx, target)
+        if again_total > total:
+            roll, total = again, again_total
     return _convert_if_legendary_resistance_armed(
         ctx,
         target,
@@ -190,6 +196,24 @@ def _spend_indomitable(ctx: ActivityResolutionContext, target: Combatant) -> boo
     if spent >= _indomitable_uses(target):
         return False
     counters[_INDOMITABLE] = {"spent": spent + 1}
+    return True
+
+
+_LUCKY: Final = "feature_use:lucky"
+_LUCKY_POINTS: Final = 3
+
+
+def _spend_lucky(ctx: ActivityResolutionContext, target: Combatant) -> bool:
+    """Gasta un punto de suerte de Afortunado (2014: 3 por descanso largo)."""
+    from dnd5e_engine.lib_loader import is_2014
+
+    if not is_2014() or "lucky" not in target.feats:
+        return False
+    counters = ctx.feature_counters.setdefault(target.entity_id, {})
+    spent = counters.get(_LUCKY, {}).get("spent", 0)
+    if spent >= _LUCKY_POINTS:
+        return False
+    counters[_LUCKY] = {"spent": spent + 1}
     return True
 
 

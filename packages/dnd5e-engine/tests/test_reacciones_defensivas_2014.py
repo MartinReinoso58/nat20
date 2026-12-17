@@ -105,3 +105,19 @@ def test_desviar_proyectiles_reduce_el_dano(seed: int) -> None:
     if entero:
         assert reacciones == ["deflect-missiles"]
         assert reducido <= max(0, entero - (1 + 3 + 3))
+
+
+@pytest.mark.parametrize("seed", [2, 4])
+def test_afortunado_tira_otra_vez_una_salvacion_fallida(seed: int) -> None:
+    hero = pc(
+        class_slug="wizard",
+        character_level=5,
+        constitution=3,
+        hp_max=200,
+        hp_current=200,
+        feats=("lucky",),
+    )
+    live = _turno_enemigo(
+        hero, foe(monster_template_slug="green-dragon-wyrmling", hp_current=38, hp_max=38), seed
+    )
+    assert live.custom_counters_by_entity["char:hero"]["feature_use:lucky"] == {"spent": 1}
