@@ -14252,6 +14252,34 @@ async def _dispatch_turn_nonending_intent(
     return False
 
 
+# PHB 2014 marcas: id del efecto -> (dados, tipo o None = el del arma, solo
+# ataques con arma).
+_MARKS_2014: Final[dict[str, tuple[str, str | None, bool]]] = {
+    "effect:hunter's_mark": ("1d6", None, True),
+    "effect:hex": ("1d6", "necrotic", False),
+}
+
+
+def _mark_damage_2014(
+    live: _LiveCombat, attacker: Combatant, targets: Sequence[Combatant]
+) -> dict[str, list[tuple[str, str | None, bool]]]:
+    """Las marcas de ``attacker`` sobre cada objetivo (Marca del cazador,
+    Maleficio) que suman daño a sus golpes. Solo en 2014."""
+    if not is_2014():
+        return {}
+    suffix = f":{attacker.entity_id}"
+    out: dict[str, list[tuple[str, str | None, bool]]] = {}
+    for target in targets:
+        marks = {
+            effect.id: _MARKS_2014[effect.id]
+            for effect in live.active_effects.get(target.entity_id, ())
+            if effect.id in _MARKS_2014 and (effect.origin or "").endswith(suffix)
+        }
+        if marks:
+            out[target.entity_id] = list(marks.values())
+    return out
+
+
 def _pc_attack_context_kwargs(
     live: _LiveCombat,
     current: Combatant,
@@ -14285,6 +14313,7 @@ def _pc_attack_context_kwargs(
             live, current.entity_id, geometry_targets, origin_cell=cover_origin
         ),
         "target_distance_ft": _target_distance_map(live, current.entity_id, geometry_targets),
+        "mark_damage": _mark_damage_2014(live, current, geometry_targets),
         # SRD 5.2 §Actions in Combat — Dodge: per-target dodge-benefit flag
         # folded into attack disadvantage (attack.py). C16b: *"any attack roll
         # made against you has Disadvantage if you can see the attacker"* —

@@ -278,6 +278,9 @@ class ActivityResolutionContext:
     # Al usar una pasa a ``defensive_reactions_used`` (objetivo -> reacción) y
     # el orquestador gasta la reacción.
     defensive_reactions: dict[str, dict[str, int]] = field(default_factory=dict)
+    # PHB 2014 marcas del atacante sobre cada objetivo (Marca del cazador,
+    # Maleficio): objetivo -> [(dados, tipo o None = el del arma, solo armas)].
+    mark_damage: dict[str, list[tuple[str, str | None, bool]]] = field(default_factory=dict)
     defensive_reactions_used: dict[str, str] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the

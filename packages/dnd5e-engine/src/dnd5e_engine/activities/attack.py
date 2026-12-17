@@ -1117,6 +1117,26 @@ def _great_weapon_fighting_floor(
     return -_GREAT_WEAPON_FIGHTING_FLOOR if is_2014() else _GREAT_WEAPON_FIGHTING_FLOOR
 
 
+def _fold_marks(
+    ctx: ActivityResolutionContext,
+    target: Combatant,
+    weapon: Weapon | None,
+    by_type: dict[str, int],
+    first_type: str | None,
+    *,
+    is_crit: bool,
+) -> None:
+    """PHB 2014 Marca del cazador (1d6 en cada golpe con arma) y Maleficio
+    (1d6 necrótico en cada golpe) del atacante sobre este objetivo. Los dados
+    se duplican con un crítico."""
+    for dice, damage_type, weapon_only in ctx.mark_damage.get(target.entity_id, ()):
+        if weapon_only and weapon is None:
+            continue
+        kind = damage_type or first_type
+        if kind is not None:
+            by_type[kind] += roll_expr(dice, ctx.rng, crit=is_crit)
+
+
 def _defensive_reaction(
     ctx: ActivityResolutionContext,
     activity: AttackActivity,
@@ -1310,6 +1330,7 @@ def _apply_on_hit_damage(
             if sneak_dice:
                 by_type[first_type] += roll_expr(sneak_dice, ctx.rng, crit=is_crit)
 
+        _fold_marks(ctx, target, weapon, by_type, first_type, is_crit=is_crit)
         by_type = _defensive_reaction(ctx, activity, weapon, target, by_type)
 
         # spell-delivered attack rolls are magical too (spells are magical effects)

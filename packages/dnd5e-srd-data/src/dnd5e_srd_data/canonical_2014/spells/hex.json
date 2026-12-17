@@ -2,6 +2,109 @@
   "activities": [
     {
       "activation": {
+        "condition": "Al golpear al objetivo marcado.",
+        "override": true,
+        "reaction_conditions": [],
+        "type": "special",
+        "value": null
+      },
+      "applied_effects": [
+        "maRUYUv77W8IGST3"
+      ],
+      "consumption": {
+        "scaling": {
+          "allowed": false,
+          "max": ""
+        },
+        "spell_slot": true,
+        "targets": []
+      },
+      "damage": {
+        "critical": {
+          "allow": true,
+          "bonus": ""
+        },
+        "parts": [
+          {
+            "bonus": "",
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "denomination": 6,
+            "number": 1,
+            "scaling": {
+              "formula": "",
+              "mode": "",
+              "number": null
+            },
+            "types": [
+              "necrotic"
+            ]
+          }
+        ]
+      },
+      "description": {
+        "chat_flavor": ""
+      },
+      "duration": {
+        "concentration": false,
+        "override": false,
+        "special": "",
+        "units": "inst",
+        "value": null
+      },
+      "effects": [],
+      "flags": {},
+      "id": "dnd5eactivity000",
+      "img": "",
+      "kind": "damage",
+      "name": "Bonus Mark Damage",
+      "range": {
+        "override": true,
+        "special": "",
+        "units": "spec",
+        "value": null
+      },
+      "sort": 100000,
+      "target": {
+        "affects": {
+          "choice": false,
+          "count": "1",
+          "special": "",
+          "type": "creature"
+        },
+        "override": false,
+        "prompt": true,
+        "template": {
+          "contiguous": false,
+          "count": "",
+          "height": "",
+          "size": "",
+          "stationary": false,
+          "type": "",
+          "units": "",
+          "width": ""
+        }
+      },
+      "uses": {
+        "max": "",
+        "recovery": [],
+        "spent": 0
+      },
+      "visibility": {
+        "identifier": "",
+        "level": {
+          "max": null,
+          "min": null
+        },
+        "require_attunement": false,
+        "require_identification": false,
+        "require_magic": false
+      }
+    },
+    {
+      "activation": {
         "condition": "",
         "override": false,
         "reaction_conditions": [],
@@ -27,9 +130,19 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "kvWA9VXTXLNvjBIn",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
-      "id": "dnd5eactivity000",
+      "id": "B3ZCe8XzV7wJ2YiL",
       "img": "",
       "kind": "utility",
       "name": "Cast",
@@ -109,7 +222,20 @@
     "value": ""
   },
   "name": "Hex (Maleficio)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [],
+      "description": "Tus impactos al objetivo hacen 1d6 necr\u00f3tico extra y tiene desventaja en las pruebas de una caracter\u00edstica. Puedes pasarlo a otro si muere.",
+      "disabled": false,
+      "duration": {
+        "seconds": 3600
+      },
+      "id": "kvWA9VXTXLNvjBIn",
+      "name": "Hex",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

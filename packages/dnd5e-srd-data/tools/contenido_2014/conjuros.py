@@ -244,6 +244,28 @@ def _documento(c: Conjuro) -> dict[str, Any]:
     return doc
 
 
+# Conjuros que marcan a un objetivo y suman daño a tus golpes: se arman con la
+# misma forma que Marca del cazador (SRD), cambiando el tipo de daño.
+_MARCAS = {"hex": ("Hex", "necrotic")}
+
+
+def _marca(doc: dict[str, Any]) -> dict[str, Any]:
+    if doc["slug"] not in _MARCAS:
+        return doc
+    nombre, tipo = _MARCAS[doc["slug"]]
+    marca = _plantilla("hunters-mark")
+    activities = copy.deepcopy(marca["activities"])
+    efectos = copy.deepcopy(marca["passive_effects"])
+    efectos[0].update({"name": nombre, "description": doc["description"]})
+    for part in activities[0]["damage"]["parts"]:
+        part["types"] = [tipo]
+    activities[0]["activation"]["condition"] = "Al golpear al objetivo marcado."
+    activities[1]["activation"]["type"] = "bonus"
+    doc["activities"] = activities
+    doc["passive_effects"] = efectos
+    return doc
+
+
 def C(  # noqa: N802  (atajo corto para la tabla de datos)
     slug: str,
     name: str,
@@ -2322,7 +2344,7 @@ def escribir_conjuros(conjuros: list[Conjuro]) -> list[Path]:
             previo = json.loads(path.read_text(encoding="utf-8"))
             if (previo.get("provenance") or {}).get("source") != "homebrew":
                 raise ValueError(f"{c.slug} pisaría un conjuro del SRD")
-        spell = Spell.model_validate(_documento(c))
+        spell = Spell.model_validate(_marca(_documento(c)))
         path.write_text(
             json.dumps(spell.model_dump(mode="json"), indent=2, sort_keys=True),
             encoding="utf-8",
