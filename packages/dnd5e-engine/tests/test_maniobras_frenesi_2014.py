@@ -127,3 +127,55 @@ def test_frenesi_ataque_adicional_en_furia() -> None:
     act(handle, "char:hero", use_bonus_action=True, **golpe)
     assert len([e for e in events(live, AttackRolled) if e.attacker_id == "char:hero"]) == 2
     assert not combatant(live).bonus_action_available
+
+
+def test_frenesi_deja_agotamiento_al_terminar_la_furia() -> None:
+    from dnd5e_engine.orchestrator import _end_rage
+
+    hero = pc(
+        class_slug="barbarian",
+        character_level=3,
+        subclass_slug="path-of-the-berserker",
+        strength=16,
+        equipment=("greataxe",),
+    )
+    handle, live = start([hero], seed=2)
+    act(
+        handle,
+        "char:hero",
+        intent_type="use_feature",
+        feature_id="rage",
+        activity_id="dnd5eactivity000",
+    )
+    act(handle, "char:hero", intent_type="pass")
+    monster_turn(handle)
+    golpe = {"intent_type": "attack", "weapon_id": "greataxe", "target_id": "mon:foe"}
+    act(handle, "char:hero", **golpe)
+    act(handle, "char:hero", use_bonus_action=True, **golpe)
+    _end_rage(live, "char:hero", "remove_ieffect")
+    niveles = [
+        c.exhaustion_level for c in combatant(live).conditions if c.condition == "exhaustion"
+    ]
+    assert niveles == [1]
+
+
+def test_experto_en_ballestas_ataque_adicional() -> None:
+    hero = pc(
+        feats=("crossbow-expert",),
+        dexterity=16,
+        strength=14,
+        equipment=("shortsword", "hand-crossbow"),
+    )
+    handle, live = start([hero], seed=1)
+    act(handle, "char:hero", intent_type="attack", weapon_id="shortsword", target_id="mon:foe")
+    act(
+        handle,
+        "char:hero",
+        intent_type="attack",
+        weapon_id="hand-crossbow",
+        target_id="mon:foe",
+        use_bonus_action=True,
+    )
+    propios = [e for e in events(live, AttackRolled) if e.attacker_id == "char:hero"]
+    assert len(propios) == 2
+    assert not combatant(live).bonus_action_available

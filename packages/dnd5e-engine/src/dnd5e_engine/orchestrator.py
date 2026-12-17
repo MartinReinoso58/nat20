@@ -3642,6 +3642,8 @@ class _LiveCombat:
     # DMG 2014 Capa de desplazamiento: quienes recibieron daño desde el
     # comienzo de su último turno (la ilusión se apaga hasta su próximo turno).
     displacement_broken: set[str] = field(default_factory=set)
+    # PHB 2014 Frenesí: bárbaros que usaron el ataque de frenesí en esta furia.
+    frenzied: set[str] = field(default_factory=set)
     # active condition set per target_id; final outcome lifts permanent ones.
     active_conditions: dict[str, set[str]] = field(default_factory=dict)
     # active effect: target_id → list of full ActiveEffect documents.
@@ -6359,6 +6361,30 @@ def _emit_apply_effect_applied(live: _LiveCombat, event: EffectApplied) -> None:
         _end_what_incapacitation_ends(live, applied.target_id, status)
 
 
+def _add_exhaustion_2014(live: _LiveCombat, entity_id: str) -> None:
+    """Sube un nivel de agotamiento en medio del combate (máximo 6)."""
+    c = _find_combatant(live, entity_id)
+    if c is None:
+        return
+    conditions = list(c.conditions)
+    for idx, cond in enumerate(conditions):
+        if cond.condition == "exhaustion":
+            level = min(6, cond.exhaustion_level + 1)
+            conditions[idx] = cond.model_copy(update={"exhaustion_level": level})
+            break
+    else:
+        conditions.append(
+            ActiveCondition(
+                condition="exhaustion",
+                source_entity_id="implied:scenario",
+                scope="combat",
+                exhaustion_level=1,
+                applied_round=live.round_number,
+            )
+        )
+    _update_combatant(live, entity_id, conditions=conditions)
+
+
 def _emit_apply_effect_expired(live: _LiveCombat, event: EffectExpired) -> None:
     """Fold an ``EffectExpired`` into running state: pop the matching effect,
     then clear each status it imposed from both ``live.active_conditions`` and
@@ -6372,6 +6398,10 @@ def _emit_apply_effect_expired(live: _LiveCombat, event: EffectExpired) -> None:
     ``is_condition_immune``) never gets an entry, so an effect that lists a
     status it never landed can't keep a different, now-expiring effect's
     status alive."""
+    if event.effect_id == _RAGE_EFFECT_ID and event.target_id in live.frenzied:
+        # PHB 2014 Frenesí: al terminar la furia, un nivel de agotamiento.
+        live.frenzied.discard(event.target_id)
+        _add_exhaustion_2014(live, event.target_id)
     target_effects = live.active_effects.get(event.target_id, [])
     expired_effect: ActiveEffect | None = None
     for i, eff in enumerate(target_effects):
@@ -9183,6 +9213,9 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
             and _subclass_class_level(current, "path-of-the-berserker", "barbarian") >= 3
         )
         and not (current.bonus_action_available and _war_priest_uses_left(live, current) > 0)
+        and not (
+            is_2014() and "crossbow-expert" in current.feats and current.bonus_action_available
+        )
     )
 
 
@@ -13219,6 +13252,7 @@ AttackFunding = Literal[
     "polearm_bonus",
     "frenzy_bonus",
     "war_priest_bonus",
+    "crossbow_bonus",
 ]
 # PHB 2014 Maestro de armas de asta: armas con las que se puede golpear con el
 # extremo opuesto (1d4 contundente) como acción adicional.
@@ -13556,6 +13590,20 @@ def _war_priest_swing(current: Combatant, intent: PlayerIntent, weapon: Weapon |
     )
 
 
+def _crossbow_expert_swing(current: Combatant, intent: PlayerIntent, weapon: Weapon | None) -> bool:
+    """PHB 2014 Experto en ballestas: tras Atacar con un arma de una mano, un
+    ataque con ballesta de mano como acción adicional (``use_bonus_action``)."""
+    return (
+        is_2014()
+        and intent.intent_type == "attack"
+        and intent.use_bonus_action
+        and "crossbow-expert" in current.feats
+        and current.attack_action_engaged
+        and weapon is not None
+        and weapon.slug.startswith("hand-crossbow")
+    )
+
+
 def _classify_attack_funding(
     current: Combatant,
     intent: PlayerIntent,
@@ -13590,6 +13638,8 @@ def _classify_attack_funding(
         return "frenzy_bonus"
     if war_priest and _war_priest_swing(current, intent, weapon):
         return "war_priest_bonus"
+    if _crossbow_expert_swing(current, intent, weapon):
+        return "crossbow_bonus"
     if _is_offhand_attack_swing(current, intent, weapon):
         return "light_offhand"
     if intent.intent_type != "attack" or intent.weapon_id != _UNARMED_STRIKE:
@@ -13618,6 +13668,7 @@ def _intent_economy_failure(
             "polearm_bonus",
             "frenzy_bonus",
             "war_priest_bonus",
+            "crossbow_bonus",
         )
         and not current.bonus_action_available
     ):
@@ -13675,6 +13726,8 @@ def _consume_intent_budget(
         _update_combatant(live, actor_id, bonus_action_available=False)
         if funding == "war_priest_bonus":
             _increment_feature_use(live, actor_id, _WAR_PRIEST_2014, 1)
+        elif funding == "frenzy_bonus":
+            live.frenzied.add(actor_id)
     return _current_actor(live)
 
 
