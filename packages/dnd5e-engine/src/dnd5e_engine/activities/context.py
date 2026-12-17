@@ -272,11 +272,13 @@ class ActivityResolutionContext:
     # PHB 2014 estilo Protección: objetivos por los que un aliado ya gastó su
     # reacción para dar desventaja a este ataque.
     target_protected: dict[str, bool] = field(default_factory=dict)
-    # PHB 2014 Esquiva asombrosa: objetivos que pueden usar su reacción para
-    # reducir a la mitad el daño de un ataque que los golpea; al usarla pasan
-    # a ``uncanny_dodge_used`` (el orquestador gasta la reacción).
-    uncanny_dodge_ready: set[str] = field(default_factory=set)
-    uncanny_dodge_used: set[str] = field(default_factory=set)
+    # PHB 2014 reacciones que bajan el daño de un ataque que golpea: objetivo
+    # -> {reacción: bono plano} (``uncanny-dodge``: la mitad;
+    # ``deflect-missiles``: 1d10 + bono, solo ataques a distancia con arma).
+    # Al usar una pasa a ``defensive_reactions_used`` (objetivo -> reacción) y
+    # el orquestador gasta la reacción.
+    defensive_reactions: dict[str, dict[str, int]] = field(default_factory=dict)
+    defensive_reactions_used: dict[str, str] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the
     # ATTACKER (and line of sight hold) — i.e. does the target pierce the

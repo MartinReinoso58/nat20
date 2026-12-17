@@ -236,7 +236,7 @@ def build_activity_context(
     power_attack: bool = False,
     target_dodging: dict[str, bool] | None = None,
     target_protected: dict[str, bool] | None = None,
-    uncanny_dodge_ready: set[str] | None = None,
+    defensive_reactions: dict[str, dict[str, int]] | None = None,
     attacker_invisibility_pierced_by: dict[str, bool] | None = None,
     target_invisibility_pierced: dict[str, bool] | None = None,
     attacker_fear_source_in_sight: bool = True,
@@ -553,7 +553,7 @@ def build_activity_context(
         # the golden corpus identical (no dodge geometry).
         target_dodging=target_dodging or {},
         target_protected=target_protected or {},
-        uncanny_dodge_ready=set(uncanny_dodge_ready or ()),
+        defensive_reactions=dict(defensive_reactions or {}),
         # C16b — SRD 5.2 Invisible "can somehow see you" carve-out: the two
         # PRE-RESOLVED per-target piercing maps, computed by the orchestrator
         # (``_invisibility_pierced_maps``, spatial-seam access there). Absent

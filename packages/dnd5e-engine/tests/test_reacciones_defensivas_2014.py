@@ -82,3 +82,26 @@ def test_indomable_sin_usos_no_repite() -> None:
     )
     [salvacion] = events(live, SaveRolled)
     assert salvacion.roll_total == next(iter(events(_aliento(8, 2), SaveRolled))).roll_total
+
+
+def _flechazo(nivel_monje: int, seed: int) -> tuple[int, list[str]]:
+    """Un explorador (arco largo) le dispara desde 30 pies a un monje DES 16."""
+    from dnd5e_engine.spatial import cell_id
+
+    live = _turno_enemigo(
+        pc(class_slug="monk", character_level=nivel_monje, dexterity=16, hp_max=80, hp_current=80),
+        foe(monster_template_slug="scout", zone_id=cell_id(6, 0), hp_current=16, hp_max=16),
+        seed,
+    )
+    dano = sum(e.amount for e in events(live, DamageApplied) if e.target_id == "char:hero")
+    return dano, [e.reaction_name for e in events(live, ReactionTriggered)]
+
+
+@pytest.mark.parametrize("seed", [1, 2, 3, 4, 5])
+def test_desviar_proyectiles_reduce_el_dano(seed: int) -> None:
+    entero, nada = _flechazo(2, seed)
+    reducido, reacciones = _flechazo(3, seed)
+    assert nada == []
+    if entero:
+        assert reacciones == ["deflect-missiles"]
+        assert reducido <= max(0, entero - (1 + 3 + 3))

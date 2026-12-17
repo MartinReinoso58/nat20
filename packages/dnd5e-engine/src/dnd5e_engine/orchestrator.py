@@ -3222,9 +3222,9 @@ def _resolve_monster_attack_activities(
             targets=target_list,
         )
         protected = _protection_2014(live, actor, target_list)
-        dodgers = _uncanny_dodgers_2014(live, actor, target_list)
+        defenders = _defensive_reactions_2014(live, actor, target_list)
     else:
-        dodgers = set()
+        defenders = {}
     # The orchestrator owns the per-entity passive sidecars; project them
     # once and hand the two dicts ``build_activity_context`` needs in (it
     # stays pure — no orchestrator import, no double-compute). Mirrors the
@@ -3256,14 +3256,14 @@ def _resolve_monster_attack_activities(
         spell_book={},
         is_opportunity_attack=is_opportunity_attack,
         target_protected=protected,
-        uncanny_dodge_ready=dodgers,
+        defensive_reactions=defenders,
         **_monster_context_kwargs(live, actor, target_list, payload, origin_cell=cover_origin),
     )
     for activity in activities:
         # Monster attacks carry their damage on the AttackActivity itself,
         # not a separate Weapon (unlike the PC weapon path).
         resolve_activity(activity, actx, weapon=None)
-    _spend_uncanny_dodge(live, actx.uncanny_dodge_used)
+    _spend_defensive_reactions(live, actx.defensive_reactions_used)
     # SRD 5.2 §Actions in Combat — Help; §Weapon Mastery — Vex / Sap:
     # one-use pops, shared with the C18 monster-cast
     # attack-roll branch via ``_consume_attack_roll_grants``. A monster
@@ -3340,38 +3340,42 @@ def _protection_2014(
     return protected
 
 
-def _uncanny_dodgers_2014(
+def _defensive_reactions_2014(
     live: _LiveCombat, attacker: Combatant, targets: Sequence[Combatant]
-) -> set[str]:
-    """PHB 2014 Esquiva asombrosa (pícaro 5; el explorador cazador la elige en
-    el nivel 7 como Defensa evasiva): objetivos con la reacción libre que ven
-    al atacante. El motor la usa en el primer ataque que los golpea."""
+) -> dict[str, dict[str, int]]:
+    """PHB 2014 reacciones contra un ataque, para objetivos con la reacción
+    libre que ven al atacante: Esquiva asombrosa (pícaro 5, o elegida como
+    defensa del cazador) y Desviar proyectiles (monje 3: 1d10 + DES + nivel de
+    monje). El motor las usa en el primer ataque que los golpea."""
     if not is_2014():
-        return set()
-    ready: set[str] = set()
+        return {}
+    ready: dict[str, dict[str, int]] = {}
     for target in targets:
-        has_it = _combatant_class_level(target, "rogue") >= 5 or (
+        options: dict[str, int] = {}
+        if _combatant_class_level(target, "rogue") >= 5 or (
             "uncanny-dodge" in target.chosen_features
-        )
+        ):
+            options["uncanny-dodge"] = 0
+        monk = _combatant_class_level(target, "monk")
+        if monk >= 3:
+            options["deflect-missiles"] = ability_modifier(target.dexterity) + monk
         if (
-            has_it
+            options
             and target.reaction_available
             and target.hp_current > 0
             and not conditions_block_actions(_condition_names(target))
             and _combatant_can_see(live, target, attacker)
         ):
-            ready.add(target.entity_id)
+            ready[target.entity_id] = options
     return ready
 
 
-def _spend_uncanny_dodge(live: _LiveCombat, used: set[str]) -> None:
-    for entity_id in sorted(used):
+def _spend_defensive_reactions(live: _LiveCombat, used: dict[str, str]) -> None:
+    for entity_id, reaction in sorted(used.items()):
         _update_combatant(live, entity_id, reaction_available=False)
         _emit(
             live,
-            ReactionTriggered(
-                actor_id=entity_id, reaction_name="uncanny-dodge", trigger_event_uuid=""
-            ),
+            ReactionTriggered(actor_id=entity_id, reaction_name=reaction, trigger_event_uuid=""),
         )
 
 

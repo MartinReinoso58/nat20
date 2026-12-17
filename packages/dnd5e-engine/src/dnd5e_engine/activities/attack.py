@@ -1117,16 +1117,43 @@ def _great_weapon_fighting_floor(
     return -_GREAT_WEAPON_FIGHTING_FLOOR if is_2014() else _GREAT_WEAPON_FIGHTING_FLOOR
 
 
-def _uncanny_dodge(
-    ctx: ActivityResolutionContext, target: Combatant, by_type: dict[str, int]
+def _defensive_reaction(
+    ctx: ActivityResolutionContext,
+    activity: AttackActivity,
+    weapon: Weapon | None,
+    target: Combatant,
+    by_type: dict[str, int],
 ) -> dict[str, int]:
-    """PHB 2014 Esquiva asombrosa: el objetivo usa su reacción para recibir la
-    mitad del daño del ataque (una vez; el orquestador gasta la reacción)."""
-    if target.entity_id not in ctx.uncanny_dodge_ready:
+    """PHB 2014: el objetivo usa su reacción para bajar el daño del ataque que
+    lo golpea (una vez; el orquestador gasta la reacción). Desviar proyectiles
+    (monje 3) contra un ataque a distancia con arma: 1d10 + DES + nivel de
+    monje menos; si no, Esquiva asombrosa (pícaro 5): la mitad."""
+    options = ctx.defensive_reactions.get(target.entity_id)
+    if not options:
         return by_type
-    ctx.uncanny_dodge_ready.discard(target.entity_id)
-    ctx.uncanny_dodge_used.add(target.entity_id)
-    return defaultdict(int, {k: v // 2 for k, v in by_type.items()})
+    distance = ctx.target_distance_ft.get(target.entity_id)
+    ranged_weapon = (
+        _attack_is_effectively_ranged(weapon, distance)
+        if weapon is not None
+        else activity.attack.type.value == "ranged"
+        and activity.attack.type.classification == "weapon"
+    )
+    if "deflect-missiles" in options and ranged_weapon:
+        reduction = roll_expr("1d10", ctx.rng) + options["deflect-missiles"]
+        reduced: dict[str, int] = defaultdict(int)
+        for damage_type, amount in by_type.items():
+            taken = min(amount, reduction)
+            reduction -= taken
+            reduced[damage_type] = amount - taken
+        used, by_type = "deflect-missiles", reduced
+    elif "uncanny-dodge" in options:
+        used = "uncanny-dodge"
+        by_type = defaultdict(int, {k: v // 2 for k, v in by_type.items()})
+    else:
+        return by_type
+    del ctx.defensive_reactions[target.entity_id]
+    ctx.defensive_reactions_used[target.entity_id] = used
+    return by_type
 
 
 def _apply_on_hit_damage(
@@ -1283,7 +1310,7 @@ def _apply_on_hit_damage(
             if sneak_dice:
                 by_type[first_type] += roll_expr(sneak_dice, ctx.rng, crit=is_crit)
 
-        by_type = _uncanny_dodge(ctx, target, by_type)
+        by_type = _defensive_reaction(ctx, activity, weapon, target, by_type)
 
         # spell-delivered attack rolls are magical too (spells are magical effects)
         total_dealt = apply_damage(
