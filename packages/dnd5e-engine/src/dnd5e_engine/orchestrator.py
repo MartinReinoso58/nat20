@@ -14285,9 +14285,9 @@ def _mark_damage_2014(
 _SMITES_2014: Final[dict[str, tuple[int, int, int, str, bool, tuple[str, str] | None]]] = {
     "searing-smite": (1, 6, 1, "fire", False, None),
     "thunderous-smite": (2, 6, 0, "thunder", False, ("str", "prone")),
-    "wrathful-smite": (1, 6, 0, "psychic", False, None),
+    "wrathful-smite": (1, 6, 0, "psychic", False, ("wis", "frightened")),
     "branding-smite": (2, 6, 1, "radiant", False, None),
-    "blinding-smite": (3, 8, 0, "radiant", True, None),
+    "blinding-smite": (3, 8, 0, "radiant", True, ("con", "blinded")),
     "staggering-smite": (4, 6, 0, "psychic", True, None),
     "banishing-smite": (5, 10, 0, "force", False, None),
 }
@@ -14383,8 +14383,45 @@ def _consume_smite_2014(
             sources=list(roll.sources),
         ),
     )
-    if roll.total < dc:
-        _emit_condition_applied(live, target, cast(ConditionType, condition))
+    if roll.total >= dc:
+        return
+    if condition == "prone":
+        # Golpe atronador: además lo empuja 10 pies.
+        origin_cell = live.actor_zone.get(attacker.entity_id)
+        if origin_cell is not None:
+            push_combatant(live, target.entity_id, origin_cell=origin_cell, distance_ft=10)
+        _emit_condition_applied(live, target, "prone")
+        return
+    # Golpe iracundo (asustado) y cegador (cegado): mientras dure la
+    # concentración; repite la salvación al final de cada turno suyo.
+    slug = effect.id.removeprefix(_SMITE_EFFECT_PREFIX)
+    origin = f"cast:{slug}:{attacker.entity_id}"
+    rider_id = f"effect:smite-rider:{slug}"
+    identity = (target.entity_id, rider_id, origin)
+    live.concentration_chain.setdefault(attacker.entity_id, []).append(identity)
+    live.repeat_save_on_turn_end.setdefault(identity, []).append(
+        {
+            "ability": ability,
+            "dc": dc,
+            "effect_name": effect.name,
+            "condition": condition,
+            "caster_id": attacker.entity_id,
+        }
+    )
+    _emit(
+        live,
+        EffectApplied(
+            effect=ActiveEffect(
+                id=rider_id,
+                name=effect.name,
+                origin=origin,
+                target_id=target.entity_id,
+                duration=ActiveEffectDuration(seconds=60),
+                statuses={condition},
+                flags={"concentration": True},
+            )
+        ),
+    )
 
 
 def _pc_attack_context_kwargs(

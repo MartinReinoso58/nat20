@@ -10,7 +10,7 @@ from dnd5e_srd_data.loader import BundledAssetLoader
 
 from dnd5e_engine.events import ConditionApplied, DamageApplied, SaveRolled
 from dnd5e_engine.lib_loader import set_lib_loader_for_tests
-from tests.c20_support import act, combatant, events, pc, start
+from tests.c20_support import act, combatant, events, monster_turn, pc, start
 
 L14 = BundledAssetLoader(edition="2014")
 
@@ -71,3 +71,35 @@ def test_golpe_atronador_puede_derribar() -> None:
         derribados += caido
     assert derribados
     assert combatant(live).hp_current > 0
+
+
+def test_golpe_cegador_ciega_y_repite_la_salvacion() -> None:
+    cegados = 0
+    for seed in range(1, 12):
+        handle, live = _paladin("blinding-smite", seed=seed, ac=40)  # sin perder concentración
+        if not _golpe(handle, live):
+            continue
+        [salvacion] = [e for e in events(live, SaveRolled) if e.target_id == "mon:foe"]
+        assert salvacion.ability == "con"
+        estados = {c.condition for c in combatant(live, "mon:foe").conditions}
+        assert ("blinded" in estados) == (not salvacion.succeeded)
+        if "blinded" in estados:
+            cegados += 1
+            act(handle, "char:hero", intent_type="pass")
+            monster_turn(handle)
+            repetidas = [e for e in events(live, SaveRolled) if e.target_id == "mon:foe"]
+            assert len(repetidas) == 2
+            sigue = "blinded" in {c.condition for c in combatant(live, "mon:foe").conditions}
+            assert sigue == (not repetidas[1].succeeded)
+    assert cegados
+
+
+def test_golpe_atronador_empuja() -> None:
+    for seed in range(1, 10):
+        handle, live = _paladin("thunderous-smite", seed=seed)
+        _golpe(handle, live)
+        [salvacion] = [e for e in events(live, SaveRolled) if e.target_id == "mon:foe"]
+        if not salvacion.succeeded:
+            assert live.actor_zone["mon:foe"] != "1,0"
+            return
+    pytest.fail("ninguna salvación fallida")
