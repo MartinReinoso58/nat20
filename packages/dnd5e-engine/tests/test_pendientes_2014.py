@@ -16,7 +16,7 @@ from dnd5e_engine.lib_loader import set_lib_loader_for_tests
 from dnd5e_engine.orchestrator import _get_live, start_combat
 from dnd5e_engine.spatial import cell_id
 from dnd5e_engine.specs import GridScene
-from tests.c20_support import act, events, foe, pc
+from tests.c20_support import act, events, foe, pc, start
 
 L14 = BundledAssetLoader(edition="2014")
 BASE = {"str": 10, "dex": 14, "con": 14, "int": 16, "wis": 10, "cha": 10}
@@ -148,3 +148,24 @@ def test_combate_sin_armas_usa_d8() -> None:
     sin = [_dano("unarmed-strike", 1, s) for s in range(1, 30)]
     assert max(golpes) > max(sin)
     assert max(golpes) <= 2 * 8 + 2  # un crítico duplica el d8
+
+
+# ── Daño con tipo: Golpe divino mejorado y Favor divino ─────────────────────
+
+
+def _tipos_de_dano(**campos) -> list[str]:
+    handle, live = start([pc(class_slug="paladin", strength=16, **campos)], seed=4)
+    if "spells_known" in campos:
+        act(handle, "char:hero", intent_type="cast_spell", spell_id="divine-favor")
+    act(handle, "char:hero", intent_type="attack", weapon_id="longsword", target_id="mon:foe")
+    return [e.damage_type for e in events(live, DamageApplied)]
+
+
+def test_golpe_divino_mejorado_suma_radiante_desde_nivel_11() -> None:
+    assert _tipos_de_dano(character_level=10) == ["slashing"]
+    assert _tipos_de_dano(character_level=11) == ["slashing", "radiant"]
+
+
+def test_favor_divino_suma_radiante() -> None:
+    tipos = _tipos_de_dano(character_level=5, spell_slots={1: 2}, spells_known=["divine-favor"])
+    assert tipos == ["slashing", "radiant"]

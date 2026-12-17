@@ -37,7 +37,17 @@
         "units": "minute",
         "value": "1"
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "eWhL8hUr0c2ujDUm",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",

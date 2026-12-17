@@ -191,7 +191,36 @@ def _eval_node(node: d20.ast.Node, rng: random.Random, die_floor: int | None = N
         raise ValueError(f"Unsupported binary op in dice expression: {node.op!r}")
     if isinstance(node, d20.ast.Parenthetical):
         return _eval_node(node.value, rng, die_floor)
+    if isinstance(node, d20.ast.AnnotatedNumber):
+        # ``1d4[radiant]``: la etiqueta es el tipo de daño; para el total se
+        # ignora (``roll_typed_expr`` la conserva).
+        return _eval_node(node.value, rng, die_floor)
     raise ValueError(f"Unsupported node in dice expression: {type(node).__name__}")
+
+
+def roll_typed_expr(expr: str, rng: random.Random) -> list[tuple[str | None, int]]:
+    """Tira ``expr`` y separa los términos con tipo de daño (``+1d8[Radiant]``,
+    el formato de Foundry para un bono como Favor divino o Golpe divino
+    mejorado): devuelve ``(tipo o None, total)`` por término, en orden, con
+    las mismas tiradas que ``roll_expr``."""
+    out: list[tuple[str | None, int]] = []
+
+    def walk(node: d20.ast.Node, sign: int) -> None:
+        if isinstance(node, d20.ast.BinOp) and node.op in ("+", "-"):
+            walk(node.left, sign)
+            walk(node.right, sign if node.op == "+" else -sign)
+        elif isinstance(node, d20.ast.UnOp) and node.op in ("+", "-"):
+            walk(node.value, sign if node.op == "+" else -sign)
+        elif isinstance(node, d20.ast.Parenthetical):
+            walk(node.value, sign)
+        elif isinstance(node, d20.ast.AnnotatedNumber):
+            label = "".join(node.annotations).strip("[] ").lower() or None
+            out.append((label, sign * _eval_node(node.value, rng)))
+        else:
+            out.append((None, sign * _eval_node(node, rng)))
+
+    walk(_parse(expr).roll, 1)
+    return out
 
 
 def roll_damage_part(

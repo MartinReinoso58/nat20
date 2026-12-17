@@ -160,6 +160,36 @@ def _align_activities_with_2024() -> None:
             path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
 
 
+def _link_activity_effects_2014() -> None:
+    """Furia y Faro de esperanza: en el pack 2014 la actividad no enlaza el
+    efecto que debe aplicar (en 2024 sí). Si una actividad utilitaria no aplica
+    nada y el documento tiene un solo efecto que ninguna actividad enlaza, se
+    enlaza ese."""
+    for kind in ("features", "spells"):
+        for path in sorted((CANONICAL_2014 / kind).glob("*.json")):
+            blob = json.loads(path.read_text(encoding="utf-8"))
+            linked = {e["id"] for a in blob.get("activities", []) for e in a.get("effects") or []}
+            loose = [
+                e
+                for e in blob.get("passive_effects", [])
+                if (e.get("disabled") or not e.get("transfer")) and e["id"] not in linked
+            ]
+            empty = [
+                a for a in blob.get("activities", []) if a["kind"] == "utility" and not a["effects"]
+            ]
+            if len(loose) != 1 or len(empty) != 1 or len(blob["activities"]) != 1:
+                continue
+            empty[0]["effects"] = [
+                {
+                    "id": loose[0]["id"],
+                    "level": {"max": None, "min": None},
+                    "on_save": None,
+                    "riders": None,
+                }
+            ]
+            path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
+
+
 def _unarmed_strike() -> None:
     """El golpe sin armas no está en el pack ``items`` 2014 (en Foundry 2014 es
     una regla, no un objeto): se copia el del corpus 2024, que hace lo mismo
@@ -541,6 +571,7 @@ def main() -> int:
             path.write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
 
     _align_activities_with_2024()
+    _link_activity_effects_2014()
     _unarmed_strike()
     _multiattack_2014()
     _weapon_riders_2014()

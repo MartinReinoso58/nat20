@@ -69,7 +69,7 @@ from dnd5e_srd_data.schema.monster import MonsterTraitMechanic
 
 from dnd5e_engine.activities.apply import apply_damage
 from dnd5e_engine.activities.d20 import AdvantageSources, roll_d20_test
-from dnd5e_engine.activities.dice import roll_damage_part, roll_expr
+from dnd5e_engine.activities.dice import roll_damage_part, roll_expr, roll_typed_expr
 from dnd5e_engine.activities.effects import apply_activity_effects
 from dnd5e_engine.activities.formula import resolve_damage_block, resolve_roll_data
 from dnd5e_engine.activities.mastery import apply_mastery_on_hit, apply_mastery_on_miss
@@ -129,6 +129,35 @@ def _fighting_style_attack_bonus(ctx: ActivityResolutionContext, weapon: Weapon 
 
 _POWER_ATTACK_PENALTY: Final = 5
 _POWER_ATTACK_DAMAGE: Final = 10
+
+
+_DAMAGE_TYPES: Final = frozenset(
+    {
+        "acid",
+        "bludgeoning",
+        "cold",
+        "fire",
+        "force",
+        "lightning",
+        "necrotic",
+        "piercing",
+        "poison",
+        "psychic",
+        "radiant",
+        "slashing",
+        "thunder",
+    }
+)
+
+
+def _fold_bonus(
+    by_type: dict[str, int], first_type: str, expr: str, ctx: ActivityResolutionContext
+) -> None:
+    """Suma un bono de daño pasivo al golpe. Un término con tipo
+    (``1d4[radiant]`` de Favor divino) va con su tipo; el resto, al primer
+    tipo del arma."""
+    for label, amount in roll_typed_expr(expr, ctx.rng):
+        by_type[label if label in _DAMAGE_TYPES else first_type] += amount
 
 
 def _style_and_feat_damage_bonus(
@@ -1161,7 +1190,7 @@ def _apply_on_hit_damage(
         if first_type is not None and _is_melee_weapon(weapon):
             melee_bonus_expr = ctx.passive_melee_damage_bonus.get(ctx.caster.entity_id)
             if melee_bonus_expr:
-                by_type[first_type] += roll_expr(melee_bonus_expr, ctx.rng)
+                _fold_bonus(by_type, first_type, melee_bonus_expr, ctx)
 
         # / Foundry ``system.bonuses.rwak.damage`` — a ranged weapon
         # attack damage bonus, the ranged analog of the melee-only bonus just
@@ -1169,7 +1198,7 @@ def _apply_on_hit_damage(
         if first_type is not None and _is_ranged_weapon(weapon):
             ranged_bonus_expr = ctx.passive_ranged_damage_bonus.get(ctx.caster.entity_id)
             if ranged_bonus_expr:
-                by_type[first_type] += roll_expr(ranged_bonus_expr, ctx.rng)
+                _fold_bonus(by_type, first_type, ranged_bonus_expr, ctx)
 
         # Foundry ``system.bonuses.msak.damage`` / ``system.bonuses.rsak.damage``
         # — melee / ranged SPELL-attack damage bonuses (e.g. Shocking Grasp /
@@ -1178,13 +1207,13 @@ def _apply_on_hit_damage(
         if first_type is not None and _is_melee_spell_attack(activity, weapon):
             melee_spell_bonus_expr = ctx.passive_melee_spell_damage_bonus.get(ctx.caster.entity_id)
             if melee_spell_bonus_expr:
-                by_type[first_type] += roll_expr(melee_spell_bonus_expr, ctx.rng)
+                _fold_bonus(by_type, first_type, melee_spell_bonus_expr, ctx)
         if first_type is not None and _is_ranged_spell_attack(activity, weapon):
             ranged_spell_bonus_expr = ctx.passive_ranged_spell_damage_bonus.get(
                 ctx.caster.entity_id
             )
             if ranged_spell_bonus_expr:
-                by_type[first_type] += roll_expr(ranged_spell_bonus_expr, ctx.rng)
+                _fold_bonus(by_type, first_type, ranged_spell_bonus_expr, ctx)
 
         # SRD §Making an Attack / §Magic Items — a magic weapon's bonus
         # applies to BOTH the attack roll and the damage roll made with it.
@@ -1197,7 +1226,7 @@ def _apply_on_hit_damage(
         if first_type is not None and weapon is not None:
             weapon_bonus_expr = ctx.passive_weapon_damage_bonus.get(ctx.caster.entity_id)
             if weapon_bonus_expr:
-                by_type[first_type] += roll_expr(weapon_bonus_expr, ctx.rng)
+                _fold_bonus(by_type, first_type, weapon_bonus_expr, ctx)
             by_type[first_type] += _style_and_feat_damage_bonus(
                 ctx, weapon, ctx.target_distance_ft.get(target.entity_id)
             )
@@ -1210,7 +1239,7 @@ def _apply_on_hit_damage(
         if first_type is not None:
             any_attack_bonus_expr = ctx.passive_damage_bonus.get(ctx.caster.entity_id)
             if any_attack_bonus_expr:
-                by_type[first_type] += roll_expr(any_attack_bonus_expr, ctx.rng)
+                _fold_bonus(by_type, first_type, any_attack_bonus_expr, ctx)
 
         # SRD §Sneak Attack (Rogue) — once per turn, on a qualifying hit (Finesse
         # or Ranged weapon, made with Advantage OR the ally-adjacent alternative,

@@ -5571,6 +5571,62 @@ def _hook_expire_reaction_effects(live: _LiveCombat, actor_id: str | None) -> No
             )
 
 
+_RELENTLESS_ENDURANCE: Final = "feature_use:relentless-endurance"
+_RELENTLESS_RAGE: Final = "feature_use:relentless-rage"
+_RELENTLESS_RAGE_LEVEL: Final = 11
+
+
+def _combatant_class_level(c: Combatant, class_slug: str) -> int:
+    if c.classes:
+        return c.classes.get(class_slug, 0)
+    return (c.character_level or 0) if c.class_slug == class_slug else 0
+
+
+def _relentless_2014(live: _LiveCombat, target_id: str, overflow: int) -> bool:
+    """PHB 2014: un personaje que cae a 0 PG sin morir en el acto (el daño que
+    sobra no llega a sus PG máximos) queda con 1 PG por
+    * Furia incansable (bárbaro 11, en furia): salvación de CON CD 10, +5 por
+      cada uso hasta el siguiente descanso;
+    * Resistencia implacable (semiorco): una vez por descanso largo.
+    Se prueba primero la furia, que no gasta el uso diario."""
+    target = _find_combatant(live, target_id)
+    if not is_2014() or target is None or target.entity_type != "Character":
+        return False
+    if overflow >= target.hp_max:
+        return False  # muerte instantánea por daño masivo
+    counters = live.custom_counters_by_entity.setdefault(target_id, {})
+    if (
+        _combatant_class_level(target, "barbarian") >= _RELENTLESS_RAGE_LEVEL
+        and _rage_effect(live, target_id) is not None
+    ):
+        uses = counters.get(_RELENTLESS_RAGE, {}).get("spent", 0)
+        counters[_RELENTLESS_RAGE] = {"spent": uses + 1}
+        dc = 10 + 5 * uses
+        roll = roll_d20_test(live.rng, save_modifier(target, "con").total, AdvantageSources())
+        _emit(
+            live,
+            SaveRolled(
+                target_id=target_id,
+                ability="con",
+                dc=dc,
+                roll_total=roll.total,
+                succeeded=roll.total >= dc,
+                advantage=roll.mode,
+                natural=roll.kept,
+                modifier=roll.modifier,
+                sources=list(roll.sources),
+            ),
+        )
+        if roll.total >= dc:
+            return True
+    if target.species_slug == "half-orc" and not counters.get(_RELENTLESS_ENDURANCE, {}).get(
+        "spent", 0
+    ):
+        counters[_RELENTLESS_ENDURANCE] = {"spent": 1}
+        return True
+    return False
+
+
 def _emit_apply_damage(
     live: _LiveCombat, event: DamageApplied, *, dealer_id: str | None = None
 ) -> None:
@@ -5619,7 +5675,9 @@ def _emit_apply_damage(
         and event.target_id not in live.dead_ids
         and event.target_id not in live.summons
     )
-    if pulled:
+    if pulled or (
+        new_hp <= 0 < tracked and _relentless_2014(live, event.target_id, remaining - tracked)
+    ):
         new_hp = 1
     # "The creature then has the Unconscious condition": a creature immune to
     # it is left at 1 Hit Point and is not knocked out (SRD 5.2 Immunity: "it
@@ -8515,6 +8573,48 @@ def _equipped_item_effects_2014(party: Sequence[PartyMemberSpec]) -> list[Active
     return effects
 
 
+# Rasgos de clase 2014 cuyo efecto pasivo de combate el motor aplica:
+# (rasgo, clase, nivel de clase).
+_CLASS_FEATURE_EFFECTS_2014: Final = (("improved-divine-smite", "paladin", 11),)
+
+
+def _class_level(pc: PartyMemberSpec, class_slug: str) -> int:
+    if pc.classes:
+        return pc.classes.get(class_slug, 0)
+    return pc.character_level or 0 if pc.class_slug == class_slug else 0
+
+
+def _class_feature_effects_2014(party: Sequence[PartyMemberSpec]) -> list[ActiveEffect]:
+    """Modo 2014: bonos pasivos de rasgos de clase, por ejemplo Golpe divino
+    mejorado (paladín 11: +1d8 radiante en cada golpe cuerpo a cuerpo)."""
+    loader = get_lib_loader()
+    effects: list[ActiveEffect] = []
+    for pc in party:
+        for slug, class_slug, level in _CLASS_FEATURE_EFFECTS_2014:
+            feature = loader.get_feature(slug)
+            if feature is None or _class_level(pc, class_slug) < level:
+                continue
+            changes = [
+                ActiveEffectChange(
+                    key=change.key, mode=_FOUNDRY_CHANGE_MODES[change.mode], value=change.value
+                )
+                for passive in feature.passive_effects
+                for change in passive.changes
+                if change.key in _ITEM_COMBAT_KEYS_2014 and change.mode in _FOUNDRY_CHANGE_MODES
+            ]
+            if changes:
+                effects.append(
+                    ActiveEffect(
+                        id=f"effect:feature:{slug}:{pc.entity_id}",
+                        name=feature.name,
+                        origin=f"feature:{slug}:{pc.entity_id}",
+                        target_id=pc.entity_id,
+                        changes=changes,
+                    )
+                )
+    return effects
+
+
 def _surprise_effects_2014(
     specs: Sequence[PartyMemberSpec | EncounterMemberSpec],
 ) -> list[ActiveEffect]:
@@ -8635,6 +8735,7 @@ async def start_combat(
             *active_effects,
             *_surprise_effects_2014([*party, *encounter]),
             *_equipped_item_effects_2014(party),
+            *_class_feature_effects_2014(party),
         )
     seeded_incapacitated = frozenset() if is_2014() else _seeded_incapacitated_ids(active_effects)
     party = [
