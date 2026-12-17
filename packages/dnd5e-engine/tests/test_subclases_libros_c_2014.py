@@ -112,3 +112,51 @@ def test_totem_del_oso_resiste_todo_menos_psiquico() -> None:
         return sum(e.amount for e in events(live, DamageApplied) if e.target_id == "char:hero")
 
     assert dano("bear") * 2 == dano("wolf")
+
+
+def _monje(subclase: str, **campos: Any) -> Any:
+    base = {
+        "class_slug": "monk",
+        "character_level": 3,
+        "subclass_slug": subclase,
+        "dexterity": 16,
+        "wisdom": 16,
+        "attack_bonus": 5,
+    }
+    return pc(**(base | campos))
+
+
+def test_tecnica_del_borracho_destraba() -> None:
+    from tests.c20_support import combatant
+
+    handle, live = start([_monje("way-of-the-drunken-master")], seed=1)
+    golpe = {"intent_type": "attack", "weapon_id": "unarmed-strike", "target_id": "mon:foe"}
+    act(handle, "char:hero", **golpe)
+    act(
+        handle,
+        "char:hero",
+        intent_type="use_feature",
+        feature_id="flurry-of-blows",
+        activity_id="dnd5eactivity000",
+    )
+    assert combatant(live).disengaging_this_turn
+
+
+def test_toque_de_la_muerte_da_pg_temporales() -> None:
+    from dnd5e_engine.events import TempHpApplied
+
+    for seed in range(10):
+        handle, live = start(
+            [_monje("way-of-the-long-death")], seed=seed, encounter=[foe(hp_current=1, hp_max=1)]
+        )
+        act(
+            handle,
+            "char:hero",
+            intent_type="attack",
+            weapon_id="unarmed-strike",
+            target_id="mon:foe",
+        )
+        if events(live, DamageApplied):
+            assert [e.amount for e in events(live, TempHpApplied)] == [3 + 3]
+            return
+    raise AssertionError("ningún golpe")

@@ -13740,7 +13740,14 @@ def _grant_flurry_strikes(live: _LiveCombat, actor_id: str, intent: PlayerIntent
     if (intent.feature_id, intent.activity_id) not in (_FLURRY_OF_BLOWS, _FLURRY_OF_BLOWS_2014):
         return
     strikes = 3 if _HEIGHTENED_FOCUS in _granted_feature_slugs(_current_actor(live)) else 2
-    _update_combatant(live, actor_id, flurry_strikes_remaining=strikes)
+    update: dict[str, Any] = {"flurry_strikes_remaining": strikes}
+    monk = _current_actor(live)
+    if is_2014() and _subclass_class_level(monk, "way-of-the-drunken-master", "monk") >= 3:
+        # XGE Técnica del borracho: la Ráfaga de golpes también da Destrabarse
+        # y 10 pies más de movimiento este turno.
+        update["disengaging_this_turn"] = True
+        update["movement_remaining"] = monk.movement_remaining + 10
+    _update_combatant(live, actor_id, **update)
 
 
 _ACTION_SURGE: Final = "action-surge"
@@ -15475,6 +15482,11 @@ def _dark_ones_blessing_2014(live: _LiveCombat, dealer_id: str | None, target_id
     dealer = _find_combatant(live, dealer_id) if dealer_id and is_2014() else None
     if dealer is None or target_id in _allied_ids(live, dealer.entity_id):
         return
+    monk = _subclass_class_level(dealer, "way-of-the-long-death", "monk")
+    if monk >= 3 and _within_ft(live, dealer.entity_id, target_id, 5):
+        # SCAG Toque de la muerte: PG temporales = SAB + nivel de monje.
+        amount = max(1, ability_modifier_of(dealer, "wis") + monk)
+        _emit(live, TempHpApplied(target_id=dealer.entity_id, amount=amount))
     level = _subclass_class_level(dealer, "the-fiend", "warlock")
     if level:
         amount = max(1, ability_modifier_of(dealer, "cha") + level)
