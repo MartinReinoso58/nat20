@@ -3370,6 +3370,35 @@ def _protector_2014(live: _LiveCombat, attacker: Combatant, target: Combatant) -
     return None
 
 
+_WARDING_FLARE_2014: Final = "light-domain-warding-flare"
+
+
+def _feature_uses_left(live: _LiveCombat, c: Combatant, slug: str) -> int:
+    cap = _feature_use_cap(
+        get_lib_loader().get_feature(slug), _uses_roll_data(c, _scale_values_of(c))
+    )
+    return max(0, (cap or 0) - _feature_use_spent(live, c.entity_id, slug))
+
+
+def _warding_flare_2014(
+    live: _LiveCombat, attacker: Combatant, target: Combatant
+) -> Combatant | None:
+    """PHB 2014 Destello protector (dominio de la Luz 1): el clérigo atacado
+    usa su reacción para darle desventaja al atacante que ve a 30 pies (SAB
+    usos por descanso largo). Devuelve el clérigo y gasta el uso."""
+    if (
+        _subclass_class_level(target, "light-domain", "cleric") < 1
+        or not target.reaction_available
+        or conditions_block_actions(_condition_names(target))
+        or not _within_ft(live, target.entity_id, attacker.entity_id, 30)
+        or not _combatant_can_see(live, target, attacker)
+        or _feature_uses_left(live, target, _WARDING_FLARE_2014) <= 0
+    ):
+        return None
+    _increment_feature_use(live, target.entity_id, _WARDING_FLARE_2014, 1)
+    return target
+
+
 def _protection_2014(
     live: _LiveCombat, attacker: Combatant, targets: Sequence[Combatant]
 ) -> dict[str, bool]:
@@ -3382,13 +3411,14 @@ def _protection_2014(
     for target in targets:
         ally = _protector_2014(live, attacker, target)
         if ally is None:
+            ally = _warding_flare_2014(live, attacker, target)
+        if ally is None:
             continue
         _update_combatant(live, ally.entity_id, reaction_available=False)
+        name = "warding-flare" if ally.entity_id == target.entity_id else "protection"
         _emit(
             live,
-            ReactionTriggered(
-                actor_id=ally.entity_id, reaction_name="protection", trigger_event_uuid=""
-            ),
+            ReactionTriggered(actor_id=ally.entity_id, reaction_name=name, trigger_event_uuid=""),
         )
         protected[target.entity_id] = True
     return protected
@@ -9580,6 +9610,7 @@ def _channel_option_2014(
 
 _HEXBLADE_CURSE_2014: Final = "the-hexblade-hexblades-curse"
 _FIGHTING_SPIRIT_2014: Final = "samurai-fighting-spirit"
+_BLADESONG_2014: Final = "bladesinging-bladesong"
 
 
 def _handle_subclass_feature_2014(
@@ -9592,7 +9623,7 @@ def _handle_subclass_feature_2014(
     if (
         not is_2014()
         or intent.intent_type != "use_feature"
-        or option not in (_HEXBLADE_CURSE_2014, _FIGHTING_SPIRIT_2014)
+        or option not in (_HEXBLADE_CURSE_2014, _FIGHTING_SPIRIT_2014, _BLADESONG_2014)
         or option not in _granted_feature_slugs(current)
     ):
         return False
@@ -9624,6 +9655,16 @@ def _handle_subclass_feature_2014(
                     duration=ActiveEffectDuration(rounds=_ONE_MINUTE_ROUNDS),
                 )
             ),
+        )
+        return True
+    if option == _BLADESONG_2014:
+        # Canción del filo: +INT a la CA (mínimo 1) durante 1 minuto.
+        bonus = max(1, ability_modifier_of(current, "int"))
+        _self_effect_2014(
+            live,
+            current,
+            option,
+            changes=[ActiveEffectChange(key="ac.bonus", mode="add", value=str(bonus))],
         )
         return True
     level = _class_levels(current).get("fighter", 0)
@@ -14995,13 +15036,53 @@ def _superiority_dice(c: Combatant) -> tuple[int, str] | None:
     return (extra, "1d6") if extra else None
 
 
-def _maneuver_2014(live: _LiveCombat, c: Combatant, intent: PlayerIntent) -> tuple[str, str] | None:
+_OPEN_HAND_2014: Final = frozenset({"open-hand-prone", "open-hand-push", "open-hand-reactions"})
+
+
+def _maneuver_2014(
+    live: _LiveCombat, c: Combatant, intent: PlayerIntent, funding: str = "action"
+) -> tuple[str, str] | None:
+    if (
+        is_2014()
+        and intent.maneuver in _OPEN_HAND_2014
+        and funding == "flurry"
+        and _subclass_class_level(c, "way-of-the-open-hand", "monk") >= 3
+    ):
+        # PHB 2014 Técnica de la mano abierta: el golpe de Ráfaga que impacta
+        # derriba (DES), empuja 15 pies (FUE) o quita las reacciones.
+        return intent.maneuver, "0"
     if not is_2014() or intent.maneuver not in _MANEUVERS_2014:
         return None
     dice = _superiority_dice(c)
     if dice is None or _feature_use_spent(live, c.entity_id, _SUPERIORITY_POOL) >= dice[0]:
         return None
     return intent.maneuver, dice[1]
+
+
+def _open_hand_2014(live: _LiveCombat, monk: Combatant, target: Combatant, name: str) -> None:
+    dc = 8 + proficiency_bonus_of(monk) + ability_modifier_of(monk, "wis")
+    if name == "open-hand-prone":
+        if not _roll_simple_save(live, target, "dex", dc).succeeded:
+            _emit_condition_applied(live, target, "prone")
+    elif name == "open-hand-push":
+        cell = live.actor_zone.get(monk.entity_id)
+        if not _roll_simple_save(live, target, "str", dc).succeeded and cell is not None:
+            push_combatant(live, target.entity_id, origin_cell=cell, distance_ft=15)
+    else:
+        _update_combatant(live, target.entity_id, reaction_available=False)
+
+
+def _assassinate_crit_2014(
+    attacker: Combatant, targets: Sequence[Combatant], live: _LiveCombat
+) -> frozenset[str]:
+    """Asesinar: todo impacto contra una criatura sorprendida es crítico."""
+    if not is_2014() or _subclass_class_level(attacker, "assassin", "rogue") < 3:
+        return frozenset()
+    return frozenset(
+        t.entity_id
+        for t in targets
+        if any(e.flags.get("surprised_2014") for e in live.active_effects.get(t.entity_id, ()))
+    )
 
 
 def _resolve_maneuver_2014(
@@ -15013,10 +15094,14 @@ def _resolve_maneuver_2014(
     aliado tiene ventaja). CD 8 + competencia + FUE o DES."""
     if actx.maneuver is None or not actx.maneuver_used:
         return
-    _increment_feature_use(live, current.entity_id, _SUPERIORITY_POOL, 1)
     name = actx.maneuver[0]
+    if name not in _OPEN_HAND_2014:
+        _increment_feature_use(live, current.entity_id, _SUPERIORITY_POOL, 1)
     target = _find_combatant(live, actx.maneuver_used[0])
     if target is None or live.tracked_hp.get(target.entity_id, 0) <= 0:
+        return
+    if name in _OPEN_HAND_2014:
+        _open_hand_2014(live, current, target, name)
         return
     dc = (
         8
@@ -15893,7 +15978,8 @@ async def submit_player_intent(
             knock_out=intent.knock_out and intent.intent_type == "attack",
             knock_out_exempt_ids=frozenset(live.summons),
             polearm_butt=funding == "polearm_bonus",
-            maneuver=_maneuver_2014(live, current, intent),
+            maneuver=_maneuver_2014(live, current, intent, funding),
+            auto_crit_targets=_assassinate_crit_2014(current, targets, live),
             spell_damage_bonus=_spell_damage_bonus_2014(current, cast_spell, spellcasting_ability),
             damage_type_choices=_feature_damage_type_choices(current, intent, feature_invocation),
             healing_minimums=_feature_healing_minimums(intent, feature_invocation),

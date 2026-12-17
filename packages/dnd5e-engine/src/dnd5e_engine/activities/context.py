@@ -305,6 +305,8 @@ class ActivityResolutionContext:
     # cuando se usa (una por ataque) y el orquestador gasta el dado.
     maneuver: tuple[str, str] | None = None
     maneuver_used: list[str] = field(default_factory=list)
+    # XGE Asesinar: objetivos sorprendidos; todo impacto contra ellos es crítico.
+    auto_crit_targets: frozenset[str] = frozenset()
     defensive_reactions_used: dict[str, str] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the
@@ -678,3 +680,28 @@ def add_spell_damage_bonus(ctx: ActivityResolutionContext, by_type: dict[str, in
         if kinds is None or damage_type in kinds:
             by_type[damage_type] += amount
             return
+
+
+def spend_feature_use(ctx: ActivityResolutionContext, entity_id: str, slug: str, cap: int) -> bool:
+    """Gasta un uso de ``feature_use:<slug>`` en el contador del combate si
+    quedan (``cap`` por descanso)."""
+    counters = ctx.feature_counters.setdefault(entity_id, {})
+    key = f"feature_use:{slug}"
+    spent = counters.get(key, {}).get("spent", 0)
+    if spent >= cap:
+        return False
+    counters[key] = {"spent": spent + 1}
+    return True
+
+
+_FAVORED: str = "divine-soul-favored-by-the-gods"
+
+
+def spend_favored_by_the_gods(ctx: ActivityResolutionContext, who: Combatant) -> bool:
+    """XGE Favorecido por los dioses (Alma divina 1): +2d4 a una tirada de
+    ataque o salvación fallida, una vez por descanso corto."""
+    from dnd5e_engine.lib_loader import is_2014
+
+    if not is_2014() or who.subclass_slug != "divine-soul":
+        return False
+    return spend_feature_use(ctx, who.entity_id, _FAVORED, 1)

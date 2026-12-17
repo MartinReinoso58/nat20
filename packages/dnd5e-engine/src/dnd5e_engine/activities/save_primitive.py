@@ -37,7 +37,9 @@ from typing import TYPE_CHECKING, Final
 import d20
 from dnd5e_srd_data.schema.monster import MonsterTraitMechanic
 
+from dnd5e_engine.activities.context import spend_favored_by_the_gods
 from dnd5e_engine.activities.d20 import AdvantageSources, D20Result, roll_d20_test
+from dnd5e_engine.activities.dice import roll_expr
 from dnd5e_engine.events import AdvantageMode, AdvantageSource
 from dnd5e_engine.spatial import cover_bonus
 
@@ -156,6 +158,8 @@ def roll_save(
         again_total = again.total + _passive_save_bonus(ctx, target)
         if again_total > total:
             roll, total = again, again_total
+    if total < dc and spend_favored_by_the_gods(ctx, target):
+        total += roll_expr("2d4", ctx.rng)
     return _convert_if_legendary_resistance_armed(
         ctx,
         target,

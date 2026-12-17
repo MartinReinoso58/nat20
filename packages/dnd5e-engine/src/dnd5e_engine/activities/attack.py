@@ -68,7 +68,7 @@ from dnd5e_srd_data.schema.item import WeaponProperty
 from dnd5e_srd_data.schema.monster import MonsterTraitMechanic
 
 from dnd5e_engine.activities.apply import apply_damage
-from dnd5e_engine.activities.context import add_spell_damage_bonus
+from dnd5e_engine.activities.context import add_spell_damage_bonus, spend_favored_by_the_gods
 from dnd5e_engine.activities.d20 import AdvantageSources, roll_d20_test
 from dnd5e_engine.activities.dice import roll_damage_part, roll_expr, roll_typed_expr
 from dnd5e_engine.activities.effects import apply_activity_effects
@@ -305,7 +305,7 @@ def resolve_attack(
             distance_ft is not None
             and distance_ft <= 5
             and conditions_auto_crit_within_5ft(ctx.target_conditions.get(target.entity_id, []))
-        )
+        ) or target.entity_id in ctx.auto_crit_targets
         is_crit, is_hit = _resolve_hit_outcome(
             natural,
             total,
@@ -336,6 +336,16 @@ def resolve_attack(
             )
         if not is_hit and (lucky := _lucky_reroll(ctx, natural, total)) is not None:
             natural, total = lucky
+            is_crit, is_hit = _resolve_hit_outcome(
+                natural,
+                total,
+                effective_ac,
+                activity,
+                auto_crit_on_hit=auto_crit,
+                crit_threshold=_weapon_crit_threshold(ctx, weapon),
+            )
+        if not is_hit and natural != 1 and spend_favored_by_the_gods(ctx, ctx.caster):
+            total += roll_expr("2d4", ctx.rng)
             is_crit, is_hit = _resolve_hit_outcome(
                 natural,
                 total,
