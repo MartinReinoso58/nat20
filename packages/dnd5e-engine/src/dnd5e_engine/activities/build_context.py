@@ -566,6 +566,11 @@ def build_activity_context(
         weapon_crit_threshold=weapon_crit_threshold,
         divine_strike=divine_strike,
         spell_damage_bonus=spell_damage_bonus,
+        item_user_ability=max(
+            item_user_abilities or (),
+            key=lambda a: caster_abilities.get(a, 10),
+            default=None,
+        ),
         # C16b — SRD 5.2 Invisible "can somehow see you" carve-out: the two
         # PRE-RESOLVED per-target piercing maps, computed by the orchestrator
         # (``_invisibility_pierced_maps``, spatial-seam access there). Absent

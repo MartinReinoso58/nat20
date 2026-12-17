@@ -102,6 +102,10 @@ def resolve_cast(activity: CastActivity, ctx: ActivityResolutionContext) -> None
     child_ctx = dataclasses.replace(
         ctx,
         spellcasting_ability=activity.spell.ability or ctx.spellcasting_ability,
+        # Un conjuro lanzado desde un objeto toma el @mod de la característica
+        # de lanzamiento del usuario (Bastón de curación: curar heridas); un
+        # conjuro anidado no la hereda.
+        item_user_ability=None if ctx.parent_chain else ctx.item_user_ability,
         slot_level=cast_level,
         base_spell_level=spell.level,
         concentration=spell.concentration,

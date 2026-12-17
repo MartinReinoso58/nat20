@@ -362,6 +362,7 @@ def resolve_attack(
             )
         )
 
+        ctx.variables["natural_d20"] = natural
         if is_hit:
             # Vex synergy: a vex-advantaged swing feeds the SAME
             # boolean ``sneak_attack_triggers`` reads as
@@ -1199,6 +1200,26 @@ def _fold_marks(
             ctx.divine_strike_hit.append(target.entity_id)
     if weapon is None and ctx.base_spell_level is not None:
         add_spell_damage_bonus(ctx, by_type)
+    if is_2014() and weapon is not None and ctx.variables.get("natural_d20") == 20:
+        _natural_twenty_weapon(ctx, target, weapon, by_type)
+
+
+_SLASHING: Final = "slashing"
+
+
+def _natural_twenty_weapon(
+    ctx: ActivityResolutionContext, target: Combatant, weapon: Weapon, by_type: dict[str, int]
+) -> None:
+    """DMG 2014, con un 20 natural: Espada vorpal corta la cabeza (muere; si
+    no tiene cabeza, es inmune al cortante o tiene acciones legendarias, 6d8
+    cortante extra). El 4d6 de Espada afilada ya va en su ``critical.bonus``."""
+    slug = weapon.slug
+    if slug.startswith("vorpal-"):
+        headless = (target.creature_type or "") in ("ooze", "elemental", "plant")
+        if headless or target.legendary_actions_max > 0 or _SLASHING in target.damage_immunities:
+            by_type[_SLASHING] += roll_expr("6d8", ctx.rng, crit=True)
+        else:
+            by_type[_SLASHING] += max(target.hp_current, 1) * 2
 
 
 def _reduce_damage(by_type: dict[str, int], reduction: int) -> dict[str, int]:

@@ -2969,7 +2969,8 @@ def _monster_context_kwargs(
         # disadvantage only while it can also see THIS attacker (C16b's
         # "can see the attacker" conjunct).
         "target_dodging": {
-            t.entity_id: _dodge_benefit_active(live, t) and _combatant_can_see(live, t, current)
+            t.entity_id: (_dodge_benefit_active(live, t) and _combatant_can_see(live, t, current))
+            or _displaced_2014(live, t)
             for t in target_list
         },
         # SRD 5.2 §Actions in Combat — Help: a monster attacker
@@ -3563,6 +3564,9 @@ class _LiveCombat:
     undead_fortitude_holds: dict[str, bool] = field(default_factory=dict)
     # Tasha Intercepción: objetivo -> aliado que intercepta este ataque.
     interceptors: dict[str, str] = field(default_factory=dict)
+    # DMG 2014 Capa de desplazamiento: quienes recibieron daño desde el
+    # comienzo de su último turno (la ilusión se apaga hasta su próximo turno).
+    displacement_broken: set[str] = field(default_factory=set)
     # active condition set per target_id; final outcome lifts permanent ones.
     active_conditions: dict[str, set[str]] = field(default_factory=dict)
     # active effect: target_id → list of full ActiveEffect documents.
@@ -4161,6 +4165,20 @@ def _dodge_benefit_active(live: _LiveCombat, c: Combatant) -> bool:
     return (
         c.dodging
         and not conditions_block_actions(_condition_names(c))
+        and _effective_speed(c, live) > 0
+    )
+
+
+def _displaced_2014(live: _LiveCombat, c: Combatant) -> bool:
+    """DMG 2014 Capa de desplazamiento (sintonizada): los ataques contra el
+    portador tienen desventaja hasta que recibe daño; vuelve al empezar su
+    turno. No funciona incapacitado, apresado o con velocidad 0."""
+    return (
+        is_2014()
+        and "cloak-of-displacement" in c.attuned_items
+        and c.entity_id not in live.displacement_broken
+        and not conditions_block_actions(_condition_names(c))
+        and "restrained" not in _condition_names(c)
         and _effective_speed(c, live) > 0
     )
 
@@ -5603,6 +5621,7 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
                 }
             )
     _survivor_2014(live, event.actor_id)
+    live.displacement_broken.discard(event.actor_id)
     # SRD 5.2 §Actions in Combat — Help: "This benefit expires at the start
     # of your next turn" — the HELPER's own next turn, not the helped-
     # against target's. Strip this actor's entity_id out of every grant
@@ -5734,6 +5753,8 @@ def _emit_apply_damage(
     if tracked is None:
         return
     _end_turned_on_damage(live, event)
+    if event.amount > 0:
+        live.displacement_broken.add(event.target_id)
     # Temp HP absorbs first (SRD §Temporary Hit Points).
     temp = live.tracked_temp_hp.get(event.target_id, 0)
     remaining = event.amount
@@ -10239,6 +10260,18 @@ def _item_charge_cap(item: Any) -> int | None:
     except ValueError:
         _LOGGER.warning("item_charge_cap_unparseable slug=%s max=%r", item.slug, uses.max)
         return None
+
+
+def _set_item_uses_value(
+    live: _LiveCombat, current: Combatant, intent: PlayerIntent, actx: ActivityResolutionContext
+) -> None:
+    """Las cargas que le quedan al objeto usado, para ``@item.uses.value``."""
+    if intent.intent_type != "use_item" or not intent.item_id:
+        return
+    cap = _item_charge_cap(get_lib_loader().get_item(intent.item_id))
+    if cap is not None:
+        spent = _item_charges_spent(live, current.entity_id, intent.item_id)
+        actx.variables["item_uses_value"] = max(0, cap - spent)
 
 
 def _item_charges_spent(live: _LiveCombat, entity_id: str, item_id: str) -> int:
@@ -14987,7 +15020,8 @@ def _pc_attack_context_kwargs(
         # made against you has Disadvantage if you can see the attacker"* —
         # the dodging target must also see THIS attacker (``current``).
         "target_dodging": {
-            t.entity_id: _dodge_benefit_active(live, t) and _combatant_can_see(live, t, current)
+            t.entity_id: (_dodge_benefit_active(live, t) and _combatant_can_see(live, t, current))
+            or _displaced_2014(live, t)
             for t in geometry_targets
         },
         # SRD 5.2 §Actions in Combat — Help, Assist an Attack Roll:
@@ -15540,6 +15574,7 @@ async def submit_player_intent(
                 cover_origin=_area_cover_origin(live, current.entity_id, intent, activities),
             ),
         )
+        _set_item_uses_value(live, current, intent, actx)
         for activity in activities:
             resolve_activity(activity, actx, weapon=fetched_weapon)
 

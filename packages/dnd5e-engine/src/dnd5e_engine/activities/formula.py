@@ -168,6 +168,8 @@ def _resolve_token(
     if token == _TOKEN_PROF:
         return ctx.caster_proficiency_bonus
     if token == _TOKEN_MOD:
+        if ability is None and ctx.parent_chain:
+            ability = ctx.item_user_ability
         if ability is None:
             raise ValueError(
                 f"@mod requires a governing ability but none was supplied for {token!r}"
@@ -203,6 +205,11 @@ def _resolve_token(
     # ``@item.level``: the level of the slot the spell was cast with (PHB 2014
     # Spiritual Weapon "1d8 for every two slot levels above the 2nd", Flame
     # Blade, Aid). Falls back to the spell's own level.
+    # ``@item.uses.value``: cargas que le quedan al objeto (Bastón del poder,
+    # Golpe vengativo: 16 por carga). El orquestador las pone en ``variables``.
+    if token == "@item.uses.value" and "item_uses_value" in ctx.variables:
+        return int(ctx.variables["item_uses_value"])
+
     if token == _TOKEN_ITEM_LEVEL:
         level = ctx.slot_level if ctx.slot_level is not None else ctx.base_spell_level
         if level is not None:

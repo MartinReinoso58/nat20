@@ -297,6 +297,9 @@ class ActivityResolutionContext:
     divine_strike: tuple[str, str | None] | None = None
     divine_strike_hit: list[str] = field(default_factory=list)
     spell_damage_bonus: tuple[int, frozenset[str] | None] | None = None
+    # La característica de lanzamiento con la que el usuario lanza un conjuro
+    # desde un objeto (la mejor de las suyas), para el @mod del conjuro.
+    item_user_ability: str | None = None
     defensive_reactions_used: dict[str, str] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the
