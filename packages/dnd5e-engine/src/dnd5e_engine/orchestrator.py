@@ -3359,19 +3359,54 @@ def _defensive_reactions_2014(
         monk = _combatant_class_level(target, "monk")
         if monk >= 3:
             options["deflect-missiles"] = ability_modifier(target.dexterity) + monk
-        if (
-            options
-            and target.reaction_available
+        if not (
+            target.reaction_available
             and target.hp_current > 0
             and not conditions_block_actions(_condition_names(target))
             and _combatant_can_see(live, target, attacker)
         ):
+            options = {}
+        interceptor = _interceptor_2014(live, attacker, target)
+        if interceptor is not None:
+            options["interception"] = proficiency_bonus(max(1, interceptor.character_level or 1))
+            live.interceptors[target.entity_id] = interceptor.entity_id
+        if options:
             ready[target.entity_id] = options
     return ready
 
 
+def _interceptor_2014(
+    live: _LiveCombat, attacker: Combatant, target: Combatant
+) -> Combatant | None:
+    """Tasha, estilo Intercepción: un aliado a 5 pies del objetivo, con el
+    estilo, la reacción libre y que ve al atacante (el motor supone que tiene
+    arma o escudo en la mano)."""
+    target_cell = live.actor_zone.get(target.entity_id)
+    if target_cell is None:
+        return None
+    for ally in live.initiative:
+        cell = live.actor_zone.get(ally.entity_id)
+        if (
+            ally.entity_id != target.entity_id
+            and "interception" in ally.fighting_styles
+            and ally.reaction_available
+            and ally.hp_current > 0
+            and not conditions_block_actions(_condition_names(ally))
+            and not _is_enemy(live, ally.entity_id, target.entity_id)
+            and cell is not None
+            and live.topology.within_range(cell, target_cell, 5)
+            and _combatant_can_see(live, ally, attacker)
+        ):
+            return ally
+    return None
+
+
 def _spend_defensive_reactions(live: _LiveCombat, used: dict[str, str]) -> None:
-    for entity_id, reaction in sorted(used.items()):
+    interceptors, live.interceptors = live.interceptors, {}
+    for target_id, reaction in sorted(used.items()):
+        entity_id = (
+            interceptors.get(target_id, target_id) if reaction == "interception" else target_id
+        )
         _update_combatant(live, entity_id, reaction_available=False)
         _emit(
             live,
@@ -3518,6 +3553,8 @@ class _LiveCombat:
     # ``DamageApplied`` the save fired for. Private — never surfaced on a
     # public event or view.
     undead_fortitude_holds: dict[str, bool] = field(default_factory=dict)
+    # Tasha Intercepción: objetivo -> aliado que intercepta este ataque.
+    interceptors: dict[str, str] = field(default_factory=dict)
     # active condition set per target_id; final outcome lifts permanent ones.
     active_conditions: dict[str, set[str]] = field(default_factory=dict)
     # active effect: target_id → list of full ActiveEffect documents.

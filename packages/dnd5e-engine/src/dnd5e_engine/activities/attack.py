@@ -1163,6 +1163,16 @@ def _fold_marks(
             ctx.smite_hit.append(target.entity_id)
 
 
+def _reduce_damage(by_type: dict[str, int], reduction: int) -> dict[str, int]:
+    """Resta ``reduction`` al daño, tipo por tipo, sin bajar de 0."""
+    reduced: dict[str, int] = defaultdict(int)
+    for damage_type, amount in by_type.items():
+        taken = min(amount, max(0, reduction))
+        reduction -= taken
+        reduced[damage_type] = amount - taken
+    return reduced
+
+
 def _defensive_reaction(
     ctx: ActivityResolutionContext,
     activity: AttackActivity,
@@ -1186,15 +1196,13 @@ def _defensive_reaction(
     )
     if "deflect-missiles" in options and ranged_weapon:
         reduction = roll_expr("1d10", ctx.rng) + options["deflect-missiles"]
-        reduced: dict[str, int] = defaultdict(int)
-        for damage_type, amount in by_type.items():
-            taken = min(amount, reduction)
-            reduction -= taken
-            reduced[damage_type] = amount - taken
-        used, by_type = "deflect-missiles", reduced
+        used, by_type = "deflect-missiles", _reduce_damage(by_type, reduction)
     elif "uncanny-dodge" in options:
         used = "uncanny-dodge"
         by_type = defaultdict(int, {k: v // 2 for k, v in by_type.items()})
+    elif "interception" in options:
+        used = "interception"
+        by_type = _reduce_damage(by_type, roll_expr("1d10", ctx.rng) + options["interception"])
     else:
         return by_type
     del ctx.defensive_reactions[target.entity_id]

@@ -87,3 +87,29 @@ def test_en_2024_no_hay_proteccion() -> None:
     set_lib_loader_for_tests(L24)
     ataque, _ = _ataque_al_aliado()
     assert "protection" not in ataque.disadvantage_sources
+
+
+def _dano_al_aliado(estilo: str | None, seed: int) -> tuple[int, list[tuple[str, str]]]:
+    from dnd5e_engine.events import DamageApplied
+
+    guardian = pc("char:guardian", fighting_style=estilo, zone_id=cell_id(0, 0))
+    aliado = pc("char:ally", initiative=19, hp_current=10, zone_id=cell_id(1, 0))
+    handle, live = start(
+        [guardian, aliado],
+        seed=seed,
+        encounter=[foe(zone_id=cell_id(2, 0), attack_bonus=20, damage_dice="3d6+10")],
+    )
+    act(handle, "char:guardian", intent_type="pass")
+    act(handle, "char:ally", intent_type="pass")
+    monster_turn(handle)
+    dano = sum(e.amount for e in events(live, DamageApplied) if e.target_id == "char:ally")
+    return dano, [(e.actor_id, e.reaction_name) for e in events(live, ReactionTriggered)]
+
+
+@pytest.mark.parametrize("seed", [1, 2, 3])
+def test_intercepcion_baja_el_dano(seed: int) -> None:
+    entero, nada = _dano_al_aliado(None, seed)
+    menos, reacciones = _dano_al_aliado("interception", seed)
+    assert nada == []
+    assert reacciones == [("char:guardian", "interception")]
+    assert menos <= entero - (1 + 2)

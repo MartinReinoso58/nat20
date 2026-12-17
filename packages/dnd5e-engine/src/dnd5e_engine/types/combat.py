@@ -27,6 +27,7 @@ FightingStyle = Literal[
     "defense",
     "dueling",
     "great-weapon-fighting",
+    "interception",
     "protection",
     "thrown-weapon-fighting",
     "two-weapon-fighting",
