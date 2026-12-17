@@ -34,6 +34,7 @@ _EVERY_FIELD: dict[str, Any] = {
     "shove_push": True,
     "two_handed": True,
     "power_attack": True,
+    "maneuver": "trip",
     "as_ritual": True,
     "form_id": "wolf",
     "stat_block_action_id": "rend",

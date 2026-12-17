@@ -300,6 +300,11 @@ class ActivityResolutionContext:
     # La característica de lanzamiento con la que el usuario lanza un conjuro
     # desde un objeto (la mejor de las suyas), para el @mod del conjuro.
     item_user_ability: str | None = None
+    # PHB 2014 maniobra del Maestro de batalla pedida para este ataque
+    # (nombre, dado de superioridad); ``maneuver_used`` recibe el objetivo
+    # cuando se usa (una por ataque) y el orquestador gasta el dado.
+    maneuver: tuple[str, str] | None = None
+    maneuver_used: list[str] = field(default_factory=list)
     defensive_reactions_used: dict[str, str] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the

@@ -344,6 +344,19 @@ def resolve_attack(
                 auto_crit_on_hit=auto_crit,
                 crit_threshold=_weapon_crit_threshold(ctx, weapon),
             )
+        if not is_hit and natural != 1 and _maneuver_free(ctx, weapon, "precision"):
+            # PHB 2014 Ataque preciso: suma el dado de superioridad al ataque.
+            assert ctx.maneuver is not None
+            total += roll_expr(ctx.maneuver[1], ctx.rng)
+            ctx.maneuver_used.append(target.entity_id)
+            is_crit, is_hit = _resolve_hit_outcome(
+                natural,
+                total,
+                effective_ac,
+                activity,
+                auto_crit_on_hit=auto_crit,
+                crit_threshold=_weapon_crit_threshold(ctx, weapon),
+            )
 
         ctx.event_emitter(
             AttackRolled(
@@ -1200,8 +1213,24 @@ def _fold_marks(
             ctx.divine_strike_hit.append(target.entity_id)
     if weapon is None and ctx.base_spell_level is not None:
         add_spell_damage_bonus(ctx, by_type)
+    if _maneuver_free(ctx, weapon, None):
+        # PHB 2014 maniobras que suman el dado de superioridad al daño.
+        assert ctx.maneuver is not None
+        kind = first_type or "bludgeoning"
+        by_type[kind] += roll_expr(ctx.maneuver[1], ctx.rng, crit=is_crit)
+        ctx.maneuver_used.append(target.entity_id)
     if is_2014() and weapon is not None and ctx.variables.get("natural_d20") == 20:
         _natural_twenty_weapon(ctx, target, weapon, by_type)
+
+
+def _maneuver_free(ctx: ActivityResolutionContext, weapon: Weapon | None, only: str | None) -> bool:
+    """La maniobra pedida está libre para este ataque con arma: ``only`` =
+    ``"precision"`` para la que va a la tirada de ataque; ``None`` para las
+    que suman al daño."""
+    if ctx.maneuver is None or weapon is None or ctx.maneuver_used:
+        return False
+    is_precision = ctx.maneuver[0] == "precision"
+    return is_precision if only == "precision" else not is_precision
 
 
 _SLASHING: Final = "slashing"

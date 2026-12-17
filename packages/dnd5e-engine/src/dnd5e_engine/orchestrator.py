@@ -382,6 +382,11 @@ class PlayerIntent(BaseModel):
     # +10 al daño con un arma que cumpla la dote (pesada cuerpo a cuerpo /
     # a distancia). Sin la dote no tiene efecto.
     power_attack: bool = False
+    # PHB 2014 Maestro de batalla (y dote Adepto marcial, estilo Técnica
+    # superior): la maniobra que usa este ataque, si golpea (``precision``
+    # si falla): trip, pushing, menacing, distracting, disarming, goading o
+    # precision. Gasta un dado de superioridad.
+    maneuver: str | None = None
     # SRD 5.2 §Rituals: "To cast a spell as a Ritual, a spellcaster must have
     # it prepared" — the Ritual version "takes 10 minutes longer to cast than
     # normal, but it doesn't expend a spell slot." The turn economy has no
@@ -9066,6 +9071,12 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
         and current.flurry_strikes_remaining <= 0
         and not _monk_2014_bonus_window_open(live, current)
         and not (is_2014() and "polearm-master" in current.feats and current.bonus_action_available)
+        and not (
+            is_2014()
+            and current.bonus_action_available
+            and _rage_effect(live, current.entity_id) is not None
+            and _subclass_class_level(current, "path-of-the-berserker", "barbarian") >= 3
+        )
     )
 
 
@@ -12978,7 +12989,13 @@ def _consume_offhand_attack_budget(
 # Blows strike, Martial Arts' Bonus Unarmed Strike, a construct's repeat
 # (Spiritual Weapon: "As a Bonus Action on your later turns").
 AttackFunding = Literal[
-    "action", "light_offhand", "flurry", "martial_arts_bonus", "construct_bonus", "polearm_bonus"
+    "action",
+    "light_offhand",
+    "flurry",
+    "martial_arts_bonus",
+    "construct_bonus",
+    "polearm_bonus",
+    "frenzy_bonus",
 ]
 # PHB 2014 Maestro de armas de asta: armas con las que se puede golpear con el
 # extremo opuesto (1d4 contundente) como acción adicional.
@@ -13274,12 +13291,30 @@ def _polearm_bonus_swing(current: Combatant, intent: PlayerIntent, weapon: Weapo
     )
 
 
+def _frenzy_swing(
+    current: Combatant, intent: PlayerIntent, weapon: Weapon | None, *, raging: bool
+) -> bool:
+    """PHB 2014 Frenesí (Senda del Berserker 3): en furia, un ataque con arma
+    cuerpo a cuerpo como acción adicional en cada turno (``use_bonus_action``).
+    El agotamiento al terminar la furia lo anota el anfitrión."""
+    return (
+        raging
+        and is_2014()
+        and intent.intent_type == "attack"
+        and intent.use_bonus_action
+        and _subclass_class_level(current, "path-of-the-berserker", "barbarian") >= 3
+        and weapon is not None
+        and weapon.weapon_category not in ("simple_ranged", "martial_ranged")
+    )
+
+
 def _classify_attack_funding(
     current: Combatant,
     intent: PlayerIntent,
     weapon: Weapon | None,
     *,
     repeats_construct: bool = False,
+    raging: bool = False,
 ) -> AttackFunding:
     """What pays for this ``attack`` intent's swing (``"action"`` for any other
     intent), in priority order:
@@ -13302,6 +13337,8 @@ def _classify_attack_funding(
         return "construct_bonus"
     if _polearm_bonus_swing(current, intent, weapon):
         return "polearm_bonus"
+    if _frenzy_swing(current, intent, weapon, raging=raging):
+        return "frenzy_bonus"
     if _is_offhand_attack_swing(current, intent, weapon):
         return "light_offhand"
     if intent.intent_type != "attack" or intent.weapon_id != _UNARMED_STRIKE:
@@ -13323,7 +13360,7 @@ def _intent_economy_failure(
     other intent goes through ``_action_economy_gate_failure`` (which may
     raise)."""
     if (
-        funding in ("martial_arts_bonus", "construct_bonus", "polearm_bonus")
+        funding in ("martial_arts_bonus", "construct_bonus", "polearm_bonus", "frenzy_bonus")
         and not current.bonus_action_available
     ):
         return AttackFailed(
@@ -14787,6 +14824,82 @@ _SUPERIOR_CRITICAL_LEVEL: Final = 15
 _SURVIVOR_LEVEL: Final = 18
 
 
+# PHB 2014 maniobras del Maestro de batalla que el motor aplica.
+_MANEUVERS_2014: Final = frozenset(
+    {"trip", "pushing", "menacing", "distracting", "disarming", "goading", "precision"}
+)
+_SUPERIORITY_POOL: Final = "superiority-dice"
+
+
+def _superiority_dice(c: Combatant) -> tuple[int, str] | None:
+    """Dados de superioridad 2014 ``(cantidad, dado)``: Maestro de batalla
+    (4 d8; 5 en nivel 7, 6 en 15; d10 en 10, d12 en 18) más uno d6 de Adepto
+    marcial o de Técnica superior."""
+    level = _subclass_class_level(c, "battle-master", "fighter")
+    extra = sum(
+        1
+        for slug in ("martial-adept", "superior-technique")
+        if slug in c.feats or slug in c.chosen_features or slug in c.fighting_styles
+    )
+    if level >= _IMPROVED_CRITICAL_LEVEL:
+        count = 4 + (level >= 7) + (level >= 15) + extra
+        die = "1d12" if level >= 18 else "1d10" if level >= 10 else "1d8"
+        return count, die
+    return (extra, "1d6") if extra else None
+
+
+def _maneuver_2014(live: _LiveCombat, c: Combatant, intent: PlayerIntent) -> tuple[str, str] | None:
+    if not is_2014() or intent.maneuver not in _MANEUVERS_2014:
+        return None
+    dice = _superiority_dice(c)
+    if dice is None or _feature_use_spent(live, c.entity_id, _SUPERIORITY_POOL) >= dice[0]:
+        return None
+    return intent.maneuver, dice[1]
+
+
+def _resolve_maneuver_2014(
+    live: _LiveCombat, current: Combatant, actx: ActivityResolutionContext
+) -> None:
+    """Gasta el dado y aplica el efecto de la maniobra sobre el objetivo:
+    Derribo (FUE o derribado), Empujón (FUE o 15 pies), Amenaza (SAB o
+    asustado hasta tu próximo turno), Distracción (el siguiente ataque de un
+    aliado tiene ventaja). CD 8 + competencia + FUE o DES."""
+    if actx.maneuver is None or not actx.maneuver_used:
+        return
+    _increment_feature_use(live, current.entity_id, _SUPERIORITY_POOL, 1)
+    name = actx.maneuver[0]
+    target = _find_combatant(live, actx.maneuver_used[0])
+    if target is None or live.tracked_hp.get(target.entity_id, 0) <= 0:
+        return
+    dc = (
+        8
+        + proficiency_bonus_of(current)
+        + max(ability_modifier_of(current, "str"), ability_modifier_of(current, "dex"))
+    )
+    if name == "distracting":
+        live.help_grants.setdefault(target.entity_id, []).append(current.entity_id)
+    elif name in ("trip", "pushing"):
+        if not _roll_simple_save(live, target, "str", dc).succeeded:
+            if name == "trip":
+                _emit_condition_applied(live, target, "prone")
+            elif (cell := live.actor_zone.get(current.entity_id)) is not None:
+                push_combatant(live, target.entity_id, origin_cell=cell, distance_ft=15)
+    elif name == "menacing" and not _roll_simple_save(live, target, "wis", dc).succeeded:
+        _emit(
+            live,
+            EffectApplied(
+                effect=ActiveEffect(
+                    id="effect:maneuver:menacing",
+                    name="Menacing Attack",
+                    origin=f"maneuver:menacing:{current.entity_id}",
+                    target_id=target.entity_id,
+                    statuses={"frightened"},
+                    flags={"until_end_of_next_turn_of": current.entity_id},
+                )
+            ),
+        )
+
+
 def _subclass_class_level(c: Combatant, subclass: str | frozenset[str], class_slug: str) -> int:
     """Nivel de ``class_slug`` si ``c`` tiene esa subclase (o una de ellas)."""
     names = {subclass} if isinstance(subclass, str) else subclass
@@ -15201,6 +15314,7 @@ async def submit_player_intent(
         intent,
         attack_weapon,
         repeats_construct=_repeated_construct(live, current, intent) is not None,
+        raging=_rage_effect(live, current.entity_id) is not None,
     )
 
     # Pre-resolution reject gates — each checked BEFORE any action budget is
@@ -15557,6 +15671,7 @@ async def submit_player_intent(
             knock_out=intent.knock_out and intent.intent_type == "attack",
             knock_out_exempt_ids=frozenset(live.summons),
             polearm_butt=funding == "polearm_bonus",
+            maneuver=_maneuver_2014(live, current, intent),
             spell_damage_bonus=_spell_damage_bonus_2014(current, cast_spell, spellcasting_ability),
             damage_type_choices=_feature_damage_type_choices(current, intent, feature_invocation),
             healing_minimums=_feature_healing_minimums(intent, feature_invocation),
@@ -15668,6 +15783,7 @@ async def submit_player_intent(
     _consume_smite_2014(live, current, actx)
     if actx is not None:
         _record_divine_strike_2014(live, current, actx)
+        _resolve_maneuver_2014(live, current, actx)
 
     # SRD §Hold Person / §Hold Monster — *"At the end of each of its turns,
     # the target repeats the save."* This runs as the ``engine:repeat-save``

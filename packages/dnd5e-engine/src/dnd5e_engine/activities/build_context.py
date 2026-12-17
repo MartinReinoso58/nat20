@@ -243,6 +243,7 @@ def build_activity_context(
     weapon_crit_threshold: int | None = None,
     divine_strike: tuple[str, str | None] | None = None,
     spell_damage_bonus: tuple[int, frozenset[str] | None] | None = None,
+    maneuver: tuple[str, str] | None = None,
     attacker_invisibility_pierced_by: dict[str, bool] | None = None,
     target_invisibility_pierced: dict[str, bool] | None = None,
     attacker_fear_source_in_sight: bool = True,
@@ -566,6 +567,7 @@ def build_activity_context(
         weapon_crit_threshold=weapon_crit_threshold,
         divine_strike=divine_strike,
         spell_damage_bonus=spell_damage_bonus,
+        maneuver=maneuver,
         item_user_ability=max(
             item_user_abilities or (),
             key=lambda a: caster_abilities.get(a, 10),
