@@ -8991,6 +8991,7 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
         and not _offhand_window_open(current)
         and current.flurry_strikes_remaining <= 0
         and not _monk_2014_bonus_window_open(live, current)
+        and not (is_2014() and "polearm-master" in current.feats and current.bonus_action_available)
     )
 
 
@@ -12580,8 +12581,11 @@ def _consume_offhand_attack_budget(
 # Blows strike, Martial Arts' Bonus Unarmed Strike, a construct's repeat
 # (Spiritual Weapon: "As a Bonus Action on your later turns").
 AttackFunding = Literal[
-    "action", "light_offhand", "flurry", "martial_arts_bonus", "construct_bonus"
+    "action", "light_offhand", "flurry", "martial_arts_bonus", "construct_bonus", "polearm_bonus"
 ]
+# PHB 2014 Maestro de armas de asta: armas con las que se puede golpear con el
+# extremo opuesto (1d4 contundente) como acción adicional.
+_POLEARMS_2014: Final = frozenset({"glaive", "halberd", "quarterstaff"})
 
 _UNARMED_STRIKE: Final = "unarmed-strike"
 # Monk's Focus: the Flurry of Blows activity (Foundry id), and the Monk 10
@@ -12858,6 +12862,21 @@ def _update_combatant(live: _LiveCombat, entity_id: str, **fields: Any) -> None:
             return
 
 
+def _polearm_bonus_swing(current: Combatant, intent: PlayerIntent, weapon: Weapon | None) -> bool:
+    """PHB 2014 Maestro de armas de asta: después de Atacar con una guja,
+    alabarda o bastón, un golpe con el otro extremo como acción adicional
+    (se pide con ``use_bonus_action``)."""
+    return (
+        is_2014()
+        and intent.intent_type == "attack"
+        and intent.use_bonus_action
+        and "polearm-master" in current.feats
+        and current.attack_action_engaged
+        and weapon is not None
+        and weapon.slug.split("-")[0] in _POLEARMS_2014
+    )
+
+
 def _classify_attack_funding(
     current: Combatant,
     intent: PlayerIntent,
@@ -12884,6 +12903,8 @@ def _classify_attack_funding(
     """
     if repeats_construct:
         return "construct_bonus"
+    if _polearm_bonus_swing(current, intent, weapon):
+        return "polearm_bonus"
     if _is_offhand_attack_swing(current, intent, weapon):
         return "light_offhand"
     if intent.intent_type != "attack" or intent.weapon_id != _UNARMED_STRIKE:
@@ -12904,7 +12925,10 @@ def _intent_economy_failure(
     Unarmed Strike and a construct's repeat need the Bonus Action; every
     other intent goes through ``_action_economy_gate_failure`` (which may
     raise)."""
-    if funding in ("martial_arts_bonus", "construct_bonus") and not current.bonus_action_available:
+    if (
+        funding in ("martial_arts_bonus", "construct_bonus", "polearm_bonus")
+        and not current.bonus_action_available
+    ):
         return AttackFailed(
             actor_id=current.entity_id, target_id=intent.target_id, reason="no_action_economy"
         )
@@ -14999,6 +15023,7 @@ async def submit_player_intent(
             # own ``attack`` only (``_reject_knock_out_not_melee`` vetted it).
             knock_out=intent.knock_out and intent.intent_type == "attack",
             knock_out_exempt_ids=frozenset(live.summons),
+            polearm_butt=funding == "polearm_bonus",
             damage_type_choices=_feature_damage_type_choices(current, intent, feature_invocation),
             healing_minimums=_feature_healing_minimums(intent, feature_invocation),
             **_pc_attack_context_kwargs(

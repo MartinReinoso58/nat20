@@ -150,7 +150,7 @@ def roll_save(
         # PHB 2014 Indomable: repite la salvación fallida y usa la nueva.
         roll = _roll_save_d20(ctx, target, ability, modifier, target_index=1)
         total = roll.total + _passive_save_bonus(ctx, target)
-    if total < dc and _spend_lucky(ctx, target):
+    if total < dc and spend_lucky(ctx, target):
         # PHB 2014 Afortunado: otro d20 y se queda con el mejor.
         again = _roll_save_d20(ctx, target, ability, modifier, target_index=1)
         again_total = again.total + _passive_save_bonus(ctx, target)
@@ -203,7 +203,7 @@ _LUCKY: Final = "feature_use:lucky"
 _LUCKY_POINTS: Final = 3
 
 
-def _spend_lucky(ctx: ActivityResolutionContext, target: Combatant) -> bool:
+def spend_lucky(ctx: ActivityResolutionContext, target: Combatant) -> bool:
     """Gasta un punto de suerte de Afortunado (2014: 3 por descanso largo)."""
     from dnd5e_engine.lib_loader import is_2014
 

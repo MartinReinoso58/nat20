@@ -285,6 +285,9 @@ class ActivityResolutionContext:
     # golpe con arma del atacante suma (dados, tipo, solo cuerpo a cuerpo); al
     # usarse, ``smite_hit`` recibe el objetivo y el orquestador cierra el efecto.
     pending_smite: tuple[str, str, bool] | None = None
+    # PHB 2014 Maestro de armas de asta: el golpe adicional con el otro
+    # extremo del arma hace 1d4 contundente.
+    polearm_butt: bool = False
     smite_hit: list[str] = field(default_factory=list)
     defensive_reactions_used: dict[str, str] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:

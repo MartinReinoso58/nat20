@@ -121,3 +121,23 @@ def test_afortunado_tira_otra_vez_una_salvacion_fallida(seed: int) -> None:
         hero, foe(monster_template_slug="green-dragon-wyrmling", hp_current=38, hp_max=38), seed
     )
     assert live.custom_counters_by_entity["char:hero"]["feature_use:lucky"] == {"spent": 1}
+
+
+def test_afortunado_repite_un_ataque_fallado() -> None:
+    from dnd5e_engine.events import AttackRolled
+
+    usados = 0
+    for seed in range(1, 15):
+        handle, live = start(
+            [pc(feats=("lucky",), strength=10, equipment=("longsword",))],
+            seed=seed,
+            encounter=[foe(ac=15)],
+        )
+        act(handle, "char:hero", intent_type="attack", weapon_id="longsword", target_id="mon:foe")
+        gastado = live.custom_counters_by_entity.get("char:hero", {}).get("feature_use:lucky")
+        [tiro] = [e for e in events(live, AttackRolled) if e.attacker_id == "char:hero"]
+        if gastado:
+            usados += 1
+        else:
+            assert tiro.is_hit
+    assert usados

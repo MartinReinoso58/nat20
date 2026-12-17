@@ -73,6 +73,7 @@ from dnd5e_engine.activities.dice import roll_damage_part, roll_expr, roll_typed
 from dnd5e_engine.activities.effects import apply_activity_effects
 from dnd5e_engine.activities.formula import resolve_damage_block, resolve_roll_data
 from dnd5e_engine.activities.mastery import apply_mastery_on_hit, apply_mastery_on_miss
+from dnd5e_engine.activities.save_primitive import spend_lucky
 from dnd5e_engine.events import AdvantageMode, AdvantageSource, AttackRolled
 from dnd5e_engine.lib_loader import is_2014
 from dnd5e_engine.rules.conditions import (
@@ -319,6 +320,11 @@ def resolve_attack(
             inspiration = roll_expr(ctx.granted_die, ctx.rng)
             ctx.granted_die_rolls.append(inspiration)
             total += inspiration
+            is_crit, is_hit = _resolve_hit_outcome(
+                natural, total, effective_ac, activity, auto_crit_on_hit=auto_crit
+            )
+        if not is_hit and (lucky := _lucky_reroll(ctx, natural, total)) is not None:
+            natural, total = lucky
             is_crit, is_hit = _resolve_hit_outcome(
                 natural, total, effective_ac, activity, auto_crit_on_hit=auto_crit
             )
@@ -1117,6 +1123,19 @@ def _great_weapon_fighting_floor(
     return -_GREAT_WEAPON_FIGHTING_FLOOR if is_2014() else _GREAT_WEAPON_FIGHTING_FLOOR
 
 
+def _lucky_reroll(
+    ctx: ActivityResolutionContext, natural: int, total: int
+) -> tuple[int, int] | None:
+    """PHB 2014 Afortunado: tras fallar un ataque, gasta un punto de suerte y
+    tira otro d20; se queda con el mejor. Devuelve ``(natural, total)``."""
+    if not spend_lucky(ctx, ctx.caster):
+        return None
+    again = ctx.rng.randint(1, 20)
+    if again <= natural:
+        return None
+    return again, total - natural + again
+
+
 def _fold_marks(
     ctx: ActivityResolutionContext,
     target: Combatant,
@@ -1542,6 +1561,8 @@ def _roll_base_weapon_damage(
     if ctx.use_versatile_damage and weapon.versatile_damage is not None:
         parts = [weapon.versatile_damage]
 
+    if ctx.polearm_butt and parts:
+        parts = [parts[0].model_copy(update={"dice": "1d4", "damage_type": "bludgeoning"})]
     if _martial_arts_applies(ctx, weapon):
         parts = _martial_arts_parts(parts, ctx.scale_values.get("monk.die"))
     if weapon.slug == _UNARMED_STRIKE and "unarmed-fighting" in ctx.caster.fighting_styles:
