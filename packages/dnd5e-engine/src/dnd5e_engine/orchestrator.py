@@ -3008,6 +3008,7 @@ def _monster_context_kwargs(
         # field docstring for the full contract — this MUST be the live
         # object itself, never a copy.
         "undead_fortitude_holds": live.undead_fortitude_holds,
+        "feature_counters": live.custom_counters_by_entity,
         # C21: a transformed monster's turn rolls at its form's real
         # scores and Proficiency Bonus; ``None`` (the legacy model) otherwise.
         "stat_block_magnitudes": _stat_block_magnitudes_of(live, current),
@@ -3221,6 +3222,9 @@ def _resolve_monster_attack_activities(
             targets=target_list,
         )
         protected = _protection_2014(live, actor, target_list)
+        dodgers = _uncanny_dodgers_2014(live, actor, target_list)
+    else:
+        dodgers = set()
     # The orchestrator owns the per-entity passive sidecars; project them
     # once and hand the two dicts ``build_activity_context`` needs in (it
     # stays pure — no orchestrator import, no double-compute). Mirrors the
@@ -3252,12 +3256,14 @@ def _resolve_monster_attack_activities(
         spell_book={},
         is_opportunity_attack=is_opportunity_attack,
         target_protected=protected,
+        uncanny_dodge_ready=dodgers,
         **_monster_context_kwargs(live, actor, target_list, payload, origin_cell=cover_origin),
     )
     for activity in activities:
         # Monster attacks carry their damage on the AttackActivity itself,
         # not a separate Weapon (unlike the PC weapon path).
         resolve_activity(activity, actx, weapon=None)
+    _spend_uncanny_dodge(live, actx.uncanny_dodge_used)
     # SRD 5.2 §Actions in Combat — Help; §Weapon Mastery — Vex / Sap:
     # one-use pops, shared with the C18 monster-cast
     # attack-roll branch via ``_consume_attack_roll_grants``. A monster
@@ -3332,6 +3338,41 @@ def _protection_2014(
         )
         protected[target.entity_id] = True
     return protected
+
+
+def _uncanny_dodgers_2014(
+    live: _LiveCombat, attacker: Combatant, targets: Sequence[Combatant]
+) -> set[str]:
+    """PHB 2014 Esquiva asombrosa (pícaro 5; el explorador cazador la elige en
+    el nivel 7 como Defensa evasiva): objetivos con la reacción libre que ven
+    al atacante. El motor la usa en el primer ataque que los golpea."""
+    if not is_2014():
+        return set()
+    ready: set[str] = set()
+    for target in targets:
+        has_it = _combatant_class_level(target, "rogue") >= 5 or (
+            "uncanny-dodge" in target.chosen_features
+        )
+        if (
+            has_it
+            and target.reaction_available
+            and target.hp_current > 0
+            and not conditions_block_actions(_condition_names(target))
+            and _combatant_can_see(live, target, attacker)
+        ):
+            ready.add(target.entity_id)
+    return ready
+
+
+def _spend_uncanny_dodge(live: _LiveCombat, used: set[str]) -> None:
+    for entity_id in sorted(used):
+        _update_combatant(live, entity_id, reaction_available=False)
+        _emit(
+            live,
+            ReactionTriggered(
+                actor_id=entity_id, reaction_name="uncanny-dodge", trigger_event_uuid=""
+            ),
+        )
 
 
 def _take_legendary_action(
@@ -13928,6 +13969,7 @@ def _resolve_readied_spell_cast(
             "legendary_resistances_remaining_by_entity"
         ],
         undead_fortitude_holds=live.undead_fortitude_holds,
+        feature_counters=live.custom_counters_by_entity,
     )
     pre_event_count = len(live.event_log)
     for activity in spell.activities:
@@ -14110,6 +14152,7 @@ def _drain_counterspell_reaction(
             "legendary_resistances_remaining_by_entity"
         ],
         undead_fortitude_holds=live.undead_fortitude_holds,
+        feature_counters=live.custom_counters_by_entity,
     )
     pre_event_count = len(live.event_log)
     resolve_activity(save_activity, actx, weapon=None)
@@ -14314,6 +14357,7 @@ def _pc_attack_context_kwargs(
         # write-back handshake (see ``_LiveCombat.undead_fortitude_holds``):
         # the live object itself, never a copy.
         "undead_fortitude_holds": live.undead_fortitude_holds,
+        "feature_counters": live.custom_counters_by_entity,
         "weapon_enchantment_to_hit": _weapon_enchantment_to_hit(current, base_weapon, weapon),
         # SRD 5.2 stat-block trait "Pack Tactics" holds whichever entry point
         # drives its bearer: a form's (C21) or a host-driven monster's.

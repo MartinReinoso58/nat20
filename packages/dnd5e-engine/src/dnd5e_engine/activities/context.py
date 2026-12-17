@@ -272,6 +272,11 @@ class ActivityResolutionContext:
     # PHB 2014 estilo Protección: objetivos por los que un aliado ya gastó su
     # reacción para dar desventaja a este ataque.
     target_protected: dict[str, bool] = field(default_factory=dict)
+    # PHB 2014 Esquiva asombrosa: objetivos que pueden usar su reacción para
+    # reducir a la mitad el daño de un ataque que los golpea; al usarla pasan
+    # a ``uncanny_dodge_used`` (el orquestador gasta la reacción).
+    uncanny_dodge_ready: set[str] = field(default_factory=set)
+    uncanny_dodge_used: set[str] = field(default_factory=set)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the
     # ATTACKER (and line of sight hold) — i.e. does the target pierce the
@@ -485,6 +490,10 @@ class ActivityResolutionContext:
     # behind it (pure/golden-corpus tests) inert — the flag is simply never
     # read back by anyone.
     undead_fortitude_holds: dict[str, bool] = field(default_factory=dict)
+    # Los contadores de usos por rasgo (``custom_counters_by_entity`` del
+    # combate, el objeto vivo): Indomable 2014 los lee y los gasta al tirar
+    # una salvación.
+    feature_counters: dict[str, dict[str, dict[str, int]]] = field(default_factory=dict)
     # Test-determinism seams (our own code): variables["force_d20"],
     # variables["force_save_d20"], variables["in_crit"].
     variables: dict[str, int] = field(default_factory=dict)

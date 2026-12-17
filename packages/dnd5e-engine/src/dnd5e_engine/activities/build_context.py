@@ -236,6 +236,7 @@ def build_activity_context(
     power_attack: bool = False,
     target_dodging: dict[str, bool] | None = None,
     target_protected: dict[str, bool] | None = None,
+    uncanny_dodge_ready: set[str] | None = None,
     attacker_invisibility_pierced_by: dict[str, bool] | None = None,
     target_invisibility_pierced: dict[str, bool] | None = None,
     attacker_fear_source_in_sight: bool = True,
@@ -253,6 +254,7 @@ def build_activity_context(
     target_grappled_by_attacker: dict[str, bool] | None = None,
     attacker_in_sunlight: bool = False,
     undead_fortitude_holds: dict[str, bool] | None = None,
+    feature_counters: dict[str, dict[str, dict[str, int]]] | None = None,
     scaling_value: int | None = None,
     martial_arts: bool = False,
     granted_die: str | None = None,
@@ -551,6 +553,7 @@ def build_activity_context(
         # the golden corpus identical (no dodge geometry).
         target_dodging=target_dodging or {},
         target_protected=target_protected or {},
+        uncanny_dodge_ready=set(uncanny_dodge_ready or ()),
         # C16b — SRD 5.2 Invisible "can somehow see you" carve-out: the two
         # PRE-RESOLVED per-target piercing maps, computed by the orchestrator
         # (``_invisibility_pierced_maps``, spatial-seam access there). Absent
@@ -642,6 +645,7 @@ def build_activity_context(
         # context is built) — an EMPTY dict is falsy, so ``or`` would swap
         # in a brand-new, disconnected ``{}``. The explicit ``is not None``
         # check preserves identity instead.
+        feature_counters=feature_counters if feature_counters is not None else {},
         undead_fortitude_holds=(
             undead_fortitude_holds if undead_fortitude_holds is not None else {}
         ),

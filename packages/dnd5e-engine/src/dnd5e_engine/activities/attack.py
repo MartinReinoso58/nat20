@@ -1117,6 +1117,18 @@ def _great_weapon_fighting_floor(
     return -_GREAT_WEAPON_FIGHTING_FLOOR if is_2014() else _GREAT_WEAPON_FIGHTING_FLOOR
 
 
+def _uncanny_dodge(
+    ctx: ActivityResolutionContext, target: Combatant, by_type: dict[str, int]
+) -> dict[str, int]:
+    """PHB 2014 Esquiva asombrosa: el objetivo usa su reacción para recibir la
+    mitad del daño del ataque (una vez; el orquestador gasta la reacción)."""
+    if target.entity_id not in ctx.uncanny_dodge_ready:
+        return by_type
+    ctx.uncanny_dodge_ready.discard(target.entity_id)
+    ctx.uncanny_dodge_used.add(target.entity_id)
+    return defaultdict(int, {k: v // 2 for k, v in by_type.items()})
+
+
 def _apply_on_hit_damage(
     activity: AttackActivity,
     ctx: ActivityResolutionContext,
@@ -1270,6 +1282,8 @@ def _apply_on_hit_damage(
             sneak_dice = sneak_attack_dice(ctx)
             if sneak_dice:
                 by_type[first_type] += roll_expr(sneak_dice, ctx.rng, crit=is_crit)
+
+        by_type = _uncanny_dodge(ctx, target, by_type)
 
         # spell-delivered attack rolls are magical too (spells are magical effects)
         total_dealt = apply_damage(

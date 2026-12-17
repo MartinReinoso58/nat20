@@ -146,6 +146,10 @@ def roll_save(
     # mean rolling them BEFORE the d20 and would shift the seeded stream).
     roll = _roll_save_d20(ctx, target, ability, modifier, target_index=target_index)
     total = roll.total + _passive_save_bonus(ctx, target)
+    if total < dc and _spend_indomitable(ctx, target):
+        # PHB 2014 Indomable: repite la salvación fallida y usa la nueva.
+        roll = _roll_save_d20(ctx, target, ability, modifier, target_index=1)
+        total = roll.total + _passive_save_bonus(ctx, target)
     return _convert_if_legendary_resistance_armed(
         ctx,
         target,
@@ -158,6 +162,35 @@ def roll_save(
             sources=roll.sources,
         ),
     )
+
+
+_INDOMITABLE: Final = "feature_use:indomitable"
+
+
+def _indomitable_uses(target: Combatant) -> int:
+    """PHB 2014 Indomable: guerrero 9 (1 uso), 13 (2) y 17 (3)."""
+    level = (
+        target.classes.get("fighter", 0)
+        if target.classes
+        else (target.character_level or 0)
+        if target.class_slug == "fighter"
+        else 0
+    )
+    return sum(1 for umbral in (9, 13, 17) if level >= umbral)
+
+
+def _spend_indomitable(ctx: ActivityResolutionContext, target: Combatant) -> bool:
+    """Gasta un uso de Indomable (solo en 2014, en el contador del combate)."""
+    from dnd5e_engine.lib_loader import is_2014
+
+    if not is_2014() or target.entity_type != "Character":
+        return False
+    counters = ctx.feature_counters.setdefault(target.entity_id, {})
+    spent = counters.get(_INDOMITABLE, {}).get("spent", 0)
+    if spent >= _indomitable_uses(target):
+        return False
+    counters[_INDOMITABLE] = {"spent": spent + 1}
+    return True
 
 
 def _convert_if_legendary_resistance_armed(
