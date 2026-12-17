@@ -1135,6 +1135,13 @@ def _fold_marks(
         kind = damage_type or first_type
         if kind is not None:
             by_type[kind] += roll_expr(dice, ctx.rng, crit=is_crit)
+    smite = ctx.pending_smite
+    if smite is not None and weapon is not None and not ctx.smite_hit:
+        dice, damage_type, melee_only = smite
+        distance = ctx.target_distance_ft.get(target.entity_id)
+        if not (melee_only and _attack_is_effectively_ranged(weapon, distance)):
+            by_type[damage_type] += roll_expr(dice, ctx.rng, crit=is_crit)
+            ctx.smite_hit.append(target.entity_id)
 
 
 def _defensive_reaction(

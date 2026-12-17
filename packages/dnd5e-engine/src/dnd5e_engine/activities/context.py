@@ -281,6 +281,11 @@ class ActivityResolutionContext:
     # PHB 2014 marcas del atacante sobre cada objetivo (Marca del cazador,
     # Maleficio): objetivo -> [(dados, tipo o None = el del arma, solo armas)].
     mark_damage: dict[str, list[tuple[str, str | None, bool]]] = field(default_factory=dict)
+    # PHB 2014 castigos (Golpe abrasador, atronador…): el daño que el próximo
+    # golpe con arma del atacante suma (dados, tipo, solo cuerpo a cuerpo); al
+    # usarse, ``smite_hit`` recibe el objetivo y el orquestador cierra el efecto.
+    pending_smite: tuple[str, str, bool] | None = None
+    smite_hit: list[str] = field(default_factory=list)
     defensive_reactions_used: dict[str, str] = field(default_factory=dict)
     # C16b — SRD 5.2 Invisible "can somehow see you" carve-out:
     # per-TARGET, does that target's own Blindsight/Truesight reach the

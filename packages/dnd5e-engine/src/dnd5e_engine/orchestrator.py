@@ -14280,6 +14280,113 @@ def _mark_damage_2014(
     return out
 
 
+# PHB 2014 castigos: conjuro -> (dados base, dados por nivel extra, tipo,
+# solo cuerpo a cuerpo, salvación y estado del objetivo o None).
+_SMITES_2014: Final[dict[str, tuple[int, int, int, str, bool, tuple[str, str] | None]]] = {
+    "searing-smite": (1, 6, 1, "fire", False, None),
+    "thunderous-smite": (2, 6, 0, "thunder", False, ("str", "prone")),
+    "wrathful-smite": (1, 6, 0, "psychic", False, None),
+    "branding-smite": (2, 6, 1, "radiant", False, None),
+    "blinding-smite": (3, 8, 0, "radiant", True, None),
+    "staggering-smite": (4, 6, 0, "psychic", True, None),
+    "banishing-smite": (5, 10, 0, "force", False, None),
+}
+_SMITE_EFFECT_PREFIX: Final = "effect:smite:"
+
+
+def _arm_smite_2014(live: _LiveCombat, actor_id: str, intent: PlayerIntent) -> None:
+    """PHB 2014: lanzar un castigo prepara el daño extra del próximo golpe con
+    arma (un efecto sobre el lanzador, que se cierra al usarse)."""
+    if not is_2014() or intent.intent_type != "cast_spell" or intent.spell_id not in _SMITES_2014:
+        return
+    spell = get_lib_loader().get_spell(intent.spell_id)
+    if spell is None:
+        return
+    number, faces, per_level, damage_type, _, _ = _SMITES_2014[intent.spell_id]
+    slot = intent.slot_level or spell.level
+    number += per_level * max(0, slot - spell.level)
+    effect = ActiveEffect(
+        id=f"{_SMITE_EFFECT_PREFIX}{intent.spell_id}",
+        name=spell.name,
+        origin=f"cast:{intent.spell_id}:{actor_id}",
+        target_id=actor_id,
+        duration=ActiveEffectDuration(seconds=60),
+        flags={"smite_2014": f"{number}d{faces}", "smite_type": damage_type},
+    )
+    effects = live.active_effects.setdefault(actor_id, [])
+    effects[:] = [e for e in effects if not e.id.startswith(_SMITE_EFFECT_PREFIX)]
+    effects.append(effect)
+
+
+def _smite_effect(live: _LiveCombat, entity_id: str) -> ActiveEffect | None:
+    return next(
+        (
+            e
+            for e in live.active_effects.get(entity_id, ())
+            if e.id.startswith(_SMITE_EFFECT_PREFIX)
+        ),
+        None,
+    )
+
+
+def _pending_smite_2014(live: _LiveCombat, attacker: Combatant) -> tuple[str, str, bool] | None:
+    effect = _smite_effect(live, attacker.entity_id) if is_2014() else None
+    if effect is None:
+        return None
+    slug = effect.id.removeprefix(_SMITE_EFFECT_PREFIX)
+    melee_only = _SMITES_2014[slug][4]
+    return str(effect.flags["smite_2014"]), str(effect.flags["smite_type"]), melee_only
+
+
+def _consume_smite_2014(
+    live: _LiveCombat, attacker: Combatant, actx: ActivityResolutionContext | None
+) -> None:
+    """Cierra el castigo que se usó en este golpe y aplica su efecto sobre el
+    objetivo (Golpe atronador: salvación de FUE o derribado)."""
+    effect = _smite_effect(live, attacker.entity_id)
+    if actx is None or not actx.smite_hit or effect is None:
+        return
+    _emit(
+        live,
+        EffectExpired(
+            effect_id=effect.id,
+            target_id=attacker.entity_id,
+            origin=effect.origin,
+            reason="expended",
+        ),
+    )
+    rider = _SMITES_2014[effect.id.removeprefix(_SMITE_EFFECT_PREFIX)][5]
+    target = _find_combatant(live, actx.smite_hit[0])
+    if rider is None or target is None or target.hp_current <= 0:
+        return
+    ability, condition = rider
+    caster = _find_combatant(live, attacker.entity_id) or attacker
+    dc = (
+        8
+        + proficiency_bonus(max(1, caster.character_level or 1))
+        + ability_modifier(caster.charisma)
+    )
+    roll = roll_d20_test(
+        live.rng, save_modifier(target, cast(Ability, ability)).total, AdvantageSources()
+    )
+    _emit(
+        live,
+        SaveRolled(
+            target_id=target.entity_id,
+            ability=cast(Ability, ability),
+            dc=dc,
+            roll_total=roll.total,
+            succeeded=roll.total >= dc,
+            advantage=roll.mode,
+            natural=roll.kept,
+            modifier=roll.modifier,
+            sources=list(roll.sources),
+        ),
+    )
+    if roll.total < dc:
+        _emit_condition_applied(live, target, cast(ConditionType, condition))
+
+
 def _pc_attack_context_kwargs(
     live: _LiveCombat,
     current: Combatant,
@@ -14314,6 +14421,7 @@ def _pc_attack_context_kwargs(
         ),
         "target_distance_ft": _target_distance_map(live, current.entity_id, geometry_targets),
         "mark_damage": _mark_damage_2014(live, current, geometry_targets),
+        "pending_smite": _pending_smite_2014(live, current),
         # SRD 5.2 §Actions in Combat — Dodge: per-target dodge-benefit flag
         # folded into attack disadvantage (attack.py). C16b: *"any attack roll
         # made against you has Disadvantage if you can see the attacker"* —
@@ -14673,6 +14781,7 @@ async def submit_player_intent(
     _grant_flurry_strikes(live, actor_id, intent)
     _spend_stunning_strike_hit(live, actor_id, intent)
     _spend_divine_smite(live, actor_id, intent)
+    _arm_smite_2014(live, actor_id, intent)
 
     # SRD 5.2 Action Surge — the committed surge adds the extra action (no-op
     # for every other intent).
@@ -14959,6 +15068,7 @@ async def submit_player_intent(
         concentration_max_rounds=_concentration_max_rounds(cast_spell),
     )
     _sync_legendary_resistance(live, pre_event_count)
+    _consume_smite_2014(live, current, actx)
 
     # SRD §Hold Person / §Hold Monster — *"At the end of each of its turns,
     # the target repeats the save."* This runs as the ``engine:repeat-save``
