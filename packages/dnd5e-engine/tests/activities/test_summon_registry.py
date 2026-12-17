@@ -75,10 +75,12 @@ def test_summon_dragon_is_the_one_allowlisted_summon() -> None:
 
 @pytest.mark.parametrize("spell_id", sorted(SUMMONS))
 def test_every_summon_spell_seats_a_loadable_stat_block(spell_id: str) -> None:
-    spell = LOADER.get_spell(spell_id)
+    # Summon Dragon is SRD 5.2; the Tasha summons live in the 2014 corpus.
+    loader = LOADER if spell_id == "summon-dragon" else BundledAssetLoader(edition="2014")
+    spell = loader.get_spell(spell_id)
     assert spell is not None
     assert sum(isinstance(a, SummonActivity) for a in spell.activities) == 1
-    monster = LOADER.get_monster(SUMMONS[spell_id].stat_block_slug)
+    monster = loader.get_monster(SUMMONS[spell_id].stat_block_slug)
     assert monster is not None
     assert monster.ac is not None
 

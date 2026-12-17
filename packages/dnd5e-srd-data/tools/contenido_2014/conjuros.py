@@ -21,7 +21,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from tools.contenido_2014.base import CANONICAL_2014, _provenance, _review
+from tools.contenido_2014.base import CANONICAL_2014, ROOT, _provenance, _review
+from tools.contenido_2014.espiritus import POR_CONJURO
 
 PHB = "Manual del Jugador (2014)"
 XGE = "Guía de Xanathar para todo"
@@ -345,6 +346,29 @@ def _mejora(doc: dict[str, Any]) -> dict[str, Any]:
             "transfer": False,
         }
     ]
+    return doc
+
+
+# Invocaciones del Caldero de Tasha: la actividad ``summon`` de Invocar dragón
+# (SRD 5.2) con las cifras de cada espíritu (CA + nivel, PG por nivel extra,
+# daño + nivel). El espíritu sale de ``espiritus.py``.
+_INVOCAR = json.loads(
+    (ROOT / "src" / "dnd5e_srd_data" / "canonical" / "spells" / "summon-dragon.json").read_text(
+        encoding="utf-8"
+    )
+)["activities"][0]
+
+
+def _invocacion(doc: dict[str, Any]) -> dict[str, Any]:
+    espiritu = POR_CONJURO.get(doc["slug"])
+    if espiritu is None:
+        return doc
+    act = copy.deepcopy(_INVOCAR)
+    act["id"] = _id(f"{doc['slug']}-invocar")
+    act["bonuses"].update({"ac": "@item.level", "hp": espiritu.pg_formula})
+    act["profiles"][0].update({"id": _id(espiritu.slug), "uuid": "", "name": espiritu.name})
+    act["activation"] = doc["activities"][0]["activation"]
+    doc["activities"] = [act]
     return doc
 
 
@@ -2426,7 +2450,7 @@ def escribir_conjuros(conjuros: list[Conjuro]) -> list[Path]:
             previo = json.loads(path.read_text(encoding="utf-8"))
             if (previo.get("provenance") or {}).get("source") != "homebrew":
                 raise ValueError(f"{c.slug} pisaría un conjuro del SRD")
-        spell = Spell.model_validate(_mejora(_marca(_documento(c))))
+        spell = Spell.model_validate(_invocacion(_mejora(_marca(_documento(c)))))
         path.write_text(
             json.dumps(spell.model_dump(mode="json"), indent=2, sort_keys=True),
             encoding="utf-8",

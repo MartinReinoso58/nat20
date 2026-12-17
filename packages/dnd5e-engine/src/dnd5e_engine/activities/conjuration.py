@@ -63,6 +63,21 @@ CONJURATION_ALLOWLIST: Final[Mapping[str, ConjurationKind]] = MappingProxyType(
         "wild-shape": "transform",
         "polymorph": "transform_rider",
         "summon-dragon": "summon",
+        # Caldero de Tasha (modo 2014): cada uno sienta su espíritu.
+        **dict.fromkeys(
+            (
+                "summon-beast",
+                "summon-fey",
+                "summon-shadowspawn",
+                "summon-undead",
+                "summon-aberration",
+                "summon-construct",
+                "summon-elemental",
+                "summon-celestial",
+                "summon-fiend",
+            ),
+            "summon",
+        ),
     }
 )
 
@@ -298,7 +313,19 @@ class SummonSpec:
 # within range and uses the Draconic Spirit stat block." The spell's one
 # Foundry profile points at that stat block; the registry names it by slug.
 SUMMONS: Final[Mapping[str, SummonSpec]] = MappingProxyType(
-    {"summon-dragon": SummonSpec(stat_block_slug="draconic-spirit")}
+    {
+        "summon-dragon": SummonSpec(stat_block_slug="draconic-spirit"),
+        # Caldero de Tasha (modo 2014): una forma por conjuro, del corpus 2014.
+        "summon-beast": SummonSpec(stat_block_slug="bestial-spirit"),
+        "summon-fey": SummonSpec(stat_block_slug="fey-spirit"),
+        "summon-shadowspawn": SummonSpec(stat_block_slug="shadow-spirit"),
+        "summon-undead": SummonSpec(stat_block_slug="undead-spirit"),
+        "summon-aberration": SummonSpec(stat_block_slug="aberrant-spirit"),
+        "summon-construct": SummonSpec(stat_block_slug="construct-spirit"),
+        "summon-elemental": SummonSpec(stat_block_slug="elemental-spirit"),
+        "summon-celestial": SummonSpec(stat_block_slug="celestial-spirit"),
+        "summon-fiend": SummonSpec(stat_block_slug="fiendish-spirit"),
+    }
 )
 
 

@@ -9,6 +9,14 @@
         "value": null
       },
       "applied_effects": [],
+      "bonuses": {
+        "ac": "@item.level",
+        "attack_damage": "@item.level",
+        "hd": "",
+        "healing": "",
+        "hp": "10 * (@item.level - 3)",
+        "save_damage": ""
+      },
       "consumption": {
         "scaling": {
           "allowed": false,
@@ -17,6 +25,8 @@
         "spell_slot": true,
         "targets": []
       },
+      "creature_sizes": [],
+      "creature_types": [],
       "description": {
         "chat_flavor": ""
       },
@@ -29,29 +39,49 @@
       },
       "effects": [],
       "flags": {},
-      "id": "dnd5eactivity000",
+      "id": "e3baec818a333bc9",
       "img": "",
-      "kind": "utility",
-      "name": "Cast",
+      "kind": "summon",
+      "match": {
+        "ability": "",
+        "attacks": true,
+        "disposition": false,
+        "proficiency": true,
+        "saves": true
+      },
+      "name": "",
+      "profiles": [
+        {
+          "count": "",
+          "cr": "",
+          "id": "3f0727a7ae935e0c",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "name": "Fey Spirit (Esp\u00edritu fe\u00e9rico)",
+          "types": [],
+          "uuid": ""
+        }
+      ],
       "range": {
         "override": false,
         "special": "",
         "units": "self",
         "value": null
       },
-      "roll": {
-        "formula": "",
-        "name": "",
-        "prompt": false,
-        "visible": false
-      },
       "sort": 0,
+      "summon": {
+        "identifier": "",
+        "mode": "",
+        "prompt": true
+      },
       "target": {
         "affects": {
           "choice": false,
           "count": "1",
           "special": "",
-          "type": "creature"
+          "type": "space"
         },
         "override": false,
         "prompt": true,
@@ -66,6 +96,7 @@
           "width": ""
         }
       },
+      "temp_hp": "",
       "uses": {
         "max": "",
         "recovery": [],
