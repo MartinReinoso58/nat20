@@ -6229,13 +6229,48 @@ def _emit_apply_temp_hp(live: _LiveCombat, event: TempHpApplied) -> None:
             break
 
 
+_ALL_DAMAGE_BUT_PSYCHIC: Final = (
+    "acid",
+    "bludgeoning",
+    "cold",
+    "fire",
+    "force",
+    "lightning",
+    "necrotic",
+    "piercing",
+    "poison",
+    "radiant",
+    "slashing",
+    "thunder",
+)
+
+
+def _bear_totem_rage_2014(live: _LiveCombat, effect: ActiveEffect) -> ActiveEffect:
+    """PHB 2014 Espíritu tótem del oso (Guerrero totémico 3, ``chosen_traits``
+    ``totem:bear``): en furia, resistencia a todo el daño salvo psíquico."""
+    if effect.id != _RAGE_EFFECT_ID or not is_2014():
+        return effect
+    barbarian = _find_combatant(live, effect.target_id)
+    if (
+        barbarian is None
+        or _subclass_class_level(barbarian, "path-of-the-totem-warrior", "barbarian") < 3
+        or _chosen_suffix(barbarian, "totem") != "bear"
+    ):
+        return effect
+    extra = [
+        ActiveEffectChange(key=_FOUNDRY_RESISTANCE_KEY, mode="add", value=kind)
+        for kind in _ALL_DAMAGE_BUT_PSYCHIC
+    ]
+    return effect.model_copy(update={"changes": [*effect.changes, *extra]})
+
+
 def _emit_apply_effect_applied(live: _LiveCombat, event: EffectApplied) -> None:
     """Fold an ``EffectApplied`` into running state: track the active effect,
     stamp one ``ActiveCondition`` entry per (status, effect) — the same key
     the ``start_combat`` seed stamps (``_seed_active_effects``) — onto the
     target's conditions, and record concentration spell-slot expenditure
     for PCs."""
-    applied = event.effect
+    applied = _bear_totem_rage_2014(live, event.effect)
     live.active_effects.setdefault(applied.target_id, []).append(applied)
     # One entry per (status, effect), the seed's key: an effect that lands a
     # condition the target already holds from another effect gets its own
@@ -9611,6 +9646,8 @@ def _channel_option_2014(
 _HEXBLADE_CURSE_2014: Final = "the-hexblade-hexblades-curse"
 _FIGHTING_SPIRIT_2014: Final = "samurai-fighting-spirit"
 _BLADESONG_2014: Final = "bladesinging-bladesong"
+_SLAYERS_PREY_2014: Final = "monster-slayer-slayers-prey"
+_GIANTS_MIGHT_2014: Final = "rune-knight-giants-might"
 
 
 def _handle_subclass_feature_2014(
@@ -9623,21 +9660,31 @@ def _handle_subclass_feature_2014(
     if (
         not is_2014()
         or intent.intent_type != "use_feature"
-        or option not in (_HEXBLADE_CURSE_2014, _FIGHTING_SPIRIT_2014, _BLADESONG_2014)
+        or option
+        not in (
+            _HEXBLADE_CURSE_2014,
+            _FIGHTING_SPIRIT_2014,
+            _BLADESONG_2014,
+            _SLAYERS_PREY_2014,
+            _GIANTS_MIGHT_2014,
+        )
         or option not in _granted_feature_slugs(current)
     ):
         return False
     actor_id = current.entity_id
     feature = get_lib_loader().get_feature(option)
     cap = _feature_use_cap(feature, _uses_roll_data(current, _scale_values_of(current)))
-    target = _intent_targets(live, intent)[:1] if option == _HEXBLADE_CURSE_2014 else []
+    needs_target = option in (_HEXBLADE_CURSE_2014, _SLAYERS_PREY_2014)
+    target = _intent_targets(live, intent)[:1] if needs_target else []
+    if option == _SLAYERS_PREY_2014:
+        cap = cap or 99  # sin límite de usos
     if not current.bonus_action_available:
         _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_action_economy"))
         return True
     if cap is None or _feature_use_spent(live, actor_id, option) >= cap:
         _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_uses_remaining"))
         return True
-    if option == _HEXBLADE_CURSE_2014 and not target:
+    if needs_target and not target:
         _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_target"))
         return True
     _increment_feature_use(live, actor_id, option, 1)
@@ -9656,6 +9703,36 @@ def _handle_subclass_feature_2014(
                 )
             ),
         )
+        return True
+    if option == _SLAYERS_PREY_2014:
+        # Presa del matador: una sola presa a la vez.
+        for other in list(live.initiative):
+            for effect in list(live.active_effects.get(other.entity_id, ())):
+                if effect.id == _SLAYERS_PREY_ID and (effect.origin or "").endswith(f":{actor_id}"):
+                    _emit(
+                        live,
+                        EffectExpired(
+                            effect_id=effect.id,
+                            target_id=other.entity_id,
+                            origin=effect.origin,
+                            reason="remove_ieffect",
+                        ),
+                    )
+        _emit(
+            live,
+            EffectApplied(
+                effect=ActiveEffect(
+                    id=_SLAYERS_PREY_ID,
+                    name="Slayer's Prey",
+                    origin=f"feature:{option}:{actor_id}",
+                    target_id=target[0].entity_id,
+                )
+            ),
+        )
+        return True
+    if option == _GIANTS_MIGHT_2014:
+        # Poderío del gigante: 1 minuto, daño extra una vez por turno.
+        _self_effect_2014(live, current, option)
         return True
     if option == _BLADESONG_2014:
         # Canción del filo: +INT a la CA (mínimo 1) durante 1 minuto.
@@ -15181,7 +15258,36 @@ def _chosen_suffix(c: Combatant, prefix: str) -> str | None:
     )
 
 
-def _divine_strike_2014(live: _LiveCombat, c: Combatant) -> tuple[str, str | None, bool] | None:
+_GIANTS_MIGHT_ID: Final = "effect:channel:rune-knight-giants-might"
+_SLAYERS_PREY_ID: Final = "effect:slayers-prey"
+
+
+def _ranger_rider_2014(
+    live: _LiveCombat, c: Combatant, targets: Sequence[Combatant]
+) -> tuple[str, str | None, bool] | None:
+    """Explorador 2014, una vez por turno al golpear con arma:
+    * Matador de colosos (Cazador, ``chosen_features``): 1d8 contra un objetivo
+      herido;
+    * Presa del matador (Cazador de monstruos): 1d6 contra su presa marcada;
+    * Emboscador temible (Acechador sombrío): 1d8 en su primer turno."""
+    if "colossus-slayer" in c.chosen_features and any(
+        live.tracked_hp.get(t.entity_id, t.hp_current) < t.hp_max for t in targets
+    ):
+        return "1d8", None, True
+    if c.subclass_slug == "monster-slayer" and any(
+        effect.id == _SLAYERS_PREY_ID and (effect.origin or "").endswith(f":{c.entity_id}")
+        for t in targets
+        for effect in live.active_effects.get(t.entity_id, ())
+    ):
+        return "1d6", None, True
+    if c.subclass_slug == "gloom-stalker" and live.round_number == 1:
+        return "1d8", None, True
+    return None
+
+
+def _divine_strike_2014(
+    live: _LiveCombat, c: Combatant, targets: Sequence[Combatant] = ()
+) -> tuple[str, str | None, bool] | None:
     """Daño extra 2014 una vez en cada uno de sus turnos al golpear (dados,
     tipo o None = el del arma, solo con armas):
     * Golpe divino (dominios, clérigo 8): 1d8, 2d8 en 14;
@@ -15194,6 +15300,12 @@ def _divine_strike_2014(live: _LiveCombat, c: Combatant) -> tuple[str, str | Non
     if not is_2014() or c.divine_strike_spent_this_turn or live.current_actor_id != c.entity_id:
         return None
     levels = _class_levels(c)
+    ranger_rider = _ranger_rider_2014(live, c, targets)
+    if ranger_rider is not None:
+        return ranger_rider
+    if _live_effect(live, c.entity_id, _GIANTS_MIGHT_ID) is not None:
+        level = levels.get("fighter", 0)
+        return ("1d10" if level >= 18 else "1d8" if level >= 10 else "1d6"), None, True
     if c.subclass_slug == "path-of-the-zealot" and _rage_effect(live, c.entity_id) is not None:
         level = levels.get("barbarian", 0)
         if level >= 3:
@@ -15432,7 +15544,7 @@ def _pc_attack_context_kwargs(
         "mark_damage": _mark_damage_2014(live, current, geometry_targets),
         "pending_smite": _pending_smite_2014(live, current),
         "weapon_crit_threshold": _weapon_crit_threshold_2014(current, live, geometry_targets),
-        "divine_strike": _divine_strike_2014(live, current),
+        "divine_strike": _divine_strike_2014(live, current, geometry_targets),
         # SRD 5.2 §Actions in Combat — Dodge: per-target dodge-benefit flag
         # folded into attack disadvantage (attack.py). C16b: *"any attack roll
         # made against you has Disadvantage if you can see the attacker"* —
