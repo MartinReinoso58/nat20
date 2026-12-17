@@ -625,6 +625,24 @@
           "optional": false,
           "ref_type": "feature",
           "slug": "two-weapon-fighting"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "blind-fighting"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "thrown-weapon-fighting"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "druidic-warrior"
         }
       ],
       "restriction_subtype": "fightingStyle",

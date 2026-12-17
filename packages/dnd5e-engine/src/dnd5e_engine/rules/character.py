@@ -520,7 +520,9 @@ FIGHTING_STYLES: Final[tuple[FightingStyle, ...]] = (
     "dueling",  # PHB 2014 (en 2024 no es una dote del SRD)
     "great-weapon-fighting",
     "protection",  # PHB 2014: reacción para dar desventaja (con escudo)
+    "thrown-weapon-fighting",  # Tasha
     "two-weapon-fighting",
+    "unarmed-fighting",  # Tasha
 )
 
 

@@ -591,6 +591,24 @@
           "optional": false,
           "ref_type": "feature",
           "slug": "protection"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "blind-fighting"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "interception"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "blessed-warrior"
         }
       ],
       "restriction_subtype": "fightingStyle",

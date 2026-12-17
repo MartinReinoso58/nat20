@@ -50,6 +50,7 @@ TOP_LEVEL = {
     "make_build_spec",
     "narration_events",
     "parse_cell",
+    "feature_recovery_rules",
     "recover_feature_uses",
     "recover_item_uses",
     "recover_slotless_casts",

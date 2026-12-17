@@ -295,6 +295,39 @@ _RIDERS_NAT20_2014 = ("-of-sharpness", "-of-life-stealing", "mace-of-smiting")
 _RIDERS_OPCIONALES_2014 = ("staff-of-power", "staff-of-withering")
 
 
+# Bonos de objetos que Foundry deja solo en el texto: +N a ataque y CD de
+# conjuros (DMG 2014).
+_SPELL_BONUS_2014 = {"robe-of-the-archmagi": 2}
+
+
+def _item_extra_changes_2014() -> None:
+    """Agrega a ``passive_effects`` los bonos de conjuro que el pack no trae
+    (Túnica del archimago: +2 a la CD y al ataque de conjuros)."""
+    for slug, n in _SPELL_BONUS_2014.items():
+        path = CANONICAL_2014 / "items" / f"{slug}.json"
+        blob = json.loads(path.read_text(encoding="utf-8"))
+        keys = (
+            "system.bonuses.msak.attack",
+            "system.bonuses.rsak.attack",
+            "system.bonuses.spell.dc",
+        )
+        blob["passive_effects"].append(
+            {
+                "changes": [
+                    {"key": k, "mode": 2, "priority": None, "value": f"+{n}"} for k in keys
+                ],
+                "description": "",
+                "disabled": False,
+                "duration": None,
+                "id": "nat20spellbonus",
+                "name": f"+{n} a conjuros",
+                "statuses": [],
+                "transfer": True,
+            }
+        )
+        path.write_text(json.dumps(blob, indent=2, sort_keys=True), encoding="utf-8")
+
+
 def _weapon_riders_2014() -> None:
     """Daño extra de armas mágicas 2014 que Foundry deja como actividad aparte
     (y el motor sumaba en cada golpe): se limita al tipo de criatura, se pasa al
@@ -511,6 +544,7 @@ def main() -> int:
     _unarmed_strike()
     _multiattack_2014()
     _weapon_riders_2014()
+    _item_extra_changes_2014()
     _fighter_extra_attacks()
     _divine_smite_dice()
 

@@ -23,7 +23,14 @@ from dnd5e_engine.types.conditions import ActiveCondition
 # SRD 5.2 Fighting Style feats (``feats24/fighting-style-feats``): the four the
 # SRD ships. Dueling and the other 2024 styles are not SRD 5.2 content.
 FightingStyle = Literal[
-    "archery", "defense", "dueling", "great-weapon-fighting", "protection", "two-weapon-fighting"
+    "archery",
+    "defense",
+    "dueling",
+    "great-weapon-fighting",
+    "protection",
+    "thrown-weapon-fighting",
+    "two-weapon-fighting",
+    "unarmed-fighting",
 ]
 
 # SRD 5.2 spellcasting abilities: every class's, and Magic Initiate's

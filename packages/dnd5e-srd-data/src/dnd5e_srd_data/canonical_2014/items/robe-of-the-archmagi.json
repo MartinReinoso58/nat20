@@ -22,6 +22,35 @@
       "name": "15 base AC",
       "statuses": [],
       "transfer": true
+    },
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.msak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        },
+        {
+          "key": "system.bonuses.rsak.attack",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        },
+        {
+          "key": "system.bonuses.spell.dc",
+          "mode": 2,
+          "priority": null,
+          "value": "+2"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "nat20spellbonus",
+      "name": "+2 a conjuros",
+      "statuses": [],
+      "transfer": true
     }
   ],
   "provenance": {

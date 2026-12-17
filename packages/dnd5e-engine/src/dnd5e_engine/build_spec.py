@@ -682,6 +682,27 @@ def _item_ac_bonus(changes: Sequence[PassiveEffectChange]) -> int:
     return total
 
 
+_UNARMORED_BASE: Final[dict[str, int]] = {"default": 10, "mage_armor": 13}
+
+
+def _item_unarmored_base_bonus(
+    changes: Sequence[PassiveEffectChange], mode: AcCalcMode, body: Armor | None
+) -> int:
+    """Objetos que fijan la CA base sin armadura (``system.attributes.ac.armor``
+    modo 5, por ejemplo la Túnica del archimago: 15 + DES). Suma lo que esa
+    base supera a la actual (10 + DES, o 13 + DES con Armadura de mago)."""
+    if body is not None or mode not in _UNARMORED_BASE:
+        return 0
+    best = 0
+    for change in changes:
+        if change.key == "system.attributes.ac.armor" and change.mode == 5:
+            try:
+                best = max(best, int(str(change.value)))
+            except ValueError:
+                continue
+    return max(0, best - _UNARMORED_BASE[mode])
+
+
 def _feat_hp_bonus(feats: Sequence[str], level: int) -> int:
     """Dotes que suben los PG máximos: Duro (``tough``), +2 por nivel."""
     return 2 * level if "tough" in feats else 0
@@ -1152,6 +1173,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         )
         + defense_ac_bonus([*feats, *features], wearing_armor=worn.body is not None)
         + _item_ac_bonus(item_changes)
+        + _item_unarmored_base_bonus(item_changes, mode, worn.body)
         + _medium_armor_master_2014(feats, worn.body, modifiers, loader),
         ac_calc_mode=mode,
     )

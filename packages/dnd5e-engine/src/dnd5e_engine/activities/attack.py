@@ -106,6 +106,9 @@ _SAVAGE_ATTACKER: Final = "savage-attacker"
 _SHARPSHOOTER: Final = "sharpshooter"
 _CROSSBOW_EXPERT: Final = "crossbow-expert"
 _SPELL_SNIPER: Final = "spell-sniper"
+_BRACERS_OF_ARCHERY: Final = "bracers-of-archery"
+_BRACERS_OF_ARCHERY_DAMAGE: Final = 2
+_THROWN_WEAPON_FIGHTING_BONUS: Final = 2
 # SRD 5.2 Unarmed Strike: "Instead of using a weapon to make a melee attack,
 # you can use a punch, kick, head-butt, or similar forceful blow" — the corpus
 # files it as a Simple Melee weapon, but it is not a weapon.
@@ -128,7 +131,9 @@ _POWER_ATTACK_PENALTY: Final = 5
 _POWER_ATTACK_DAMAGE: Final = 10
 
 
-def _style_and_feat_damage_bonus(ctx: ActivityResolutionContext, weapon: Weapon | None) -> int:
+def _style_and_feat_damage_bonus(
+    ctx: ActivityResolutionContext, weapon: Weapon | None, distance_ft: int | None = None
+) -> int:
     """Daño plano de estilos y dotes 2014: Combate con un arma (Dueling, +2 con
     un arma cuerpo a cuerpo a una mano, sin agarre a dos manos) y el +10 de
     Maestro de armas grandes / Tirador de primera."""
@@ -143,6 +148,20 @@ def _style_and_feat_damage_bonus(ctx: ActivityResolutionContext, weapon: Weapon 
         bonus += _DUELING_BONUS
     if _power_attack_applies(ctx, weapon):
         bonus += _POWER_ATTACK_DAMAGE
+    if (
+        weapon is not None
+        and "thrown-weapon-fighting" in ctx.caster.fighting_styles
+        and WeaponProperty.THROWN in weapon.properties
+        and _attack_is_effectively_ranged(weapon, distance_ft)
+    ):
+        bonus += _THROWN_WEAPON_FIGHTING_BONUS  # Tasha: +2 al lanzarla
+    if (
+        weapon is not None
+        and is_2014()
+        and _BRACERS_OF_ARCHERY in ctx.caster.attuned_items
+        and weapon.slug.split("-")[0] in ("longbow", "shortbow")
+    ):
+        bonus += _BRACERS_OF_ARCHERY_DAMAGE  # DMG 2014: +2 al daño con arcos
     return bonus
 
 
@@ -1179,7 +1198,9 @@ def _apply_on_hit_damage(
             weapon_bonus_expr = ctx.passive_weapon_damage_bonus.get(ctx.caster.entity_id)
             if weapon_bonus_expr:
                 by_type[first_type] += roll_expr(weapon_bonus_expr, ctx.rng)
-            by_type[first_type] += _style_and_feat_damage_bonus(ctx, weapon)
+            by_type[first_type] += _style_and_feat_damage_bonus(
+                ctx, weapon, ctx.target_distance_ft.get(target.entity_id)
+            )
 
         # An untagged ``damage.bonus`` effect restricts itself to no action
         # type, so like its to-hit sibling (``passive_attack_bonus``) it rides
@@ -1425,6 +1446,10 @@ def _roll_base_weapon_damage(
 
     if _martial_arts_applies(ctx, weapon):
         parts = _martial_arts_parts(parts, ctx.scale_values.get("monk.die"))
+    if weapon.slug == _UNARMED_STRIKE and "unarmed-fighting" in ctx.caster.fighting_styles:
+        # Tasha, Combate sin armas: 1d6 (1d8 sin escudo; el motor no sabe si
+        # empuña otra arma). Se queda con el mayor si también es monje.
+        parts = _martial_arts_parts(parts, "d6" if ctx.caster.shield_equipped else "d8")
 
     rolls = _roll_weapon_dice(parts, ctx, is_crit=is_crit, die_floor=die_floor)
     if _savage_attacker_applies(ctx, weapon) and any("d" in part.dice for part in parts):

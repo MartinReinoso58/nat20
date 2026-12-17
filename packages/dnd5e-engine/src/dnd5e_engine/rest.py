@@ -31,7 +31,7 @@ SRD 5.2 ground truth (2024 ruleset, ``content24/``):
 from __future__ import annotations
 
 import random
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Literal, Protocol
 
@@ -348,6 +348,41 @@ def recover_feature_uses(
     return _recover_uses(counters, FEATURE_USE_COUNTER_PREFIX, period, recovery, rng)
 
 
+@dataclass(frozen=True)
+class _ShortRestRefill:
+    period: str = "sr"
+    type: str = "recoverAll"
+    formula: str = ""
+
+
+# Rasgos que hacen que otro rasgo se recupere también con descanso corto:
+# Fuente de inspiración (bardo 5) para Inspiración de bardo.
+_SHORT_REST_REFILLS: dict[str, str] = {"font-of-inspiration": "bardic-inspiration"}
+
+
+def feature_recovery_rules(
+    feature_slugs: Sequence[str], get_feature: Callable[[str], object | None]
+) -> dict[str, list[_RecoveryRuleView]]:
+    """Las reglas ``uses.recovery`` de los rasgos de un personaje, listas para
+    ``recover_feature_uses``. ``get_feature`` es el ``get_feature`` del
+    cargador. Si el personaje tiene Fuente de inspiración, Inspiración de bardo
+    se recupera también con un descanso corto."""
+    rules: dict[str, list[_RecoveryRuleView]] = {}
+    for slug in feature_slugs:
+        feature = get_feature(slug)
+        uses = getattr(feature, "uses", None)
+        if uses is not None and uses.recovery:
+            rules[slug] = list(uses.recovery)
+    for granter, refilled in _SHORT_REST_REFILLS.items():
+        if (
+            granter in feature_slugs
+            and refilled in rules
+            and not any(r.period == "sr" for r in rules[refilled])
+        ):
+            rules[refilled].append(_ShortRestRefill())
+    return rules
+
+
 def recover_item_uses(
     counters: dict[str, dict[str, int]],
     period: RecoveryPeriod,
@@ -390,6 +425,7 @@ __all__ = [
     "HitDicePool",
     "RecoveryPeriod",
     "RestOutcome",
+    "feature_recovery_rules",
     "recover_feature_uses",
     "recover_item_uses",
     "recover_slotless_casts",

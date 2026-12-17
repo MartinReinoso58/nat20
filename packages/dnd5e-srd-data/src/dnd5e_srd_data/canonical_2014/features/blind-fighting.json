@@ -1,0 +1,45 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Vista ciega a 10 pies: ves lo que no est\u00e1 detr\u00e1s de cobertura total, aunque est\u00e9s cegado o a oscuras, y tambi\u00e9n a lo invisible.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "",
+  "name": "Blind Fighting",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.attributes.senses.blindsight",
+          "mode": 4,
+          "priority": null,
+          "value": "10"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "nat20blindfight",
+      "name": "Fighting Style: Blind Fighting",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "blind-fighting",
+  "source_slug": "shared-features",
+  "uses": null
+}
