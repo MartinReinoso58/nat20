@@ -241,7 +241,7 @@ def build_activity_context(
     pending_smite: tuple[str, str, bool] | None = None,
     polearm_butt: bool = False,
     weapon_crit_threshold: int | None = None,
-    divine_strike: tuple[str, str | None] | None = None,
+    divine_strike: tuple[str, str | None, bool] | None = None,
     spell_damage_bonus: tuple[int, frozenset[str] | None] | None = None,
     maneuver: tuple[str, str] | None = None,
     attacker_invisibility_pierced_by: dict[str, bool] | None = None,

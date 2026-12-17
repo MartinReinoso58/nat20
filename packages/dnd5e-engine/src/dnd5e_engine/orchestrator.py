@@ -1140,6 +1140,22 @@ def _is_enemy(live: _LiveCombat, entity_id: str, other_id: str) -> bool:
     return side is not None and other_side is not None and other_side is not side
 
 
+def _assassinate_2014(live: _LiveCombat, attacker_id: str, target_id: str) -> bool:
+    """XGE/PHB 2014 Asesinar (Asesino 3): ventaja contra una criatura que
+    todavía no jugó su turno en el combate (primera ronda, iniciativa por
+    debajo de la del atacante)."""
+    attacker = _find_combatant(live, attacker_id)
+    if (
+        attacker is None
+        or not is_2014()
+        or live.round_number != 1
+        or _subclass_class_level(attacker, "assassin", "rogue") < 3
+    ):
+        return False
+    order = [c.entity_id for c in live.initiative]
+    return target_id in order and order.index(target_id) > live.current_turn_index
+
+
 def _target_help_advantage_map(
     live: _LiveCombat, attacker_id: str, targets: Sequence[Combatant]
 ) -> dict[str, bool]:
@@ -1164,7 +1180,7 @@ def _target_help_advantage_map(
         helpers = live.help_grants.get(target.entity_id)
         if helpers and any(h in allies for h in helpers):
             out[target.entity_id] = True
-        elif any(
+        elif _assassinate_2014(live, attacker_id, target.entity_id) or any(
             effect.id == _VOW_OF_ENMITY_ID and (effect.origin or "").endswith(f":{attacker_id}")
             for effect in live.active_effects.get(target.entity_id, ())
         ):
@@ -1458,6 +1474,30 @@ def _condition_source_entity(live: _LiveCombat, combatant: Combatant, condition:
             if len(parts) == 3 and parts[0] in _ENTITY_ORIGIN_PREFIXES and parts[2]:
                 return parts[2]
     return None
+
+
+def _rakish_audacity_map(
+    live: _LiveCombat, caster: Combatant, targets: Sequence[Combatant]
+) -> dict[str, bool]:
+    """XGE Audacia desenfadada (Espadachín 3): Ataque furtivo sin ventaja ni
+    aliado si el objetivo está a 5 pies y ninguna otra criatura lo está de ti
+    (la desventaja la sigue impidiendo el resolvedor)."""
+    if not is_2014() or _subclass_class_level(caster, "swashbuckler", "rogue") < 3:
+        return {}
+    out: dict[str, bool] = {}
+    for target in targets:
+        if not _within_ft(live, caster.entity_id, target.entity_id, 5):
+            continue
+        others = [
+            c
+            for c in live.initiative
+            if c.entity_id not in (caster.entity_id, target.entity_id)
+            and live.tracked_hp.get(c.entity_id, 0) > 0
+            and _within_ft(live, caster.entity_id, c.entity_id, 5)
+        ]
+        if not others:
+            out[target.entity_id] = True
+    return out
 
 
 def _sneak_ally_adjacent_map(
@@ -9077,6 +9117,7 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
             and _rage_effect(live, current.entity_id) is not None
             and _subclass_class_level(current, "path-of-the-berserker", "barbarian") >= 3
         )
+        and not (current.bonus_action_available and _war_priest_uses_left(live, current) > 0)
     )
 
 
@@ -9535,6 +9576,69 @@ def _channel_option_2014(
             flags={"until_end_of_next_turn_of": current.entity_id},
             duration=ActiveEffectDuration(),
         )
+
+
+_HEXBLADE_CURSE_2014: Final = "the-hexblade-hexblades-curse"
+_FIGHTING_SPIRIT_2014: Final = "samurai-fighting-spirit"
+
+
+def _handle_subclass_feature_2014(
+    live: _LiveCombat, current: Combatant, intent: PlayerIntent
+) -> bool:
+    """XGE Maldición del hexblade (sobre ``target_id``) y Espíritu de lucha del
+    Samurái (ventaja en sus ataques este turno y 5/10/15 PG temporales): acción
+    adicional y un uso del rasgo."""
+    option = intent.feature_id
+    if (
+        not is_2014()
+        or intent.intent_type != "use_feature"
+        or option not in (_HEXBLADE_CURSE_2014, _FIGHTING_SPIRIT_2014)
+        or option not in _granted_feature_slugs(current)
+    ):
+        return False
+    actor_id = current.entity_id
+    feature = get_lib_loader().get_feature(option)
+    cap = _feature_use_cap(feature, _uses_roll_data(current, _scale_values_of(current)))
+    target = _intent_targets(live, intent)[:1] if option == _HEXBLADE_CURSE_2014 else []
+    if not current.bonus_action_available:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_action_economy"))
+        return True
+    if cap is None or _feature_use_spent(live, actor_id, option) >= cap:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_uses_remaining"))
+        return True
+    if option == _HEXBLADE_CURSE_2014 and not target:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_target"))
+        return True
+    _increment_feature_use(live, actor_id, option, 1)
+    _update_combatant(live, actor_id, bonus_action_available=False)
+    _emit(live, IntentSubmitted(actor_id=actor_id, intent_type="use_feature"))
+    if option == _HEXBLADE_CURSE_2014:
+        _emit(
+            live,
+            EffectApplied(
+                effect=ActiveEffect(
+                    id=_HEXBLADE_CURSE_ID,
+                    name="Hexblade's Curse",
+                    origin=f"feature:{option}:{actor_id}",
+                    target_id=target[0].entity_id,
+                    duration=ActiveEffectDuration(rounds=_ONE_MINUTE_ROUNDS),
+                )
+            ),
+        )
+        return True
+    level = _class_levels(current).get("fighter", 0)
+    _self_effect_2014(
+        live,
+        current,
+        option,
+        changes=[ActiveEffectChange(key="flags.advantage.attack", mode="override", value=True)],
+        duration=ActiveEffectDuration(turns=1),
+    )
+    _emit(
+        live,
+        TempHpApplied(target_id=actor_id, amount=15 if level >= 15 else 10 if level >= 10 else 5),
+    )
+    return True
 
 
 def _handle_channel_divinity_2014(
@@ -12996,6 +13100,7 @@ AttackFunding = Literal[
     "construct_bonus",
     "polearm_bonus",
     "frenzy_bonus",
+    "war_priest_bonus",
 ]
 # PHB 2014 Maestro de armas de asta: armas con las que se puede golpear con el
 # extremo opuesto (1d4 contundente) como acción adicional.
@@ -13308,6 +13413,31 @@ def _frenzy_swing(
     )
 
 
+_WAR_PRIEST_2014: Final = "war-domain-war-priest"
+
+
+def _war_priest_uses_left(live: _LiveCombat, c: Combatant) -> int:
+    """PHB 2014 Sacerdote de guerra (dominio de la Guerra 1): usos que quedan
+    (SAB, mínimo 1, por descanso largo)."""
+    if not is_2014() or _subclass_class_level(c, "war-domain", "cleric") < 1:
+        return 0
+    cap = _feature_use_cap(
+        get_lib_loader().get_feature(_WAR_PRIEST_2014), _uses_roll_data(c, _scale_values_of(c))
+    )
+    return max(0, (cap or 0) - _feature_use_spent(live, c.entity_id, _WAR_PRIEST_2014))
+
+
+def _war_priest_swing(current: Combatant, intent: PlayerIntent, weapon: Weapon | None) -> bool:
+    """Tras usar la acción de Atacar, un ataque con arma como acción adicional
+    (``use_bonus_action``)."""
+    return (
+        intent.intent_type == "attack"
+        and intent.use_bonus_action
+        and current.attack_action_engaged
+        and weapon is not None
+    )
+
+
 def _classify_attack_funding(
     current: Combatant,
     intent: PlayerIntent,
@@ -13315,6 +13445,7 @@ def _classify_attack_funding(
     *,
     repeats_construct: bool = False,
     raging: bool = False,
+    war_priest: bool = False,
 ) -> AttackFunding:
     """What pays for this ``attack`` intent's swing (``"action"`` for any other
     intent), in priority order:
@@ -13339,6 +13470,8 @@ def _classify_attack_funding(
         return "polearm_bonus"
     if _frenzy_swing(current, intent, weapon, raging=raging):
         return "frenzy_bonus"
+    if war_priest and _war_priest_swing(current, intent, weapon):
+        return "war_priest_bonus"
     if _is_offhand_attack_swing(current, intent, weapon):
         return "light_offhand"
     if intent.intent_type != "attack" or intent.weapon_id != _UNARMED_STRIKE:
@@ -13360,7 +13493,14 @@ def _intent_economy_failure(
     other intent goes through ``_action_economy_gate_failure`` (which may
     raise)."""
     if (
-        funding in ("martial_arts_bonus", "construct_bonus", "polearm_bonus", "frenzy_bonus")
+        funding
+        in (
+            "martial_arts_bonus",
+            "construct_bonus",
+            "polearm_bonus",
+            "frenzy_bonus",
+            "war_priest_bonus",
+        )
         and not current.bonus_action_available
     ):
         return AttackFailed(
@@ -13415,6 +13555,8 @@ def _consume_intent_budget(
         )
     else:
         _update_combatant(live, actor_id, bonus_action_available=False)
+        if funding == "war_priest_bonus":
+            _increment_feature_use(live, actor_id, _WAR_PRIEST_2014, 1)
     return _current_actor(live)
 
 
@@ -14686,6 +14828,8 @@ async def _dispatch_turn_nonending_intent(
         return True
     if _handle_channel_divinity_2014(live, current, intent):
         return True
+    if _handle_subclass_feature_2014(live, current, intent):
+        return True
     if intent.intent_type == "move_mark":
         await _handle_move_mark(live, current, intent)
         return True
@@ -14733,6 +14877,9 @@ def _mark_damage_2014(
             for effect in live.active_effects.get(target.entity_id, ())
             if effect.id in _MARKS_2014 and (effect.origin or "").endswith(suffix)
         }
+        if _cursed_by(live, target.entity_id, attacker.entity_id):
+            # XGE Maldición del hexblade: +BC al daño contra el maldito.
+            marks[_HEXBLADE_CURSE_ID] = (str(proficiency_bonus_of(attacker)), None, False)
         if marks:
             out[target.entity_id] = list(marks.values())
     return out
@@ -14908,23 +15055,73 @@ def _subclass_class_level(c: Combatant, subclass: str | frozenset[str], class_sl
     return _class_levels(c).get(class_slug, 0)
 
 
-def _weapon_crit_threshold_2014(c: Combatant) -> int | None:
-    """PHB 2014 Campeón: Crítico mejorado (19) y superior (18, nivel 15)."""
+def _weapon_crit_threshold_2014(
+    c: Combatant, live: _LiveCombat | None = None, targets: Sequence[Combatant] = ()
+) -> int | None:
+    """PHB 2014 Campeón: Crítico mejorado (19) y superior (18, nivel 15).
+    XGE Maldición del hexblade: 19 contra el maldito."""
     level = _subclass_class_level(c, "champion", "fighter") if is_2014() else 0
     if level >= _SUPERIOR_CRITICAL_LEVEL:
         return 18
-    return 19 if level >= _IMPROVED_CRITICAL_LEVEL else None
+    if level >= _IMPROVED_CRITICAL_LEVEL:
+        return 19
+    if live is not None and any(_cursed_by(live, t.entity_id, c.entity_id) for t in targets):
+        return 19
+    return None
 
 
-def _divine_strike_2014(live: _LiveCombat, c: Combatant) -> tuple[str, str | None] | None:
-    """PHB 2014 Golpe divino: una vez en cada uno de sus turnos, el clérigo
-    suma 1d8 (2d8 en nivel 14) al golpe con arma."""
-    if (
-        not is_2014()
-        or c.divine_strike_spent_this_turn
-        or live.current_actor_id != c.entity_id
-        or c.subclass_slug not in _DIVINE_STRIKE_2014
-    ):
+_HEXBLADE_CURSE_ID: Final = "effect:hexblades-curse"
+
+
+def _cursed_by(live: _LiveCombat, target_id: str, caster_id: str) -> bool:
+    return any(
+        effect.id == _HEXBLADE_CURSE_ID and (effect.origin or "").endswith(f":{caster_id}")
+        for effect in live.active_effects.get(target_id, ())
+    )
+
+
+_GENIE_TYPES_2014: Final[dict[str, str]] = {
+    "dao": "bludgeoning",
+    "djinni": "thunder",
+    "efreeti": "fire",
+    "marid": "cold",
+}
+
+
+def _chosen_suffix(c: Combatant, prefix: str) -> str | None:
+    """El valor elegido en ``chosen_traits`` con forma ``<prefix>:<valor>``."""
+    return next(
+        (t.removeprefix(f"{prefix}:") for t in c.chosen_traits if t.startswith(f"{prefix}:")),
+        None,
+    )
+
+
+def _divine_strike_2014(live: _LiveCombat, c: Combatant) -> tuple[str, str | None, bool] | None:
+    """Daño extra 2014 una vez en cada uno de sus turnos al golpear (dados,
+    tipo o None = el del arma, solo con armas):
+    * Golpe divino (dominios, clérigo 8): 1d8, 2d8 en 14;
+    * Furia divina (Fanático 3, en furia): 1d6 + mitad del nivel de bárbaro,
+      radiante o ``chosen_traits`` ``divine-fury:necrotic``;
+    * Golpes temibles (Errante feérico 3): 1d4 psíquico, 1d6 en 11;
+    * Enjambre reunido (Guardián del enjambre 3): 1d6 perforante;
+    * Ira del genio (brujo del Genio 1): +BC del tipo de su genio
+      (``chosen_traits`` ``genie:dao|djinni|efreeti|marid``)."""
+    if not is_2014() or c.divine_strike_spent_this_turn or live.current_actor_id != c.entity_id:
+        return None
+    levels = _class_levels(c)
+    if c.subclass_slug == "path-of-the-zealot" and _rage_effect(live, c.entity_id) is not None:
+        level = levels.get("barbarian", 0)
+        if level >= 3:
+            return f"1d6+{level // 2}", _chosen_suffix(c, "divine-fury") or "radiant", True
+    if c.subclass_slug == "fey-wanderer" and levels.get("ranger", 0) >= 3:
+        return ("1d6" if levels["ranger"] >= 11 else "1d4"), "psychic", True
+    if c.subclass_slug == "swarmkeeper" and levels.get("ranger", 0) >= 3:
+        return "1d6", "piercing", False
+    if c.subclass_slug == "the-genie" and levels.get("warlock", 0) >= 1:
+        kind = _GENIE_TYPES_2014.get(_chosen_suffix(c, "genie") or "")
+        if kind is not None:
+            return str(proficiency_bonus_of(c)), kind, False
+    if c.subclass_slug not in _DIVINE_STRIKE_2014:
         return None
     level = _class_levels(c).get("cleric", 0)
     if level < _DIVINE_STRIKE_LEVEL:
@@ -14934,7 +15131,7 @@ def _divine_strike_2014(live: _LiveCombat, c: Combatant) -> tuple[str, str | Non
         chosen = [t for t in c.chosen_traits if t.startswith("divine-strike:")]
         if chosen:
             damage_type = chosen[0].removeprefix("divine-strike:")
-    return ("2d8" if level >= _DIVINE_STRIKE_UPGRADE else "1d8"), damage_type
+    return ("2d8" if level >= _DIVINE_STRIKE_UPGRADE else "1d8"), damage_type, True
 
 
 def _record_divine_strike_2014(
@@ -14969,6 +15166,9 @@ def _spell_damage_bonus_2014(
         and _subclass_class_level(c, "school-of-evocation", "wizard") >= _EMPOWERED_EVOCATION_LEVEL
     ):
         return ability_modifier_of(c, "int"), None
+    if _subclass_class_level(c, "the-celestial", "warlock") >= 6:
+        # XGE Alma radiante: +CAR a una tirada de daño de fuego o radiante.
+        return ability_modifier_of(c, "cha"), frozenset({"fire", "radiant"})
     if _subclass_class_level(c, "draconic-bloodline", "sorcerer") >= _ELEMENTAL_AFFINITY_LEVEL:
         kinds = frozenset(t.removeprefix("dr:") for t in c.chosen_traits if t.startswith("dr:"))
         if kinds:
@@ -14993,9 +15193,29 @@ def _survivor_2014(live: _LiveCombat, actor_id: str) -> None:
             _emit(live, HealingApplied(target_id=actor_id, amount=amount))
 
 
+def _hexblade_curse_death_2014(live: _LiveCombat, target_id: str) -> None:
+    """XGE Maldición del hexblade: si muere el maldito, el brujo recupera
+    nivel de brujo + CAR (mínimo 1) PG."""
+    for effect in list(live.active_effects.get(target_id, ())):
+        if effect.id != _HEXBLADE_CURSE_ID:
+            continue
+        caster_id = (effect.origin or "").removeprefix(f"feature:{_HEXBLADE_CURSE_2014}:")
+        caster = _find_combatant(live, caster_id)
+        if caster is None or live.tracked_hp.get(caster.entity_id, 0) <= 0:
+            continue
+        amount = max(
+            1, _class_levels(caster).get("warlock", 0) + ability_modifier_of(caster, "cha")
+        )
+        room = caster.hp_max - live.tracked_hp.get(caster.entity_id, caster.hp_current)
+        if room > 0:
+            _emit(live, HealingApplied(target_id=caster.entity_id, amount=min(room, amount)))
+
+
 def _dark_ones_blessing_2014(live: _LiveCombat, dealer_id: str | None, target_id: str) -> None:
     """PHB 2014 Bendición del Oscuro (brujo del Infernal): al dejar a 0 PG a
     una criatura hostil gana PG temporales = CAR + nivel de brujo (mínimo 1)."""
+    if is_2014():
+        _hexblade_curse_death_2014(live, target_id)
     dealer = _find_combatant(live, dealer_id) if dealer_id and is_2014() else None
     if dealer is None or target_id in _allied_ids(live, dealer.entity_id):
         return
@@ -15126,7 +15346,7 @@ def _pc_attack_context_kwargs(
         "target_distance_ft": _target_distance_map(live, current.entity_id, geometry_targets),
         "mark_damage": _mark_damage_2014(live, current, geometry_targets),
         "pending_smite": _pending_smite_2014(live, current),
-        "weapon_crit_threshold": _weapon_crit_threshold_2014(current),
+        "weapon_crit_threshold": _weapon_crit_threshold_2014(current, live, geometry_targets),
         "divine_strike": _divine_strike_2014(live, current),
         # SRD 5.2 §Actions in Combat — Dodge: per-target dodge-benefit flag
         # folded into attack disadvantage (attack.py). C16b: *"any attack roll
@@ -15167,7 +15387,8 @@ def _pc_attack_context_kwargs(
         # not in the pure resolver).
         "active_effects": tuple(live.active_effects.get(current.entity_id, [])),
         "sneak_attack_spent": {current.entity_id: current.sneak_attack_spent_this_turn},
-        "sneak_attack_ally_adjacent": _sneak_ally_adjacent_map(live, current, geometry_targets),
+        "sneak_attack_ally_adjacent": _sneak_ally_adjacent_map(live, current, geometry_targets)
+        | _rakish_audacity_map(live, current, geometry_targets),
         # SRD 5.2 Savage Attacker: the per-turn use, rebuilt from the live
         # Combatant flag (``_record_savage_attacker_spent`` writes it back).
         "savage_attacker_spent": {current.entity_id: current.savage_attacker_spent_this_turn},
@@ -15315,6 +15536,7 @@ async def submit_player_intent(
         attack_weapon,
         repeats_construct=_repeated_construct(live, current, intent) is not None,
         raging=_rage_effect(live, current.entity_id) is not None,
+        war_priest=_war_priest_uses_left(live, current) > 0,
     )
 
     # Pre-resolution reject gates — each checked BEFORE any action budget is

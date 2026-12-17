@@ -294,7 +294,7 @@ class ActivityResolutionContext:
     # vez por turno, ``divine_strike_hit`` avisa al orquestador) y bono al
     # daño de conjuros (cantidad y tipos que lo reciben, o None = cualquiera).
     weapon_crit_threshold: int | None = None
-    divine_strike: tuple[str, str | None] | None = None
+    divine_strike: tuple[str, str | None, bool] | None = None
     divine_strike_hit: list[str] = field(default_factory=list)
     spell_damage_bonus: tuple[int, frozenset[str] | None] | None = None
     # La característica de lanzamiento con la que el usuario lanza un conjuro

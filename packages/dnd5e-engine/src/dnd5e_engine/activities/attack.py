@@ -1205,8 +1205,8 @@ def _fold_marks(
             by_type[damage_type] += roll_expr(dice, ctx.rng, crit=is_crit)
             ctx.smite_hit.append(target.entity_id)
     strike = ctx.divine_strike
-    if strike is not None and weapon is not None and not ctx.divine_strike_hit:
-        dice, strike_type = strike
+    if strike is not None and (weapon is not None or not strike[2]) and not ctx.divine_strike_hit:
+        dice, strike_type, _ = strike
         kind = strike_type or first_type
         if kind is not None:
             by_type[kind] += roll_expr(dice, ctx.rng, crit=is_crit)
