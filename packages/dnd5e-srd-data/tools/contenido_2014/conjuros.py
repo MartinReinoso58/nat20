@@ -2460,7 +2460,9 @@ def escribir_conjuros(conjuros: list[Conjuro]) -> list[Path]:
             previo = json.loads(path.read_text(encoding="utf-8"))
             if (previo.get("provenance") or {}).get("source") != "homebrew":
                 raise ValueError(f"{c.slug} pisaría un conjuro del SRD")
-        spell = Spell.model_validate(_hoja_del_desastre(_invocacion(_mejora(_marca(_documento(c))))))
+        spell = Spell.model_validate(
+            _hoja_del_desastre(_invocacion(_mejora(_marca(_documento(c)))))
+        )
         path.write_text(
             json.dumps(spell.model_dump(mode="json"), indent=2, sort_keys=True),
             encoding="utf-8",

@@ -48,7 +48,7 @@ SUPLEMENTOS = sorted(set(L14.list_slugs("species")) - set(RAZAS))
 
 
 def test_estan_las_razas_de_los_suplementos() -> None:
-    assert len(SUPLEMENTOS) == 66
+    assert len(SUPLEMENTOS) == 66 + 12  # + las 12 marcas de dragón de Eberron
     # Las versiones de Volo y de Mordenkainen quedan separadas.
     for raza in ("goliath", "kenku", "tabaxi", "triton", "firbolg", "orc", "goblin", "kobold"):
         assert f"{raza}-volo" in SUPLEMENTOS
@@ -130,3 +130,14 @@ def test_en_2024_la_especie_no_suma_caracteristicas() -> None:
         loader=BundledAssetLoader(),
     )
     assert sheet.ability_scores.constitution == 10
+
+
+def test_marcas_de_dragon_de_eberron() -> None:
+    marcas = [s for s in SUPLEMENTOS if s.startswith("mark-of-")]
+    assert len(marcas) == 12
+    assert _hoja("mark-of-passage-eberron").base_speed == 35
+    tormenta = _hoja("mark-of-storm-eberron")
+    assert "lightning" in tormenta.model_dump_json()
+    assert tormenta.ability_scores.charisma == 12
+    sanacion = L14.get_species("mark-of-healing-eberron")
+    assert {g.slug for g in sanacion.granted_features} >= {"lucky", "brave"}
