@@ -108,3 +108,51 @@ def test_custodia_de_cuchillas_resiste_armas() -> None:
         return sum(e.amount for e in events(live, DamageApplied) if e.target_id == "char:hero")
 
     assert dano(True) * 2 == dano(False)
+
+
+def test_investidura_de_llama_da_inmunidad_al_fuego() -> None:
+    def fuego(investidura: bool, seed: int) -> int:
+        hero = pc(
+            class_slug="wizard",
+            character_level=11,
+            spell_slots={6: 1},
+            spells_known=["investiture-of-flame"],
+            hp_max=200,
+            hp_current=200,
+            ac=1,
+        )
+        handle, live = start(
+            [hero],
+            seed=seed,
+            encounter=[foe(monster_template_slug="fire-elemental", hp_current=500, hp_max=500)],
+        )
+        if investidura:
+            act(
+                handle,
+                "char:hero",
+                intent_type="cast_spell",
+                spell_id="investiture-of-flame",
+                target_id="char:hero",
+            )
+        else:
+            act(handle, "char:hero", intent_type="pass")
+        monster_turn(handle)
+        return sum(
+            e.amount
+            for e in events(live, DamageApplied)
+            if e.target_id == "char:hero" and e.damage_type == "fire"
+        )
+
+    assert sum(fuego(False, s) for s in range(1, 6)) > 0
+    assert sum(fuego(True, s) for s in range(1, 6)) == 0
+
+
+def test_muro_de_luz_ciega_y_hoja_del_desastre_ataca() -> None:
+    muro = L14.get_spell("wall-of-light")
+    assert muro is not None
+    assert any("blinded" in e.statuses for e in muro.passive_effects)
+    hoja = L14.get_spell("blade-of-disaster")
+    assert hoja is not None
+    [ataque] = hoja.activities
+    assert ataque.kind == "attack"
+    assert ataque.attack.critical.threshold == 18  # type: ignore[union-attr]

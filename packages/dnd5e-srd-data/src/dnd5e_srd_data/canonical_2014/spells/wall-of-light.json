@@ -49,7 +49,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "98e694e025b553a3",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": false,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -135,7 +145,20 @@
     "value": ""
   },
   "name": "Wall of Light (Muro de luz)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [],
+      "description": "",
+      "disabled": true,
+      "duration": null,
+      "id": "98e694e025b553a3",
+      "name": "Wall of Light (Muro de luz)",
+      "statuses": [
+        "blinded"
+      ],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

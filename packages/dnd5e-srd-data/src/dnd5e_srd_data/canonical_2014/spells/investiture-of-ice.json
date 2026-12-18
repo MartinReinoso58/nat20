@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "012e19e184b1a904",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -108,7 +118,33 @@
     "value": ""
   },
   "name": "Investiture of Ice (Investidura de hielo)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.di.value",
+          "mode": 2,
+          "priority": null,
+          "value": "cold"
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "fire"
+        }
+      ],
+      "description": "Inmunidad al fr\u00edo, hielo bajo tus pies y un cono de 4d6 fr\u00edo.",
+      "disabled": true,
+      "duration": {
+        "seconds": 600
+      },
+      "id": "012e19e184b1a904",
+      "name": "Investiture of Ice (Investidura de hielo)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

@@ -9,6 +9,18 @@
         "value": null
       },
       "applied_effects": [],
+      "attack": {
+        "ability": "",
+        "bonus": "",
+        "critical": {
+          "threshold": 18
+        },
+        "flat": false,
+        "type": {
+          "classification": "",
+          "value": "melee"
+        }
+      },
       "consumption": {
         "scaling": {
           "allowed": false,
@@ -16,6 +28,31 @@
         },
         "spell_slot": true,
         "targets": []
+      },
+      "damage": {
+        "critical": {
+          "bonus": ""
+        },
+        "include_base": true,
+        "parts": [
+          {
+            "bonus": "",
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "denomination": 12,
+            "number": 4,
+            "scaling": {
+              "formula": "",
+              "mode": "",
+              "number": null
+            },
+            "types": [
+              "force"
+            ]
+          }
+        ]
       },
       "description": {
         "chat_flavor": ""
@@ -31,19 +68,13 @@
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
-      "kind": "utility",
+      "kind": "attack",
       "name": "Cast",
       "range": {
         "override": false,
         "special": "",
         "units": "self",
         "value": null
-      },
-      "roll": {
-        "formula": "",
-        "name": "",
-        "prompt": false,
-        "visible": false
       },
       "sort": 0,
       "target": {

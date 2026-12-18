@@ -27,7 +27,17 @@
         "units": "inst",
         "value": null
       },
-      "effects": [],
+      "effects": [
+        {
+          "id": "2a6487864f6df724",
+          "level": {
+            "max": null,
+            "min": null
+          },
+          "on_save": null,
+          "riders": null
+        }
+      ],
       "flags": {},
       "id": "dnd5eactivity000",
       "img": "",
@@ -49,9 +59,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "1",
+          "count": "",
           "special": "",
-          "type": "creature"
+          "type": "self"
         },
         "override": false,
         "prompt": true,
@@ -108,7 +118,33 @@
     "value": ""
   },
   "name": "Investiture of Flame (Investidura de llama)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.di.value",
+          "mode": 2,
+          "priority": null,
+          "value": "fire"
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "cold"
+        }
+      ],
+      "description": "Inmunidad al fuego, quemas a quien te toque y una l\u00ednea de fuego de 4d8.",
+      "disabled": true,
+      "duration": {
+        "seconds": 600
+      },
+      "id": "2a6487864f6df724",
+      "name": "Investiture of Flame (Investidura de llama)",
+      "statuses": [],
+      "transfer": false
+    }
+  ],
   "preparation": {
     "mode": "prepared",
     "prepared": false

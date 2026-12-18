@@ -6612,6 +6612,11 @@ _FOUNDRY_SPELL_DC_BONUS_KEY = "system.bonuses.spell.dc"
 # the signed-string coercion, appending into the ``resistances`` sidecar list
 # ``apply.py`` already reads (see docs/dev/passive-projection.md).
 _FOUNDRY_RESISTANCE_KEY = "system.traits.dr.value"
+# Lo mismo para la inmunidad (Investidura de llama / hielo en 2014).
+_FOUNDRY_DAMAGE_TRAIT_SIDECARS = {
+    _FOUNDRY_RESISTANCE_KEY: "resistances",
+    "system.traits.di.value": "immunities",
+}
 
 # F1d — the three D20-test bonus buckets that land on the per-actor CHECK sidecar
 # (``check_modifiers[id]``) and the per-ability SAVE sidecar
@@ -6745,14 +6750,15 @@ def _fold_active_effect_changes(
             # and the signed-string coercion below. Append the cleaned type into
             # the ``resistances`` sidecar list ``apply.py`` unions with the
             # target's static resistances. Producer-only fix.
-            if change.key == _FOUNDRY_RESISTANCE_KEY:
+            if change.key in _FOUNDRY_DAMAGE_TRAIT_SIDECARS:
+                sidecar_key = _FOUNDRY_DAMAGE_TRAIT_SIDECARS[change.key]
                 dmg_type = str(change.value).strip().strip('"').strip()
                 if dmg_type:
-                    existing = per_target_dmg.get("resistances")
+                    existing = per_target_dmg.get(sidecar_key)
                     resist_list = list(existing) if existing else []
                     if dmg_type not in resist_list:
                         resist_list.append(dmg_type)
-                    per_target_dmg["resistances"] = resist_list
+                    per_target_dmg[sidecar_key] = resist_list
                     dmg_dirty = True
                 continue
             if change.mode != "add":
@@ -9790,6 +9796,201 @@ def _handle_subclass_feature_2014(
         TempHpApplied(target_id=actor_id, amount=15 if level >= 15 else 10 if level >= 10 else 5),
     )
     return True
+
+
+# ── Tradiciones monásticas de los libros (2014) ─────────────────────────────
+
+# rasgo: (tradición, nivel de monje, economía, ki fijo, ki extra máximo)
+_MONK_OPTIONS_2014: Final[dict[str, tuple[str, int, str, int, int]]] = {
+    "hour-of-reaping": ("way-of-the-long-death", 6, "action", 0, 0),
+    "touch-of-the-long-death": ("way-of-the-long-death", 17, "action", 1, 9),
+    "radiant-sun-bolt": ("way-of-the-sun-soul", 3, "action", 0, 0),
+    "searing-sunburst": ("way-of-the-sun-soul", 11, "action", 0, 3),
+    "hand-of-healing": ("way-of-mercy", 3, "action", 1, 0),
+    "hand-of-harm": ("way-of-mercy", 3, "free", 1, 0),
+    "arms-of-the-astral-self": ("way-of-the-astral-self", 3, "bonus", 1, 0),
+    "sharpen-the-blade": ("way-of-the-kensei", 11, "bonus", 1, 2),
+    "shadow-step": ("way-of-shadow", 6, "bonus", 0, 0),
+}
+# ``_self_effect_2014`` lo nombra ``effect:channel:<opción>``.
+_HAND_OF_HARM_TURN_ID: Final = "effect:channel:hand-of-harm-turn"
+
+
+def _monk_die_2014(current: Combatant) -> str:
+    """Dado de Artes marciales 2014: d4, d6 (5), d8 (11), d10 (17)."""
+    level = _class_levels(current).get("monk", 0)
+    return "1d10" if level >= 17 else "1d8" if level >= 11 else "1d6" if level >= 5 else "1d4"
+
+
+def _monk_option_payment(
+    live: _LiveCombat, current: Combatant, intent: PlayerIntent, economy: str
+) -> dict[str, Any] | None:
+    """El pago de economía de acción de la opción, o ``None`` si no alcanza."""
+    if economy == "action":
+        return _action_payment(current, "use_feature") or None
+    if economy == "bonus":
+        return {"bonus_action_available": False} if current.bonus_action_available else None
+    # Mano dañina: tras impactar con la acción de Atacar, una vez por turno.
+    if not current.attack_action_engaged or any(
+        e.id == _HAND_OF_HARM_TURN_ID for e in live.active_effects.get(current.entity_id, ())
+    ):
+        return None
+    return {}
+
+
+def _handle_monk_tradition_2014(
+    live: _LiveCombat, current: Combatant, intent: PlayerIntent
+) -> bool:
+    """Acciones de las tradiciones monásticas de los libros (2014): Hora de la
+    cosecha y Toque de la larga muerte (Larga muerte), Rayo de sol radiante y
+    Estallido solar abrasador (Alma del sol), Mano sanadora y Mano dañina
+    (Misericordia), Brazos del yo astral, Afilar la hoja (Kensei) y Paso de
+    sombra (Sombra). El ki extra se pide con ``pool_points``. Devuelve ``True``
+    si atendió el intent, también al rechazarlo sin gastar nada."""
+    option = intent.feature_id or ""
+    if (
+        not is_2014()
+        or intent.intent_type != "use_feature"
+        or option not in _MONK_OPTIONS_2014
+        or option not in _granted_feature_slugs(current)
+    ):
+        return False
+    tradition, level, economy, ki, extra_max = _MONK_OPTIONS_2014[option]
+    if _subclass_class_level(current, tradition, "monk") < level:
+        return False
+    actor_id = current.entity_id
+    extra = min(extra_max, max(0, (intent.pool_points or ki) - ki)) if extra_max else 0
+    cost = ki + extra
+    targets = _intent_targets(live, intent)
+    needs_target = option in (
+        "touch-of-the-long-death",
+        "radiant-sun-bolt",
+        "searing-sunburst",
+        "hand-of-healing",
+        "hand-of-harm",
+    )
+    payment = _monk_option_payment(live, current, intent, economy)
+    failure: str | None = None
+    if payment is None:
+        failure = "no_action_economy"
+    elif _ki_available(live, current) < cost:
+        failure = "no_uses_remaining"
+    elif needs_target and not targets:
+        failure = "no_target"
+    if failure is not None:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason=failure))
+        return True
+    assert payment is not None
+    if cost:
+        _increment_feature_use(live, actor_id, _KI, cost)
+    if payment:
+        _update_combatant(live, actor_id, **payment)
+    _emit(live, IntentSubmitted(actor_id=actor_id, intent_type="use_feature"))
+    _monk_option_effect_2014(live, current, option, targets[:1], extra)
+    return True
+
+
+def _monk_option_effect_2014(
+    live: _LiveCombat,
+    current: Combatant,
+    option: str,
+    targets: list[Combatant],
+    extra: int,
+) -> None:
+    dc = _class_save_dc(current, "wis")
+    die = _monk_die_2014(current)
+    wis = ability_modifier_of(current, "wis")
+    if option == "hour-of-reaping":
+        for target in _hostiles_within(live, current, 30):
+            if not _roll_simple_save(live, target, "wis", dc).succeeded:
+                _channel_condition_2014(
+                    live,
+                    current,
+                    target,
+                    option,
+                    "frightened",
+                    flags={"until_end_of_next_turn_of": current.entity_id},
+                    rounds=2,
+                )
+    elif option == "touch-of-the-long-death":
+        for target in targets:
+            amount = roll_expr(f"{2 * (1 + extra)}d10", live.rng)
+            if _roll_simple_save(live, target, "con", dc).succeeded:
+                amount //= 2
+            _emit_channel_damage(live, current, target, amount, "necrotic")
+    elif option == "searing-sunburst":
+        center = targets[0].entity_id
+        for target in _hostiles_within(live, current, 150 + 20):
+            if not _within_ft(live, center, target.entity_id, 20) and target.entity_id != center:
+                continue
+            if not _roll_simple_save(live, target, "con", dc).succeeded:
+                amount = roll_expr(f"{2 * (1 + extra)}d6", live.rng)
+                _emit_channel_damage(live, current, target, amount, "radiant")
+    elif option == "radiant-sun-bolt":
+        bolts = 2 if _class_levels(current).get("monk", 0) >= 5 else 1
+        for _ in range(bolts):
+            _radiant_sun_bolt_2014(live, current, targets[0], die)
+    elif option == "hand-of-healing":
+        amount = max(1, roll_expr(die, live.rng) + wis)
+        _emit(live, HealingApplied(target_id=targets[0].entity_id, amount=amount))
+    elif option == "hand-of-harm":
+        _self_effect_2014(
+            live, current, "hand-of-harm-turn", duration=ActiveEffectDuration(turns=1)
+        )
+        amount = max(1, roll_expr(die, live.rng) + wis)
+        _emit_channel_damage(live, current, targets[0], amount, "necrotic")
+    elif option == "arms-of-the-astral-self":
+        for target in _hostiles_within(live, current, 10):
+            if not _roll_simple_save(live, target, "dex", dc).succeeded:
+                amount = roll_expr(die, live.rng) + roll_expr(die, live.rng)
+                _emit_channel_damage(live, current, target, amount, "force")
+    elif option == "sharpen-the-blade":
+        bonus = str(1 + extra)
+        _self_effect_2014(
+            live,
+            current,
+            option,
+            changes=[
+                ActiveEffectChange(key=f"system.bonuses.{kind}.{part}", mode="add", value=bonus)
+                for kind in ("mwak", "rwak")
+                for part in ("attack", "damage")
+            ],
+        )
+    else:  # shadow-step: ventaja en el próximo ataque cuerpo a cuerpo este turno
+        _self_effect_2014(
+            live,
+            current,
+            option,
+            changes=[ActiveEffectChange(key="flags.advantage.attack", mode="override", value=True)],
+            duration=ActiveEffectDuration(turns=1),
+        )
+
+
+def _radiant_sun_bolt_2014(
+    live: _LiveCombat, current: Combatant, target: Combatant, die: str
+) -> None:
+    """Ataque de conjuro a distancia (DES + competencia) de dado de Artes
+    marciales + DES radiante; el 20 natural duplica el dado."""
+    dex = ability_modifier_of(current, "dex")
+    roll = roll_d20_test(live.rng, dex + proficiency_bonus_of(current), AdvantageSources())
+    crit = roll.kept == 20
+    hit = crit or (roll.kept != 1 and roll.total >= (target.ac or 10))
+    _emit(
+        live,
+        AttackRolled(
+            attacker_id=current.entity_id,
+            target_id=target.entity_id,
+            roll_total=roll.total,
+            advantage=roll.mode,
+            is_crit=crit,
+            is_hit=hit,
+            natural=roll.kept,
+            modifier=roll.modifier,
+        ),
+    )
+    if hit:
+        amount = roll_expr(die, live.rng) + (roll_expr(die, live.rng) if crit else 0) + dex
+        _emit_channel_damage(live, current, target, max(1, amount), "radiant")
 
 
 def _handle_channel_divinity_2014(
@@ -15007,6 +15208,8 @@ async def _dispatch_turn_nonending_intent(
     if _handle_channel_divinity_2014(live, current, intent):
         return True
     if _handle_subclass_feature_2014(live, current, intent):
+        return True
+    if _handle_monk_tradition_2014(live, current, intent):
         return True
     if intent.intent_type == "move_mark":
         await _handle_move_mark(live, current, intent)

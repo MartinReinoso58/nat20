@@ -271,6 +271,7 @@ def _marca(doc: dict[str, Any]) -> dict[str, Any]:
 # el motor ya aplica (resistencias, bonos al ataque y daño con tipo) y su
 # duración en segundos. Solo mecánicas, resumidas.
 _DR = "system.traits.dr.value"
+_DI = "system.traits.di.value"
 _MEJORAS: dict[str, tuple[list[tuple[str, str]], int]] = {
     "blade-ward": ([(_DR, "bludgeoning"), (_DR, "piercing"), (_DR, "slashing")], 6),
     "elemental-weapon": (
@@ -311,6 +312,8 @@ _MEJORAS: dict[str, tuple[list[tuple[str, str]], int]] = {
         600,
     ),
     "shadow-of-moil": ([(_DR, "radiant")], 60),
+    "investiture-of-flame": ([(_DI, "fire"), (_DR, "cold")], 600),
+    "investiture-of-ice": ([(_DI, "cold"), (_DR, "fire")], 600),
 }
 
 
@@ -357,6 +360,12 @@ _INVOCAR = json.loads(
         encoding="utf-8"
     )
 )["activities"][0]
+
+
+def _hoja_del_desastre(doc: dict[str, Any]) -> dict[str, Any]:
+    if doc["slug"] == "blade-of-disaster":
+        doc["activities"][0]["attack"]["critical"]["threshold"] = 18
+    return doc
 
 
 def _invocacion(doc: dict[str, Any]) -> dict[str, Any]:
@@ -1844,7 +1853,7 @@ _XGE: list[Conjuro] = [
         "VSM",
         "10m",
         "Muro de luz: salvación de Constitución, 4d8 radiante y cegado; mitad si salva.",
-        S("con", "4d8", "radiant", "half", ("line", 60)),
+        S("con", "4d8", "radiant", "half", ("line", 60), estado="blinded"),
         conc=True,
     ),
     C(
@@ -2429,6 +2438,7 @@ _TCE: list[Conjuro] = [
         "VS",
         "1m",
         "Una grieta con forma de hoja ataca dos veces por turno: 4d12 fuerza, crítico con 18-20.",
+        A("m", "4d12", "force"),
         conc=True,
     ),
 ]
@@ -2450,7 +2460,7 @@ def escribir_conjuros(conjuros: list[Conjuro]) -> list[Path]:
             previo = json.loads(path.read_text(encoding="utf-8"))
             if (previo.get("provenance") or {}).get("source") != "homebrew":
                 raise ValueError(f"{c.slug} pisaría un conjuro del SRD")
-        spell = Spell.model_validate(_invocacion(_mejora(_marca(_documento(c)))))
+        spell = Spell.model_validate(_hoja_del_desastre(_invocacion(_mejora(_marca(_documento(c))))))
         path.write_text(
             json.dumps(spell.model_dump(mode="json"), indent=2, sort_keys=True),
             encoding="utf-8",
