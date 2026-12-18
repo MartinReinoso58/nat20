@@ -10983,6 +10983,7 @@ def _resolve_feature_invocation(
     slot_level: int | None = None,
     raging: bool = False,
     leaving_form: bool = False,
+    form_id: str | None = None,
 ) -> _FeatureInvocation | CastFailedReason:
     """Resolve a USE_FEATURE intent to its single concrete activity, or to the
     reason it is refused.
@@ -11105,6 +11106,8 @@ def _resolve_feature_invocation(
         return replace(invocation, use_cost=0, extends_rage=True)
     if leaving_form and feature_id == _WILD_SHAPE_FEATURE:
         return replace(invocation, use_cost=0, leaves_form=True)
+    if feature_id == _WILD_SHAPE_FEATURE and _elemental_wild_shape_2014(caster, form_id):
+        return replace(invocation, use_cost=2)
     return invocation
 
 
@@ -12034,10 +12037,13 @@ def _wild_shape_failure(
         or (intent.form_id is None and _is_wild_shaped(live, current.entity_id))
     ):
         return None
-    form = _validated_beast_form(intent.form_id)
+    elemental = _elemental_wild_shape_2014(current, intent.form_id)
+    form = _validated_beast_form(intent.form_id, elemental_ok=elemental)
     druid_level = _class_levels(current).get("druid", 0)
     tier = wild_shape_tier(druid_level)
     transform = _transform_of(live, current.entity_id)
+    if elemental and form is not None and (transform is None or transform.source != "polymorph"):
+        return None
     max_cr = tier.max_cr if tier is not None else 0.0
     swim_blocked = False
     if is_2014() and tier is not None:
@@ -12706,15 +12712,36 @@ def _revert_transform_on_expiry(live: _LiveCombat, event: EffectExpired) -> None
         _update_combatant(live, event.target_id, temp_hp=0)
 
 
-def _validated_beast_form(form_id: str | None) -> Monster | None:
+# PHB 2014 Forma salvaje elemental (Círculo de la Luna 10): dos usos de Forma
+# salvaje para tomar la forma de un elemental de aire, tierra, fuego o agua.
+_ELEMENTAL_FORMS_2014: Final = frozenset(
+    {"air-elemental", "earth-elemental", "fire-elemental", "water-elemental"}
+)
+_ELEMENTAL_WILD_SHAPE_LEVEL_2014: Final = 10
+
+
+def _elemental_wild_shape_2014(current: Combatant, form_id: str | None) -> bool:
+    """El druida de la Luna 10+ pide una forma de elemental (modo 2014)."""
+    return (
+        is_2014()
+        and form_id in _ELEMENTAL_FORMS_2014
+        and _subclass_class_level(current, _MOON_CIRCLE_2014, "druid")
+        >= _ELEMENTAL_WILD_SHAPE_LEVEL_2014
+    )
+
+
+def _validated_beast_form(form_id: str | None, *, elemental_ok: bool = False) -> Monster | None:
     """The corpus Beast ``form_id`` names when a shape-shift can take it (C21:
     Wild Shape and Polymorph turn a creature into "a Beast form"): a Beast
     stat block with an Armor Class that is not a summon stat block. ``None``
-    for an unknown slug, a non-Beast or an unusable stat block."""
+    for an unknown slug, a non-Beast or an unusable stat block.
+    ``elemental_ok``: también los cuatro elementales (Forma salvaje elemental
+    2014)."""
     form = get_lib_loader().get_monster(form_id) if form_id else None
+    elemental = elemental_ok and form_id in _ELEMENTAL_FORMS_2014
     if (
         form is None
-        or form.creature_type != "beast"
+        or (form.creature_type != "beast" and not elemental)
         or form.ac is None
         or uses_summon_roll_data(form)
     ):
@@ -12747,7 +12774,7 @@ def _apply_transform_requests(
     form, you gain a number of Temporary Hit Points equal to your Druid
     level." The form is not concentration; ``_end_wild_shape`` ends it."""
     for request in actx.transform_requests if actx is not None else ():
-        form = _validated_beast_form(request.form_slug)
+        form = _validated_beast_form(request.form_slug, elemental_ok=is_2014())
         if form is None:  # validated before anything was spent
             continue
         _apply_transform(
@@ -15952,6 +15979,7 @@ async def submit_player_intent(
             slot_level=intent.slot_level,
             raging=_rage_effect(live, actor_id) is not None,
             leaving_form=intent.form_id is None and _is_wild_shaped(live, actor_id),
+            form_id=intent.form_id,
         )
         if isinstance(resolved_feature, str):
             _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason=resolved_feature))
@@ -16533,7 +16561,7 @@ def _opportunity_attackers(
     provoke Opportunity Attacks for the rest of the turn").
     """
     mover = _find_combatant(live, mover_id)
-    if mover is None or mover.disengaging_this_turn:
+    if mover is None:
         return []
     reactors: list[str] = []
     for reactor in live.initiative:
@@ -16541,6 +16569,9 @@ def _opportunity_attackers(
         if (
             reactor_id not in live.party_ids and reactor_id not in live.encounter_ids
         ) or not _is_enemy(live, reactor_id, mover_id):
+            continue
+        # Centinela (PHB 2014): destrabarse no evita su ataque de oportunidad.
+        if mover.disengaging_this_turn and not (is_2014() and "sentinel" in reactor.feats):
             continue
         if not reactor.is_alive or reactor.hp_current <= 0 or not reactor.reaction_available:
             continue
@@ -16551,8 +16582,12 @@ def _opportunity_attackers(
         if (
             attack is None
             or reactor_cell is None
-            or not _in_range_with_los(live.topology, reactor_cell, from_cell, attack.reach_ft)
-            or live.topology.within_range(reactor_cell, to_cell, attack.reach_ft)
+            or not (
+                _leaves_reach(live, reactor_cell, from_cell, to_cell, attack.reach_ft)
+                or _enters_polearm_reach_2014(
+                    live, reactor, attack, reactor_cell, from_cell, to_cell
+                )
+            )
         ):
             continue
         if not _combatant_can_see(live, reactor, mover):
@@ -16561,6 +16596,35 @@ def _opportunity_attackers(
             continue
         reactors.append(reactor_id)
     return reactors
+
+
+def _leaves_reach(
+    live: _LiveCombat, reactor_cell: str, from_cell: str, to_cell: str, reach_ft: int
+) -> bool:
+    return _in_range_with_los(
+        live.topology, reactor_cell, from_cell, reach_ft
+    ) and not live.topology.within_range(reactor_cell, to_cell, reach_ft)
+
+
+def _enters_polearm_reach_2014(
+    live: _LiveCombat,
+    reactor: Combatant,
+    attack: _OpportunityAttack,
+    reactor_cell: str,
+    from_cell: str,
+    to_cell: str,
+) -> bool:
+    """Maestro de armas de asta (PHB 2014): con guja, alabarda o bastón, los
+    enemigos provocan un ataque de oportunidad al ENTRAR en tu alcance. El
+    ataque se hace justo antes del paso que lo mete en el alcance."""
+    return (
+        is_2014()
+        and "polearm-master" in reactor.feats
+        and attack.weapon is not None
+        and attack.weapon.slug.split("-")[0] in _POLEARMS_2014
+        and not live.topology.within_range(reactor_cell, from_cell, attack.reach_ft)
+        and _in_range_with_los(live.topology, reactor_cell, to_cell, attack.reach_ft)
+    )
 
 
 def _walk_must_stop(live: _LiveCombat, mover_id: str) -> bool:

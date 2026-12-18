@@ -521,3 +521,23 @@ def test_paladin_2014_sin_espacios_en_nivel_1(nivel: int, espacios: dict[int, in
     from dnd5e_engine.spellcasting import derive_spell_slots
 
     assert derive_spell_slots("paladin", "half", nivel) == espacios
+
+
+@pytest.mark.parametrize(
+    ("nivel", "subclase", "permitida"),
+    [(10, "circle-of-the-moon", True), (9, "circle-of-the-moon", False), (10, None, False)],
+)
+def test_forma_salvaje_elemental_de_la_luna(
+    nivel: int, subclase: str | None, permitida: bool
+) -> None:
+    from dnd5e_engine.orchestrator import _feature_use_spent
+
+    handle, live = _druida(nivel, subclass_slug=subclase)
+    _transformar(handle, "fire-elemental")
+    fallos = [e.reason for e in events(live, CastFailed)]
+    if permitida:
+        assert fallos == []
+        assert live.transforms["char:hero"].form_slug == "fire-elemental"
+        assert _feature_use_spent(live, "char:hero", "wild-shape") == 2
+    else:
+        assert fallos == ["invalid_form"]

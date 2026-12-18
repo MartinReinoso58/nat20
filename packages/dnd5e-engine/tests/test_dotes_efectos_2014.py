@@ -191,3 +191,39 @@ def test_sin_centinela_el_enemigo_conserva_movimiento() -> None:
     reaccion, casilla = _huye(())
     assert reaccion.is_hit
     assert casilla == cell_id(4, 0)
+
+
+def test_centinela_ataca_aunque_se_destrabe() -> None:
+    hero = pc(feats=("sentinel",), equipment=("greatsword",), **_GUERRERO)
+    handle, live = start([hero], seed=1)
+    act(handle, "char:hero", intent_type="pass")
+    act(handle, "mon:foe", intent_type="disengage")
+    act(handle, "mon:foe", intent_type="move", target_zone_id=cell_id(4, 0))
+    assert [e for e in events(live, AttackRolled) if e.is_opportunity_attack]
+
+
+def _se_acerca(feats: tuple[str, ...], arma: str) -> tuple[list[AttackRolled], str | None]:
+    hero = pc(feats=feats, equipment=(arma,), **_GUERRERO)
+    handle, live = start([hero], seed=1, encounter=[foe(zone_id=cell_id(5, 0))])
+    act(handle, "char:hero", intent_type="pass")
+    act(handle, "mon:foe", intent_type="move", target_zone_id=cell_id(1, 0))
+    return [e for e in events(live, AttackRolled) if e.is_opportunity_attack], live.actor_zone.get(
+        "mon:foe"
+    )
+
+
+def test_armas_de_asta_ataca_al_entrar_en_el_alcance() -> None:
+    ataques, casilla = _se_acerca(("polearm-master",), "glaive")
+    assert len(ataques) == 1
+    assert casilla == cell_id(1, 0)
+    sin, _ = _se_acerca((), "glaive")
+    assert sin == []
+    espada, _ = _se_acerca(("polearm-master",), "greatsword")
+    assert espada == []
+
+
+def test_asta_y_centinela_lo_frenan_en_el_borde_del_alcance() -> None:
+    ataques, casilla = _se_acerca(("polearm-master", "sentinel"), "glaive")
+    assert len(ataques) == 1
+    if ataques[0].is_hit:
+        assert casilla == cell_id(3, 0)  # a 15 pies: no llega a entrar a 10
