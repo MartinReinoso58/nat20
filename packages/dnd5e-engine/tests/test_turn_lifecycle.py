@@ -309,7 +309,9 @@ def test_hooks_registered_by_the_engine_are_present_and_ordered():
 
     assert asyncio.run(_run()) == {
         "round_start": [],
-        "turn_start": ["engine:reaction-effect-expiry"],
+        # ``engine:burning-2014`` (Golpe abrasador, modo 2014) va después: solo
+        # lee los efectos del que empieza su turno.
+        "turn_start": ["engine:reaction-effect-expiry", "engine:burning-2014"],
         "turn_end": [
             "engine:repeat-save",
             "engine:duration-tick",

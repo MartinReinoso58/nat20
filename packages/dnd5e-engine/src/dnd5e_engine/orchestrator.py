@@ -7904,6 +7904,7 @@ def _register_default_turn_hooks(live: _LiveCombat) -> None:
     live.lifecycle.register(
         "turn_start", _hook_expire_reaction_effects, key="engine:reaction-effect-expiry"
     )
+    live.lifecycle.register("turn_start", _hook_burning_2014, key="engine:burning-2014")
 
 
 def _tick_durations_at_turn_end(live: _LiveCombat, actor_id: str) -> None:
@@ -15723,6 +15724,92 @@ def _dark_ones_blessing_2014(live: _LiveCombat, dealer_id: str | None, target_id
         _emit(live, TempHpApplied(target_id=dealer.entity_id, amount=amount))
 
 
+# Castigos con un efecto propio sobre el impactado (PHB 2014).
+_SMITE_EXTRAS_2014: Final = frozenset({"searing-smite", "staggering-smite", "banishing-smite"})
+_BANISHING_HP_2014: Final = 50
+
+
+def _smite_dc_2014(caster: Combatant) -> int:
+    return _class_save_dc(caster, "cha")
+
+
+def _smite_extra_2014(live: _LiveCombat, caster: Combatant, target: Combatant, slug: str) -> None:
+    """Golpe abrasador: el objetivo arde (CON al empezar cada turno suyo: si
+    falla 1d6 fuego, si salva se apaga). Golpe tambaleante: SAB o desventaja
+    en ataques y sin reacciones hasta el final de su siguiente turno. Golpe
+    desterrador: con 50 PG o menos queda desterrado (sale del combate
+    mientras dure la concentración; el motor lo modela como incapacitado)."""
+    origin = f"cast:{slug}:{caster.entity_id}"
+    rider_id = f"effect:smite-rider:{slug}"
+    flags: dict[str, Any] = {"concentration": True}
+    statuses: set[str] = set()
+    changes: list[ActiveEffectChange] = []
+    duration = ActiveEffectDuration(seconds=60)
+    if slug == "searing-smite":
+        flags["burning_2014"] = _smite_dc_2014(caster)
+    elif slug == "staggering-smite":
+        if _roll_simple_save(live, target, "wis", _smite_dc_2014(caster)).succeeded:
+            return
+        _update_combatant(live, target.entity_id, reaction_available=False)
+        flags = {"until_end_of_next_turn_of": target.entity_id}
+        changes = [ActiveEffectChange(key="flags.disadvantage.attack", mode="override", value=True)]
+        duration = ActiveEffectDuration()
+    else:
+        if live.tracked_hp.get(target.entity_id, target.hp_current) > _BANISHING_HP_2014:
+            return
+        statuses = {"incapacitated"}
+        flags["banished_2014"] = True
+    if flags.get("concentration"):
+        live.concentration_chain.setdefault(caster.entity_id, []).append(
+            (target.entity_id, rider_id, origin)
+        )
+    _emit(
+        live,
+        EffectApplied(
+            effect=ActiveEffect(
+                id=rider_id,
+                name=slug,
+                origin=origin,
+                target_id=target.entity_id,
+                duration=duration,
+                statuses=statuses,
+                changes=changes,
+                flags=flags,
+            )
+        ),
+    )
+    for condition in statuses:
+        _emit(live, ConditionApplied(target_id=target.entity_id, condition=condition))
+
+
+def _hook_burning_2014(live: _LiveCombat, actor_id: str | None) -> None:
+    """``turn_start``: Golpe abrasador. El que arde hace una salvación de CON;
+    si falla recibe 1d6 de fuego, si salva el fuego se apaga."""
+    if actor_id is None or not is_2014():
+        return
+    actor = _find_combatant(live, actor_id)
+    if actor is None:
+        return
+    for effect in list(live.active_effects.get(actor_id, ())):
+        dc = effect.flags.get("burning_2014")
+        if not isinstance(dc, int):
+            continue
+        if _roll_simple_save(live, actor, "con", dc).succeeded:
+            _emit(
+                live,
+                EffectExpired(
+                    effect_id=effect.id,
+                    target_id=actor_id,
+                    origin=effect.origin,
+                    reason="remove_ieffect",
+                ),
+            )
+            continue
+        caster_id = (effect.origin or "").split(":", 2)[-1]
+        caster = _find_combatant(live, caster_id) or actor
+        _emit_channel_damage(live, caster, actor, roll_expr("1d6", live.rng), "fire")
+
+
 def _consume_smite_2014(
     live: _LiveCombat, attacker: Combatant, actx: ActivityResolutionContext | None
 ) -> None:
@@ -15740,12 +15827,18 @@ def _consume_smite_2014(
             reason="expended",
         ),
     )
-    rider = _SMITES_2014[effect.id.removeprefix(_SMITE_EFFECT_PREFIX)][5]
+    slug = effect.id.removeprefix(_SMITE_EFFECT_PREFIX)
+    rider = _SMITES_2014[slug][5]
     target = _find_combatant(live, actx.smite_hit[0])
-    if rider is None or target is None or target.hp_current <= 0:
+    if target is None or target.hp_current <= 0:
+        return
+    caster = _find_combatant(live, attacker.entity_id) or attacker
+    if slug in _SMITE_EXTRAS_2014:
+        _smite_extra_2014(live, caster, target, slug)
+        return
+    if rider is None:
         return
     ability, condition = rider
-    caster = _find_combatant(live, attacker.entity_id) or attacker
     dc = (
         8
         + proficiency_bonus(max(1, caster.character_level or 1))
