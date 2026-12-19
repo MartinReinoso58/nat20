@@ -44,6 +44,30 @@ _PASIVOS_DEL_MOTOR = {
     "uncanny-dodge",
     "relentless-endurance",
     "improved-divine-smite",
+    # Rasgos de raza que el motor aplica solo (armas naturales, resistencia
+    # mágica, vuelo según la armadura).
+    "aarakocra-motm-talons",
+    "aarakocra-motm-flight",
+    "centaur-moot-hooves",
+    "centaur-motm-hooves",
+    "leonin-moot-claws",
+    "lizardfolk-motm-bite",
+    "lizardfolk-volo-bite",
+    "minotaur-moot-horns",
+    "minotaur-motm-horns",
+    "satyr-moot-ram",
+    "satyr-motm-ram",
+    "tabaxi-motm-cats-claws",
+    "tabaxi-volo-cats-claws",
+    "tortle-motm-claws",
+    "satyr-moot-magic-resistance",
+    "satyr-motm-magic-resistance",
+    "yuan-ti-motm-magic-resistance",
+    "yuan-ti-pureblood-volo-magic-resistance",
+    "gnome-cunning",
+    "deep-gnome-motm-gnomish-magic-resistance",
+    "fairy-motm-flight",
+    "owlin-scc-flight",
 }
 
 

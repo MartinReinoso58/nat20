@@ -1574,6 +1574,33 @@ def _average_damage(dice: str) -> float | None:
     return int(match.group(1) or 1) * (int(match.group(2)) + 1) / 2
 
 
+# Armas naturales de raza 2014: el golpe sin armas hace este daño en lugar
+# del normal (garras, cuernos, cascos, mordisco).
+_NATURAL_WEAPONS_2014: Final[dict[str, tuple[str, str]]] = {
+    "aarakocra-motm": ("1d6", "slashing"),
+    "centaur-moot": ("1d4", "bludgeoning"),
+    "centaur-motm": ("1d6", "bludgeoning"),
+    "leonin-moot": ("1d4", "slashing"),
+    "lizardfolk-motm": ("1d6", "piercing"),
+    "lizardfolk-volo": ("1d6", "piercing"),
+    "minotaur-moot": ("1d6", "piercing"),
+    "minotaur-motm": ("1d6", "piercing"),
+    "satyr-moot": ("1d4", "bludgeoning"),
+    "satyr-motm": ("1d6", "bludgeoning"),
+    "tabaxi-motm": ("1d6", "slashing"),
+    "tabaxi-volo": ("1d4", "slashing"),
+    "tortle-motm": ("1d6", "slashing"),
+}
+
+
+def _natural_weapon_2014(species: str | None) -> tuple[str, str] | None:
+    from dnd5e_engine.lib_loader import is_2014
+
+    if species is None or not is_2014():
+        return None
+    return _NATURAL_WEAPONS_2014.get(species)
+
+
 def _martial_arts_parts(parts: list[DamagePart], die: int | str | None) -> list[DamagePart]:
     """SRD 5.2 Martial Arts Die: "You can roll 1d6 in place of the normal damage
     of your Unarmed Strike or Monk weapons" — taken only when it beats the
@@ -1669,6 +1696,10 @@ def _roll_base_weapon_damage(
 
     if ctx.polearm_butt and parts:
         parts = [parts[0].model_copy(update={"dice": "1d4", "damage_type": "bludgeoning"})]
+    if weapon.slug == _UNARMED_STRIKE and parts:
+        natural = _natural_weapon_2014(ctx.caster.species_slug)
+        if natural is not None:
+            parts = [parts[0].model_copy(update={"dice": natural[0], "damage_type": natural[1]})]
     if _martial_arts_applies(ctx, weapon):
         parts = _martial_arts_parts(parts, ctx.scale_values.get("monk.die"))
     if weapon.slug == _UNARMED_STRIKE and "unarmed-fighting" in ctx.caster.fighting_styles:

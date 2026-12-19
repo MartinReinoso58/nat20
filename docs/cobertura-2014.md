@@ -231,19 +231,20 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 
 | Raza | Rasgos |
 |---|---|
+| Aarakocra (Mordenkainen) | aarakocra-motm-talons ✅, aarakocra-motm-wind-caller 📄, aarakocra-motm-flight ✅ |
 | Fallen Aasimar (Volo) | aasimar-fallen-volo-celestial-resistance 📄, aasimar-fallen-volo-healing-hands 📄, aasimar-fallen-volo-light-bearer 📄, aasimar-fallen-volo-necrotic-shroud 📄 |
 | Aasimar (Mordenkainen) | aasimar-motm-celestial-resistance 📄, aasimar-motm-healing-hands 📄, aasimar-motm-light-bearer 📄, aasimar-motm-celestial-revelation 📄 |
 | Protector Aasimar (Volo) | aasimar-protector-volo-celestial-resistance 📄, aasimar-protector-volo-healing-hands 📄, aasimar-protector-volo-light-bearer 📄, aasimar-protector-volo-radiant-soul 📄 |
 | Scourge Aasimar (Volo) | aasimar-scourge-volo-celestial-resistance 📄, aasimar-scourge-volo-healing-hands 📄, aasimar-scourge-volo-light-bearer 📄, aasimar-scourge-volo-radiant-consumption 📄 |
 | Bugbear (Mordenkainen) | bugbear-motm-fey-ancestry 📄, bugbear-motm-long-limbed 📄, bugbear-motm-powerful-build 📄, bugbear-motm-sneaky 📄, bugbear-motm-surprise-attack 📄 |
 | Bugbear (Volo) | bugbear-volo-long-limbed 📄, bugbear-volo-powerful-build 📄, bugbear-volo-sneaky 📄, bugbear-volo-surprise-attack 📄 |
-| Centauro (Centaur, Theros) | centaur-moot-charge 📄, centaur-moot-hooves 📄, centaur-moot-equine-build 📄, centaur-moot-survivor 📄 |
-| Centaur (Mordenkainen) | centaur-motm-charge 📄, centaur-motm-equine-build 📄, centaur-motm-hooves 📄, centaur-motm-natural-affinity 📄 |
+| Centauro (Centaur, Theros) | centaur-moot-charge 📄, centaur-moot-hooves ✅, centaur-moot-equine-build 📄, centaur-moot-survivor 📄 |
+| Centaur (Mordenkainen) | centaur-motm-charge 📄, centaur-motm-equine-build 📄, centaur-motm-hooves ✅, centaur-motm-natural-affinity 📄 |
 | Changeling (Eberron) | changeling-eberron-change-appearance 📄, changeling-eberron-changeling-instincts 📄 |
 | Changeling (Mordenkainen) | changeling-motm-changeling-instincts 📄, changeling-motm-shapechanger 📄 |
 | Custom Lineage (Tasha) | custom-lineage-tce-variable-trait 📄, custom-lineage-tce-feat 📄 |
 | Dark Elf / Drow (Elfo oscuro) | fey-ancestry 📄, trance 📄, superior-darkvision 📄, sunlight-sensitivity 📄, drow-magic 📄 |
-| Deep Gnome (Mordenkainen) | deep-gnome-motm-gift-of-the-svirfneblin 📄, deep-gnome-motm-gnomish-magic-resistance 📄, deep-gnome-motm-svirfneblin-camouflage 📄 |
+| Deep Gnome (Mordenkainen) | deep-gnome-motm-gift-of-the-svirfneblin 📄, deep-gnome-motm-gnomish-magic-resistance ✅, deep-gnome-motm-svirfneblin-camouflage 📄 |
 | Dragonborn | — |
 | Dracónido cromático (negro) | dragonborn-chromatic-black-ftd-breath ✅, dragonborn-chromatic-black-ftd-resilience 📄, dragonborn-chromatic-black-ftd-warding 📄 |
 | Dracónido cromático (azul) | dragonborn-chromatic-blue-ftd-breath ✅, dragonborn-chromatic-blue-ftd-resilience 📄, dragonborn-chromatic-blue-ftd-warding 📄 |
@@ -263,10 +264,10 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Duergar (Mordenkainen) | duergar-motm-duergar-magic 📄, duergar-motm-dwarven-resilience 📄, duergar-motm-psionic-fortitude 📄 |
 | Gray Dwarf / Duergar (Costa de la Espada) | dwarven-resilience 📄, stonecunning 📄, duergar-scag-superior-darkvision 📄, duergar-scag-duergar-resilience 📄, duergar-scag-duergar-magic 📄, duergar-scag-sunlight-sensitivity 📄 |
 | Eladrin (Mordenkainen) | eladrin-motm-fey-step 📄, eladrin-motm-keen-senses 📄, eladrin-motm-fey-ancestry 📄, eladrin-motm-trance 📄 |
-| Fairy (Mordenkainen) | fairy-motm-fairy-magic 📄, fairy-motm-flight 📄 |
+| Fairy (Mordenkainen) | fairy-motm-fairy-magic 📄, fairy-motm-flight ✅ |
 | Firbolg (Mordenkainen) | firbolg-motm-firbolg-magic 📄, firbolg-motm-hidden-step 📄, firbolg-motm-powerful-build 📄, firbolg-motm-speech-of-beast-and-leaf 📄 |
 | Firbolg (Volo) | firbolg-volo-firbolg-magic 📄, firbolg-volo-hidden-step 📄, firbolg-volo-powerful-build 📄, firbolg-volo-speech-of-beast-and-leaf 📄 |
-| Forest Gnome (Gnomo de los bosques) | gnome-cunning 📄, natural-illusionist 📄, speak-with-small-beasts 📄 |
+| Forest Gnome (Gnomo de los bosques) | gnome-cunning ✅, natural-illusionist 📄, speak-with-small-beasts 📄 |
 | Air Genasi (Mordenkainen) | genasi-air-motm-unending-breath 📄, genasi-air-motm-lightning-resistance 📄, genasi-air-motm-mingle-with-the-wind 📄 |
 | Earth Genasi (Mordenkainen) | genasi-earth-motm-earth-walk 📄, genasi-earth-motm-merge-with-stone 📄 |
 | Fire Genasi (Mordenkainen) | genasi-fire-motm-fire-resistance 📄, genasi-fire-motm-reach-to-the-blaze 📄 |
@@ -295,10 +296,10 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Kenku (Volo) | kenku-volo-expert-forgery 📄, kenku-volo-kenku-training 📄, kenku-volo-mimicry 📄 |
 | Kobold (Mordenkainen) | kobold-motm-draconic-cry 📄, kobold-motm-kobold-legacy 📄 |
 | Kobold (Volo) | kobold-volo-grovel-cower-and-beg 📄, kobold-volo-pack-tactics 📄, kobold-volo-sunlight-sensitivity 📄 |
-| Leonino (Leonin) | leonin-moot-claws 📄, leonin-moot-hunters-instincts 📄, leonin-moot-daunting-roar 📄 |
+| Leonino (Leonin) | leonin-moot-claws ✅, leonin-moot-hunters-instincts 📄, leonin-moot-daunting-roar 📄 |
 | Lightfoot Halfling | lucky 📄, brave 📄, halfling-nimbleness 📄, naturally-stealthy 📄 |
-| Lizardfolk (Mordenkainen) | lizardfolk-motm-bite 📄, lizardfolk-motm-hold-breath 📄, lizardfolk-motm-hungry-jaws 📄, lizardfolk-motm-natural-armor 📄, lizardfolk-motm-natures-intuition 📄 |
-| Lizardfolk (Volo) | lizardfolk-volo-bite 📄, lizardfolk-volo-cunning-artisan 📄, lizardfolk-volo-hold-breath 📄, lizardfolk-volo-hunters-lore 📄, lizardfolk-volo-natural-armor 📄, lizardfolk-volo-hungry-jaws 📄 |
+| Lizardfolk (Mordenkainen) | lizardfolk-motm-bite ✅, lizardfolk-motm-hold-breath 📄, lizardfolk-motm-hungry-jaws 📄, lizardfolk-motm-natural-armor 📄, lizardfolk-motm-natures-intuition 📄 |
+| Lizardfolk (Volo) | lizardfolk-volo-bite ✅, lizardfolk-volo-cunning-artisan 📄, lizardfolk-volo-hold-breath 📄, lizardfolk-volo-hunters-lore 📄, lizardfolk-volo-natural-armor 📄, lizardfolk-volo-hungry-jaws 📄 |
 | Mark of Detection Half-Elf (Eberron) | fey-ancestry 📄, mark-of-detection-eberron-intuition 📄, mark-of-detection-eberron-magic 📄 |
 | Mark of Finding Half-Orc (Eberron) | mark-of-finding-eberron-intuition 📄, mark-of-finding-eberron-magic 📄 |
 | Mark of Handling Human (Eberron) | mark-of-handling-eberron-intuition 📄, mark-of-handling-eberron-magic 📄 |
@@ -306,20 +307,20 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Mark of Hospitality Halfling (Eberron) | lucky 📄, brave 📄, halfling-nimbleness 📄, mark-of-hospitality-eberron-intuition 📄, mark-of-hospitality-eberron-magic 📄 |
 | Mark of Making Human (Eberron) | mark-of-making-eberron-intuition 📄, mark-of-making-eberron-magic 📄 |
 | Mark of Passage Human (Eberron) | mark-of-passage-eberron-intuition 📄, mark-of-passage-eberron-magic 📄 |
-| Mark of Scribing Gnome (Eberron) | gnome-cunning 📄, mark-of-scribing-eberron-intuition 📄, mark-of-scribing-eberron-magic 📄 |
+| Mark of Scribing Gnome (Eberron) | gnome-cunning ✅, mark-of-scribing-eberron-intuition 📄, mark-of-scribing-eberron-magic 📄 |
 | Mark of Sentinel Human (Eberron) | mark-of-sentinel-eberron-intuition 📄, mark-of-sentinel-eberron-magic 📄 |
 | Mark of Shadow Elf (Eberron) | fey-ancestry 📄, trance 📄, mark-of-shadow-eberron-intuition 📄, mark-of-shadow-eberron-magic 📄 |
 | Mark of Storm Half-Elf (Eberron) | fey-ancestry 📄, mark-of-storm-eberron-intuition 📄, mark-of-storm-eberron-magic 📄 |
 | Mark of Warding Dwarf (Eberron) | dwarven-resilience 📄, mark-of-warding-eberron-intuition 📄, mark-of-warding-eberron-magic 📄 |
-| Minotauro (Minotaur, Theros) | minotaur-moot-horns 📄, minotaur-moot-goring-rush 📄, minotaur-moot-hammering-horns 📄, minotaur-moot-imposing-presence 📄 |
-| Minotaur (Mordenkainen) | minotaur-motm-horns 📄, minotaur-motm-goring-rush 📄, minotaur-motm-hammering-horns 📄, minotaur-motm-labyrinthine-recall 📄 |
+| Minotauro (Minotaur, Theros) | minotaur-moot-horns ✅, minotaur-moot-goring-rush 📄, minotaur-moot-hammering-horns 📄, minotaur-moot-imposing-presence 📄 |
+| Minotaur (Mordenkainen) | minotaur-motm-horns ✅, minotaur-motm-goring-rush 📄, minotaur-motm-hammering-horns 📄, minotaur-motm-labyrinthine-recall 📄 |
 | Mountain Dwarf (Enano de las montañas) | dwarven-resilience 📄, stonecunning 📄, dwarven-armor-training 📄 |
 | Orc (Mordenkainen) | orc-motm-adrenaline-rush 📄, orc-motm-powerful-build 📄, orc-motm-relentless-endurance 📄 |
 | Orc (Volo) | orc-volo-aggressive 📄, orc-volo-menacing 📄, orc-volo-powerful-build 📄 |
-| Buhónido (Owlin) | owlin-scc-flight 📄, owlin-scc-silent-feathers 📄 |
-| Rock Gnome | gnome-cunning 📄, artificers-lore 📄, tinker ⬜ |
-| Sátiro (Satyr, Theros) | satyr-moot-ram 📄, satyr-moot-magic-resistance 📄, satyr-moot-mirthful-leaps 📄, satyr-moot-reveler 📄 |
-| Satyr (Mordenkainen) | satyr-motm-ram 📄, satyr-motm-magic-resistance 📄, satyr-motm-mirthful-leaps 📄, satyr-motm-reveler 📄 |
+| Buhónido (Owlin) | owlin-scc-flight ✅, owlin-scc-silent-feathers 📄 |
+| Rock Gnome | gnome-cunning ✅, artificers-lore 📄, tinker ⬜ |
+| Sátiro (Satyr, Theros) | satyr-moot-ram ✅, satyr-moot-magic-resistance ✅, satyr-moot-mirthful-leaps 📄, satyr-moot-reveler 📄 |
+| Satyr (Mordenkainen) | satyr-motm-ram ✅, satyr-motm-magic-resistance ✅, satyr-motm-mirthful-leaps 📄, satyr-motm-reveler 📄 |
 | Sea Elf (Mordenkainen) | sea-elf-motm-child-of-the-sea 📄, sea-elf-motm-friend-of-the-sea 📄, sea-elf-motm-fey-ancestry 📄, sea-elf-motm-keen-senses 📄, sea-elf-motm-trance 📄 |
 | Shadar-kai (Mordenkainen) | shadar-kai-motm-blessing-of-the-raven-queen 📄, shadar-kai-motm-necrotic-resistance 📄, shadar-kai-motm-fey-ancestry 📄, shadar-kai-motm-trance 📄 |
 | Beasthide Shifter (Eberron) | shifter-beasthide-eberron-shifting 📄, shifter-beasthide-eberron-linaje 📄 |
@@ -328,19 +329,19 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Swiftstride Shifter (Eberron) | shifter-swiftstride-eberron-shifting 📄, shifter-swiftstride-eberron-linaje 📄 |
 | Wildhunt Shifter (Eberron) | shifter-wildhunt-eberron-shifting 📄, shifter-wildhunt-eberron-linaje 📄 |
 | Stout Halfling (Mediano fornido) | lucky 📄, brave 📄, halfling-nimbleness 📄, stout-resilience 📄 |
-| Deep Gnome / Svirfneblin (Costa de la Espada) | gnome-cunning 📄, svirfneblin-scag-superior-darkvision 📄, svirfneblin-scag-stone-camouflage 📄 |
-| Tabaxi (Mordenkainen) | tabaxi-motm-cats-claws 📄, tabaxi-motm-cats-talent 📄, tabaxi-motm-feline-agility 📄 |
-| Tabaxi (Volo) | tabaxi-volo-feline-agility 📄, tabaxi-volo-cats-claws 📄, tabaxi-volo-cats-talent 📄 |
+| Deep Gnome / Svirfneblin (Costa de la Espada) | gnome-cunning ✅, svirfneblin-scag-superior-darkvision 📄, svirfneblin-scag-stone-camouflage 📄 |
+| Tabaxi (Mordenkainen) | tabaxi-motm-cats-claws ✅, tabaxi-motm-cats-talent 📄, tabaxi-motm-feline-agility 📄 |
+| Tabaxi (Volo) | tabaxi-volo-feline-agility 📄, tabaxi-volo-cats-claws ✅, tabaxi-volo-cats-talent 📄 |
 | Tiefling | hellish-resistance 📄, infernal-legacy 📄, hellish-rebuke (conjuro), darkness (conjuro), thaumaturgy (conjuro) |
 | Tiefling, Devil's Tongue (Costa de la Espada) | hellish-resistance 📄, tiefling-devils-tongue-scag-variant 📄 |
 | Tiefling, Feral (Costa de la Espada) | hellish-resistance 📄, tiefling-feral-scag-variant 📄 |
 | Tiefling, Hellfire (Costa de la Espada) | hellish-resistance 📄, tiefling-hellfire-scag-variant 📄 |
 | Tiefling, Winged (Costa de la Espada) | hellish-resistance 📄, tiefling-winged-scag-variant 📄 |
-| Tortle (Mordenkainen) | tortle-motm-claws 📄, tortle-motm-hold-breath 📄, tortle-motm-natural-armor 📄, tortle-motm-natures-intuition 📄, tortle-motm-shell-defense 📄 |
+| Tortle (Mordenkainen) | tortle-motm-claws ✅, tortle-motm-hold-breath 📄, tortle-motm-natural-armor 📄, tortle-motm-natures-intuition 📄, tortle-motm-shell-defense 📄 |
 | Triton (Mordenkainen) | triton-motm-amphibious 📄, triton-motm-control-air-and-water 📄, triton-motm-emissary-of-the-sea 📄, triton-motm-guardian-of-the-depths 📄 |
 | Triton (Volo) | triton-volo-amphibious 📄, triton-volo-control-air-and-water 📄, triton-volo-emissary-of-the-sea 📄, triton-volo-guardians-of-the-depths 📄 |
 | Variant Human (Humano variante) | variant-human-traits 📄 |
 | Warforged (Eberron) | warforged-eberron-constructed-resilience 📄, warforged-eberron-sentrys-rest 📄, warforged-eberron-integrated-protection 📄, warforged-eberron-specialized-design 📄 |
 | Wood Elf (Elfo de los bosques) | fey-ancestry 📄, trance 📄, mask-of-the-wild 📄 |
-| Yuan-ti (Mordenkainen) | yuan-ti-motm-magic-resistance 📄, yuan-ti-motm-poison-resilience 📄, yuan-ti-motm-serpentine-spellcasting 📄 |
-| Yuan-ti Pureblood (Volo) | yuan-ti-pureblood-volo-innate-spellcasting 📄, yuan-ti-pureblood-volo-magic-resistance 📄, yuan-ti-pureblood-volo-poison-immunity 📄 |
+| Yuan-ti (Mordenkainen) | yuan-ti-motm-magic-resistance ✅, yuan-ti-motm-poison-resilience 📄, yuan-ti-motm-serpentine-spellcasting 📄 |
+| Yuan-ti Pureblood (Volo) | yuan-ti-pureblood-volo-innate-spellcasting 📄, yuan-ti-pureblood-volo-magic-resistance ✅, yuan-ti-pureblood-volo-poison-immunity 📄 |

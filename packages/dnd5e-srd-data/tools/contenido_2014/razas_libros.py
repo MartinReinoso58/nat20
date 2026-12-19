@@ -460,6 +460,26 @@ RAZAS: list[Raza] = [
         raza(slug, name, MOTM, desc, rasgos, rasgo_uses=ru, **kw)
         for slug, name, desc, rasgos, ru, kw in [
             (
+                "aarakocra-motm",
+                "Aarakocra (Mordenkainen)",
+                "Pueblo alado del Plano Elemental del Aire.",
+                [
+                    ("talons", "Garras", "Ataque sin armas 1d6 + FUE cortante."),
+                    (
+                        "wind-caller",
+                        "Llamada al viento",
+                        "Desde nivel 3, ráfaga de viento sin componentes materiales, 1/desc. largo (o con espacio de nivel 2+); aptitud INT, SAB o CAR.",
+                    ),
+                    (
+                        "flight",
+                        "Volar",
+                        "Velocidad de vuelo igual a la de caminar; sin armadura media ni pesada.",
+                    ),
+                ],
+                {"wind-caller": LR1},
+                {"extra_movement": {"fly": 30}},
+            ),
+            (
                 "aasimar-motm",
                 "Aasimar (Mordenkainen)",
                 "Aasimar con guía celestial.",

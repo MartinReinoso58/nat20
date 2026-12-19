@@ -270,6 +270,28 @@ def _is_auto_fail(ctx: ActivityResolutionContext, target: Combatant, ability: st
     return ability.upper() in auto_fail
 
 
+# Rasgos de raza 2014 que dan ventaja en las salvaciones contra conjuros:
+# Resistencia mágica (sátiro, yuan-ti) en todas; Astucia gnoma y Resistencia
+# mágica gnoma en INT, SAB y CAR.
+_MAGIC_RESISTANT_SPECIES_2014: Final = frozenset(
+    {"satyr-moot", "satyr-motm", "yuan-ti-motm", "yuan-ti-pureblood-volo"}
+)
+_GNOME_CUNNING_SPECIES_2014: Final = frozenset(
+    {"rock-gnome", "forest-gnome", "deep-gnome-motm", "svirfneblin-scag"}
+)
+
+
+def _species_magic_resistance_2014(target: Combatant, ability: str) -> bool:
+    from dnd5e_engine.lib_loader import is_2014
+
+    species = target.species_slug
+    if not is_2014() or species is None:
+        return False
+    return species in _MAGIC_RESISTANT_SPECIES_2014 or (
+        species in _GNOME_CUNNING_SPECIES_2014 and ability.lower() in ("int", "wis", "cha")
+    )
+
+
 def _roll_save_d20(
     ctx: ActivityResolutionContext,
     target: Combatant,
@@ -318,9 +340,9 @@ def _roll_save_d20(
     # ``None`` for weapon attacks and features — the engine's "this save is
     # spell-sourced" signal. Adds a draw ONLY when the trait is present.
     advantage: tuple[AdvantageSource, ...] = ("condition:target",) if has_adv else ()
-    if (
-        ctx.base_spell_level is not None
-        and MonsterTraitMechanic.MAGIC_RESISTANCE in target.trait_mechanics
+    if ctx.base_spell_level is not None and (
+        MonsterTraitMechanic.MAGIC_RESISTANCE in target.trait_mechanics
+        or _species_magic_resistance_2014(target, ability)
     ):
         advantage = (*advantage, "trait")
     sources = AdvantageSources(

@@ -103,6 +103,72 @@ def test_el_buhónido_vuela_y_ve_120_pies() -> None:
     assert sheet.ability_scores.wisdom == 11
 
 
+@pytest.mark.parametrize("especie", ["owlin-scc", "fairy-motm", "aarakocra-motm"])
+def test_las_alas_se_apagan_con_armadura_mediana_o_pesada(especie: str) -> None:
+    sin = _hoja(species_slug=especie)
+    ligera = _hoja(species_slug=especie, equipment=("leather-armor",))
+    mediana = _hoja(species_slug=especie, equipment=("scale-mail",))
+    pesada = _hoja(species_slug=especie, equipment=("chain-mail",))
+    assert sin.movement_modes.fly == 30
+    assert ligera.movement_modes.fly == 30
+    assert mediana.movement_modes.fly is None
+    assert pesada.movement_modes.fly is None
+
+
+def test_el_tiefling_alado_vuela_con_cualquier_armadura() -> None:
+    sheet = _hoja(species_slug="tiefling-winged-scag", equipment=("chain-mail",))
+    assert sheet.movement_modes.fly == 30
+
+
+def test_nado_y_trepar_de_la_raza_llegan_a_la_hoja() -> None:
+    assert _hoja(species_slug="triton-motm").movement_modes.swim == 30
+    assert _hoja(species_slug="tabaxi-motm").movement_modes.climb == 30
+
+
+def test_iniciado_de_strixhaven_suma_sus_conjuros() -> None:
+    sheet = _hoja(
+        background_slug="lorehold-student",
+        selected_choices=("strixhaven-initiate:lorehold:wis:light,sacred-flame:guiding-bolt",),
+    )
+    assert sheet.spell_abilities == {
+        "light": "wis",
+        "sacred-flame": "wis",
+        "guiding-bolt": "wis",
+    }
+    assert sheet.slotless_casts == ("guiding-bolt",)
+
+
+def test_sin_iniciado_de_strixhaven_no_hay_conjuros() -> None:
+    assert _hoja(background_slug="lorehold-student").spell_abilities == {}
+
+
+@pytest.mark.parametrize(
+    ("trasfondo", "token", "error"),
+    [
+        (None, "strixhaven-initiate:lorehold:wis:light,sacred-flame:guiding-bolt", "lacks"),
+        (
+            "lorehold-student",
+            "strixhaven-initiate:lorehold:wis:light,fire-bolt:guiding-bolt",
+            "not one of",
+        ),
+        (
+            "lorehold-student",
+            "strixhaven-initiate:lorehold:wis:light,sacred-flame:spiritual-weapon",
+            "level 1",
+        ),
+        (
+            "lorehold-student",
+            "strixhaven-initiate:lorehold:str:light,sacred-flame:bless",
+            "ability",
+        ),
+    ],
+)
+def test_iniciado_de_strixhaven_mal_elegido(trasfondo: str | None, token: str, error: str) -> None:
+    extra = {"background_slug": trasfondo} if trasfondo else {}
+    with pytest.raises(ValueError, match=error):
+        _hoja(selected_choices=(token,), **extra)
+
+
 def test_el_leonino_suma_con_y_fue_y_camina_35() -> None:
     sheet = _hoja(species_slug="leonin-moot")
     assert sheet.base_speed == 35
@@ -277,3 +343,92 @@ def test_el_aliento_a_nivel_1_es_1d10_y_tiene_2_usos() -> None:
         loader=L14,
     )
     assert escala17["dragonborn-gem-topaz-ftd-breath.breath"] == "4d10"
+
+
+# ── Reglas que se activan solas según la raza y las dotes ────────────────────
+
+
+@pytest.mark.parametrize(
+    ("especie", "tipo", "maximo"),
+    [
+        ("minotaur-moot", "piercing", 6),
+        ("leonin-moot", "slashing", 4),
+        ("centaur-moot", "bludgeoning", 4),
+        ("aarakocra-motm", "slashing", 6),
+    ],
+)
+def test_las_armas_naturales_cambian_el_golpe_sin_armas(
+    especie: str, tipo: str, maximo: int
+) -> None:
+    handle, live = start([pc(strength=10, species_slug=especie)], seed=2)
+    act(handle, "char:hero", intent_type="attack", weapon_id="unarmed-strike", target_id="mon:foe")
+    [golpe] = events(live, DamageApplied)
+    assert golpe.damage_type == tipo
+    assert 1 <= golpe.amount <= maximo
+
+
+def test_sin_arma_natural_el_golpe_sigue_siendo_contundente() -> None:
+    handle, live = start([pc(strength=10, species_slug="human")], seed=2)
+    act(handle, "char:hero", intent_type="attack", weapon_id="unarmed-strike", target_id="mon:foe")
+    [golpe] = events(live, DamageApplied)
+    assert (golpe.damage_type, golpe.amount) == ("bludgeoning", 1)
+
+
+def _llama_sagrada_contra(especie: str) -> SaveRolled:
+    handle, live = start(
+        [
+            pc(
+                "char:wiz",
+                class_slug="cleric",
+                character_level=1,
+                wisdom=16,
+                spells_known=["sacred-flame"],
+            ),
+            pc("char:obj", species_slug=especie, initiative=5, zone_id=cell_id(1, 0)),
+        ],
+        seed=3,
+    )
+    act(
+        handle,
+        "char:wiz",
+        intent_type="cast_spell",
+        spell_id="sacred-flame",
+        target_id="char:obj",
+        slot_level=0,
+    )
+    [salvacion] = events(live, SaveRolled)
+    return salvacion
+
+
+@pytest.mark.parametrize("especie", ["satyr-moot", "yuan-ti-motm"])
+def test_resistencia_mágica_da_ventaja_contra_conjuros(especie: str) -> None:
+    assert _llama_sagrada_contra(especie).advantage == "advantage"
+
+
+def test_astucia_gnoma_no_cubre_destreza() -> None:
+    assert _llama_sagrada_contra("rock-gnome").advantage == "normal"
+    assert _llama_sagrada_contra("human").advantage == "normal"
+
+
+def test_los_dones_dan_resistencias_y_visión_ciega() -> None:
+    hoja = _hoja(level=4, selected_choices=("gift:draconic-gift-scaled-toughness",))
+    assert {"slashing", "piercing"} <= set(hoja.damage_resistances)
+    hoja = _hoja(level=4, selected_choices=("gift:draconic-gift-draconic-senses",))
+    assert hoja.senses.blindsight == 10
+
+
+def test_las_dotes_con_conjuros_fijos_los_suman() -> None:
+    hoja = _hoja(
+        level=4,
+        selected_choices=("feat:fighter:4:fey-touched", "feat-ability:fey-touched:int"),
+    )
+    assert hoja.spell_abilities == {"misty-step": "int"}
+    assert hoja.slotless_casts == ("misty-step",)
+    hoja = _hoja(
+        level=4,
+        selected_choices=(
+            "feat:fighter:4:gift-of-the-metallic-dragon",
+            "feat-ability:gift-of-the-metallic-dragon:cha",
+        ),
+    )
+    assert hoja.spell_abilities == {"cure-wounds": "cha"}
