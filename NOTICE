@@ -21,6 +21,10 @@ Attribution:
   (https://github.com/foundryvtt/dnd5e), CC-BY-4.0.
 - Cross-checked against open5e (https://open5e.com), CC-BY-4.0, and the
   5e-bits/5e-database project (https://github.com/5e-bits/5e-database), MIT.
+- The 2014 encounter difficulty calculator (dnd5e_engine.encounter) follows the
+  same method as Kobold Fight Club / Kobold+ Fight Club
+  (https://github.com/fantasycalendar/kobold-plus-fight-club), MIT. No code was
+  copied.
 - Original source: System Reference Document 5.1 and 5.2 by Wizards of the
   Coast LLC, CC-BY-4.0.
 

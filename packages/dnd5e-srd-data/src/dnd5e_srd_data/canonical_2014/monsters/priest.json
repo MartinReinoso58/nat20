@@ -282,7 +282,7 @@
     "fly": 0,
     "hover": false,
     "swim": 0,
-    "walk": 30
+    "walk": 25
   },
   "name": "Priest",
   "proficiency_bonus": 2,

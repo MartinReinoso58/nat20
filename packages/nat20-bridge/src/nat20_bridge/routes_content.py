@@ -10,8 +10,10 @@ change without a process restart.
 
 from __future__ import annotations
 
+from dataclasses import asdict
 from typing import Any
 
+from dnd5e_engine.encounter import evaluate_encounter
 from dnd5e_srd_data.loader import Category
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
@@ -135,6 +137,24 @@ def _forge(state: BridgeState, req: _ForgeItemRequest) -> dict[str, str]:
     return {"slug": slug, "summary": summary}
 
 
+class _EncounterRequest(BaseModel):
+    """Niveles del grupo y monstruos (slug o VD, uno por monstruo)."""
+
+    party_levels: list[int]
+    monsters: list[str | float]
+    edition: str | None = None
+
+
+def _encounter(req: _EncounterRequest) -> dict[str, Any]:
+    try:
+        result = evaluate_encounter(req.party_levels, req.monsters, edition=req.edition)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc.args[0])) from exc
+    except (ValueError, TypeError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return asdict(result)
+
+
 def build_content_router(state: BridgeState) -> APIRouter:
     router = APIRouter()
 
@@ -161,6 +181,10 @@ def build_content_router(state: BridgeState) -> APIRouter:
     @router.post("/v1/forge/item")
     def forge(req: _ForgeItemRequest) -> dict[str, str]:
         return _forge(state, req)
+
+    @router.post("/v1/encounter/difficulty")
+    def encounter_difficulty(req: _EncounterRequest) -> dict[str, Any]:
+        return _encounter(req)
 
     return router
 

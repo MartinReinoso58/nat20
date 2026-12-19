@@ -523,7 +523,7 @@
   "legendary_actions": [],
   "legendary_resistance_uses": null,
   "movement": {
-    "burrow": 40,
+    "burrow": 20,
     "climb": 0,
     "fly": 80,
     "hover": false,
