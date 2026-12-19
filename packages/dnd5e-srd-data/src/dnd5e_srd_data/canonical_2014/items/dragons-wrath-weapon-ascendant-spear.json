@@ -1,0 +1,148 @@
+{
+  "activities": [
+    {
+      "activation": {
+        "condition": "",
+        "override": false,
+        "reaction_conditions": [],
+        "type": "action",
+        "value": 1
+      },
+      "applied_effects": [],
+      "attack": {
+        "ability": "",
+        "bonus": "",
+        "critical": {
+          "threshold": null
+        },
+        "flat": false,
+        "type": {
+          "classification": "weapon",
+          "value": "melee"
+        }
+      },
+      "consumption": {
+        "scaling": {
+          "allowed": false,
+          "max": ""
+        },
+        "spell_slot": true,
+        "targets": []
+      },
+      "damage": {
+        "critical": {
+          "bonus": ""
+        },
+        "include_base": true,
+        "parts": []
+      },
+      "description": {
+        "chat_flavor": ""
+      },
+      "duration": {
+        "concentration": false,
+        "override": false,
+        "special": "",
+        "units": "",
+        "value": ""
+      },
+      "effects": [],
+      "flags": {},
+      "id": "dnd5eactivity000",
+      "img": "",
+      "kind": "attack",
+      "name": "",
+      "range": {
+        "override": false,
+        "special": "",
+        "units": "ft",
+        "value": "20"
+      },
+      "sort": 0,
+      "target": {
+        "affects": {
+          "choice": false,
+          "count": "",
+          "special": "",
+          "type": ""
+        },
+        "override": false,
+        "prompt": true,
+        "template": {
+          "contiguous": false,
+          "count": "",
+          "height": "",
+          "size": "",
+          "stationary": false,
+          "type": "",
+          "units": "",
+          "width": ""
+        }
+      },
+      "uses": {
+        "max": "",
+        "recovery": [],
+        "spent": 0
+      },
+      "visibility": {
+        "identifier": "",
+        "level": {
+          "max": null,
+          "min": null
+        },
+        "require_attunement": false,
+        "require_identification": false,
+        "require_magic": false
+      }
+    }
+  ],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "damage_parts": [
+    {
+      "damage_type": "piercing",
+      "dice": "1d6"
+    }
+  ],
+  "description": "Lo de antes con +3 y +3d6; el cono crece a 60 pies, CD 18 y 12d6.",
+  "item_kind": "weapon",
+  "magical": true,
+  "magical_bonus": 3,
+  "mastery": null,
+  "name": "Arma de la ira del drag\u00f3n, ascendente (Dragon's Wrath Weapon) (Spear)",
+  "passive_effects": [],
+  "properties": [
+    "thrown",
+    "versatile"
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "range": {
+    "kind": "melee",
+    "long": 60,
+    "units": "ft",
+    "value": 20
+  },
+  "rarity": "legendary",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "dragons-wrath-weapon-ascendant-spear",
+  "uses": null,
+  "versatile_damage": {
+    "damage_type": "piercing",
+    "dice": "1d8"
+  },
+  "weapon_category": "simple_melee",
+  "weight": 3.0
+}

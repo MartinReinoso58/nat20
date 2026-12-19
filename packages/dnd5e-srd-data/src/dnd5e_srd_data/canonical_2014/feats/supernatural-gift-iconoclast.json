@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "epic_boon",
+  "description": "No gan\u00e1s ni perd\u00e9s piedad. Protecci\u00f3n contra el bien y el mal sobre vos sin componentes (1/desc. largo). Nivel 5: disipar magia; 11: disipar el bien y el mal y disipar magia de nivel 4; 17: campo antimagia y disipar magia de nivel 5 (cada uno 1/desc. largo, con SAB).",
+  "entry_kind": "feat",
+  "name": "Don sobrenatural: Iconoclasta (Iconoclast)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Don sobrenatural (1 por h\u00e9roe)"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "supernatural-gift-iconoclast"
+}

@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Telepat\u00eda con una criatura que veas a 30 pies (debe entender alg\u00fan idioma).",
+  "entry_kind": "feature",
+  "feature_type": "species_trait",
+  "foundry_id": "",
+  "name": "Mente psi\u00f3nica",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "dragonborn-gem-emerald-ftd-psionic-mind",
+  "source_slug": "dragonborn-gem-emerald-ftd",
+  "uses": null
+}

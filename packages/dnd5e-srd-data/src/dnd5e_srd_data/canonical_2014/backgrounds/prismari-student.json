@@ -1,0 +1,36 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Acrobacias, Interpretaci\u00f3n.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Dote Iniciado de Strixhaven (Prismari). Si ten\u00e9s Lanzamiento de conjuros o Magia del pacto, sum\u00e1s a tu lista de clase (niveles 1 a 5): orbe crom\u00e1tico, ola atronadora; esfera de llamas, paseo cin\u00e9tico; acelerar, caminar sobre el agua; libertad de movimiento, muro de fuego; cono de fr\u00edo, conjurar elemental.\n\nHerramienta: un instrumento musical o herramientas de artesano.\n\nNo sube caracter\u00edsticas; da la dote indicada.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "Estudiante de Prismari (Prismari Student)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "acr",
+    "prf"
+  ],
+  "slug": "prismari-student",
+  "starting_equipment": [],
+  "starting_feat_slug": "strixhaven-initiate-prismari",
+  "tool_proficiencies": [
+    "music:*"
+  ],
+  "wealth": ""
+}

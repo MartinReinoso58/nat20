@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a monk",
+  "cost_gp": null,
+  "description": "+3 a la CD de salvaci\u00f3n de tus rasgos de ki. Acci\u00f3n: recuper\u00e1s ki igual a una tirada de tu dado de Artes marciales (1/d\u00eda).",
+  "item_kind": "magic_item",
+  "name": "Cintur\u00f3n de cuero de drag\u00f3n +3 (Dragonhide Belt)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "dragonhide-belt-3",
+  "uses": null,
+  "weight": 0.0
+}

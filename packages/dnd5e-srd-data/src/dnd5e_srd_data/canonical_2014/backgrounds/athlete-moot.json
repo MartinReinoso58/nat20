@@ -1,0 +1,36 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Acrobacias, Atletismo.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Ecos de victoria: en un pueblo a 100 millas de donde creciste hay un 50 % de encontrar un admirador que te da informaci\u00f3n o refugio.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "Atleta (Athlete)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "acr",
+    "ath"
+  ],
+  "slug": "athlete-moot",
+  "starting_equipment": [],
+  "starting_feat_slug": "",
+  "tool_proficiencies": [
+    "vehicle:land"
+  ],
+  "wealth": ""
+}

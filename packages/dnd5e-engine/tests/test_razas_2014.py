@@ -48,7 +48,9 @@ SUPLEMENTOS = sorted(set(L14.list_slugs("species")) - set(RAZAS))
 
 
 def test_estan_las_razas_de_los_suplementos() -> None:
-    assert len(SUPLEMENTOS) == 66 + 12  # + las 12 marcas de dragón de Eberron
+    # + las 12 marcas de dragón de Eberron, los 15 dracónidos de Fizban, el
+    # buhónido de Strixhaven y las 4 razas de Theros.
+    assert len(SUPLEMENTOS) == 66 + 12 + 15 + 1 + 4
     # Las versiones de Volo y de Mordenkainen quedan separadas.
     for raza in ("goliath", "kenku", "tabaxi", "triton", "firbolg", "orc", "goblin", "kobold"):
         assert f"{raza}-volo" in SUPLEMENTOS

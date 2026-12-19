@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Habl\u00e1s drac\u00f3nico (u otro idioma) y conoc\u00e9s el truco taumaturgia como conjuro de explorador.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Don drac\u00f3nico",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "drakewarden-draconic-gift",
+  "source_slug": "drakewarden",
+  "uses": null
+}

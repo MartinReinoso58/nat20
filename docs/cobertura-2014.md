@@ -130,7 +130,7 @@ Subclases: Arcane Archer (Arquero Arcano), Battle Master (Maestro de Batalla), C
 | 18 | Empty Body | ⬜ |
 | 20 | Perfect Self | 📄 |
 
-Subclases: Way of Mercy (Camino de la Misericordia), Way of Shadow (Camino de la Sombra), Way of the Astral Self (Camino del Yo Astral), Way of the Drunken Master (Camino del Maestro Borracho), Way of the Four Elements (Camino de los Cuatro Elementos), Way of the Kensei (Camino del Kensei), Way of the Long Death (Camino de la Larga Muerte), Way of the Open Hand, Way of the Sun Soul (Camino del Alma del Sol).
+Subclases: Way of Mercy (Camino de la Misericordia), Way of Shadow (Camino de la Sombra), Camino del Dragón Ascendente (Way of the Ascendant Dragon), Way of the Astral Self (Camino del Yo Astral), Way of the Drunken Master (Camino del Maestro Borracho), Way of the Four Elements (Camino de los Cuatro Elementos), Way of the Kensei (Camino del Kensei), Way of the Long Death (Camino de la Larga Muerte), Way of the Open Hand, Way of the Sun Soul (Camino del Alma del Sol).
 
 ## Paladin
 
@@ -169,7 +169,7 @@ Subclases: Oath of Conquest (Juramento de Conquista), Oath of Devotion, Oath of 
 | 18 | Feral Senses | 📄 |
 | 20 | Foe Slayer | ⬜ |
 
-Subclases: Beast Master (Señor de las Bestias), Fey Wanderer (Errante Feérico), Gloom Stalker (Acechador en la Penumbra), Horizon Walker (Caminante del Horizonte), Hunter, Monster Slayer (Cazador de Monstruos), Swarmkeeper (Guardián del Enjambre).
+Subclases: Beast Master (Señor de las Bestias), Dracoguardián (Drakewarden), Fey Wanderer (Errante Feérico), Gloom Stalker (Acechador en la Penumbra), Horizon Walker (Caminante del Horizonte), Hunter, Monster Slayer (Cazador de Monstruos), Swarmkeeper (Guardián del Enjambre).
 
 ## Rogue
 
@@ -237,6 +237,7 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Scourge Aasimar (Volo) | aasimar-scourge-volo-celestial-resistance 📄, aasimar-scourge-volo-healing-hands 📄, aasimar-scourge-volo-light-bearer 📄, aasimar-scourge-volo-radiant-consumption 📄 |
 | Bugbear (Mordenkainen) | bugbear-motm-fey-ancestry 📄, bugbear-motm-long-limbed 📄, bugbear-motm-powerful-build 📄, bugbear-motm-sneaky 📄, bugbear-motm-surprise-attack 📄 |
 | Bugbear (Volo) | bugbear-volo-long-limbed 📄, bugbear-volo-powerful-build 📄, bugbear-volo-sneaky 📄, bugbear-volo-surprise-attack 📄 |
+| Centauro (Centaur, Theros) | centaur-moot-charge 📄, centaur-moot-hooves 📄, centaur-moot-equine-build 📄, centaur-moot-survivor 📄 |
 | Centaur (Mordenkainen) | centaur-motm-charge 📄, centaur-motm-equine-build 📄, centaur-motm-hooves 📄, centaur-motm-natural-affinity 📄 |
 | Changeling (Eberron) | changeling-eberron-change-appearance 📄, changeling-eberron-changeling-instincts 📄 |
 | Changeling (Mordenkainen) | changeling-motm-changeling-instincts 📄, changeling-motm-shapechanger 📄 |
@@ -244,6 +245,21 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Dark Elf / Drow (Elfo oscuro) | fey-ancestry 📄, trance 📄, superior-darkvision 📄, sunlight-sensitivity 📄, drow-magic 📄 |
 | Deep Gnome (Mordenkainen) | deep-gnome-motm-gift-of-the-svirfneblin 📄, deep-gnome-motm-gnomish-magic-resistance 📄, deep-gnome-motm-svirfneblin-camouflage 📄 |
 | Dragonborn | — |
+| Dracónido cromático (negro) | dragonborn-chromatic-black-ftd-breath ✅, dragonborn-chromatic-black-ftd-resilience 📄, dragonborn-chromatic-black-ftd-warding 📄 |
+| Dracónido cromático (azul) | dragonborn-chromatic-blue-ftd-breath ✅, dragonborn-chromatic-blue-ftd-resilience 📄, dragonborn-chromatic-blue-ftd-warding 📄 |
+| Dracónido cromático (verde) | dragonborn-chromatic-green-ftd-breath ✅, dragonborn-chromatic-green-ftd-resilience 📄, dragonborn-chromatic-green-ftd-warding 📄 |
+| Dracónido cromático (rojo) | dragonborn-chromatic-red-ftd-breath ✅, dragonborn-chromatic-red-ftd-resilience 📄, dragonborn-chromatic-red-ftd-warding 📄 |
+| Dracónido cromático (blanco) | dragonborn-chromatic-white-ftd-breath ✅, dragonborn-chromatic-white-ftd-resilience 📄, dragonborn-chromatic-white-ftd-warding 📄 |
+| Dracónido gema (amatista) | dragonborn-gem-amethyst-ftd-breath ✅, dragonborn-gem-amethyst-ftd-resilience 📄, dragonborn-gem-amethyst-ftd-psionic-mind 📄, dragonborn-gem-amethyst-ftd-gem-flight 📄 |
+| Dracónido gema (cristal) | dragonborn-gem-crystal-ftd-breath ✅, dragonborn-gem-crystal-ftd-resilience 📄, dragonborn-gem-crystal-ftd-psionic-mind 📄, dragonborn-gem-crystal-ftd-gem-flight 📄 |
+| Dracónido gema (esmeralda) | dragonborn-gem-emerald-ftd-breath ✅, dragonborn-gem-emerald-ftd-resilience 📄, dragonborn-gem-emerald-ftd-psionic-mind 📄, dragonborn-gem-emerald-ftd-gem-flight 📄 |
+| Dracónido gema (zafiro) | dragonborn-gem-sapphire-ftd-breath ✅, dragonborn-gem-sapphire-ftd-resilience 📄, dragonborn-gem-sapphire-ftd-psionic-mind 📄, dragonborn-gem-sapphire-ftd-gem-flight 📄 |
+| Dracónido gema (topacio) | dragonborn-gem-topaz-ftd-breath ✅, dragonborn-gem-topaz-ftd-resilience 📄, dragonborn-gem-topaz-ftd-psionic-mind 📄, dragonborn-gem-topaz-ftd-gem-flight 📄 |
+| Dracónido metálico (oropel) | dragonborn-metallic-brass-ftd-breath ✅, dragonborn-metallic-brass-ftd-resilience 📄, dragonborn-metallic-brass-ftd-metallic-breath 📄 |
+| Dracónido metálico (bronce) | dragonborn-metallic-bronze-ftd-breath ✅, dragonborn-metallic-bronze-ftd-resilience 📄, dragonborn-metallic-bronze-ftd-metallic-breath 📄 |
+| Dracónido metálico (cobre) | dragonborn-metallic-copper-ftd-breath ✅, dragonborn-metallic-copper-ftd-resilience 📄, dragonborn-metallic-copper-ftd-metallic-breath 📄 |
+| Dracónido metálico (oro) | dragonborn-metallic-gold-ftd-breath ✅, dragonborn-metallic-gold-ftd-resilience 📄, dragonborn-metallic-gold-ftd-metallic-breath 📄 |
+| Dracónido metálico (plata) | dragonborn-metallic-silver-ftd-breath ✅, dragonborn-metallic-silver-ftd-resilience 📄, dragonborn-metallic-silver-ftd-metallic-breath 📄 |
 | Duergar (Mordenkainen) | duergar-motm-duergar-magic 📄, duergar-motm-dwarven-resilience 📄, duergar-motm-psionic-fortitude 📄 |
 | Gray Dwarf / Duergar (Costa de la Espada) | dwarven-resilience 📄, stonecunning 📄, duergar-scag-superior-darkvision 📄, duergar-scag-duergar-resilience 📄, duergar-scag-duergar-magic 📄, duergar-scag-sunlight-sensitivity 📄 |
 | Eladrin (Mordenkainen) | eladrin-motm-fey-step 📄, eladrin-motm-keen-senses 📄, eladrin-motm-fey-ancestry 📄, eladrin-motm-trance 📄 |
@@ -279,14 +295,30 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Kenku (Volo) | kenku-volo-expert-forgery 📄, kenku-volo-kenku-training 📄, kenku-volo-mimicry 📄 |
 | Kobold (Mordenkainen) | kobold-motm-draconic-cry 📄, kobold-motm-kobold-legacy 📄 |
 | Kobold (Volo) | kobold-volo-grovel-cower-and-beg 📄, kobold-volo-pack-tactics 📄, kobold-volo-sunlight-sensitivity 📄 |
+| Leonino (Leonin) | leonin-moot-claws 📄, leonin-moot-hunters-instincts 📄, leonin-moot-daunting-roar 📄 |
 | Lightfoot Halfling | lucky 📄, brave 📄, halfling-nimbleness 📄, naturally-stealthy 📄 |
 | Lizardfolk (Mordenkainen) | lizardfolk-motm-bite 📄, lizardfolk-motm-hold-breath 📄, lizardfolk-motm-hungry-jaws 📄, lizardfolk-motm-natural-armor 📄, lizardfolk-motm-natures-intuition 📄 |
 | Lizardfolk (Volo) | lizardfolk-volo-bite 📄, lizardfolk-volo-cunning-artisan 📄, lizardfolk-volo-hold-breath 📄, lizardfolk-volo-hunters-lore 📄, lizardfolk-volo-natural-armor 📄, lizardfolk-volo-hungry-jaws 📄 |
+| Mark of Detection Half-Elf (Eberron) | fey-ancestry 📄, mark-of-detection-eberron-intuition 📄, mark-of-detection-eberron-magic 📄 |
+| Mark of Finding Half-Orc (Eberron) | mark-of-finding-eberron-intuition 📄, mark-of-finding-eberron-magic 📄 |
+| Mark of Handling Human (Eberron) | mark-of-handling-eberron-intuition 📄, mark-of-handling-eberron-magic 📄 |
+| Mark of Healing Halfling (Eberron) | lucky 📄, brave 📄, halfling-nimbleness 📄, mark-of-healing-eberron-intuition 📄, mark-of-healing-eberron-magic 📄 |
+| Mark of Hospitality Halfling (Eberron) | lucky 📄, brave 📄, halfling-nimbleness 📄, mark-of-hospitality-eberron-intuition 📄, mark-of-hospitality-eberron-magic 📄 |
+| Mark of Making Human (Eberron) | mark-of-making-eberron-intuition 📄, mark-of-making-eberron-magic 📄 |
+| Mark of Passage Human (Eberron) | mark-of-passage-eberron-intuition 📄, mark-of-passage-eberron-magic 📄 |
+| Mark of Scribing Gnome (Eberron) | gnome-cunning 📄, mark-of-scribing-eberron-intuition 📄, mark-of-scribing-eberron-magic 📄 |
+| Mark of Sentinel Human (Eberron) | mark-of-sentinel-eberron-intuition 📄, mark-of-sentinel-eberron-magic 📄 |
+| Mark of Shadow Elf (Eberron) | fey-ancestry 📄, trance 📄, mark-of-shadow-eberron-intuition 📄, mark-of-shadow-eberron-magic 📄 |
+| Mark of Storm Half-Elf (Eberron) | fey-ancestry 📄, mark-of-storm-eberron-intuition 📄, mark-of-storm-eberron-magic 📄 |
+| Mark of Warding Dwarf (Eberron) | dwarven-resilience 📄, mark-of-warding-eberron-intuition 📄, mark-of-warding-eberron-magic 📄 |
+| Minotauro (Minotaur, Theros) | minotaur-moot-horns 📄, minotaur-moot-goring-rush 📄, minotaur-moot-hammering-horns 📄, minotaur-moot-imposing-presence 📄 |
 | Minotaur (Mordenkainen) | minotaur-motm-horns 📄, minotaur-motm-goring-rush 📄, minotaur-motm-hammering-horns 📄, minotaur-motm-labyrinthine-recall 📄 |
 | Mountain Dwarf (Enano de las montañas) | dwarven-resilience 📄, stonecunning 📄, dwarven-armor-training 📄 |
 | Orc (Mordenkainen) | orc-motm-adrenaline-rush 📄, orc-motm-powerful-build 📄, orc-motm-relentless-endurance 📄 |
 | Orc (Volo) | orc-volo-aggressive 📄, orc-volo-menacing 📄, orc-volo-powerful-build 📄 |
+| Buhónido (Owlin) | owlin-scc-flight 📄, owlin-scc-silent-feathers 📄 |
 | Rock Gnome | gnome-cunning 📄, artificers-lore 📄, tinker ⬜ |
+| Sátiro (Satyr, Theros) | satyr-moot-ram 📄, satyr-moot-magic-resistance 📄, satyr-moot-mirthful-leaps 📄, satyr-moot-reveler 📄 |
 | Satyr (Mordenkainen) | satyr-motm-ram 📄, satyr-motm-magic-resistance 📄, satyr-motm-mirthful-leaps 📄, satyr-motm-reveler 📄 |
 | Sea Elf (Mordenkainen) | sea-elf-motm-child-of-the-sea 📄, sea-elf-motm-friend-of-the-sea 📄, sea-elf-motm-fey-ancestry 📄, sea-elf-motm-keen-senses 📄, sea-elf-motm-trance 📄 |
 | Shadar-kai (Mordenkainen) | shadar-kai-motm-blessing-of-the-raven-queen 📄, shadar-kai-motm-necrotic-resistance 📄, shadar-kai-motm-fey-ancestry 📄, shadar-kai-motm-trance 📄 |

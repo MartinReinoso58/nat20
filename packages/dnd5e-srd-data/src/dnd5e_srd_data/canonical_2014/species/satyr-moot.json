@@ -1,0 +1,100 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 2,
+          "con": 0,
+          "dex": 1,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "asisatyr-moot",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "",
+    "value": "fey"
+  },
+  "description": "Fe\u00e9rico juerguista del valle de Skola, con cuernos y patas de cabra.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "satyr-moot-ram"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "satyr-moot-magic-resistance"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "satyr-moot-mirthful-leaps"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "satyr-moot-reveler"
+    }
+  ],
+  "languages": [
+    "common",
+    "sylvan"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 35
+  },
+  "name": "S\u00e1tiro (Satyr, Theros)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "satyr-moot",
+  "trait_grants": [
+    "skills:prf",
+    "skills:per"
+  ]
+}

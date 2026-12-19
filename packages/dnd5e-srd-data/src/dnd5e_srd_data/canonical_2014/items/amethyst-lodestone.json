@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Ventaja en salvaciones de FUE. 6 cargas (1d6 al amanecer): empujar 20 pies a una criatura a 60 (FUE CD 18, 1 carga), invertir la gravedad (3 cargas) o volar 10 minutos (acci\u00f3n adicional, 1 carga).",
+  "item_kind": "magic_item",
+  "name": "Im\u00e1n de amatista (Amethyst Lodestone)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "amethyst-lodestone",
+  "uses": null,
+  "weight": 0.0
+}

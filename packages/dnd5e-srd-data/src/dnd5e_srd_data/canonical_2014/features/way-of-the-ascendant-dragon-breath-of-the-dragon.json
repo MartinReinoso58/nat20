@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Cambi\u00e1s un ataque de la acci\u00f3n de Atacar por un cono de 20 pies o l\u00ednea de 30 \u00d7 5 pies de \u00e1cido, fr\u00edo, fuego, rel\u00e1mpago o veneno: DES contra tu CD de ki, dos dados de Artes marciales (tres desde el nivel 11), mitad si salvan. Usos: tu BC por descanso largo; sin usos, 2 ki.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Aliento del drag\u00f3n",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "way-of-the-ascendant-dragon-breath-of-the-dragon",
+  "source_slug": "way-of-the-ascendant-dragon",
+  "uses": {
+    "max": "@prof",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

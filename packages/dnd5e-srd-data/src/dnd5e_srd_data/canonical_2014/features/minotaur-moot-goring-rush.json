@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Justo despu\u00e9s de Correr y moverte 20 pies, acci\u00f3n adicional: un ataque con los cuernos.",
+  "entry_kind": "feature",
+  "feature_type": "species_trait",
+  "foundry_id": "",
+  "name": "Embestida",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "minotaur-moot-goring-rush",
+  "source_slug": "minotaur-moot",
+  "uses": null
+}

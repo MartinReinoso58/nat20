@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Desde nivel 5, acci\u00f3n: 1 minuto de inmunidad al \u00e1cido. 1/desc. largo.",
+  "entry_kind": "feature",
+  "feature_type": "species_trait",
+  "foundry_id": "",
+  "name": "Protecci\u00f3n crom\u00e1tica",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "dragonborn-chromatic-black-ftd-warding",
+  "source_slug": "dragonborn-chromatic-black-ftd",
+  "uses": {
+    "max": "1",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

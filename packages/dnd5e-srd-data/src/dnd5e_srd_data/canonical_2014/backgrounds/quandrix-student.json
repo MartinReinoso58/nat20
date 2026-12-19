@@ -1,0 +1,36 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Arcanos, Naturaleza.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Dote Iniciado de Strixhaven (Qu\u00e1ndrix). Si ten\u00e9s Lanzamiento de conjuros o Magia del pacto, sum\u00e1s a tu lista de clase (niveles 1 a 5): enmara\u00f1ar, saeta guiada; agrandar/reducir, v\u00f3rtice deformador; aura de vitalidad, acelerar; controlar agua, libertad de movimiento; c\u00edrculo de poder, pasamuros.\n\nNo sube caracter\u00edsticas; da la dote indicada.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "Estudiante de Qu\u00e1ndrix (Quandrix Student)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "arc",
+    "nat"
+  ],
+  "slug": "quandrix-student",
+  "starting_equipment": [],
+  "starting_feat_slug": "strixhaven-initiate-quandrix",
+  "tool_proficiencies": [
+    "art:*"
+  ],
+  "wealth": ""
+}

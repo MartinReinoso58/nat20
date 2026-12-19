@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Tocarla 1 minuto da un descanso corto y bendecir hasta el pr\u00f3ximo descanso (1/desc. largo), pero SAB CD 17 o qued\u00e1s hechizado queriendo abrirla. Abierta desata una calamidad al azar (CD 17): furia, da\u00f1ar, tsunami, de carne a piedra, laberinto, demonios de sombra, plaga de insectos o danza irresistible.",
+  "item_kind": "magic_item",
+  "name": "P\u00edxide del pandemonio (Pyxis of Pandemonium)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "legendary",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "pyxis-of-pandemonium",
+  "uses": null,
+  "weight": 0.0
+}

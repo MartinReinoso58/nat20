@@ -1,0 +1,195 @@
+{
+  "activities": [
+    {
+      "activation": {
+        "condition": "",
+        "override": false,
+        "reaction_conditions": [],
+        "type": "action",
+        "value": 1
+      },
+      "applied_effects": [],
+      "consumption": {
+        "scaling": {
+          "allowed": false,
+          "max": ""
+        },
+        "spell_slot": true,
+        "targets": [
+          {
+            "scaling": {
+              "formula": "",
+              "mode": ""
+            },
+            "target": "",
+            "type": "itemUses",
+            "value": "1"
+          }
+        ]
+      },
+      "damage": {
+        "on_save": "half",
+        "parts": [
+          {
+            "bonus": "",
+            "custom": {
+              "enabled": true,
+              "formula": "@scale.dragonborn-chromatic-red-ftd-breath.breath"
+            },
+            "denomination": null,
+            "number": null,
+            "scaling": {
+              "formula": "",
+              "mode": "",
+              "number": 1
+            },
+            "types": [
+              "fire"
+            ]
+          }
+        ]
+      },
+      "description": {
+        "chat_flavor": ""
+      },
+      "duration": {
+        "concentration": false,
+        "override": false,
+        "special": "",
+        "units": "inst",
+        "value": ""
+      },
+      "effects": [],
+      "flags": {},
+      "id": "ftddragonbornchr",
+      "img": "",
+      "kind": "save",
+      "name": "",
+      "range": {
+        "override": false,
+        "special": "",
+        "units": "",
+        "value": null
+      },
+      "save": {
+        "ability": [
+          "dex"
+        ],
+        "dc": {
+          "calculation": "con",
+          "formula": ""
+        },
+        "ignore_cover": false
+      },
+      "sort": 0,
+      "target": {
+        "affects": {
+          "choice": false,
+          "count": "",
+          "special": "",
+          "type": "creature"
+        },
+        "override": false,
+        "prompt": true,
+        "template": {
+          "contiguous": false,
+          "count": "",
+          "height": "",
+          "size": "30",
+          "stationary": false,
+          "type": "line",
+          "units": "ft",
+          "width": "5"
+        }
+      },
+      "uses": {
+        "max": "",
+        "recovery": [],
+        "spent": 0
+      },
+      "visibility": {
+        "identifier": "",
+        "level": {
+          "max": null,
+          "min": null
+        },
+        "require_attunement": false,
+        "require_identification": false,
+        "require_magic": false
+      }
+    }
+  ],
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "distance": {
+          "units": ""
+        },
+        "identifier": "breath",
+        "scale": {
+          "1": {
+            "faces": 10,
+            "modifiers": [],
+            "number": 1
+          },
+          "11": {
+            "faces": 10,
+            "modifiers": [],
+            "number": 3
+          },
+          "17": {
+            "faces": 10,
+            "modifiers": [],
+            "number": 4
+          },
+          "5": {
+            "faces": 10,
+            "modifiers": [],
+            "number": 2
+          }
+        },
+        "type": "dice"
+      },
+      "hint": "",
+      "id": "escdragonbornchr",
+      "level": 0,
+      "title": "Ataque de aliento",
+      "type": "ScaleValue",
+      "value": {}
+    }
+  ],
+  "description": "Al usar la acci\u00f3n de Atacar, cambi\u00e1s un ataque por un aliento de fuego en l\u00ednea de 30 \u00d7 5 pies: DES contra 8 + CON + BC, 1d10 (2d10 al nivel 5, 3d10 al 11, 4d10 al 17), mitad si salva. Usos: tu BC por descanso largo.",
+  "entry_kind": "feature",
+  "feature_type": "species_trait",
+  "foundry_id": "",
+  "name": "Ataque de aliento",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "dragonborn-chromatic-red-ftd-breath",
+  "source_slug": "dragonborn-chromatic-red-ftd",
+  "uses": {
+    "max": "@prof",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

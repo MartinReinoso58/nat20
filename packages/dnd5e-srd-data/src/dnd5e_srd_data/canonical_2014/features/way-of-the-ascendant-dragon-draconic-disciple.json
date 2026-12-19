@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Tus golpes sin armas pueden hacer da\u00f1o de \u00e1cido, fr\u00edo, fuego, rel\u00e1mpago o veneno. Habl\u00e1s drac\u00f3nico (u otro idioma). Reacci\u00f3n al fallar Intimidaci\u00f3n o Persuasi\u00f3n: repet\u00eds la prueba; si pasa a \u00e9xito, 1/desc. largo.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Disc\u00edpulo drac\u00f3nico",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "way-of-the-ascendant-dragon-draconic-disciple",
+  "source_slug": "way-of-the-ascendant-dragon",
+  "uses": {
+    "max": "1",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

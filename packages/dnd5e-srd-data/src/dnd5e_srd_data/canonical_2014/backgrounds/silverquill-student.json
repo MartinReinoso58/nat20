@@ -1,0 +1,34 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Intimidaci\u00f3n, Persuasi\u00f3n.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Dote Iniciado de Strixhaven (Plumarg\u00e9ntum). Si ten\u00e9s Lanzamiento de conjuros o Magia del pacto, sum\u00e1s a tu lista de clase (niveles 1 a 5): susurros disonantes, p\u00faas plateadas; calmar emociones, oscuridad; se\u00f1al de esperanza, luz del d\u00eda; compulsi\u00f3n, confusi\u00f3n; dominar persona, v\u00ednculo telep\u00e1tico de Rary.\n\nNo sube caracter\u00edsticas; da la dote indicada.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "Estudiante de Plumarg\u00e9ntum (Silverquill Student)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "itm",
+    "per"
+  ],
+  "slug": "silverquill-student",
+  "starting_equipment": [],
+  "starting_feat_slug": "strixhaven-initiate-silverquill",
+  "tool_proficiencies": [],
+  "wealth": ""
+}

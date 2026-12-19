@@ -365,10 +365,11 @@ TRADICIONES = [
     "way-of-the-kensei",
     "way-of-mercy",
     "way-of-the-astral-self",
+    "way-of-the-ascendant-dragon",  # El tesoro de los dragones de Fizban
 ]
 
 
-def test_el_monje_2014_ofrece_las_nueve_tradiciones() -> None:
+def test_el_monje_2014_ofrece_las_diez_tradiciones() -> None:
     assert sorted(L14.get_class("monk").subclass_identifiers) == sorted(TRADICIONES)
 
 

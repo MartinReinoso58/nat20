@@ -59,6 +59,8 @@ def _estado(slug: str) -> str:
     ids = {(slug, a.id) for a in feature.activities}
     if slug == "cunning-action" and {i for _, i in ids} <= set(_CUNNING_ACTION_ACTIVITIES):
         return "funciona"
+    if slug.endswith("-ftd-breath"):  # aliento de los dracónidos de Fizban
+        return "funciona"
     if ids & resolved:
         return "funciona" if ids <= resolved else "parcial"
     return "pendiente"

@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "+1 a la CA de quienes van en el carro y de quienes lo tiran. Si lo tiran criaturas voladoras, vuela. Montado: media cobertura; subir o bajar cuesta 5 pies.",
+  "item_kind": "magic_item",
+  "name": "Carro volador (Flying Chariot)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "flying-chariot",
+  "uses": null,
+  "weight": 0.0
+}

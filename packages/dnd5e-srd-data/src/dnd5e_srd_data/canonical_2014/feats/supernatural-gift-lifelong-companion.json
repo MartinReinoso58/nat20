@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "epic_boon",
+  "description": "Tus aliados a 5 pies tienen ventaja contra asustado y hechizado (si no est\u00e1s incapacitado). Reacci\u00f3n cuando aciertan a una criatura a 5 pies: el ataque te da a vos; 1/desc. largo.",
+  "entry_kind": "feat",
+  "name": "Don sobrenatural: Compa\u00f1ero de por vida (Lifelong Companion)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Don sobrenatural (1 por h\u00e9roe)"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "supernatural-gift-lifelong-companion"
+}

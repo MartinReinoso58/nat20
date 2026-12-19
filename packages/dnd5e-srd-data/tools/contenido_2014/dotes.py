@@ -615,19 +615,23 @@ DOTES: list[tuple[str, str, str, str, str]] = [
 REPETIBLES = frozenset({"elemental-adept"})
 
 
-def escribir_dotes() -> list[Path]:
+def escribir_dotes(
+    dotes: list[tuple[str, str, str, str, str]] | None = None,
+    categoria: str = "general",
+) -> list[Path]:
+    """``categoria`` ``epic_boon`` para los dones (Fizban, Theros)."""
     from dnd5e_srd_data.schema.feat import Feat
 
     destino = CANONICAL_2014 / "feats"
     destino.mkdir(parents=True, exist_ok=True)
     escritos = []
-    for slug, name, libro, req, desc in DOTES:
+    for slug, name, libro, req, desc in DOTES if dotes is None else dotes:
         feat = Feat.model_validate(
             {
                 "slug": slug,
                 "name": name,
                 "description": desc,
-                "category": "general",
+                "category": categoria,
                 "prerequisites": [{"requirement": req}] if req else [],
                 "repeatable": slug in REPETIBLES,
                 "activities": [],

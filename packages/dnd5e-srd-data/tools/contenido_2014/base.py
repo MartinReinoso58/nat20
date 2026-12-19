@@ -28,6 +28,10 @@ class Rasgo:
     description: str
     uses: dict[str, Any] | None = None
     passive_effects: list[dict[str, Any]] = field(default_factory=list)
+    # Actividad propia (aliento de los dracónidos de Fizban…) y tablas
+    # ScaleValue del rasgo (``@scale.<slug>.<id>``).
+    activities: list[dict[str, Any]] = field(default_factory=list)
+    advancement: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -81,7 +85,8 @@ def escribir(subclases: list[Subclase]) -> list[Path]:
                     "description": r.description,
                     "feature_type": "subclass_feature",
                     "source_slug": sub.slug,
-                    "activities": [],
+                    "activities": r.activities,
+                    "advancement": r.advancement,
                     "passive_effects": r.passive_effects,
                     "uses": r.uses,
                     "provenance": _provenance(sub.libro),
@@ -179,6 +184,8 @@ def escribir_razas(razas: list[Raza]) -> list[Path]:
                     "description": r.description,
                     "feature_type": "species_trait",
                     "source_slug": raza.slug,
+                    "activities": r.activities,
+                    "advancement": r.advancement,
                     "passive_effects": r.passive_effects,
                     "uses": r.uses,
                     "provenance": _provenance(raza.libro),

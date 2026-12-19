@@ -39,7 +39,8 @@ def test_trasfondos_2014_sin_dote_ni_caracteristicas() -> None:
     sheet = _sheet(background_slug="soldier")
     assert sheet.feats == ()
     assert {"athletics", "intimidation"} <= sheet.skill_proficiencies
-    assert len(L14.list_slugs("backgrounds")) == 26
+    # 26 de Manual, Costa de la Espada y Eberron + 5 de Strixhaven + Atleta (Theros).
+    assert len(L14.list_slugs("backgrounds")) == 26 + 5 + 1
     assert L24.get_background("folk-hero") is None
 
 
@@ -49,7 +50,8 @@ def test_un_trasfondo_2014_no_acepta_subir_caracteristicas() -> None:
 
 
 def test_dotes_2014() -> None:
-    assert len(L14.list_slugs("feats")) == 73
+    # 73 + Strixhaven (6) + Fizban (3 dotes y 8 dones) + Theros (9 dones).
+    assert len(L14.list_slugs("feats")) == 73 + 6 + 3 + 8 + 9
     assert L14.get_feat("great-weapon-master") is not None
     assert L14.get_feat("boon-of-fate") is None  # dote épica de 2024
 

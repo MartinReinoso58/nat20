@@ -11049,7 +11049,11 @@ def _resolve_feature_invocation(
     if activation in _OUT_OF_COMBAT_ACTIVATIONS:
         return "not_in_combat"
     if (feature_id, selected.id) not in _RESOLVED_FEATURE_ACTIVITIES and not (
-        is_2014() and (feature_id, selected.id) in _RESOLVED_FEATURE_ACTIVITIES_2014
+        is_2014()
+        and (
+            (feature_id, selected.id) in _RESOLVED_FEATURE_ACTIVITIES_2014
+            or _es_aliento_2014(feature_id)
+        )
     ):
         _LOGGER.warning(
             "feature_activity_unsupported feature_id=%s activity_id=%s", feature_id, selected.id
@@ -13181,11 +13185,26 @@ _ATTACK_REPLACING_ACTIVITIES: Final[frozenset[tuple[str, str]]] = frozenset(
 )
 
 
+def _es_aliento_2014(feature_id: str | None) -> bool:
+    """Modo 2014: el Ataque de aliento de los dracónidos de Fizban
+    (``dragonborn-<familia>-<color>-ftd-breath``), una sola actividad de
+    salvación. Fizban: "Cuando realizas la acción de Atacar en tu turno, puedes
+    sustituir uno de tus ataques por una exhalación"."""
+    return bool(feature_id and is_2014() and feature_id.endswith("-ftd-breath"))
+
+
+def _replaces_an_attack(intent: PlayerIntent) -> bool:
+    """La actividad de ``use_feature`` cambia un ataque de la acción de Atacar."""
+    if (intent.feature_id, intent.activity_id) in _ATTACK_REPLACING_ACTIVITIES:
+        return True
+    return _es_aliento_2014(intent.feature_id)
+
+
 def _economy_intent_type(intent: PlayerIntent) -> IntentType:
     """The intent kind the action economy charges: ``attack`` for a feature
     activity that replaces one attack of the Attack action
     (``_ATTACK_REPLACING_ACTIVITIES``), the intent's own kind otherwise."""
-    if (intent.feature_id, intent.activity_id) in _ATTACK_REPLACING_ACTIVITIES:
+    if _replaces_an_attack(intent):
         return "attack"
     if intent.intent_type in ("grapple", "shove") and is_2014():
         # PHB 2014: agarrar o empujar reemplaza uno de los ataques de la
@@ -13346,7 +13365,7 @@ def _second_exhalation_failure(
     replace one of your attacks with an exhalation". An exhalation that starts
     a new Attack action (none under way, or its attacks spent and an Action
     Surge extra action left) passes. ``None`` otherwise."""
-    if (intent.feature_id, intent.activity_id) not in _ATTACK_REPLACING_ACTIVITIES:
+    if not _replaces_an_attack(intent):
         return None
     same_action = current.attack_action_engaged and current.attacks_remaining > 0
     if same_action and current.entity_id in live.exhalations:
@@ -13606,7 +13625,7 @@ def _feature_damage_type(
     if not offered:
         return None if intent.damage_type is None else False
     ancestry = None
-    if (intent.feature_id, intent.activity_id) in _ATTACK_REPLACING_ACTIVITIES:
+    if _replaces_an_attack(intent):
         ancestry = next(
             (t for t in offered if f"{_DAMAGE_RESISTANCE_TRAIT}{t}" in current.chosen_traits),
             None,
@@ -13942,7 +13961,7 @@ def _consume_intent_budget(
         if is_2014() and _martial_arts_active(refreshed) and _is_monk_weapon(weapon):
             _update_combatant(live, actor_id, martial_arts_attack_taken=True)
             refreshed = _current_actor(live)
-        if (intent.feature_id, intent.activity_id) in _ATTACK_REPLACING_ACTIVITIES:
+        if _replaces_an_attack(intent):
             live.exhalations.add(actor_id)
         return refreshed
     if funding == "light_offhand":

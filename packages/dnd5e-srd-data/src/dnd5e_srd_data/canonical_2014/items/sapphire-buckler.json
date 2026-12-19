@@ -1,0 +1,35 @@
+{
+  "activities": [],
+  "armor_category": "shield",
+  "attunement_constraint": null,
+  "base_ac": 2,
+  "cost_gp": null,
+  "description": "Escudo. Resistencia a ps\u00edquico y trueno. Reacci\u00f3n cuando te da\u00f1a una criatura a 5 pies: 2d6 de trueno. Acci\u00f3n: sent\u00eds la direcci\u00f3n de las aberraciones a 1 milla (1/d\u00eda).",
+  "dex_bonus_max": null,
+  "item_kind": "armor",
+  "magical": true,
+  "magical_bonus": 0,
+  "name": "Broquel de zafiro (Sapphire Buckler)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "sapphire-buckler",
+  "stealth_disadvantage": false,
+  "strength_min": null,
+  "uses": null,
+  "weight": 6.0
+}

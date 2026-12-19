@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "epic_boon",
+  "description": "Te convert\u00eds en drac\u00f3nido crom\u00e1tico, gema o met\u00e1lico (seg\u00fan el drag\u00f3n). Conserv\u00e1s las habilidades de tu raza anterior o eleg\u00eds dos nuevas.",
+  "entry_kind": "feat",
+  "name": "Don drac\u00f3nico: Renacer drac\u00f3nico (infrecuente)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Don del DM"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "draconic-gift-draconic-rebirth"
+}

@@ -33,6 +33,8 @@ class Trasfondo:
     tools: list[str] = field(default_factory=list)
     idiomas_a_eleccion: int = 0
     notas: str = ""
+    # Los trasfondos de Strixhaven sí dan una dote (Iniciado de Strixhaven).
+    dote: str = ""
 
 
 TRASFONDOS = [
@@ -307,7 +309,10 @@ def _descripcion(t: Trasfondo) -> str:
     partes.append(f"Rasgo: {t.rasgo}")
     if t.notas:
         partes.append(t.notas)
-    partes.append("En 2014 el trasfondo no sube características ni da dote.")
+    if t.dote:
+        partes.append("No sube características; da la dote indicada.")
+    else:
+        partes.append("En 2014 el trasfondo no sube características ni da dote.")
     return "\n\n".join(partes)
 
 
@@ -327,7 +332,7 @@ def escribir_trasfondos(trasfondos: list[Trasfondo]) -> list[Path]:
                 "skill_proficiencies": t.skills,
                 "tool_proficiencies": t.tools,
                 "languages": [],
-                "starting_feat_slug": "",
+                "starting_feat_slug": t.dote,
                 "provenance": _provenance(t.libro),
                 "review": _review(t.libro),
             }

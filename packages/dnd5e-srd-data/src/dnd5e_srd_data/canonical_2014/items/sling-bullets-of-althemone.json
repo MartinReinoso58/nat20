@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Bolsa con 1d4 + 4 balas +2 que vuelven si fallan y pierden la magia al impactar. Cada una tiene un poder: destierro (CAR CD 15), fulgor (+2d8 rel\u00e1mpago y 18 de trueno a 10 pies, CON CD 15), aturdidora (+1d10 fuerza y aturdido) o rastreo.",
+  "item_kind": "magic_item",
+  "name": "Balas de honda de Althemone (Sling Bullets of Althemone)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "sling-bullets-of-althemone",
+  "uses": null,
+  "weight": 0.0
+}

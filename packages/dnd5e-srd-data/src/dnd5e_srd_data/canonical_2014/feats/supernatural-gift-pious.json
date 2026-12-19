@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "epic_boon",
+  "description": "Si fall\u00e1s una salvaci\u00f3n, la repet\u00eds (1/desc. largo). Ventaja en Religi\u00f3n sobre tu dios. Empez\u00e1s con piedad 3 con tu dios.",
+  "entry_kind": "feat",
+  "name": "Don sobrenatural: Piadoso (Pious)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Don sobrenatural (1 por h\u00e9roe)"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "supernatural-gift-pious"
+}

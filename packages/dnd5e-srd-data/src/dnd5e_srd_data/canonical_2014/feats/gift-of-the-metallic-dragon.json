@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Sanaci\u00f3n drac\u00f3nica: conoc\u00e9s curar heridas y lo lanz\u00e1s una vez sin espacio (recarga en descanso largo), con INT, SAB o CAR. Alas protectoras (reacci\u00f3n cuando atacan a vos o a una criatura a 5 pies): sum\u00e1s tu BC a su CA contra ese ataque; usos: tu BC por descanso largo.",
+  "entry_kind": "feat",
+  "name": "Don del drag\u00f3n met\u00e1lico (Gift of the Metallic Dragon)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "gift-of-the-metallic-dragon"
+}

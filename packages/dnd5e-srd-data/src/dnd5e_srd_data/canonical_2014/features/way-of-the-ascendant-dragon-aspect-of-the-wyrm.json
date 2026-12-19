@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Acci\u00f3n adicional: aura de 10 pies durante 1 minuto con Presencia aterradora (acci\u00f3n adicional: una criatura del aura hace SAB contra tu CD de ki o queda asustada 1 minuto, repite al final de sus turnos) o resistencia a \u00e1cido, fr\u00edo, fuego, rel\u00e1mpago o veneno para vos y tus aliados del aura. 1/desc. largo, o 3 ki.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Aspecto de la sierpe",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "way-of-the-ascendant-dragon-aspect-of-the-wyrm",
+  "source_slug": "way-of-the-ascendant-dragon",
+  "uses": {
+    "max": "1",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

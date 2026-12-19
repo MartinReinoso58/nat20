@@ -1,0 +1,145 @@
+{
+  "activities": [
+    {
+      "activation": {
+        "condition": "",
+        "override": false,
+        "reaction_conditions": [],
+        "type": "action",
+        "value": 1
+      },
+      "applied_effects": [],
+      "attack": {
+        "ability": "",
+        "bonus": "",
+        "critical": {
+          "threshold": null
+        },
+        "flat": false,
+        "type": {
+          "classification": "weapon",
+          "value": "melee"
+        }
+      },
+      "consumption": {
+        "scaling": {
+          "allowed": false,
+          "max": ""
+        },
+        "spell_slot": true,
+        "targets": []
+      },
+      "damage": {
+        "critical": {
+          "bonus": ""
+        },
+        "include_base": true,
+        "parts": []
+      },
+      "description": {
+        "chat_flavor": ""
+      },
+      "duration": {
+        "concentration": false,
+        "override": false,
+        "special": "",
+        "units": "",
+        "value": ""
+      },
+      "effects": [],
+      "flags": {},
+      "id": "dnd5eactivity000",
+      "img": "",
+      "kind": "attack",
+      "name": "",
+      "range": {
+        "override": false,
+        "special": "",
+        "units": "ft",
+        "value": "10"
+      },
+      "sort": 0,
+      "target": {
+        "affects": {
+          "choice": false,
+          "count": "",
+          "special": "",
+          "type": ""
+        },
+        "override": false,
+        "prompt": true,
+        "template": {
+          "contiguous": false,
+          "count": "",
+          "height": "",
+          "size": "",
+          "stationary": false,
+          "type": "",
+          "units": "",
+          "width": ""
+        }
+      },
+      "uses": {
+        "max": "",
+        "recovery": [],
+        "spent": 0
+      },
+      "visibility": {
+        "identifier": "",
+        "level": {
+          "max": null,
+          "min": null
+        },
+        "require_attunement": false,
+        "require_identification": false,
+        "require_magic": false
+      }
+    }
+  ],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "damage_parts": [
+    {
+      "damage_type": "slashing",
+      "dice": "1d4"
+    }
+  ],
+  "description": "L\u00e1tigo +3, +2d8 necr\u00f3tico al impactar y te cur\u00e1s la mitad. Una vez por anochecer un ataque llega a 300 pies. Acci\u00f3n (1/anochecer cada uno, CD 18): c\u00edrculo de muerte o dominar monstruo (solo muertos vivientes). Con piedad suficiente hacia su dios gana propiedades de artefacto; si no lo ador\u00e1s, tiene propiedades perjudiciales (las decide el DM).",
+  "item_kind": "weapon",
+  "magical": true,
+  "magical_bonus": 3,
+  "mastery": null,
+  "name": "Mastix, l\u00e1tigo de Erebos (Mastix, Whip of Erebos) (Whip)",
+  "passive_effects": [],
+  "properties": [
+    "finesse",
+    "reach"
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "range": {
+    "kind": "melee",
+    "long": null,
+    "units": "ft",
+    "value": 10
+  },
+  "rarity": "artifact",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "mastix-whip-of-erebos-whip",
+  "uses": null,
+  "versatile_damage": null,
+  "weapon_category": "martial_melee",
+  "weight": 3.0
+}
