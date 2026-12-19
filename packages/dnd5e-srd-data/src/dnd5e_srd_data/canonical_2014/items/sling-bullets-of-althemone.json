@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Bolsa con 1d4 + 4 balas +2 que vuelven si fallan y pierden la magia al impactar. Cada una tiene un poder: destierro (CAR CD 15), fulgor (+2d8 rel\u00e1mpago y 18 de trueno a 10 pies, CON CD 15), aturdidora (+1d10 fuerza y aturdido) o rastreo.",
+  "description": "Bolsa con 1d4 + 4 balas +2 que vuelven si fallan y pierden la magia al impactar. Cada una tiene un poder: destierro (CAR CD 15), fulgor (+2d8 rel\u00e1mpago y 1d8 de trueno a 10 pies, CON CD 15), aturdidora (+1d10 fuerza y aturdido) o rastreo.",
   "item_kind": "magic_item",
   "name": "Balas de honda de Althemone (Sling Bullets of Althemone)",
   "passive_effects": [],

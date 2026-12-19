@@ -67,6 +67,8 @@ class Objeto:
     base: str | None = None
     bonus: int = 0
     peso: float = 0.0
+    # Armadura que no da desventaja en Sigilo (Piel de bronce fundido).
+    sin_desventaja_sigilo: bool = False
 
 
 def _bases(kind: str) -> dict[str, dict[str, Any]]:
@@ -1536,6 +1538,8 @@ def _documento(o: Objeto) -> dict[str, Any]:
         doc["magical"] = True
         doc["magical_bonus"] = o.bonus
         doc["cost_gp"] = None
+        if o.sin_desventaja_sigilo:
+            doc["stealth_disadvantage"] = False
     else:
         doc = {
             "item_kind": "magic_item",

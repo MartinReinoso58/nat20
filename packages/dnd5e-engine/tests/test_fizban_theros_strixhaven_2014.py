@@ -202,3 +202,78 @@ def test_la_lanza_psíquica_de_raulothim_pide_inteligencia() -> None:
     )
     [salvacion] = events(live, SaveRolled)
     assert salvacion.ability == "int"
+
+
+# ── Objetos y dotes que se aplican solos ─────────────────────────────────────
+
+
+def _equipada(*objetos: str):
+    sintonia = tuple(o for o in objetos if L14.get_item(o).requires_attunement)
+    return derive_sheet(
+        make_build_spec(
+            species_slug="human",
+            class_slug="fighter",
+            level=5,
+            ability_scores=BASE,
+            equipment=objetos,
+            attuned_items=sintonia,
+        ),
+        loader=L14,
+    )
+
+
+def test_la_piel_de_bronce_fundido_da_resistencia_al_fuego_sin_desventaja_en_sigilo() -> None:
+    hoja = _equipada("molten-bronze-skin-plate-armor")
+    assert hoja.ac == 18
+    assert "fire" in hoja.damage_resistances
+    assert L14.get_item("molten-bronze-skin-plate-armor").stealth_disadvantage is False
+
+
+def test_el_adorno_escamoso_turbado_suma_1_a_la_ca() -> None:
+    assert _equipada("plate-armor", "scaled-ornament-stirring").ac == 19
+    assert _equipada("plate-armor", "scaled-ornament-slumbering").ac == 18
+
+
+@pytest.mark.parametrize(
+    ("arma", "bono"),
+    [
+        ("dragons-wrath-weapon-wakened-longsword", 2),
+        ("dragonlance-lance", 3),
+        ("khrusor-spear-of-heliod-spear", 3),
+        ("two-birds-sling-sling", 1),
+    ],
+)
+def test_las_armas_de_los_libros_traen_su_bonificador(arma: str, bono: int) -> None:
+    assert L14.get_item(arma).magical_bonus == bono
+
+
+def test_el_don_del_dragon_gema_sube_una_caracteristica_mental() -> None:
+    hoja = _hoja(
+        level=4,
+        selected_choices=(
+            "feat:fighter:4:gift-of-the-gem-dragon",
+            "feat-ability:gift-of-the-gem-dragon:wis",
+        ),
+    )
+    assert hoja.ability_scores.wisdom == 12  # 10 + 1 del humano + 1 de la dote
+
+
+def test_el_aliento_a_nivel_1_es_1d10_y_tiene_2_usos() -> None:
+    from dnd5e_engine.activities.scale import build_scale_values
+
+    escala = build_scale_values(
+        class_slug="fighter",
+        subclass_slug=None,
+        species_slug="dragonborn-gem-topaz-ftd",
+        level=1,
+        loader=L14,
+    )
+    assert escala["dragonborn-gem-topaz-ftd-breath.breath"] == "1d10"
+    escala17 = build_scale_values(
+        class_slug="fighter",
+        subclass_slug=None,
+        species_slug="dragonborn-gem-topaz-ftd",
+        level=17,
+        loader=L14,
+    )
+    assert escala17["dragonborn-gem-topaz-ftd-breath.breath"] == "4d10"

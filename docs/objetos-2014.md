@@ -1036,7 +1036,7 @@ Total: 1250 objetos.
 | `rope-of-entanglement` | Rope of Entanglement | SRD 5.1 | rara |  | — |
 | `rope-of-mending` | Rope of Mending (Cuerda de remendado) | Guía de Xanathar para todo | común |  | — |
 | `ruby-of-the-war-mage` | Ruby of the War Mage (Rubí del mago guerrero) | Guía de Xanathar para todo | común | sí | — |
-| `ruby-weave-gem` | Gema de urdimbre de rubí (Ruby of the Weave) | El tesoro de los dragones de Fizban | legendaria | sí | — |
+| `ruby-weave-gem` | Gema de urdimbre de rubí (Ruby Weave Gem) | El tesoro de los dragones de Fizban | legendaria | sí | — |
 | `saddle-of-the-cavalier` | Saddle of the Cavalier (Silla de monta del caballero) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `scaled-ornament-ascendant` | Adorno escamoso, ascendente (Scaled Ornament) | El tesoro de los dragones de Fizban | legendaria | sí | CA +1 |
 | `scaled-ornament-slumbering` | Adorno escamoso, durmiente (Scaled Ornament) | El tesoro de los dragones de Fizban | poco común | sí | — |

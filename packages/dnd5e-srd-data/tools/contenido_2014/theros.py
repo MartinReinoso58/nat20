@@ -297,6 +297,7 @@ OBJETOS: list[Objeto] = [
         libro=MOOT,
         rareza=R,
         sintonia=True,
+        sin_desventaja_sigilo=True,
         efectos=[{"key": "system.traits.dr.value", "mode": 2, "priority": None, "value": "fire"}],
         descripcion=(
             "Se adhiere a tu piel y se lleva bajo la ropa. Resistencia al fuego y sin "
@@ -337,7 +338,7 @@ OBJETOS: list[Objeto] = [
         MOOT,
         MR,
         "Bolsa con 1d4 + 4 balas +2 que vuelven si fallan y pierden la magia al impactar. "
-        "Cada una tiene un poder: destierro (CAR CD 15), fulgor (+2d8 relámpago y 18 de "
+        "Cada una tiene un poder: destierro (CAR CD 15), fulgor (+2d8 relámpago y 1d8 de "
         "trueno a 10 pies, CON CD 15), aturdidora (+1d10 fuerza y aturdido) o rastreo.",
     ),
     *variantes(

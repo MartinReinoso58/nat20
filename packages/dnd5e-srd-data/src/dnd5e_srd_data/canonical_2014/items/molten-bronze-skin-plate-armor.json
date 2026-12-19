@@ -46,7 +46,7 @@
     "requires_user_decision": false
   },
   "slug": "molten-bronze-skin-plate-armor",
-  "stealth_disadvantage": true,
+  "stealth_disadvantage": false,
   "strength_min": 15,
   "uses": null,
   "weight": 65.0

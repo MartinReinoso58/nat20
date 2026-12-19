@@ -632,7 +632,7 @@ OBJETOS: list[Objeto] = [
     ),
     Objeto(
         "ruby-weave-gem",
-        "Gema de urdimbre de rubí (Ruby of the Weave)",
+        "Gema de urdimbre de rubí (Ruby Weave Gem)",
         FTD,
         L,
         "Foco. 3 cargas (al amanecer): cada una ignora hasta 500 po de componentes materiales. "

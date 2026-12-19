@@ -46,7 +46,7 @@
     "requires_user_decision": false
   },
   "slug": "molten-bronze-skin-half-plate-armor",
-  "stealth_disadvantage": true,
+  "stealth_disadvantage": false,
   "strength_min": null,
   "uses": null,
   "weight": 40.0
