@@ -43,7 +43,7 @@ from pydantic import BaseModel, ConfigDict
 from nat20_bridge.models import PartyValidateRequest, resolve_seed, slugify
 from nat20_bridge.narrate import narrate
 from nat20_bridge.sheet import derive_sheet
-from nat20_bridge.state import BridgeState, CombatSession
+from nat20_bridge.state import BridgeState, CombatSession, ajustes_en_uso
 
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f]+")
 _WHITESPACE_RE = re.compile(r"\s+")
@@ -144,6 +144,7 @@ def _build_party_specs(
                 loader=loader,
                 hp_current=member_req.hp_current,
                 spells_known=member_req.spells_known,
+                ajustes=ajustes_en_uso(state, member_req.ajustes),
                 zone_id=cell_id(0, i),
                 # The engine rolls it from the combat's own seeded generator:
                 # d20 + the derived Dexterity modifier, plus Alert's bonus.

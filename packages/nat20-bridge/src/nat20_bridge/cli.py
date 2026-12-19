@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 
 import uvicorn
@@ -35,8 +36,18 @@ def main() -> None:
         default=DEFAULT_MAX_COMBATS,
         help="how many combats stay live; starting one more ends the least recently used",
     )
+    parser.add_argument(
+        "--edicion",
+        choices=("2014", "2024"),
+        default="2014" if os.environ.get("NAT20_EDITION") == "2014" else "2024",
+        help="reglas al arrancar la primera vez (después se cambia con PUT /v1/modos)",
+    )
     args = parser.parse_args()
     args.data_dir.mkdir(parents=True, exist_ok=True)
-    state = BridgeState(homebrew_path=args.data_dir / "homebrew.json", max_combats=args.max_combats)
+    state = BridgeState(
+        homebrew_path=args.data_dir / "homebrew.json",
+        max_combats=args.max_combats,
+        default_edition=args.edicion,
+    )
     app = create_app(state)
     uvicorn.run(app, host=args.host, port=args.port)  # pragma: no cover

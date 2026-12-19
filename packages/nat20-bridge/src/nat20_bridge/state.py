@@ -10,7 +10,9 @@ if TYPE_CHECKING:
     from dnd5e_engine import CombatHandle, GridScene
     from dnd5e_srd_data.loader import AssetLoader
 
+    from nat20_bridge.ediciones import EdicionesStore, ModosStore
     from nat20_bridge.homebrew import HomebrewStore
+    from nat20_bridge.models import AjustesPersonaje
 
 #: How many combats stay live at once unless ``--max-combats`` says otherwise.
 DEFAULT_MAX_COMBATS: Final = 16
@@ -35,6 +37,9 @@ class CombatSession:
 @dataclass
 class BridgeState:
     homebrew_path: Path
+    # Edición de reglas al arrancar si todavía no hay ``modos.json`` guardado
+    # (``--edicion`` o ``NAT20_EDITION``). Después manda lo que diga ``modos``.
+    default_edition: str = "2024"
     # Live combats are capped: starting one more ends the least recently used
     # (the engine releases a combat only once it has ended), and its id then
     # answers 404. max_combats must be ≥ 1. No clock and no background task
@@ -59,3 +64,19 @@ class BridgeState:
     homebrew_store: HomebrewStore | None = None
     loader: AssetLoader | None = None
     refresh_loader: Callable[[], None] | None = None
+    # Modo edición (parches sobre lo oficial) y qué modos están prendidos.
+    # Se guardan junto a homebrew.json. Los arma ``create_app``.
+    ediciones_store: EdicionesStore | None = None
+    modos_store: ModosStore | None = None
+
+    @property
+    def data_dir(self) -> Path:
+        return self.homebrew_path.parent
+
+
+def ajustes_en_uso(state: BridgeState, ajustes: AjustesPersonaje | None) -> AjustesPersonaje | None:
+    """Los ajustes a mano de un personaje, o ``None`` si el modo edición
+    está apagado (se juega como dice el libro)."""
+    if state.modos_store is not None and not state.modos_store.modos.edicion_contenido:
+        return None
+    return ajustes

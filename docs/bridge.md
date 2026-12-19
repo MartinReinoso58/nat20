@@ -42,7 +42,9 @@ nat20-bridge --host 127.0.0.1 --port 8020 --data-dir ~/.nat20-bridge --max-comba
   only a same-machine browser tab (the SillyTavern extension) talks to it —
   do not expose this port to an untrusted network.
 - `--data-dir` — where homebrew content persists (`homebrew.json`), created
-  on first run.
+  on first run, along with `ediciones.json` and `modos.json`.
+- `--edicion` — rules edition on first run (`2014` or `2024`; defaults to
+  `NAT20_EDITION`). After that, `PUT /v1/modos` changes it.
 - `--max-combats` — how many combats stay live at once (16 by default);
   starting one more ends the least recently used. See
   [Combat sessions](#combat-sessions).
@@ -80,6 +82,13 @@ unknown intent key, a missing field, a value of the wrong type), whose
 | `POST /v1/homebrew/{category}` | Import a raw homebrew JSON entry into that category (see below). |
 | `GET /v1/homebrew` | List all homebrew slugs and their categories. |
 | `DELETE /v1/homebrew/{slug}` | Remove a homebrew entry. |
+| `GET /v1/modos` / `PUT /v1/modos` | Rules edition in play (`2014`/`2024`) and the homebrew / edit-mode switches. See [modos-edicion-homebrew.md](modos-edicion-homebrew.md). |
+| `GET /v1/homebrew/detalle` | Homebrew entries with name, on/off, edition and whether the engine uses them now. |
+| `GET /v1/homebrew/entrada/{slug}` | One homebrew entry with its raw JSON. |
+| `POST /v1/homebrew/{category}/desde/{slug}` | Create homebrew by copying an official (or homebrew) entry: `{"nombre", "cambios", "edicion"}`. |
+| `PATCH /v1/homebrew/{slug}` | Change a homebrew entry (`cambios`), turn it on/off (`activo`) or set its edition. |
+| `GET /v1/ediciones` | Edits to official content, per rules edition. |
+| `GET/PUT/PATCH/DELETE /v1/ediciones/{category}/{slug}` | Compare, save (`cambios` or whole `entrada`), turn on/off, or drop an edit to an official entry. |
 | `POST /v1/forge/item` | Generate a homebrew magic-weapon variant (base weapon + bonus + optional extra damage) and store it as homebrew. |
 | `POST /v1/encounter/difficulty` | Encounter difficulty: `{"party_levels": [3, 3, 4], "monsters": ["goblin", 0.5], "edition": "2014"}`. 2014 uses XP thresholds and the monster-count multiplier; 2024 uses the XP budget. |
 | `GET /v1/nombres-es` | Spanish display names by group (`spells`, `monsters`, `items`, `conditions`, `skills`...) and slug. |

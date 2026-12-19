@@ -14,12 +14,19 @@ from dnd5e_engine import (
     resolve_short_rest,
     roll_dice_str,
 )
-from dnd5e_srd_data.loader import BundledAssetLoader, OverlayAssetLoader
+from dnd5e_srd_data.ediciones import EditedAssetLoader
+from dnd5e_srd_data.loader import (
+    AssetLoader,
+    BundledAssetLoader,
+    MemoryAssetLoader,
+    OverlayAssetLoader,
+)
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from nat20_bridge import __version__
+from nat20_bridge.ediciones import EdicionesStore, ModosStore
 from nat20_bridge.homebrew import HomebrewStore
 from nat20_bridge.models import (
     ABILITY_ALIASES,
@@ -31,8 +38,9 @@ from nat20_bridge.models import (
 )
 from nat20_bridge.routes_combat import build_combat_router
 from nat20_bridge.routes_content import build_content_router
+from nat20_bridge.routes_propio import build_propio_router
 from nat20_bridge.sheet import derive_sheet
-from nat20_bridge.state import BridgeState
+from nat20_bridge.state import BridgeState, ajustes_en_uso
 
 
 def _do_roll(req: _RollRequest) -> dict[str, Any]:
@@ -161,6 +169,25 @@ class _LongRestRequest(BaseModel):
     seed: int | None = None
 
 
+def build_loader(
+    store: HomebrewStore, ediciones: EdicionesStore, modos_store: ModosStore
+) -> OverlayAssetLoader:
+    """El loader que usa todo el bridge, según los modos prendidos.
+
+    Capas, de abajo hacia arriba: el corpus oficial de la edición en juego;
+    encima los cambios del modo edición (si está prendido); y al costado el
+    contenido propio (modo homebrew), que nunca pisa lo oficial porque sus
+    slugs empiezan con ``hb-``."""
+    modos = modos_store.modos
+    base: AssetLoader = BundledAssetLoader(edition=modos.edicion)  # type: ignore[arg-type]
+    if modos.edicion_contenido:
+        parches = ediciones.parches_activos(modos.edicion)
+        if any(parches.values()):
+            base = EditedAssetLoader(base=base, parches=parches)
+    overlay = store.as_memory_loader(modos.edicion) if modos.homebrew else MemoryAssetLoader()
+    return OverlayAssetLoader(base=base, overlay=overlay)
+
+
 def create_app(state: BridgeState) -> FastAPI:
     app = FastAPI(title="nat20-bridge", version=__version__)
     # The ST extension fetches cross-origin from the SillyTavern page; the
@@ -177,9 +204,15 @@ def create_app(state: BridgeState) -> FastAPI:
     # in-memory layer after an add/remove without restarting the process.
     store = HomebrewStore(state.homebrew_path)
     state.homebrew_store = store
+    ediciones = EdicionesStore(state.data_dir / "ediciones.json")
+    state.ediciones_store = ediciones
+    modos_store = ModosStore(
+        state.data_dir / "modos.json", edicion_por_defecto=state.default_edition
+    )
+    state.modos_store = modos_store
 
     def _refresh_loader() -> None:
-        loader = OverlayAssetLoader(base=BundledAssetLoader(), overlay=store.as_memory_loader())
+        loader = build_loader(store, ediciones, modos_store)
         state.loader = loader
         configure_lib_loader(loader)
 
@@ -206,6 +239,7 @@ def create_app(state: BridgeState) -> FastAPI:
                 loader=state.loader,
                 hp_current=req.hp_current,
                 spells_known=req.spells_known,
+                ajustes=ajustes_en_uso(state, req.ajustes),
             )
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -238,5 +272,6 @@ def create_app(state: BridgeState) -> FastAPI:
 
     app.include_router(build_combat_router(state))
     app.include_router(build_content_router(state))
+    app.include_router(build_propio_router(state))
 
     return app

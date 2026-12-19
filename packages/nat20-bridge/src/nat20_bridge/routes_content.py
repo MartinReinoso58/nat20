@@ -91,12 +91,14 @@ def _get_entry(state: BridgeState, category: str, slug: str) -> dict[str, Any]:
     return dumped
 
 
-def _homebrew_add(state: BridgeState, category: str, raw: dict[str, Any]) -> dict[str, str]:
+def _homebrew_add(
+    state: BridgeState, category: str, raw: dict[str, Any], edicion: str = "ambas"
+) -> dict[str, str]:
     checked = _check_category(category)
     assert state.homebrew_store is not None
     assert state.refresh_loader is not None
     try:
-        slug = state.homebrew_store.add(checked, raw)
+        slug = state.homebrew_store.add(checked, raw, edicion=edicion)
     except HomebrewValidationError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     state.refresh_loader()
@@ -175,8 +177,8 @@ def build_content_router(state: BridgeState) -> APIRouter:
         return _get_entry(state, category, slug)
 
     @router.post("/v1/homebrew/{category}")
-    def homebrew_add(category: str, raw: dict[str, Any]) -> dict[str, str]:
-        return _homebrew_add(state, category, raw)
+    def homebrew_add(category: str, raw: dict[str, Any], edicion: str = "ambas") -> dict[str, str]:
+        return _homebrew_add(state, category, raw, edicion)
 
     @router.get("/v1/homebrew")
     def homebrew_list() -> dict[str, dict[str, str]]:
