@@ -72,7 +72,9 @@
         "value": null
       },
       "save": {
-        "ability": [],
+        "ability": [
+          "wis"
+        ],
         "dc": {
           "calculation": "spellcasting",
           "formula": ""
@@ -176,7 +178,7 @@
     "value": 120
   },
   "review": {
-    "known_divergence": null,
+    "known_divergence": "Foundry deja vac\u00eda la caracter\u00edstica de la salvaci\u00f3n; el SRD 5.2 dice Sabidur\u00eda.",
     "requires_user_decision": false
   },
   "ritual": false,

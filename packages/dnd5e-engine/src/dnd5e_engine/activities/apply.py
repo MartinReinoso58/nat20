@@ -135,7 +135,11 @@ def apply_damage(
             )
             continue
         srd_type = cast(DamageType, damage_type_str)
-        final_amount = _apply_modifiers(amount, srd_type, resistances, immunities, vulnerabilities)
+        # Un dado bajo con modificador negativo (1d4 - 2) no puede curar: el
+        # daño nunca baja de 0.
+        final_amount = _apply_modifiers(
+            max(0, amount), srd_type, resistances, immunities, vulnerabilities
+        )
         total_dealt += final_amount
         is_overkill = final_amount > target.hp_current
         # C18 §Monster action economy — SRD 5.2 stat-block trait "Undead

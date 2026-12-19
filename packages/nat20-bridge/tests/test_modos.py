@@ -299,3 +299,11 @@ def test_ajustes_en_combate(client: TestClient) -> None:
 def test_ajustes_invalidos_son_422(client: TestClient) -> None:
     resp = client.post("/v1/party/validate", json=_BROM | {"ajustes": {"hp_max": 0}})
     assert resp.status_code == 422
+
+
+def test_una_criatura_de_invocacion_sola_es_422(client: TestClient) -> None:
+    resp = client.post(
+        "/v1/combat", json={"seed": 1, "party": [_BROM], "monsters": ["giant-insect"]}
+    )
+    assert resp.status_code == 422
+    assert "summoned" in resp.json()["detail"]

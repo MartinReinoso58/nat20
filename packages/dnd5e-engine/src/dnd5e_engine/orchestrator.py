@@ -17231,18 +17231,39 @@ async def advance_monster_turn(
         assert chosen_target is not None  # mypy: narrowed by will_cast
         current = next(c for c in live.initiative if c.entity_id == current.entity_id)
         monster_action, cast_activity, spell = cast_selection
-        _resolve_monster_cast(live, current, chosen_target, monster_action, cast_activity, spell)
+        try:
+            _resolve_monster_cast(
+                live, current, chosen_target, monster_action, cast_activity, spell
+            )
+        except ValueError as exc:
+            _monster_action_unresolvable(current, exc)
     elif will_attack:
         # Re-read the actor snapshot — the move loop above may have
         # rebuilt the initiative slot with decremented movement_remaining;
         # the resolver runs against the post-move Combatant.
         current = next(c for c in live.initiative if c.entity_id == current.entity_id)
         assert chosen_target is not None  # mypy: narrowed by will_attack
-        _resolve_monster_parts(live, current, chosen_target, monster_parts)
+        try:
+            _resolve_monster_parts(live, current, chosen_target, monster_parts)
+        except ValueError as exc:
+            _monster_action_unresolvable(current, exc)
 
     # Advance the turn — the single shared path (F3a); this site used to carry
     # its own copy of the wrap-and-emit block.
     _end_turn_and_advance(live, current.entity_id)
+
+
+def _monster_action_unresolvable(current: Combatant, exc: ValueError) -> None:
+    """Una acción del bloque de estadísticas que el motor no sabe resolver
+    (un dato incompleto del corpus) no traba el combate: se registra y el turno
+    del monstruo termina igual. Sin esto, cada ``advance_monster_turn`` sobre
+    ese monstruo volvería a fallar y nadie podría seguir jugando."""
+    _LOGGER.warning(
+        "monster_action_unresolvable actor=%s name=%s error=%s",
+        current.entity_id,
+        current.name,
+        exc,
+    )
 
 
 def drain_pending_events(handle: CombatHandle) -> list[CombatEvent]:

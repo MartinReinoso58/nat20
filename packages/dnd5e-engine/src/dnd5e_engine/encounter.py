@@ -233,7 +233,7 @@ def evaluate_encounter(
     if edition == "2014":
         multiplier = encounter_multiplier_2014(len(crs), party_size)
         adjusted = int(total * multiplier)
-        names = ("easy", "medium", "hard", "deadly")
+        names: tuple[str, ...] = ("easy", "medium", "hard", "deadly")
         sums = [sum(THRESHOLDS_2014[lv][i] for lv in party_levels) for i in range(4)]
         difficulty = "trivial"
         for name, limit in zip(names, sums, strict=True):

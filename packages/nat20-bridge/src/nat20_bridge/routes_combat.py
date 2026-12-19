@@ -34,6 +34,7 @@ from dnd5e_engine import (
     start_combat,
     submit_player_intent,
 )
+from dnd5e_engine.activities.conjuration import uses_summon_roll_data
 from dnd5e_engine.events import CombatantJoined
 from dnd5e_engine.orchestrator import IntentRejectedError
 from dnd5e_engine.specs import Side
@@ -177,6 +178,13 @@ def _build_encounter_specs(
         monster = loader.get_monster(slug)
         if monster is None:
             raise HTTPException(status_code=404, detail=f"unknown monster: {slug!r}")
+        if uses_summon_roll_data(monster):
+            # Sus números salen del conjuro que la invoca (nivel, modificador
+            # del lanzador): sola no tiene valores y sus ataques no resuelven.
+            raise HTTPException(
+                status_code=422,
+                detail=f"{slug!r} is a summoned creature: it joins combat through its spell",
+            )
         n = first_number + i
         entity_id = f"mon:{slug}-{n}"
         enc = EncounterMemberSpec(

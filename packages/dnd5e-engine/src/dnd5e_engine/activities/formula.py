@@ -170,6 +170,10 @@ def _resolve_token(
     if token == _TOKEN_MOD:
         if ability is None and ctx.parent_chain:
             ability = ctx.item_user_ability
+        if ability is None and ctx.caster.entity_type != "Character":
+            # Bloque de estadísticas sin característica propia (Torbellino del
+            # elemental de aire 2024: 4d10 + @mod): Foundry usa la Fuerza.
+            ability = "str"
         if ability is None:
             raise ValueError(
                 f"@mod requires a governing ability but none was supplied for {token!r}"
