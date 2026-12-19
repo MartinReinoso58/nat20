@@ -25,6 +25,10 @@ Attribution:
   same method as Kobold Fight Club / Kobold+ Fight Club
   (https://github.com/fantasycalendar/kobold-plus-fight-club), MIT. No code was
   copied.
+- Spanish display names (dnd5e_srd_data/nombres_es.json) are taken from the
+  names in ravanno-dnd5e-es (https://github.com/ravanno/ravanno-dnd5e-es),
+  the Spanish SRD translation for Foundry VTT by Juan J. Fernández and
+  contributors, MIT. Only names are used, not descriptions.
 - Original source: System Reference Document 5.1 and 5.2 by Wizards of the
   Coast LLC, CC-BY-4.0.
 

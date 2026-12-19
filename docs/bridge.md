@@ -81,6 +81,9 @@ unknown intent key, a missing field, a value of the wrong type), whose
 | `GET /v1/homebrew` | List all homebrew slugs and their categories. |
 | `DELETE /v1/homebrew/{slug}` | Remove a homebrew entry. |
 | `POST /v1/forge/item` | Generate a homebrew magic-weapon variant (base weapon + bonus + optional extra damage) and store it as homebrew. |
+| `POST /v1/encounter/difficulty` | Encounter difficulty: `{"party_levels": [3, 3, 4], "monsters": ["goblin", 0.5], "edition": "2014"}`. 2014 uses XP thresholds and the monster-count multiplier; 2024 uses the XP budget. |
+| `GET /v1/nombres-es` | Spanish display names by group (`spells`, `monsters`, `items`, `conditions`, `skills`...) and slug. |
+| `GET /v1/nombres-es/{grupo}` | Spanish names for one group. |
 
 Combat and content routes read through the same overlay loader, so any
 homebrew entry you've imported is visible everywhere a canonical slug would

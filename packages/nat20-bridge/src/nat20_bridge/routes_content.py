@@ -15,6 +15,7 @@ from typing import Any
 
 from dnd5e_engine.encounter import evaluate_encounter
 from dnd5e_srd_data.loader import Category
+from dnd5e_srd_data.nombres import nombres_es
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel
 
@@ -155,6 +156,13 @@ def _encounter(req: _EncounterRequest) -> dict[str, Any]:
     return asdict(result)
 
 
+def _spanish_group(grupo: str) -> dict[str, str]:
+    group = nombres_es().get(grupo)
+    if group is None:
+        raise HTTPException(status_code=404, detail=f"grupo desconocido: {grupo!r}")
+    return group
+
+
 def build_content_router(state: BridgeState) -> APIRouter:
     router = APIRouter()
 
@@ -181,6 +189,15 @@ def build_content_router(state: BridgeState) -> APIRouter:
     @router.post("/v1/forge/item")
     def forge(req: _ForgeItemRequest) -> dict[str, str]:
         return _forge(state, req)
+
+    @router.get("/v1/nombres-es")
+    def spanish_names() -> dict[str, dict[str, str]]:
+        """Nombres en español por grupo (spells, monsters, conditions...) y slug."""
+        return nombres_es()
+
+    @router.get("/v1/nombres-es/{grupo}")
+    def spanish_names_group(grupo: str) -> dict[str, str]:
+        return _spanish_group(grupo)
 
     @router.post("/v1/encounter/difficulty")
     def encounter_difficulty(req: _EncounterRequest) -> dict[str, Any]:
