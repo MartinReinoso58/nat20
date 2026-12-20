@@ -100,3 +100,22 @@ muestra arriba en rojo, como corresponde.
   bien; barrido masivo 2014 7977/7982 y 2024 2216/2220 (los que faltan son
   del propio barrido, que pide subir una característica de 20); navegador al
   azar por el creador y la hoja sin errores de JavaScript.
+
+## Parte 4: laboratorio de pruebas (2026-12-20)
+
+* Uso real en el navegador: guerrero 5 y maga 5 contra 4 goblins. Dificultad
+  2014 "fácil" (500 PX ajustados); 100 simulaciones en unos 5 s con 100 % de
+  victorias y 3,4 rondas en promedio; combate a la vista jugado turno a turno
+  hasta "¡Ganaron los personajes!", sin errores de JavaScript.
+* Errores encontrados y arreglados: la maga sin armas pegaba con el puño (ahora
+  usa sus trucos, y también los prefiere si su característica mágica es mejor
+  que Fuerza y Destreza); se repetían renglones de "no pudo atacar"; las
+  simulaciones nunca terminaban antes del tope (ahora paran cuando cae un
+  bando); el daño de un ataque de oportunidad se anotaba a otro; quedaban
+  renglones en inglés ("moves 5 ft"); el turno podía quedar en un goblin
+  muerto (ahora se salta solo).
+* Pruebas nuevas del bridge: 7 (monstruos, simulación con misma semilla,
+  combate entero sin turnos de muertos y narrado en español, acción imposible,
+  combate inexistente).
+* Revisión de todo junto: bridge 182, partes 1 a 3 en el navegador otra vez y
+  navegador al azar sin errores de JavaScript.

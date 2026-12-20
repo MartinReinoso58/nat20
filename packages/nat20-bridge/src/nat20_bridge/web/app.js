@@ -153,6 +153,7 @@ async function navegar() {
   if (h.startsWith("#crear/")) return abrirPersonaje(h.slice(7), "crear");
   if (h.startsWith("#subir/")) return abrirPersonaje(h.slice(7), "subir");
   if (h === "#nuevo") return nuevoPersonaje();
+  if (h === "#lab") return vistaLaboratorio();
   return vistaInicio();
 }
 

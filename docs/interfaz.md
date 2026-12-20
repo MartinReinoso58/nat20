@@ -33,6 +33,21 @@ si ya está abierto, solo abre la página).
   (promedio, tirada de Nat20 o el número de tu dado), qué gana en ese nivel
   (rasgos y subclase si toca), elecciones nuevas, conjuros y resumen. Se
   puede cancelar y vuelve todo como estaba.
+* **Laboratorio** (arriba, "Laboratorio"): elegir el grupo entre los
+  personajes guardados de las reglas activas y los enemigos (buscador de
+  monstruos con VD, PG y CA, cantidad con − y +). Muestra la dificultad del
+  encuentro según las reglas de la edición. Dos modos:
+  * **Simular**: el mismo combate muchas veces (hasta 500, con tope de
+    rondas). Da porcentaje de victorias, derrotas y sin terminar, rondas en
+    promedio, un gráfico de cuántas rondas duró y, por personaje, daño por
+    ronda y por combate, acierto, cuántas veces cae o muere y PG al final.
+    Con la misma semilla sale siempre lo mismo.
+  * **Combate a la vista**: orden de iniciativa con barras de vida y lo que
+    pasa narrado en español. En el turno de un personaje: elegir objetivo,
+    atacar con cada arma, lanzar un conjuro (con el espacio), Esquivar,
+    Correr, Destrabarse, "Turno automático" o "Terminar turno". Los
+    monstruos juegan solos ("Jugar hasta mi turno"). Los muertos pierden el
+    turno solos.
 * **Hoja**, con cajas fijas arriba (CA, PG, velocidad, iniciativa, bono de
   competencia, percepción pasiva) y pestañas:
   * **Construcción**: raza/especie, trasfondo, clase, nivel, subclase
@@ -80,9 +95,12 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
   es una alternativa a la visión en la oscuridad; se puede poner a mano.
 * La iniciativa de la hoja suma Alerta y Aprendiz de todo; el combate del
   motor todavía solo suma Alerta.
-* Etapas siguientes propuestas: creador paso a paso, laboratorio de pruebas
-  (combates y simulaciones), compendio, exportar a PDF, subir de nivel y
-  pantalla de contenido propio.
+* Laboratorio: la estrategia automática es simple (ataca al enemigo con
+  menos vida con su mejor arma, o con un truco de daño si lanza conjuros
+  mejor de lo que pega). No gasta espacios de conjuro, rasgos con usos ni
+  acciones adicionales por su cuenta; para eso está el combate a la vista.
+  Los enemigos son monstruos del compendio (no personajes contra
+  personajes). El tablero es una grilla de 12 × 12 que no se dibuja.
 
 ## Para programar
 
@@ -95,4 +113,8 @@ JavaScript sin compilar). Las rutas que usa están en `interfaz.py`:
 | `GET /v1/interfaz/ficha/{especie\|clase\|subclase\|trasfondo}/{slug}` | Ficha de una opción para el creador: datos armados desde el motor y rasgos con descripción sin marcado de Foundry. |
 | `POST /v1/interfaz/elecciones` | Para una construcción (`build`), lo que hay que elegir y cuántas opciones; `competencias` (idiomas y herramientas fijos; sus elecciones van con `motor: false`) e `iniciados` (cada Iniciado en la magia con sus listas). |
 | `POST /v1/interfaz/hoja` | La hoja: lo del motor más bonos de habilidades/salvaciones, iniciativa, armaduras, ataques con arma, rasgos con nombre y `conjuros_clase` (trucos, cantidad, modo conocidos/preparados y nivel máximo por clase). |
+| `GET /v1/laboratorio/monstruos` | Monstruos de la edición con nombre en español, VD, PG y CA. |
+| `POST /v1/laboratorio/simular` | `personajes` (nombre + datos guardados), `monstruos` (slug + cantidad), `veces`, `rondas`, `semilla`: estadísticas de muchas peleas. |
+| `POST /v1/laboratorio/combate` | Empieza un combate a la vista; devuelve `combate` (id), `narracion` y `vista` (orden, turno actual, opciones del personaje). |
+| `GET /v1/laboratorio/combate/{id}`, `POST .../accion`, `POST .../auto`, `POST .../terminar` | Ver, hacer una acción (como un `PlayerIntent` del motor, con `actor_id`), jugar el turno de quien toque, cerrar. |
 | `GET/POST /v1/personajes`, `GET/PUT/DELETE /v1/personajes/{id}` | Personajes guardados. |

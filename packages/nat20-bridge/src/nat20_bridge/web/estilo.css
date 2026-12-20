@@ -218,3 +218,35 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .acciones-pie { display: flex; gap: .5rem; }
 .hoja-cabecera .boton.chico { white-space: nowrap; }
 .alerta { color: var(--rojo); }
+
+/* ---- laboratorio */
+.lab-grilla { display: grid; grid-template-columns: 1fr 1.4fr; gap: 1rem; }
+.lab-pj { display: flex; gap: .5rem; align-items: baseline; padding: .35rem 0; border-bottom: 1px solid #f0e9dc; cursor: pointer; }
+.cantidad { display: inline-flex; align-items: center; gap: .25rem; }
+.lab-acciones .acciones { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .5rem; }
+.caja.bien .caja-num { color: var(--verde); }
+.caja.mal .caja-num { color: var(--rojo); }
+.histograma { display: flex; align-items: flex-end; gap: .35rem; height: 160px; padding: .5rem 0; overflow-x: auto; }
+.barra-h { display: flex; flex-direction: column; align-items: center; gap: .15rem; min-width: 1.8rem; }
+.barra-v { width: 1.4rem; background: var(--rojo); border-radius: 4px 4px 0 0; }
+.barra-n { font-size: .75rem; color: var(--tinta-suave); }
+.barra-x { font-size: .8rem; font-weight: 600; }
+.combate-cabecera { display: flex; justify-content: space-between; align-items: center; }
+.combate-grilla { display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.25rem; }
+.orden { list-style: none; padding: 0; margin: 0; display: grid; gap: .3rem; }
+.fila-ini { display: grid; grid-template-columns: 2rem 1fr 5rem 4rem; gap: .5rem; align-items: center; padding: .35rem .5rem;
+  border: 1px solid var(--borde); border-radius: 8px; background: #fff; }
+.fila-ini.actual { border-color: var(--oro); box-shadow: 0 0 0 2px rgba(185, 138, 46, .35); }
+.fila-ini.caido { opacity: .5; text-decoration: line-through; }
+.fila-ini.enemigo .quien b { color: var(--rojo); }
+.fila-ini .ini { font-weight: 700; text-align: center; color: var(--tinta-suave); }
+.vida { height: .5rem; background: #eee3d0; border-radius: 4px; overflow: hidden; }
+.vida-barra { display: block; height: 100%; background: var(--verde); }
+.enemigo .vida-barra { background: var(--rojo); }
+.fila-ini .pg { font-size: .85rem; text-align: right; }
+.mando { display: grid; gap: .5rem; }
+.mando .acciones { display: flex; gap: .4rem; flex-wrap: wrap; align-items: center; }
+.log { max-height: 22rem; overflow: auto; border: 1px solid var(--borde); border-radius: 8px; background: #fff; padding: .5rem .75rem; font-size: .9rem; }
+.log p { margin: .15rem 0; }
+.log p.ronda { font-weight: 700; color: var(--rojo); margin-top: .5rem; }
+@media (max-width: 860px) { .lab-grilla, .combate-grilla { grid-template-columns: 1fr; } }

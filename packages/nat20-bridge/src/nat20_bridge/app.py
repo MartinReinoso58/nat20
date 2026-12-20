@@ -31,6 +31,7 @@ from nat20_bridge import __version__
 from nat20_bridge.ediciones import EdicionesStore, ModosStore
 from nat20_bridge.homebrew import HomebrewStore
 from nat20_bridge.interfaz import build_interfaz_router
+from nat20_bridge.laboratorio import build_laboratorio_router
 from nat20_bridge.models import (
     ABILITY_ALIASES,
     AbilityScoresModel,
@@ -280,6 +281,7 @@ def create_app(state: BridgeState) -> FastAPI:
     app.include_router(build_content_router(state))
     app.include_router(build_propio_router(state))
     app.include_router(build_interfaz_router(state))
+    app.include_router(build_laboratorio_router(state))
     # La interfaz (la web que abre el ícono del escritorio), en "/". Va al
     # final: las rutas /v1 de arriba se resuelven antes que estos archivos.
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="interfaz")

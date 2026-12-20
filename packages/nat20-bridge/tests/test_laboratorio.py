@@ -1,0 +1,142 @@
+"""El laboratorio de pruebas: simulaciones repetidas y combate a la vista."""
+
+from pathlib import Path
+from typing import Any
+
+import pytest
+from fastapi.testclient import TestClient
+
+from nat20_bridge.app import create_app
+from nat20_bridge.narrar_es import narrar
+from nat20_bridge.state import BridgeState
+
+GUERRERO: dict[str, Any] = {
+    "nombre": "Tordek",
+    "datos": {
+        "build": {
+            "species_slug": "hill-dwarf",
+            "classes": {"fighter": 5},
+            "subclass_slug": "champion",
+            "background_slug": "soldier",
+            "ability_scores": {"str": 16, "dex": 12, "con": 14, "int": 10, "wis": 10, "cha": 8},
+            "equipment": ["longsword", "chain-mail", "shield"],
+            "attuned_items": [],
+        },
+        "_tokens": ["skill:acrobatics", "skill:history", "defense"],
+        "conjuros": [],
+    },
+}
+MAGA: dict[str, Any] = {
+    "nombre": "Merlina",
+    "datos": {
+        "build": {
+            "species_slug": "high-elf",
+            "classes": {"wizard": 5},
+            "background_slug": "sage",
+            "ability_scores": {"str": 8, "dex": 14, "con": 14, "int": 16, "wis": 12, "cha": 10},
+            "equipment": ["quarterstaff"],
+            "attuned_items": [],
+        },
+        "_tokens": ["skill:arcana", "skill:investigation"],
+        "conjuros": ["fire-bolt", "magic-missile", "shield", "fireball"],
+    },
+}
+
+
+@pytest.fixture
+def lab(tmp_path: Path) -> TestClient:
+    state = BridgeState(homebrew_path=tmp_path / "homebrew.json", default_edition="2014")
+    return TestClient(create_app(state))
+
+
+def test_lista_de_monstruos(lab: TestClient) -> None:
+    filas = lab.get("/v1/laboratorio/monstruos").json()
+    goblin = next(f for f in filas if f["slug"] == "goblin")
+    assert goblin["vd"] == "1/4"
+    assert goblin["pg"] > 0 and goblin["ca"] > 0
+
+
+def test_simular_da_estadisticas(lab: TestClient) -> None:
+    body = {
+        "personajes": [GUERRERO, MAGA],
+        "monstruos": [{"slug": "goblin", "cantidad": 3}],
+        "veces": 10,
+        "semilla": 7,
+    }
+    r = lab.post("/v1/laboratorio/simular", json=body)
+    assert r.status_code == 200, r.text
+    res = r.json()
+    assert res["veces"] == 10
+    assert res["victorias"] + res["derrotas"] + res["sin_terminar"] == pytest.approx(100)
+    assert res["victorias"] > 50
+    # Termina apenas cae un bando: no llega al tope de rondas.
+    assert res["rondas_max"] < 15
+    pjs = {p["nombre"]: p for p in res["personajes"]}
+    assert pjs["Tordek"]["danio_total"] > 0
+    assert pjs["Merlina"]["danio_total"] > 0
+    # Misma semilla, mismo resultado.
+    assert lab.post("/v1/laboratorio/simular", json=body).json()["victorias"] == res["victorias"]
+
+
+def test_simular_rechaza_monstruo_desconocido(lab: TestClient) -> None:
+    body = {"personajes": [GUERRERO], "monstruos": [{"slug": "no-existe", "cantidad": 1}]}
+    assert lab.post("/v1/laboratorio/simular", json=body).status_code in (404, 422)
+
+
+def test_combate_a_la_vista(lab: TestClient) -> None:
+    body = {
+        "personajes": [GUERRERO, MAGA],
+        "monstruos": [{"slug": "goblin", "cantidad": 2}],
+        "semilla": 3,
+    }
+    r = lab.post("/v1/laboratorio/combate", json=body)
+    assert r.status_code == 200, r.text
+    cid = r.json()["combate"]
+    v = r.json()["vista"]
+    assert len(v["orden"]) == 4
+    assert lab.get(f"/v1/laboratorio/combate/{cid}").status_code == 200
+    textos: list[str] = []
+    for _ in range(80):
+        paso = lab.post(f"/v1/laboratorio/combate/{cid}/auto").json()
+        textos += paso["narracion"]
+        actual = paso["vista"]["actual"]
+        caido = next((f for f in paso["vista"]["orden"] if f["id"] == actual), {})
+        # Nunca queda el turno en una criatura muerta.
+        assert paso["vista"]["terminado"] or not caido.get("muerto")
+        if paso["vista"]["terminado"]:
+            break
+    assert paso["vista"]["terminado"]
+    # La maga usa su truco en vez del bastón.
+    assert any("Merlina lanza" in t for t in textos)
+    assert all(" moves " not in t and " attacks " not in t for t in textos)
+    fin = lab.post(f"/v1/laboratorio/combate/{cid}/terminar").json()
+    assert fin["resultado"] in ("victory", "defeat_tpk", "forced")
+    assert lab.get(f"/v1/laboratorio/combate/{cid}").status_code == 404
+
+
+def test_accion_imposible_avisa(lab: TestClient) -> None:
+    body = {"personajes": [GUERRERO], "monstruos": [{"slug": "goblin", "cantidad": 1}]}
+    cid = lab.post("/v1/laboratorio/combate", json=body).json()["combate"]
+    r = lab.post(
+        f"/v1/laboratorio/combate/{cid}/accion",
+        json={"actor_id": "char:p0", "intent_type": "cast_spell", "spell_id": "fireball"},
+    )
+    # El motor la rechaza (409) o la anota como intento fallido.
+    assert r.status_code == 409 or r.json()["fallo"]
+
+
+def test_combate_inexistente(lab: TestClient) -> None:
+    assert lab.get("/v1/laboratorio/combate/lab999").status_code == 404
+    assert lab.post("/v1/laboratorio/combate/lab999/auto").status_code == 404
+
+
+def test_narracion_en_espanol() -> None:
+    nombres = {"a": "Ana", "b": "Orco"}
+    lineas = narrar(
+        [
+            {"type": "turn_started", "actor_id": "a", "round": 1},
+            {"type": "damage_applied", "target_id": "b", "amount": 4, "damage_type": "fire"},
+        ],
+        nombres,
+    )
+    assert lineas and all("fire" not in t for t in lineas)
