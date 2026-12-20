@@ -21,6 +21,35 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "skills:ani",
+              "skills:med",
+              "skills:nat",
+              "skills:prc",
+              "skills:ste",
+              "skills:sur"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "hab0tortle-motm",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {

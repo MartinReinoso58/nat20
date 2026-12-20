@@ -1,4 +1,4 @@
-# Interfaz de Nat20 (etapa 1)
+# Interfaz de Nat20
 
 Una página web local para armar personajes y ver su hoja, con todas las cuentas
 hechas por el motor. Todo en español, con el selector de reglas 2014 / 2024
@@ -20,6 +20,19 @@ si ya está abierto, solo abre la página).
 ## Pantallas
 
 * **Inicio**: los personajes guardados (abrir, borrar) y "Nuevo personaje".
+* **Creador paso a paso** (al tocar "Nuevo personaje"): reglas y nombre,
+  raza/especie, clase (con nivel y subclase), trasfondo, características
+  (matriz estándar con desplegables, a mano o compra por puntos con contador
+  de 27), elecciones, conjuros (si lanza), equipo y revisión con lo que falta.
+  Cada opción muestra al lado su ficha: tamaño, velocidad, visión, bonos,
+  competencias, lo que se elige y los rasgos (de clase y subclase, por nivel).
+  Las cajas de arriba (CA, PG...) se recalculan en cada paso. Al final, "Ver
+  la hoja completa".
+* **Subir de nivel** (botón en la hoja): elegir la clase (o una nueva, con
+  aviso si no cumple el requisito de multiclase de 13), puntos de golpe
+  (promedio, tirada de Nat20 o el número de tu dado), qué gana en ese nivel
+  (rasgos y subclase si toca), elecciones nuevas, conjuros y resumen. Se
+  puede cancelar y vuelve todo como estaba.
 * **Hoja**, con cajas fijas arriba (CA, PG, velocidad, iniciativa, bono de
   competencia, percepción pasiva) y pestañas:
   * **Construcción**: raza/especie, trasfondo, clase, nivel, subclase
@@ -27,14 +40,22 @@ si ya está abierto, solo abre la página).
     matriz estándar), y **Elecciones**: todo lo que la combinación pide
     elegir (habilidades, pericia, estilos de combate, invocaciones, puntos de
     raza 2014, mejora de trasfondo 2024, mejoras de característica o dote, el
-    +1 de las medias dotes, la dote del humano variante). Cada elección dice
-    cuántas faltan. Abajo, "Ajustes a mano" (modo edición).
-  * **Características**: valores y modificadores, salvaciones y habilidades
-    con su bono (competencia y pericia marcadas).
+    +1 de las medias dotes, la dote del humano variante, idiomas y
+    herramientas a elección, Iniciado en la magia con su lista, trucos y
+    conjuro). Cada elección dice cuántas faltan. No deja gastar una elección
+    en algo que ya se tiene (una habilidad del trasfondo, el Común de la
+    raza). Abajo, "Ajustes a mano" (modo edición).
+  * **Características**: valores y modificadores, competencias (idiomas,
+    herramientas, armaduras, armas), salvaciones y habilidades con su bono
+    (competencia y pericia marcadas).
   * **Combate**: ataques con arma (bono y daño), PG actuales y máximos,
     dados de golpe, resistencias, sentidos y movimiento.
   * **Rasgos y dotes**: con su descripción.
-  * **Conjuros**: espacios de conjuro y la lista de conocidos/preparados.
+  * **Conjuros**: espacios de conjuro y, por cada clase lanzadora, cuántos
+    trucos y conjuros conoce o prepara (con contador; avisa si se pasa), un
+    buscador con la lista de esa clase hasta el nivel de conjuro que alcanza
+    (casilla para otras listas: Secretos mágicos y similares) y los conjuros
+    que dan dotes y rasgos (Iniciado en la magia).
   * **Equipo**: buscador de los objetos de la edición; armadura y escudo
     cuentan como puestos; casilla de sintonía en los que la piden.
   * **Notas**: texto libre.
@@ -48,10 +69,17 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
 
 ## Qué no hace todavía
 
-* No controla cuántos conjuros se conocen ni de qué lista, ni idiomas ni
-  herramientas.
-* Iniciado en la magia (2024) y Iniciado de Strixhaven no tienen su
-  elección en pantalla todavía.
+* Iniciado de Strixhaven no tiene su elección en pantalla todavía.
+* El motor maneja una sola subclase (la de la primera clase): en multiclase,
+  la subclase de la segunda clase no se puede elegir todavía.
+* Las tiradas de puntos de golpe se guardan por clase; si se cambia el nivel a
+  mano en Construcción, los niveles sin tirada usan el promedio.
+* Los idiomas y herramientas se muestran en la hoja pero el motor no los usa
+  (no cambian nada en combate).
+* Linaje personalizado (Tasha): la habilidad a elección no se ofrece porque
+  es una alternativa a la visión en la oscuridad; se puede poner a mano.
+* La iniciativa de la hoja suma Alerta y Aprendiz de todo; el combate del
+  motor todavía solo suma Alerta.
 * Etapas siguientes propuestas: creador paso a paso, laboratorio de pruebas
   (combates y simulaciones), compendio, exportar a PDF, subir de nivel y
   pantalla de contenido propio.
@@ -64,6 +92,7 @@ JavaScript sin compilar). Las rutas que usa están en `interfaz.py`:
 | Ruta | Qué hace |
 |---|---|
 | `GET /v1/interfaz/catalogo` | Especies, clases con subclases, trasfondos, dotes, armas, armaduras, objetos, conjuros y habilidades, con nombre en español cuando lo hay. |
-| `POST /v1/interfaz/elecciones` | Para una construcción (`build`), lo que hay que elegir y cuántas opciones. |
-| `POST /v1/interfaz/hoja` | La hoja: lo del motor más bonos de habilidades/salvaciones, ataques con arma y rasgos con nombre. |
+| `GET /v1/interfaz/ficha/{especie\|clase\|subclase\|trasfondo}/{slug}` | Ficha de una opción para el creador: datos armados desde el motor y rasgos con descripción sin marcado de Foundry. |
+| `POST /v1/interfaz/elecciones` | Para una construcción (`build`), lo que hay que elegir y cuántas opciones; `competencias` (idiomas y herramientas fijos; sus elecciones van con `motor: false`) e `iniciados` (cada Iniciado en la magia con sus listas). |
+| `POST /v1/interfaz/hoja` | La hoja: lo del motor más bonos de habilidades/salvaciones, iniciativa, armaduras, ataques con arma, rasgos con nombre y `conjuros_clase` (trucos, cantidad, modo conocidos/preparados y nivel máximo por clase). |
 | `GET/POST /v1/personajes`, `GET/PUT/DELETE /v1/personajes/{id}` | Personajes guardados. |

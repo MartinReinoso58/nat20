@@ -5,7 +5,7 @@
   "entry_kind": "feature",
   "feature_type": "species_trait",
   "foundry_id": "phbsptDwarvenTou",
-  "name": "Dwarven Toughness",
+  "name": "Dwarven Toughness (Dureza enana)",
   "passive_effects": [
     {
       "changes": [

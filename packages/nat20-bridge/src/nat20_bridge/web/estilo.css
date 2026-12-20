@@ -126,6 +126,7 @@ textarea { width: 100%; min-height: 9rem; resize: vertical; }
 .chip:hover { border-color: var(--oro); }
 .chip.si { background: var(--rojo); border-color: var(--rojo); color: #fff; }
 .chip:disabled { opacity: .45; cursor: not-allowed; }
+.boton:disabled, .boton:disabled:hover { background: #e6e0d6; color: #8a8178; border-color: #d8d0c4; cursor: not-allowed; box-shadow: none; }
 
 .mejora { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; }
 
@@ -167,3 +168,53 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
   .dos-col { grid-template-columns: 1fr; }
   .barra { flex-wrap: wrap; gap: .5rem; }
 }
+
+.contadores { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin: 0 0 .5rem; }
+.contador { font-size: .85rem; font-weight: 600; padding: .15rem .55rem; border-radius: 999px; background: #efe5d1; color: #6b5427; }
+.contador.lleno { background: #e3f0e4; color: var(--verde); }
+.contador.pasado { background: #fbecec; color: #7a1b1b; }
+.alerta { color: #a12a2a; }
+
+/* ---- creador paso a paso */
+.buscador input[type="checkbox"] { flex: 0 0 auto; min-width: 0; }
+.pasos { list-style: none; display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .25rem 0 1rem; }
+.pasos button { display: flex; align-items: center; gap: .4rem; border: 1px solid var(--borde); background: var(--papel);
+  border-radius: 999px; padding: .3rem .8rem .3rem .35rem; font: inherit; font-size: .9rem; cursor: pointer; color: var(--tinta); }
+.pasos .num { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%;
+  background: #ece3d2; font-size: .8rem; font-weight: 700; }
+.pasos .hecho .num { background: var(--verde); color: #fff; }
+.pasos .activo button { border-color: var(--rojo); color: var(--rojo); font-weight: 600; }
+.pasos .activo .num { background: var(--rojo); color: #fff; }
+.pie-creador { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  margin-top: 1rem; padding: .75rem 1rem; background: var(--papel); border: 1px solid var(--borde);
+  border-radius: var(--radio); box-shadow: var(--sombra); }
+.intro { margin: 0 0 .75rem; font-size: .95rem; }
+.opciones-reglas { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: .75rem; }
+.tarjeta-opcion { display: flex; flex-direction: column; gap: .35rem; text-align: left; padding: 1rem; font: inherit;
+  border: 2px solid var(--borde); border-radius: var(--radio); background: #fff; cursor: pointer; color: var(--tinta); }
+.tarjeta-opcion b { font-size: 1.1rem; font-family: Georgia, serif; }
+.tarjeta-opcion span { color: var(--tinta-suave); font-size: .9rem; }
+.tarjeta-opcion.elegida { border-color: var(--rojo); background: #fbf3f0; }
+.selector-grilla { display: grid; grid-template-columns: minmax(14rem, 1fr) 2fr; gap: 1rem; align-items: start; }
+.selector-col { display: flex; flex-direction: column; gap: .5rem; }
+.opciones-lista { max-height: 28rem; overflow: auto; border: 1px solid var(--borde); border-radius: 8px; background: #fff; }
+.opcion { display: block; width: 100%; text-align: left; border: 0; border-bottom: 1px solid #f0e9dc; background: transparent;
+  padding: .45rem .7rem; font: inherit; cursor: pointer; color: var(--tinta); }
+.opcion:hover { background: #faf5ec; }
+.opcion.elegida { background: var(--rojo); color: #fff; }
+.ficha { border: 1px solid var(--borde); border-radius: 8px; background: #fff; padding: .9rem 1rem; min-height: 10rem; }
+.ficha h3 { font-size: 1.2rem; color: var(--rojo); }
+.ficha h4 { margin: .8rem 0 .3rem; font-size: .95rem; }
+.datos-ficha { list-style: none; padding: 0; margin: 0 0 .5rem; display: grid; gap: .25rem; }
+.rasgo { border-top: 1px solid #f0e9dc; padding: .3rem 0; }
+.rasgo summary { cursor: pointer; }
+.rasgo p { white-space: pre-line; margin: .35rem 0 .2rem; color: var(--tinta-suave); font-size: .92rem; }
+.matriz { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .5rem; }
+.modo-creador [data-solo="caracteristicas"] > :not([data-seccion="caracteristicas"]) { display: none; }
+.modo-creador [data-solo="elecciones"] > :not([data-seccion="elecciones"]) { display: none; }
+.ok-creador { color: var(--verde); font-weight: 600; }
+.resumen-creador { color: var(--tinta-suave); }
+@media (max-width: 760px) { .selector-grilla { grid-template-columns: 1fr; } }
+.acciones-pie { display: flex; gap: .5rem; }
+.hoja-cabecera .boton.chico { white-space: nowrap; }
+.alerta { color: var(--rojo); }

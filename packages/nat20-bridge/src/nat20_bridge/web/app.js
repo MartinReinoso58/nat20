@@ -61,10 +61,15 @@ function el(tag, attrs, ...hijos) {
 }
 
 // Primero lo que empieza con lo buscado, después lo que lo contiene.
-function filtrarYOrdenar(lista, q, extra) {
-  const out = lista.filter((o) => extra(o) && (!q || o.nombre.toLowerCase().includes(q) || o.slug.includes(q.replace(/ /g, "-"))));
-  if (q) out.sort((a, b) => (b.nombre.toLowerCase().startsWith(q) - a.nombre.toLowerCase().startsWith(q)));
-  return out.slice(0, 80);
+// Sin tildes ni mayúsculas, para que "campeon" encuentre "Campeón".
+function normal(t) { return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
+
+function filtrarYOrdenar(lista, q, extra, tope) {
+  q = normal(q || "");
+  const ok = extra || (() => true);
+  const out = lista.filter((o) => ok(o) && (!q || normal(o.nombre).includes(q) || o.slug.includes(q.replace(/ /g, "-"))));
+  if (q) out.sort((a, b) => (normal(b.nombre).startsWith(q) - normal(a.nombre).startsWith(q)));
+  return out.slice(0, tope || 80);
 }
 
 function signo(n) { return n >= 0 ? `+${n}` : `${n}`; }
@@ -105,6 +110,8 @@ function traducirError(msg) {
     [/repeats skill picks/, () => "Elegiste la misma habilidad dos veces."],
     [/would raise (\w+) to (\d+); these increases stop at (\d+)/, (m) => `Una mejora llevaría ${({ strength: "Fuerza", dexterity: "Destreza", constitution: "Constitución", intelligence: "Inteligencia", wisdom: "Sabiduría", charisma: "Carisma" })[m[1]] || m[1]} a ${m[2]}, y no puede pasar de ${m[3]}. Elegí otra característica.`],
     [/feat '([\w-]+)' is not repeatable/, (m) => `La dote «${nombreDe(S.catalogo.dotes, m[1])}» está elegida dos veces (puede venir del trasfondo o de la raza).`],
+    [/repeats Magic Initiate spells/, () => "Un conjuro está elegido en dos «Iniciado en la magia»: cada conjuro va una sola vez."],
+    [/repeats Magic Initiate spell lists/, () => "Dos «Iniciado en la magia» usan la misma lista de conjuros: cada uno tiene que ser de una lista distinta."],
     [/attune/i, () => "Hay un problema de sintonía: como mucho 3 objetos, y solo los que la piden."],
   ];
   for (const [re, f] of reglas) {
@@ -143,6 +150,8 @@ async function navegar() {
   const h = location.hash || "#inicio";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("activo", h === `#${a.dataset.nav}`));
   if (h.startsWith("#pj/")) return abrirPersonaje(h.slice(4));
+  if (h.startsWith("#crear/")) return abrirPersonaje(h.slice(7), "crear");
+  if (h.startsWith("#subir/")) return abrirPersonaje(h.slice(7), "subir");
   if (h === "#nuevo") return nuevoPersonaje();
   return vistaInicio();
 }
@@ -160,7 +169,6 @@ async function iniciar() {
       }
     });
   });
-  window.addEventListener("hashchange", navegar);
   try {
     await cargarModos();
     await cargarCatalogo();
@@ -168,6 +176,9 @@ async function iniciar() {
     document.getElementById("vista").textContent = "No pude hablar con el motor de Nat20. Cerrá esta pestaña y abrí Nat20 de nuevo desde el ícono.";
     return;
   }
+  // Recién con el catálogo cargado se puede navegar: antes, un cambio de
+  // dirección encontraba S.catalogo vacío.
+  window.addEventListener("hashchange", navegar);
   navegar();
 }
 
@@ -227,7 +238,10 @@ function personajeVacio() {
       puntos_raza: {},
       puntos_trasfondo: {},
       conjuros: [],
+      conjuros_clase: {},
+      iniciados: {},
       hp_current: null,
+      hp_tiradas: {},
       ajustes: {},
       notas: "",
     },
@@ -236,12 +250,12 @@ function personajeVacio() {
 
 async function nuevoPersonaje() {
   const p = await api("POST", "/v1/personajes", personajeVacio());
-  location.replace(`#pj/${p.id}`);
+  location.replace(`#crear/${p.id}`);
 }
 
 // ------------------------------------------------------------------ hoja
 
-async function abrirPersonaje(id) {
+async function abrirPersonaje(id, creador) {
   guardarAhora();
   let p;
   try {
@@ -268,9 +282,12 @@ async function abrirPersonaje(id) {
   nombre.value = p.nombre;
   nombre.addEventListener("input", () => { S.pj.nombre = nombre.value || "Sin nombre"; programarGuardar(); });
   vista.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => mostrarTab(b.dataset.tab)));
-  mostrarTab(S.tab);
+  mostrarTab(creador ? "construccion" : S.tab);
   pintarHoja();
+  if (creador) iniciarCreador(creador);
+  else vista.querySelector(".hoja-cabecera").append(botonSubirNivel());
   await recalcular(true);
+  if (creador) irAPaso(C.paso);
 }
 
 function mostrarTab(tab) {
@@ -303,9 +320,14 @@ function tokens() {
   const t = [];
   if (!S.elecc) return (d._tokens || []).slice();
   for (const e of S.elecc.elecciones) {
+    if (e.motor === false) continue; // idiomas y herramientas: solo para la hoja
     const validos = new Set(e.opciones.map((o) => o.valor));
     const vals = (d.elecciones[e.id] || []).filter((v) => validos.has(v)).slice(0, e.cantidad);
     for (const v of vals) if (!t.includes(v)) t.push(v);
+  }
+  for (const ini of S.elecc.iniciados || []) {
+    const tok = tokenIniciado(ini);
+    if (tok) t.push(tok);
   }
   for (const m of S.elecc.mejoras) {
     const x = d.mejoras[m.id];
@@ -326,6 +348,58 @@ function tokens() {
   return t;
 }
 
+// Iniciado en la magia: el token completo solo cuando están las cuatro elecciones.
+function tokenIniciado(ini) {
+  const x = (S.pj.datos.iniciados || {})[ini.id];
+  if (!x || !x.lista) return null;
+  const L = ini.listas.find((l) => l.clase === x.lista);
+  if (!L) return null;
+  const car = L.caracteristica || x.car;
+  const trucos = (x.trucos || []).filter((s) => L.trucos.some((o) => o.slug === s));
+  if (!car || trucos.length !== 2 || trucos[0] === trucos[1] || !L.nivel1.some((o) => o.slug === x.conjuro)) return null;
+  return `magic-initiate:${L.clase}:${car}:${trucos.join(",")}:${x.conjuro}`;
+}
+
+function pintarIniciado(ini, k) {
+  const d = S.pj.datos;
+  d.iniciados = d.iniciados || {};
+  const x = d.iniciados[ini.id] || (d.iniciados[ini.id] = { lista: "", car: "", trucos: [], conjuro: "" });
+  // Lista fija (trasfondo 2024) o que dejó de valer: se corrige sola.
+  const unica = ini.listas.length === 1 ? ini.listas[0].clase : "";
+  if ((unica && x.lista !== unica) || (x.lista && !ini.listas.some((l) => l.clase === x.lista))) {
+    x.lista = unica; x.trucos = []; x.conjuro = "";
+  }
+  // Cada Iniciado en la magia usa una lista distinta.
+  const ajenos = Object.entries(d.iniciados).filter(([id]) => id !== ini.id && (S.elecc.iniciados || []).some((i) => i.id === id)).map(([, o]) => o);
+  const otras = new Set(ajenos.map((o) => o.lista).filter(Boolean));
+  // Y ningún conjuro se repite entre ellos.
+  const usados = new Set(ajenos.flatMap((o) => [...(o.trucos || []), o.conjuro]).filter(Boolean));
+  const L = ini.listas.find((l) => l.clase === x.lista);
+  const sel = (valor, opciones, vacio, alCambiar, deshab) => el("select", { onchange: (e) => { alCambiar(e.target.value); pintarElecciones(); cambio(true); } },
+    el("option", { value: "", text: vacio }),
+    opciones.map((o) => el("option", { value: o.slug, text: o.nombre, selected: valor === o.slug, disabled: deshab ? deshab(o.slug) : false })));
+  const fila = el("div", { class: "mejora" },
+    sel(x.lista, ini.listas.map((l) => ({ slug: l.clase, nombre: `Lista de ${l.nombre.toLowerCase()}` })), "— elegí la lista —",
+      (v) => { x.lista = v; x.trucos = []; x.conjuro = ""; }, (c) => otras.has(c) && c !== x.lista));
+  if (L) {
+    if (!L.caracteristica) {
+      fila.append(sel(x.car, [{ slug: "int", nombre: "Inteligencia" }, { slug: "wis", nombre: "Sabiduría" }, { slug: "cha", nombre: "Carisma" }],
+        "— característica —", (v) => { x.car = v; }));
+    }
+    for (let i = 0; i < 2; i++) {
+      fila.append(sel(x.trucos[i] || "", L.trucos, `— truco ${i + 1} —`, (v) => { x.trucos[i] = v; },
+        (s) => x.trucos[1 - i] === s || (usados.has(s) && x.trucos[i] !== s)));
+    }
+    fila.append(sel(x.conjuro, L.nivel1, "— conjuro de nivel 1 —", (v) => { x.conjuro = v; },
+      (s) => usados.has(s) && x.conjuro !== s));
+  }
+  const listo = !!tokenIniciado(ini);
+  return el("div", { class: "eleccion" },
+    el("h3", {}, `Iniciado en la magia${k ? ` (${k + 1})` : ""}${ini.origen === "trasfondo" ? " (del trasfondo)" : ""}: lista, dos trucos y un conjuro de nivel 1`, cuenta(listo ? 1 : 0, 1)),
+    L && L.caracteristica ? el("p", { class: "ayuda", text: `Lanza con ${CAR_ES[L.caracteristica]}.` }) : null,
+    fila);
+}
+
 function buildParaMotor() {
   const b = S.pj.datos.build;
   const out = {
@@ -341,6 +415,27 @@ function buildParaMotor() {
   // La subclase solo cuenta desde su nivel.
   const sc = subclaseValida();
   if (!sc) out.subclass_slug = null;
+  const tiradas = tiradasParaMotor();
+  if (tiradas) { out.hp_mode = "rolled"; out.hp_rolls = tiradas; }
+  return out;
+}
+
+// Puntos de golpe tirados al subir de nivel. El motor pide una tirada por
+// cada nivel después del primero (de cada clase); los niveles sin tirada
+// guardada usan el promedio fijo (mitad del dado + 1).
+function tiradasParaMotor() {
+  const d = S.pj.datos;
+  const t = d.hp_tiradas || {};
+  if (!Object.values(t).some((v) => v && v.length)) return null;
+  const out = {};
+  Object.entries(d.build.classes).forEach(([slug, nivel], i) => {
+    const info = S.catalogo.clases.find((x) => x.slug === slug);
+    const dado = info ? parseInt(info.dado_golpe.slice(1), 10) : 8;
+    const hacen = i === 0 ? nivel - 1 : nivel;
+    const propias = (t[slug] || []).slice(0, hacen).map((v) => Math.max(1, Math.min(dado, v | 0)));
+    while (propias.length < hacen) propias.push(dado / 2 + 1);
+    out[slug] = propias;
+  });
   return out;
 }
 
@@ -392,10 +487,23 @@ async function recalcular(primera) {
     errorBox.textContent = "El motor no acepta esto todavía: " + traducirError(e.message);
   }
   pintarCalculado();
+  if (typeof refrescarCreador === "function") refrescarCreador();
   if (!primera) programarGuardar();
 }
 
 // ---- guardar
+
+// Compra por puntos (PHB): de 8 a 15, 27 puntos; 14 cuesta 7 y 15 cuesta 9.
+const COSTO_PUNTOS = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
+function compraPorPuntos(valores) {
+  const vals = CARS.map((c) => valores[c]);
+  if (vals.some((v) => !(v in COSTO_PUNTOS))) {
+    return el("p", { class: "ayuda", "data-k": "compra", text: "Compra por puntos: no aplica (hay valores fuera de 8 a 15)." });
+  }
+  const usados = vals.reduce((a, v) => a + COSTO_PUNTOS[v], 0);
+  const texto = usados === 27 ? "Compra por puntos: 27 de 27 ✓" : `Compra por puntos: ${usados} de 27${usados > 27 ? " (te pasaste)" : ""}`;
+  return el("p", { class: `ayuda${usados > 27 ? " alerta" : ""}`, "data-k": "compra", text: texto });
+}
 
 function resumen() {
   const b = S.pj.datos.build;
@@ -505,7 +613,12 @@ function pintarConstruccion() {
       el("input", {
         type: "number", min: 1, max: 30, value: b.ability_scores[car],
         "aria-label": CAR_ES[car],
-        oninput: (e) => { b.ability_scores[car] = Math.max(1, Math.min(30, parseInt(e.target.value, 10) || 10)); cambio(); },
+        oninput: (e) => {
+          b.ability_scores[car] = Math.max(1, Math.min(30, parseInt(e.target.value, 10) || 10));
+          const n = document.querySelector('[data-k="compra"]');
+          if (n) n.replaceWith(compraPorPuntos(b.ability_scores));
+          cambio();
+        },
       }),
       el("span", { class: "final", "data-final": car }),
     ));
@@ -520,7 +633,7 @@ function pintarConstruccion() {
   const campoAjuste = (k, et) => el("label", { class: "campo" }, et,
     el("input", { type: "number", value: a[k] ?? "", placeholder: "lo calcula el motor",
       oninput: (e) => { a[k] = e.target.value === "" ? null : Number(e.target.value); cambio(); } }));
-  const ajustes = el("details", { class: "bloque" },
+  const ajustes = el("details", { class: "bloque", "data-seccion": "ajustes" },
     el("summary", {}, el("b", { text: "Ajustes a mano (modo edición)" })),
     el("p", { class: "ayuda", text: "Para una regla de tu mesa o un objeto que el motor no conoce. Dejalo vacío y lo calcula el motor. Solo se usa con el modo edición prendido." }),
     el("div", { class: "campos" },
@@ -531,17 +644,17 @@ function pintarConstruccion() {
         oninput: (e) => { a.nota = e.target.value; cambio(); } }))));
 
   p.replaceChildren(
-    el("div", { class: "bloque" },
+    el("div", { class: "bloque", "data-seccion": "origen" },
       el("h2", { text: "Origen" }),
       el("div", { class: "campos" },
         el("label", { class: "campo" }, S.modos.edicion === "2014" ? "Raza" : "Especie", especie),
         el("label", { class: "campo" }, "Trasfondo", trasfondo))),
-    el("div", { class: "bloque" }, el("h2", { text: "Clase" }), filasClase),
-    el("div", { class: "bloque" },
+    el("div", { class: "bloque", "data-seccion": "clase" }, el("h2", { text: "Clase" }), filasClase),
+    el("div", { class: "bloque", "data-seccion": "caracteristicas" },
       el("h2", { text: "Características" }),
       el("p", { class: "ayuda", text: "Poné los valores base, sin los bonos de raza ni de mejoras: esos se suman solos abajo." }),
-      stats, el("p", {}, botonMatriz)),
-    el("div", { class: "bloque elecciones" },
+      stats, el("p", {}, botonMatriz), compraPorPuntos(b.ability_scores)),
+    el("div", { class: "bloque elecciones", "data-seccion": "elecciones" },
       el("h2", { text: "Elecciones" }),
       el("div", { class: "lista-elecciones" }, el("p", { class: "ayuda", text: "Calculando…" }))),
     ajustes,
@@ -557,7 +670,7 @@ function chips(opciones, elegidos, cantidad, usadosAfuera, alCambiar) {
     box.append(el("button", {
       type: "button", class: `chip${si ? " si" : ""}`, text: o.nombre,
       disabled: !si && (lleno || usadosAfuera.has(o.valor)),
-      title: usadosAfuera.has(o.valor) ? "Ya la elegiste en otra parte" : null,
+      title: usadosAfuera.has(o.valor) ? "Ya la tenés o la elegiste en otra parte" : null,
       onclick: () => {
         const nuevo = si ? elegidos.filter((v) => v !== o.valor) : [...elegidos, o.valor];
         alCambiar(nuevo);
@@ -636,6 +749,16 @@ function pintarElecciones() {
         if (propias.has(slug) && !elegidos.includes(o.valor)) afuera.add(o.valor);
       }
     }
+    // Habilidades que ya da algo fijo (trasfondo, raza, clase): no se gastan
+    // elecciones en ellas.
+    if (S.hoja && e.opciones.some((o) => o.valor.startsWith("skill:"))) {
+      const elegidasEnTodo = new Set([...todos.keys()].filter((v) => v.startsWith("skill:")).map((v) => v.slice(6)));
+      for (const o of e.opciones) {
+        const hab = o.valor.slice(6);
+        if (o.valor.startsWith("skill:") && !elegidos.includes(o.valor)
+          && S.hoja.member.skill_proficiencies.includes(hab) && !elegidasEnTodo.has(hab)) afuera.add(o.valor);
+      }
+    }
     // Pericia: solo en habilidades en las que ya es competente.
     if (S.hoja && e.opciones.some((o) => o.valor.startsWith("expertise:"))) {
       const comp = new Set(S.hoja.member.skill_proficiencies);
@@ -665,6 +788,8 @@ function pintarElecciones() {
     }
     filas.push(el("div", { class: "eleccion" }, el("h3", {}, e.titulo, cuenta(elegidos.length, e.cantidad)), control));
   }
+
+  (E.iniciados || []).forEach((ini, k) => filas.push(pintarIniciado(ini, k)));
 
   for (const m of E.mejoras) {
     const x = d.mejoras[m.id] || (d.mejoras[m.id] = { modo: "" });
@@ -728,6 +853,8 @@ function pintarCalculado() {
   set("pp", H.percepcion_pasiva);
   const res = document.querySelector(".resumen-pj");
   if (res) res.textContent = `${resumen()} · Reglas ${H.edicion}`;
+  const subir = document.querySelector(".hoja-cabecera a.boton");
+  if (subir && typeof botonSubirNivel === "function") subir.replaceWith(botonSubirNivel());
   for (const c of H.caracteristicas) {
     const n = document.querySelector(`[data-final="${c.slug}"]`);
     if (n) n.textContent = `Final ${c.valor} (${signo(c.mod)})`;
@@ -736,6 +863,8 @@ function pintarCalculado() {
   pintarCombate();
   pintarRasgos();
   pintarEspacios();
+  pintarConjurosClases();
+  pintarCompetencias();
 }
 
 function pintarHabilidades() {
@@ -759,10 +888,36 @@ function pintarHabilidades() {
       el("td", { class: "ayuda", text: CAR_CORTA[h.caracteristica] }))));
   p.replaceChildren(
     el("div", { class: "bloque" }, el("h2", { text: "Características" }), cars),
+    el("div", { class: "bloque competencias" }),
     el("div", { class: "dos-col" },
       el("div", { class: "bloque" }, el("h2", { text: "Salvaciones" }), salv),
       el("div", { class: "bloque" }, el("h2", { text: "Habilidades" }),
-        el("p", { class: "ayuda", text: "● competente   ● dorado: pericia (doble bono)" }), hab)));
+        el("p", { class: "ayuda" }, el("span", { class: "punto si" }), "competente   ", el("span", { class: "punto doble" }), "pericia (doble bono)"), hab)));
+}
+
+// Idiomas y herramientas: lo fijo más lo elegido (no van al motor).
+function pintarCompetencias() {
+  const cont = document.querySelector(".competencias");
+  if (!cont || !S.elecc) return;
+  const d = S.pj.datos;
+  const comp = S.elecc.competencias || { idiomas: [], herramientas: [] };
+  const idiomas = [...comp.idiomas], herr = [...comp.herramientas];
+  for (const e of S.elecc.elecciones) {
+    if (e.motor !== false) continue;
+    for (const v of d.elecciones[e.id] || []) {
+      const o = e.opciones.find((x) => x.valor === v);
+      if (!o) continue;
+      (v.startsWith("idioma:") ? idiomas : herr).push(o.nombre);
+    }
+  }
+  const m = S.hoja ? S.hoja.member : null;
+  const armas = m ? m.weapon_proficiencies.map((w) => ({ simple_melee: "armas sencillas cuerpo a cuerpo", simple_ranged: "armas sencillas a distancia",
+    martial_melee: "armas marciales cuerpo a cuerpo", martial_ranged: "armas marciales a distancia" })[w] || nombreDe(S.catalogo.armas, w)) : [];
+  const armaduras = (S.hoja && S.hoja.armaduras || []).map((a) => ({ light: "ligeras", medium: "intermedias", heavy: "pesadas", shield: "escudos" })[a]);
+  const fila = (t, arr) => el("p", {}, el("b", { text: `${t}: ` }), arr.length ? [...new Set(arr)].join(", ") : "ninguna");
+  cont.replaceChildren(el("h2", { text: "Competencias" }),
+    fila("Idiomas", idiomas), fila("Herramientas", herr), fila("Armaduras", armaduras), fila("Armas", armas),
+    el("p", { class: "ayuda", text: "Los idiomas y herramientas a elección se eligen en Construcción." }));
 }
 
 function pintarCombate() {
@@ -834,47 +989,133 @@ function pintarEspacios() {
     : el("p", { class: "ayuda", text: "Este personaje no tiene espacios de conjuro." }));
 }
 
+// Conjuros elegidos por clase: { clase: [slugs] }. d.conjuros es la unión, lo que va al motor.
+function conjurosPorClase() {
+  const d = S.pj.datos;
+  if (!d.conjuros_clase) d.conjuros_clase = {};
+  return d.conjuros_clase;
+}
+
+function sincronizarConjuros() {
+  const d = S.pj.datos;
+  const union = [];
+  for (const lista of Object.values(conjurosPorClase())) for (const s of lista) if (!union.includes(s)) union.push(s);
+  d.conjuros = union;
+}
+
+// Personajes guardados antes de las listas por clase: sus conjuros pasan a la primera clase lanzadora.
+function migrarConjuros() {
+  const d = S.pj.datos;
+  if (d.conjuros_clase || !(d.conjuros || []).length || !S.hoja) return;
+  const primera = (S.hoja.conjuros_clase[0] || {}).clase || "otros";
+  d.conjuros_clase = { [primera]: d.conjuros.slice() };
+}
+
+function infoConjuro(slug) {
+  return S.catalogo.conjuros.find((x) => x.slug === slug) || { slug, nombre: slug, nivel: 0, clases: [] };
+}
+
+function cuentaConjuros(cc, lista) {
+  let trucos = 0, otros = 0;
+  for (const s of lista) { if (infoConjuro(s).nivel === 0) trucos++; else otros++; }
+  return { trucos, otros };
+}
+
 function pintarConjuros() {
   const p = panel("conjuros");
-  const d = S.pj.datos;
-  const c = S.catalogo;
-  const mis = el("div", { class: "mis-items" });
-  const pintarMios = () => {
-    mis.replaceChildren();
-    const ordenados = d.conjuros.map((s) => c.conjuros.find((x) => x.slug === s) || { slug: s, nombre: s, nivel: "?" })
-      .sort((a, b) => (a.nivel - b.nivel) || a.nombre.localeCompare(b.nombre));
-    if (!ordenados.length) mis.append(el("p", { class: "ayuda", text: "Todavía no hay conjuros." }));
-    for (const sp of ordenados) {
-      mis.append(el("div", { class: "mi-item" },
-        el("span", {}, sp.nombre, " ", el("small", { class: "ayuda", text: sp.nivel === 0 ? "truco" : `nivel ${sp.nivel}` })),
-        el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
-          onclick: () => { d.conjuros = d.conjuros.filter((x) => x !== sp.slug); pintarMios(); pintarRes(); cambio(true); } })));
-    }
-  };
-  const buscar = el("input", { type: "search", placeholder: "Buscar conjuro…", oninput: () => pintarRes() });
-  const filtro = el("select", { onchange: () => pintarRes() },
-    el("option", { value: "alcance", text: "Solo los que puede lanzar" }),
-    el("option", { value: "todos", text: "Todos los niveles" }));
-  const res = el("div", { class: "resultados" });
-  const pintarRes = () => {
-    const q = buscar.value.trim().toLowerCase();
-    const max = filtro.value === "todos" ? 9 : nivelMaximoConjuro();
-    const lista = filtrarYOrdenar(c.conjuros, q, (s) => s.nivel <= max && !d.conjuros.includes(s.slug));
-    res.replaceChildren(...lista.map((s) => el("div", { class: "resultado" },
-      el("span", {}, s.nombre, " ", el("small", { text: s.nivel === 0 ? "truco" : `nivel ${s.nivel}` })),
-      el("button", { type: "button", class: "boton chico", text: "Agregar",
-        onclick: () => { d.conjuros.push(s.slug); pintarMios(); pintarRes(); cambio(true); } }))));
-    if (!lista.length) res.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
-  };
+  S.busq = S.busq || { q: "", clase: "", otras: false };
   p.replaceChildren(
     el("div", { class: "bloque" }, el("h2", { text: "Espacios de conjuro" }), el("div", { class: "espacios-cont" })),
-    el("div", { class: "bloque" }, el("h2", { text: "Conjuros conocidos o preparados" }),
-      el("p", { class: "ayuda", text: "Elegí los conjuros que tu personaje conoce o tiene preparados. Por ahora la interfaz no controla cuántos ni de qué lista: fijate en tu libro." }),
-      el("div", { class: "buscador" }, buscar, filtro), res, mis));
-  pintarMios();
-  pintarRes();
+    el("div", { class: "clases-conjuros" }),
+  );
   pintarEspacios();
-  pintarConjuros.refrescar = pintarRes;
+  pintarConjurosClases();
+}
+
+function pintarConjurosClases() {
+  const cont = document.querySelector(".clases-conjuros");
+  if (!cont || !S.hoja) return;
+  migrarConjuros();
+  const H = S.hoja;
+  const porClase = conjurosPorClase();
+  const bloques = [];
+  const lanzadoras = H.conjuros_clase.filter((cc) => cc.trucos > 0 || cc.cantidad > 0);
+  for (const cc of lanzadoras) {
+    const mios = porClase[cc.clase] || [];
+    const n = cuentaConjuros(cc, mios);
+    const palabra = cc.modo === "conocidos" ? "Conocidos" : "Preparados";
+    const lista = el("div", { class: "mis-items" });
+    const ordenados = mios.map(infoConjuro).sort((a, b) => (a.nivel - b.nivel) || a.nombre.localeCompare(b.nombre));
+    if (!ordenados.length) lista.append(el("p", { class: "ayuda", text: "Todavía no elegiste conjuros para esta clase." }));
+    for (const sp of ordenados) {
+      const fuera = !sp.clases.includes(cc.lista);
+      const alto = sp.nivel > cc.nivel_maximo;
+      lista.append(el("div", { class: "mi-item" },
+        el("span", {}, sp.nombre, " ", el("small", { class: "ayuda", text: sp.nivel === 0 ? "truco" : `nivel ${sp.nivel}` }),
+          fuera ? el("small", { class: "alerta", text: " · no es de esta lista" }) : null,
+          alto ? el("small", { class: "alerta", text: " · todavía no lo puede lanzar" }) : null),
+        el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
+          onclick: () => { porClase[cc.clase] = mios.filter((x) => x !== sp.slug); sincronizarConjuros(); pintarConjurosClases(); cambio(true); } })));
+    }
+    const contador = (txt, a, b) => el("span", { class: `contador${a > b ? " pasado" : a === b ? " lleno" : ""}` }, `${txt}: ${a} de ${b}`);
+    bloques.push(el("div", { class: "bloque" },
+      el("h2", { text: `${cc.nombre}` }),
+      el("p", { class: "contadores" },
+        cc.trucos ? contador("Trucos", n.trucos, cc.trucos) : null,
+        cc.cantidad ? contador(palabra, n.otros, cc.cantidad) : null,
+        el("span", { class: "ayuda", text: `Hasta nivel ${cc.nivel_maximo} · ${CAR_ES[cc.caracteristica] || ""}` })),
+      cc.modo === "preparados" ? el("p", { class: "ayuda", text: "Prepara cada día: la cantidad depende de la característica y del nivel." }) : null,
+      lista));
+  }
+  if (!lanzadoras.length) {
+    const lanzara = H.conjuros_clase.length;
+    bloques.push(el("div", { class: "bloque" }, el("p", { class: "ayuda",
+      text: lanzara ? "Esta clase todavía no lanza conjuros en este nivel." : "Este personaje no lanza conjuros por su clase." })));
+  }
+  if (lanzadoras.length) bloques.push(buscadorConjuros(lanzadoras));
+  const deDotes = Object.entries(H.conjuros_de_dotes || {});
+  if (deDotes.length) {
+    bloques.push(el("div", { class: "bloque" }, el("h2", { text: "Conjuros de dotes y rasgos" }),
+      el("div", { class: "mis-items" }, deDotes.map(([s, car]) => el("div", { class: "mi-item" },
+        el("span", {}, infoConjuro(s).nombre, " ", el("small", { class: "ayuda", text: `${infoConjuro(s).nivel === 0 ? "truco" : "nivel " + infoConjuro(s).nivel} · ${CAR_ES[car] || car}` })))))));
+  }
+  cont.replaceChildren(...bloques);
+}
+
+function buscadorConjuros(lanzadoras) {
+  const B = S.busq;
+  if (!lanzadoras.some((cc) => cc.clase === B.clase)) B.clase = lanzadoras[0].clase;
+  const cc = lanzadoras.find((x) => x.clase === B.clase);
+  const porClase = conjurosPorClase();
+  const mios = porClase[cc.clase] || [];
+  const n = cuentaConjuros(cc, mios);
+  const res = el("div", { class: "resultados" });
+  const pintarRes = () => {
+    const q = B.q.trim().toLowerCase();
+    const lista = filtrarYOrdenar(S.catalogo.conjuros, q, (s) => !mios.includes(s.slug)
+      && (B.otras || s.clases.includes(cc.lista))
+      && (s.nivel === 0 ? cc.trucos > 0 : s.nivel <= cc.nivel_maximo));
+    res.replaceChildren(...lista.map((s) => {
+      const lleno = s.nivel === 0 ? n.trucos >= cc.trucos : n.otros >= cc.cantidad;
+      return el("div", { class: "resultado" },
+        el("span", {}, s.nombre, " ", el("small", { text: s.nivel === 0 ? "truco" : `nivel ${s.nivel}` })),
+        el("button", { type: "button", class: "boton chico", text: lleno ? "Completo" : "Agregar", disabled: lleno,
+          title: lleno ? "Ya tiene todos los que le corresponden; quitá uno para cambiarlo" : null,
+          onclick: () => { porClase[cc.clase] = [...mios, s.slug]; sincronizarConjuros(); pintarConjurosClases(); cambio(true); } }));
+    }));
+    if (!lista.length) res.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
+  };
+  const buscar = el("input", { type: "search", placeholder: "Buscar conjuro…", value: B.q,
+    oninput: (e) => { B.q = e.target.value; pintarRes(); } });
+  const selClase = lanzadoras.length > 1 ? el("select", { onchange: (e) => { B.clase = e.target.value; pintarConjurosClases(); } },
+    lanzadoras.map((x) => el("option", { value: x.clase, text: `Para ${x.nombre}`, selected: x.clase === B.clase }))) : null;
+  const otras = el("label", { class: "ayuda", style: "display:flex;gap:.3rem;align-items:center" },
+    el("input", { type: "checkbox", checked: B.otras, onchange: (e) => { B.otras = e.target.checked; pintarRes(); } }),
+    "Incluir otras listas (Secretos mágicos y similares)");
+  pintarRes();
+  return el("div", { class: "bloque" }, el("h2", { text: "Agregar conjuros" }),
+    el("p", { class: "ayuda", text: `Se muestran los de la lista de ${cc.nombre.toLowerCase()} que ya puede lanzar.` }),
+    el("div", { class: "buscador" }, buscar, selClase, otras), res);
 }
 
 // ------------------------------------------------------------------ equipo

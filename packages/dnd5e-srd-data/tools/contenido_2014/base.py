@@ -163,6 +163,47 @@ class Raza:
     asi_tope: int = 2
 
 
+# Habilidades a elección de razas fuera del SRD (datos de juego, no texto de
+# los libros): slug → [(cantidad, códigos de habilidad o "*")]. Se escriben
+# como avance Trait con ``choices``, igual que el semielfo del SRD, para que
+# la interfaz las ofrezca.
+HABILIDADES_A_ELECCION: dict[str, list[tuple[int, list[str]]]] = {
+    "variant-human": [(1, ["*"])],
+    "kenku-volo": [(2, ["acr", "dec", "ste", "slt"])],
+    "kenku-motm": [(2, ["*"])],
+    "lizardfolk-volo": [(2, ["ani", "nat", "prc", "ste", "sur"])],
+    "lizardfolk-motm": [(2, ["ani", "med", "nat", "prc", "ste", "sur"])],
+    "tortle-motm": [(1, ["ani", "med", "nat", "prc", "ste", "sur"])],
+    "changeling-eberron": [(2, ["dec", "ins", "itm", "per"])],
+    "changeling-motm": [(2, ["dec", "ins", "itm", "prf", "per"])],
+    "centaur-motm": [(1, ["ani", "med", "nat", "sur"])],
+    "shifter-motm": [(1, ["acr", "ath", "itm", "sur"])],
+    "warforged-eberron": [(1, ["*"])],
+    "leonin-moot": [(1, ["ath", "itm", "prc", "sur"])],
+}
+
+
+def _avance_habilidades(slug: str) -> list[dict[str, Any]]:
+    return [
+        {
+            "class_restriction": "",
+            "configuration": {
+                "allowReplacements": False,
+                "choices": [{"count": n, "pool": [f"skills:{c}" for c in pool]}],
+                "grants": [],
+                "mode": "default",
+            },
+            "hint": "",
+            "id": f"hab{i}{slug[:12]}",
+            "level": 0,
+            "title": "",
+            "type": "Trait",
+            "value": {"chosen": []},
+        }
+        for i, (n, pool) in enumerate(HABILIDADES_A_ELECCION.get(slug, []))
+    ]
+
+
 def escribir_razas(razas: list[Raza]) -> list[Path]:
     """Valida y escribe razas 2014 (y sus rasgos nuevos) en ``canonical_2014``.
     ``rasgos_existentes`` reutiliza rasgos ya generados (``fey-ancestry``…)."""
@@ -231,7 +272,8 @@ def escribir_razas(razas: list[Raza]) -> list[Path]:
                         "title": "",
                         "type": "AbilityScoreImprovement",
                         "value": {},
-                    }
+                    },
+                    *_avance_habilidades(raza.slug),
                 ],
                 "granted_features": [
                     {"ref_type": "feature", "slug": s, "level": 0, "optional": False}

@@ -26,6 +26,7 @@ import os
 import re
 import secrets
 import tempfile
+import unicodedata
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
@@ -35,11 +36,15 @@ from dnd5e_engine import derive_sheet as derivar_hoja
 from dnd5e_engine.build_spec import _half_feat_options
 from dnd5e_engine.rules.character import ability_score_improvement, subclass_gate_level
 from dnd5e_engine.rules.skills import SKILL_ABILITIES, SKILL_CODE_TO_SLUG
+from dnd5e_srd_data.listas_conjuros import cantidades_conjuros, listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+from nat20_bridge.competencias import competencias
+from nat20_bridge.fichas import FICHAS
+from nat20_bridge.fichas import nombre as nombre_es_o_extra
 from nat20_bridge.models import AjustesPersonaje, BuildRequest, slugify
 from nat20_bridge.sheet import derive_sheet
 from nat20_bridge.state import BridgeState, ajustes_en_uso
@@ -59,8 +64,8 @@ _CORTO = {v: k for k, v in _LARGO.items()}
 # --------------------------------------------------------------------------- nombres
 
 
-def _nombre(grupo: str, slug: str, nombre: str) -> str:
-    return nombres_es().get(grupo, {}).get(slug) or nombre
+def _nombre(grupo: str, slug: str, original: str) -> str:
+    return nombre_es_o_extra(grupo, slug, original)
 
 
 def _nombre_habilidad(slug: str) -> str:
@@ -84,8 +89,16 @@ def _edicion(state: BridgeState) -> str:
 # --------------------------------------------------------------------------- catálogo
 
 
+def _sin_tildes(texto: str) -> str:
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto.lower()) if unicodedata.category(c) != "Mn"
+    )
+
+
 def _ordenar(filas: list[dict[str, Any]]) -> list[dict[str, Any]]:
-    return sorted(filas, key=lambda f: str(f["nombre"]).lower())
+    """Orden alfabético sin contar tildes: "Bárbaro" queda junto a "Bardo" y
+    antes que "Brujo"."""
+    return sorted(filas, key=lambda f: _sin_tildes(str(f["nombre"])))
 
 
 def _catalogo_clases(loader: AssetLoader) -> list[dict[str, Any]]:
@@ -151,7 +164,11 @@ def _catalogo_objetos(loader: AssetLoader) -> dict[str, list[dict[str, Any]]]:
     }
 
 
-def _catalogo_conjuros(loader: AssetLoader) -> list[dict[str, Any]]:
+def _catalogo_conjuros(loader: AssetLoader, edicion: str) -> list[dict[str, Any]]:
+    por_conjuro: dict[str, list[str]] = {}
+    for clase, slugs in listas_conjuros(edicion).items():
+        for slug in slugs:
+            por_conjuro.setdefault(slug, []).append(clase)
     filas = []
     for slug in loader.list_slugs("spells"):
         sp = loader.get_spell(slug)
@@ -165,6 +182,7 @@ def _catalogo_conjuros(loader: AssetLoader) -> list[dict[str, Any]]:
                 "escuela": str(sp.school),
                 "concentracion": bool(sp.concentration),
                 "ritual": bool(sp.ritual),
+                "clases": sorted(por_conjuro.get(slug, [])),
             }
         )
     return sorted(filas, key=lambda f: (f["nivel"], f["nombre"].lower()))
@@ -203,7 +221,7 @@ def catalogo(state: BridgeState) -> dict[str, Any]:
         "clases": _catalogo_clases(loader),
         "trasfondos": _catalogo_simple(loader, "backgrounds", "get_background"),
         "dotes": _catalogo_dotes(loader),
-        "conjuros": _catalogo_conjuros(loader),
+        "conjuros": _catalogo_conjuros(loader, _edicion(state)),
         "habilidades": [
             {
                 "slug": s,
@@ -458,6 +476,8 @@ def elecciones(state: BridgeState, build: BuildRequest) -> dict[str, Any]:
     lista += _elecciones_clases(loader, build, clases)
     if edicion == "2014":
         lista += _medias_dotes_2014(loader, build.selected_choices)
+    comp = competencias(loader, edicion, build.species_slug, clases, build.background_slug)
+    lista += comp.pop("elecciones")
     return {
         "edicion": edicion,
         "elecciones": lista,
@@ -466,7 +486,76 @@ def elecciones(state: BridgeState, build: BuildRequest) -> dict[str, Any]:
         "trasfondo": _trasfondo_2024(loader, build.background_slug) if edicion == "2024" else None,
         # La dote que da el trasfondo (2024): ninguna elección puede repetirla.
         "dotes_fijas": _dote_trasfondo(loader, build.background_slug),
+        "competencias": comp,
+        "iniciados": _iniciados(loader, edicion, build),
     }
+
+
+_CAR_INICIADO_2014 = {
+    "bard": "cha",
+    "sorcerer": "cha",
+    "warlock": "cha",
+    "cleric": "wis",
+    "druid": "wis",
+    "wizard": "int",
+}
+
+
+def _iniciados(loader: AssetLoader, edicion: str, build: BuildRequest) -> list[dict[str, Any]]:
+    """Cada Iniciado en la magia que toma la construcción: de qué listas puede
+    elegir, con qué característica y qué trucos y conjuros de nivel 1 hay."""
+    tokens = list(build.selected_choices)
+    veces = sum(
+        1
+        for t in tokens
+        if t == "magic-initiate"
+        or t == "species-feat:magic-initiate"
+        or (t.startswith("feat:") and t.endswith(":magic-initiate"))
+    )
+    de_trasfondo = _dote_trasfondo(loader, build.background_slug).count("magic-initiate")
+    veces += de_trasfondo
+    if not veces:
+        return []
+    listas = listas_conjuros(edicion)
+    clases: tuple[str, ...] = ("bard", "cleric", "druid", "sorcerer", "warlock", "wizard")
+    if edicion != "2014":
+        clases = ("cleric", "druid", "wizard")
+    opciones = []
+    for clase in clases:
+        trucos: list[dict[str, Any]] = []
+        nivel1: list[dict[str, Any]] = []
+        for slug in sorted(listas.get(clase, ())):
+            sp = loader.get_spell(slug)
+            if sp is None or sp.level > 1:
+                continue
+            fila = {"slug": slug, "nombre": _nombre("spells", slug, sp.name)}
+            (trucos if sp.level == 0 else nivel1).append(fila)
+        cls = loader.get_class(clase)
+        opciones.append(
+            {
+                "clase": clase,
+                "nombre": _nombre("classes", clase, cls.name if cls else clase),
+                "caracteristica": _CAR_INICIADO_2014[clase] if edicion == "2014" else None,
+                "trucos": _ordenar(trucos),
+                "nivel1": _ordenar(nivel1),
+            }
+        )
+    out = [{"id": f"iniciado:{k}", "listas": opciones} for k in range(veces)]
+    # PHB 2024: el trasfondo fija la lista ("Magic Initiate (Cleric)").
+    fija = _lista_iniciado_trasfondo(loader, build.background_slug) if de_trasfondo else None
+    if fija is not None:
+        out[0]["listas"] = [o for o in opciones if o["clase"] == fija] or opciones
+        out[0]["origen"] = "trasfondo"
+    return out
+
+
+_INICIADO_TRASFONDO = re.compile(r"Magic Initiate \((Cleric|Druid|Wizard)\)")
+
+
+def _lista_iniciado_trasfondo(loader: AssetLoader, slug: str | None) -> str | None:
+    bg = loader.get_background(slug) if slug else None
+    m = _INICIADO_TRASFONDO.search(bg.description) if bg is not None else None
+    return m.group(1).lower() if m else None
 
 
 def _dote_trasfondo(loader: AssetLoader, slug: str | None) -> list[str]:
@@ -558,12 +647,83 @@ def _nombre_dote(loader: AssetLoader, slug: str) -> dict[str, str]:
     }
 
 
+# Nivel de conjuro más alto que da la clase por sí sola, por tipo de lanzador.
+_MAX_NIVEL = {
+    "full": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 9, 9],
+    "half": [0, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5],
+    "artificer": [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5],
+    "third": [0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4],
+    "pact": [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5, 5],
+}
+# 2024: el paladín y el explorador lanzan desde nivel 1.
+_MAX_NIVEL_2024_HALF = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5]
+
+
+def _conjuros_clase(
+    loader: AssetLoader, edicion: str, build: BuildRequest, mods: dict[str, int]
+) -> list[dict[str, Any]]:
+    """Por cada clase lanzadora: su lista, cuántos trucos y cuántos conjuros
+    conoce o prepara, y hasta qué nivel de conjuro llega."""
+    tablas = cantidades_conjuros(edicion)
+    out = []
+    sub = loader.get_subclass(build.subclass_slug) if build.subclass_slug else None
+    for slug, nivel in _clases(build).items():
+        cls = loader.get_class(slug)
+        if cls is None:
+            continue
+        clave: str = slug
+        fuente: Any = cls
+        if slug not in tablas and sub is not None and sub.class_identifier == slug:
+            clave, fuente = sub.slug, sub
+        tabla = tablas.get(clave)
+        prog = str(
+            getattr(fuente.spellcasting.progression, "value", fuente.spellcasting.progression)
+        )
+        if tabla is None or prog == "none":
+            continue
+        car = str(fuente.spellcasting.ability or "")
+        i = max(0, min(nivel, 20) - 1)
+        fila: dict[str, Any] = {
+            "clase": slug,
+            "nombre": _nombre("classes", slug, cls.name),
+            "lista": tabla.get("lista", slug),
+            "caracteristica": car,
+            "trucos": tabla["trucos"][i],
+        }
+        if "conocidos" in tabla:
+            fila["modo"], fila["cantidad"] = "conocidos", tabla["conocidos"][i]
+        elif "preparados_tabla" in tabla:
+            fila["modo"], fila["cantidad"] = "preparados", tabla["preparados_tabla"][i]
+        else:
+            base = nivel if tabla.get("preparados") == "nivel" else nivel // 2
+            # Paladín 2014: prepara desde nivel 2 (en nivel 1 no lanza).
+            cantidad = 0 if prog == "half" and nivel < 2 else max(1, mods.get(car, 0) + base)
+            fila["modo"], fila["cantidad"] = "preparados", cantidad
+        maximos = _MAX_NIVEL.get(prog, _MAX_NIVEL["full"])
+        if edicion == "2024" and prog == "half":
+            maximos = _MAX_NIVEL_2024_HALF
+        fila["nivel_maximo"] = maximos[i]
+        out.append(fila)
+    return out
+
+
 class HojaRequest(BaseModel):
     name: str = "Sin nombre"
     build: BuildRequest
     spells_known: list[str] | None = None
     hp_current: int | None = None
     ajustes: AjustesPersonaje | None = None
+
+
+def _iniciativa(des: int, pb: int, derivada: Any, edicion: str) -> int:
+    """Iniciativa = prueba de Destreza: Alerta (2014 +5, 2024 + BC) y Aprendiz
+    de todo (medio BC, redondeado hacia abajo) en la que no hay competencia."""
+    bono = des
+    if "alert" in derivada.feats:
+        bono += 5 if edicion == "2014" else pb
+    if derivada.jack_of_all_trades:
+        bono += pb // 2
+    return bono
 
 
 def hoja(state: BridgeState, req: HojaRequest) -> dict[str, Any]:
@@ -627,7 +787,10 @@ def hoja(state: BridgeState, req: HojaRequest) -> dict[str, Any]:
         "salvaciones": salvaciones,
         "habilidades": habilidades,
         "percepcion_pasiva": derivada.passive_perception,
-        "iniciativa": mods["dex"],
+        "armaduras": [
+            a for a in ("light", "medium", "heavy", "shield") if a in derivada.armor_training
+        ],
+        "iniciativa": _iniciativa(mods["dex"], pb, derivada, _edicion(state)),
         "ataques": _ataques(member, loader, pb),
         "rasgos": [_nombre_rasgo(loader, s) for s in derivada.features],
         "dotes": [_nombre_dote(loader, s) for s in derivada.feats],
@@ -635,6 +798,9 @@ def hoja(state: BridgeState, req: HojaRequest) -> dict[str, Any]:
         "desventaja_sigilo": derivada.stealth_disadvantage,
         "ataques_extra": derivada.extra_attack_count,
         "modo_ca": str(derivada.ac_calc_mode),
+        "conjuros_clase": _conjuros_clase(loader, _edicion(state), req.build, mods),
+        # Conjuros que dan las dotes (Iniciado en la magia...), con su característica.
+        "conjuros_de_dotes": dict(derivada.spell_abilities),
     }
 
 
@@ -717,6 +883,14 @@ def build_interfaz_router(state: BridgeState) -> APIRouter:
     @router.get("/v1/interfaz/catalogo")
     def ruta_catalogo() -> dict[str, Any]:
         return catalogo(state)
+
+    @router.get("/v1/interfaz/ficha/{tipo}/{slug}")
+    def ruta_ficha(tipo: str, slug: str) -> dict[str, Any]:
+        armar = FICHAS.get(tipo)
+        ficha = armar(_loader(state), slug) if armar is not None else None
+        if ficha is None:
+            raise HTTPException(status_code=404, detail=f"no hay {tipo} {slug!r}")
+        return ficha
 
     @router.post("/v1/interfaz/elecciones")
     def ruta_elecciones(build: BuildRequest) -> dict[str, Any]:

@@ -53,3 +53,50 @@ muestra arriba en rojo, como corresponde.
 | Guardar un personaje con 500 guardados | 20 ms |
 | Lista de 500 personajes | 2 ms |
 | Memoria de la página | 10 MB |
+
+## Parte 1: conjuros, idiomas, herramientas e Iniciado en la magia (2026-12-20)
+
+* Uso real en el navegador: bardo 3 humano variante sabio (2014) con Iniciado
+  en la magia de mago, y clérigo 5 alto elfo acólito (2024). Todo se completa,
+  los contadores llegan a "2 de 2 / 6 de 6" y "4 de 4 / 9 de 9", y al recargar
+  la página queda igual.
+* Errores encontrados y arreglados:
+  * Al entrar directo a un personaje antes de que cargara el catálogo, la
+    página fallaba (se navegaba antes de tiempo).
+  * El humano variante, kenku, hombre lagarto, tortuga, cambiante, centauro y
+    cambiaformas de Mordenkainen/Volo/Eberron, forjado y leonino no ofrecían
+    sus habilidades a elección (el leonino tenía Percepción fija).
+  * El trasfondo ofrecía idiomas que ya se sabían (Común).
+  * Se podía gastar una elección de habilidad en una que ya daba el
+    trasfondo.
+  * La iniciativa no sumaba Alerta ni Aprendiz de todo.
+  * El acólito 2024 dejaba elegir cualquier lista para su Iniciado en la
+    magia (es de clérigo).
+  * Dos Iniciados en la magia podían repetir lista o conjuro.
+  * Faltaban las armaduras en competencias; los botones "Completo" parecían
+    activos.
+* Revisión de todo junto: motor 5188 pruebas, datos 325, bridge 174 (3
+  nuevas), ruff y mypy sin errores nuevos, barrido masivo 2024 2216/2220 (los
+  4 restantes son del propio barrido, que pide subir una característica de
+  20), navegador al azar sin errores de JavaScript.
+
+## Partes 2 y 3: creador paso a paso y subir de nivel (2026-12-20)
+
+* Uso real: enano de las colinas guerrero 3 campeón soldado (2014) armado
+  entero con el creador (31 PG, Espada larga +4, todo elegido); humano
+  variante pasado a reglas 2024 en el primer paso (vuelve solo a algo válido)
+  y armado como alto elfo mago sabio con sus conjuros; subida de guerrero 3 a
+  4 con promedio (40 PG) y con tirada (36 + tirada), mejora de característica,
+  multiclase a mago con aviso de requisito y cancelación (vuelve a como
+  estaba).
+* Las 310 fichas (268 de 2014 y 42 de 2024) responden sin error ni marcado de
+  Foundry.
+* Errores encontrados y arreglados: la búsqueda fallaba sin filtro extra y
+  cortaba la lista en 80 (había 110 razas); el orden alfabético ponía
+  "Bárbaro" después de "Brujo"; si aparecía o desaparecía el paso de conjuros
+  la barra de pasos quedaba vieja; la tirada de PG se guardaba en el nivel
+  equivocado; el aviso de multiclase nombraba requisitos que sí se cumplían.
+* Revisión de todo junto: motor 5188, datos 325, bridge 175, ruff y mypy
+  bien; barrido masivo 2014 7977/7982 y 2024 2216/2220 (los que faltan son
+  del propio barrido, que pide subir una característica de 20); navegador al
+  azar por el creador y la hoja sin errores de JavaScript.

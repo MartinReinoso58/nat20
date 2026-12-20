@@ -105,3 +105,63 @@ def test_personajes_guardar_leer_borrar(tmp_path: Path) -> None:
     assert c2.delete(f"/v1/personajes/{pid}").status_code == 204
     assert c2.get(f"/v1/personajes/{pid}").status_code == 404
     assert c2.get("/v1/personajes/../etc").status_code == 404
+
+
+def test_humano_variante_sabio_idiomas_y_habilidad(c2014: TestClient) -> None:
+    body = {"species_slug": "variant-human", "classes": {"bard": 3}, "background_slug": "sage"}
+    r = c2014.post("/v1/interfaz/elecciones", json=body).json()
+    por_id = {e["id"]: e for e in r["elecciones"]}
+    # Una habilidad a elección del humano variante.
+    assert any(
+        e["titulo"].endswith(": habilidades") and e["cantidad"] == 1 for e in por_id.values()
+    )
+    # El trasfondo no ofrece Común, que ya sabe por la raza.
+    idiomas = por_id["trasfondo:idioma"]
+    assert idiomas["cantidad"] == 2
+    assert "idioma:common" not in {o["valor"] for o in idiomas["opciones"]}
+    assert r["competencias"]["idiomas"] == ["Común"]
+
+
+def test_hoja_iniciativa_armaduras_y_conjuros(c2014: TestClient) -> None:
+    body = {
+        "build": {
+            "species_slug": "human",
+            "classes": {"bard": 3},
+            "selected_choices": ["skill:acrobatics", "skill:athletics", "skill:arcana"],
+        }
+    }
+    h = c2014.post("/v1/interfaz/hoja", json=body).json()
+    des = next(c["mod"] for c in h["caracteristicas"] if c["slug"] == "dex")
+    # Aprendiz de todo (bardo 2): medio bono de competencia a la iniciativa.
+    assert h["iniciativa"] == des + 1
+    assert h["armaduras"] == ["light"]
+    bardo = h["conjuros_clase"][0]
+    assert bardo["modo"] == "conocidos" and bardo["cantidad"] == 6 and bardo["trucos"] == 2
+
+
+def test_trasfondo_2024_fija_la_lista_del_iniciado(client: TestClient) -> None:
+    body = {"species_slug": "human", "classes": {"cleric": 1}, "background_slug": "acolyte"}
+    r = client.post("/v1/interfaz/elecciones", json=body).json()
+    ini = r["iniciados"]
+    assert ini[0]["origen"] == "trasfondo"
+    assert [lista["clase"] for lista in ini[0]["listas"]] == ["cleric"]
+    assert any(e["id"] == "origen:idioma" and e["cantidad"] == 2 for e in r["elecciones"])
+
+
+def test_fichas_del_creador(c2014: TestClient, client: TestClient) -> None:
+    enano = c2014.get("/v1/interfaz/ficha/especie/hill-dwarf").json()
+    assert enano["nombre"] == "Enano de las colinas"
+    assert enano["velocidad"] == 25 and enano["vision_oscuridad"] == 60
+    assert enano["caracteristicas_fijas"] == {"Constitución": 2, "Sabiduría": 1}
+    guerrero = c2014.get("/v1/interfaz/ficha/clase/fighter").json()
+    assert guerrero["dado_golpe"] == "d10"
+    assert "pesadas" in guerrero["armaduras"]
+    assert guerrero["rasgos"][0]["nivel"] == 1
+    sabio = client.get("/v1/interfaz/ficha/trasfondo/sage").json()
+    assert sabio["nombre"] == "Sabio" and sabio["mejora"]["puntos"] == 3
+    # Sin marcado de Foundry en lo que se muestra.
+    texto = str(client.get("/v1/interfaz/ficha/clase/fighter").json())
+    assert "@Embed" not in texto and "&Reference" not in texto
+    assert c2014.get("/v1/interfaz/ficha/clase/nada").status_code == 404
+    assert c2014.get("/v1/interfaz/ficha/otra/fighter").status_code == 404
+    assert c2014.get("/creador.js").status_code == 200

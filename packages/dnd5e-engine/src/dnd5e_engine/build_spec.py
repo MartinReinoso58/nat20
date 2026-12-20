@@ -12,6 +12,7 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, cast
 
+from dnd5e_srd_data.listas_conjuros import listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.schema.advancement import AdvancementEntry
 from dnd5e_srd_data.schema.background import Background
@@ -940,6 +941,33 @@ def _check_repeats(feats: Sequence[str], loader: AssetLoader) -> None:
             )
 
 
+# PHB 2014 Magic Initiate: "Your spellcasting ability for these spells
+# depends on the class you chose: Charisma for bard, sorcerer, or warlock;
+# Wisdom for cleric or druid; or Intelligence for wizard."
+_MAGIC_INITIATE_ABILITY_2014: Final[dict[str, str]] = {
+    "bard": "cha",
+    "sorcerer": "cha",
+    "warlock": "cha",
+    "cleric": "wis",
+    "druid": "wis",
+    "wizard": "int",
+}
+
+
+def _check_magic_initiate_list(pick: MagicInitiatePick, edition: str) -> None:
+    if edition == "2014":
+        want = _MAGIC_INITIATE_ABILITY_2014[pick.spell_list]
+        if pick.ability != want:
+            raise ValueError(
+                f"Magic Initiate (2014): the {pick.spell_list} list casts with {want}, "
+                f"not {pick.ability}"
+            )
+    elif pick.spell_list not in ("cleric", "druid", "wizard"):
+        raise ValueError(
+            f"Magic Initiate: the spell list is cleric, druid or wizard, not {pick.spell_list!r}"
+        )
+
+
 def _magic_initiate_spells(
     picks: Sequence[MagicInitiatePick], feats: Sequence[str], loader: AssetLoader
 ) -> tuple[dict[str, SpellcastingAbility], tuple[str, ...]]:
@@ -948,8 +976,8 @@ def _magic_initiate_spells(
     feat's spells"; "Choose a level 1 spell ... You can cast it once without a
     spell slot". One ``magic-initiate:`` token per Magic Initiate the build
     takes; one without a token has no spells chosen yet. Returns each chosen
-    spell's ability and the level 1 spells cast without a slot. Which list a
-    spell is on is not checked: no corpus entry carries spell lists."""
+    spell's ability and the level 1 spells cast without a slot. Each spell must
+    be on the chosen class's list (``dnd5e_srd_data.listas_conjuros``)."""
     taken = feats.count(_MAGIC_INITIATE)
     if len(picks) > taken:
         raise ValueError(
@@ -957,11 +985,20 @@ def _magic_initiate_spells(
             f"takes Magic Initiate {taken} times"
         )
     abilities: dict[str, SpellcastingAbility] = {}
+    edition = str(getattr(loader, "edition", "2024"))
+    lists = listas_conjuros(edition)
     for pick in picks:
+        _check_magic_initiate_list(pick, edition)
+        on_list = lists.get(pick.spell_list)
         for slug, level in ((pick.cantrips[0], 0), (pick.cantrips[1], 0), (pick.spell, 1)):
             spell = loader.get_spell(slug)
             if spell is None:
                 raise ValueError(f"unknown spell: {slug!r}")
+            # Homebrew spells (hb-) are on no list: the host vouches for them.
+            if on_list is not None and slug not in on_list and not slug.startswith("hb-"):
+                raise ValueError(
+                    f"Magic Initiate: {slug!r} is not on the {pick.spell_list} spell list"
+                )
             if spell.level != level:
                 want = "a cantrip" if level == 0 else "a level 1 spell"
                 got = "a cantrip" if spell.level == 0 else f"a level {spell.level} spell"

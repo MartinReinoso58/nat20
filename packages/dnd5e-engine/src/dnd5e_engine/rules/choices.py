@@ -46,7 +46,9 @@ _ABILITY_CODES: Final[dict[str, str]] = {name: code for code, name in ABILITY_NA
 # SRD 5.2 Magic Initiate: "two cantrips of your choice from the Cleric, Druid,
 # or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting
 # ability for this feat's spells".
-MagicInitiateList = Literal["cleric", "druid", "wizard"]
+# PHB 2014 Magic Initiate adds the bard, sorcerer and warlock lists; derive_sheet
+# refuses those on a 2024 corpus.
+MagicInitiateList = Literal["bard", "cleric", "druid", "sorcerer", "warlock", "wizard"]
 _MAGIC_INITIATE_LISTS: Final[frozenset[str]] = frozenset(get_args(MagicInitiateList))
 _MAGIC_INITIATE_ABILITIES: Final[frozenset[str]] = frozenset(get_args(SpellcastingAbility))
 
@@ -147,8 +149,8 @@ def _magic_initiate(token: str) -> MagicInitiatePick:
     _, spell_list, ability, cantrips, spell = parts
     if spell_list not in _MAGIC_INITIATE_LISTS:
         raise ValueError(
-            f"selected_choices token {token!r}: the spell list is cleric, druid or "
-            f"wizard, not {spell_list!r}"
+            f"selected_choices token {token!r}: the spell list is bard, cleric, druid, "
+            f"sorcerer, warlock or wizard, not {spell_list!r}"
         )
     code = _ABILITY_CODES.get(ability.lower(), ability.lower())
     if code not in _MAGIC_INITIATE_ABILITIES:

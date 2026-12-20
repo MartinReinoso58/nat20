@@ -105,7 +105,6 @@ RAZAS: list[Raza] = [
         darkvision=60,
         asi={"con": 2, "str": 1},
         languages=["common", "leonin"],
-        trait_grants=["skills:prc"],
     ),
     _raza(
         "minotaur-moot",
