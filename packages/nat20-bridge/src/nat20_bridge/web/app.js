@@ -156,6 +156,7 @@ async function navegar() {
   if (h === "#nuevo") return nuevoPersonaje();
   if (h === "#lab") return vistaLaboratorio();
   if (h === "#compendio" || h.startsWith("#compendio/")) return vistaCompendio(h.slice(11));
+  if (h === "#propio" || h.startsWith("#propio/")) return vistaPropio(h.slice(8));
   return vistaInicio();
 }
 

@@ -199,7 +199,9 @@ def _cantidad(n: int | None, unidad: str) -> str:
     return f"{n} {_PLURAL.get(unidad, unidad) if n != 1 else unidad}"
 
 
-def _origen(prov: Any) -> str:
+def _origen(prov: Any, slug: str = "") -> str:
+    if slug.startswith("hb-"):
+        return "tu contenido propio"
     url = str(getattr(prov, "source_url", "") or "")
     if url.startswith("libro:"):
         return url.removeprefix("libro:").strip()
@@ -274,7 +276,7 @@ def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict
             ["Componentes", comp],
             ["Duración", dur],
             ["Clases", ", ".join(sorted(clases)) or "ninguna lista de clase"],
-            ["Origen", _origen(sp.provenance)],
+            ["Origen", _origen(sp.provenance, slug)],
         ],
         "descripcion": limpiar(sp.description, 4000),
     }
@@ -355,7 +357,7 @@ def ficha_objeto(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[
         datos.append(["Precio", f"{it.cost_gp:g} po"])
     if it.weight:
         datos.append(["Peso", f"{it.weight:g} lb"])
-    datos.append(["Origen", _origen(it.provenance)])
+    datos.append(["Origen", _origen(it.provenance, slug)])
     return {
         "tipo": "objeto",
         "slug": slug,
@@ -523,7 +525,7 @@ def ficha_monstruo(loader: AssetLoader, slug: str, edicion: str = "2014") -> dic
         ["Sentidos", _sentidos(m.senses)],
         ["Idiomas", ", ".join(m.languages)],
         ["Desafío", f"{vd(m.cr)} (bono de competencia +{m.proficiency_bonus})"],
-        ["Origen", _origen(m.provenance)],
+        ["Origen", _origen(m.provenance, slug)],
     ]
     if m.legendary_resistance_uses:
         datos.insert(-1, ["Resistencia legendaria", f"{m.legendary_resistance_uses}/día"])
@@ -592,7 +594,7 @@ def ficha_dote(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[st
     datos = [
         ["Tipo", categoria],
         ["Requisito", ", ".join(requisitos) or "ninguno"],
-        ["Origen", _origen(f.provenance)],
+        ["Origen", _origen(f.provenance, slug)],
     ]
     if f.repeatable:
         datos.insert(2, ["Repetible", "sí"])
@@ -615,7 +617,7 @@ def ficha_estado(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[
         "slug": slug,
         "nombre": nombre("conditions", slug, c.name),
         "subtitulo": "Estado",
-        "datos": [["Origen", _origen(c.provenance)]],
+        "datos": [["Origen", _origen(c.provenance, slug)]],
         "descripcion": limpiar(c.description, 4000),
     }
 

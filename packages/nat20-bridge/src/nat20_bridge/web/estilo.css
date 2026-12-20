@@ -268,3 +268,22 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .subtitulo-ficha { margin: -.2rem 0 .6rem; color: var(--tinta-suave); font-style: italic; }
 .texto-ficha p { white-space: pre-line; color: var(--tinta-suave); font-size: .92rem; }
 @media (max-width: 860px) { .comp-grilla { grid-template-columns: 1fr; } .comp-lista { position: static; } .comp-resultados { max-height: 40vh; } .comp-ficha { scroll-margin-top: 11rem; } }
+
+/* Contenido propio */
+.propio .bloque { margin-bottom: 1rem; }
+.interruptor { display: flex; gap: .7rem; align-items: flex-start; padding: .5rem 0; border-top: 1px solid #f0e9dc; }
+.interruptor input { margin-top: .3rem; width: 1.1rem; height: 1.1rem; }
+.interruptor span { display: flex; flex-direction: column; }
+.tabla tr.apagada td { color: var(--tinta-suave); }
+.tabla tr.apagada a { color: var(--tinta-suave); }
+.chico-check { white-space: nowrap; font-size: .85rem; }
+.selector-oficial .resultados { margin-top: .5rem; }
+.form-propio { display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .6rem 1rem; margin: .8rem 0; }
+.form-propio .campo.ancho { grid-column: 1 / -1; }
+.form-propio .campo.check { flex-direction: row-reverse; justify-content: flex-end; align-items: center; gap: .5rem; }
+.form-propio .campo.cambiado { color: var(--rojo); }
+.form-propio textarea, .avanzado textarea.json { width: 100%; font: inherit; border: 1px solid var(--borde); border-radius: 8px; padding: .5rem; background: #fff; }
+.avanzado textarea.json { font-family: ui-monospace, Consolas, monospace; font-size: .8rem; margin: .5rem 0; }
+.avanzado summary { cursor: pointer; font-weight: 600; }
+.acciones-ficha { margin-top: 1rem; border-top: 1px solid var(--borde); padding-top: .8rem; }
+.propio .acciones, .acciones-ficha { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }

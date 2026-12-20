@@ -58,6 +58,23 @@ si ya está abierto, solo abre la página).
   CA, rareza y sintonía de un objeto; el bloque de un monstruo con ataques
   ya calculados) y su descripción. Cada ficha tiene su dirección
   (`#compendio/monstruos/goblin`) y se puede volver con "Atrás".
+* **Contenido propio** (arriba, "Contenido propio"):
+  * **Modos**: prender o apagar el modo homebrew (usar tu contenido) y el
+    modo edición (usar tus cambios a lo oficial y los ajustes a mano).
+  * **Crear algo propio**: elegir el tipo (raza, clase, subclase,
+    trasfondo, dote, conjuro, objeto o monstruo), buscar algo oficial
+    parecido, ponerle nombre y en qué reglas aparece (2014, 2024 o las dos),
+    y cambiarlo en un formulario con los campos en castellano (PG, CA,
+    características, velocidad, sentidos, VD, nivel, escuela, rareza,
+    sintonía, bono mágico, descripción...). Lo demás se cambia en
+    "Avanzado: todo en JSON". Lista con prender/apagar y borrar.
+  * **Cambios a lo oficial**: cambiar algo de los libros sin copiarlo (se
+    guarda solo la diferencia, por reglas). El formulario marca en rojo lo
+    cambiado con el valor oficial al lado. "Volver al libro" lo quita.
+  * Desde cualquier ficha del Compendio: "Copiar como propio", "Cambiar lo
+    oficial" o "Editar (es tuyo)". Lo propio aparece en el creador, la hoja,
+    el compendio y el laboratorio; si el motor no acepta un valor (PG
+    negativos, texto donde va un número) lo dice en castellano y no guarda.
 * **Hoja**, con cajas fijas arriba (CA, PG, velocidad, iniciativa, bono de
   competencia, percepción pasiva) y pestañas:
   * **Construcción**: raza/especie, trasfondo, clase, nivel, subclase

@@ -144,9 +144,20 @@ async function mostrarFichaCompendio(sec, slug) {
   try {
     const f = await fichaCompendio(SECCIONES[sec].tipo, slug);
     if (location.hash.split("/")[2] !== slug) return;  // ya eligió otra
-    caja.replaceChildren(...pintarFicha(f));
+    caja.replaceChildren(...pintarFicha(f), botonesPropio(sec, slug));
     if (window.innerWidth < 860) caja.scrollIntoView({ behavior: "smooth", block: "start" });
   } catch (e) {
     caja.replaceChildren(el("p", { class: "error-motor", text: `No encontré esa ficha con las reglas ${S.modos.edicion}.` }));
   }
+}
+
+// Desde una ficha: copiarla como contenido propio o cambiar la oficial.
+function botonesPropio(sec, slug) {
+  const cat = SECCION_A_CATEGORIA[sec];
+  if (!cat) return null;
+  const propio = slug.startsWith("hb-");
+  return el("div", { class: "acciones acciones-ficha" },
+    propio ? el("a", { class: "boton chico", href: `#propio/editar/${slug}`, text: "Editar (es tuyo)" }) : null,
+    CATEGORIAS[cat].soloEdicion ? null : el("a", { class: "boton chico sec", href: `#propio/copiar/${cat}/${slug}`, text: "Copiar como propio" }),
+    propio ? null : el("a", { class: "boton chico sec", href: `#propio/oficial/${cat}/${slug}`, text: "Cambiar lo oficial" }));
 }

@@ -194,3 +194,22 @@ def test_compendio_listas_y_fichas(c2014: TestClient) -> None:
     assert c2014.get("/v1/interfaz/ficha/estado/grappled").status_code == 200
     assert c2014.get("/v1/interfaz/ficha/monstruo/no-existe").status_code == 404
     assert c2014.get("/v1/interfaz/ficha/cualquiera/goblin").status_code == 404
+
+
+def test_compendio_ve_contenido_propio_y_cambios(c2014: TestClient) -> None:
+    r = c2014.post(
+        "/v1/homebrew/monsters/desde/goblin",
+        json={"nombre": "Goblin Jefe", "cambios": {"hp": 25}, "edicion": "2014"},
+    )
+    assert r.status_code == 200, r.text
+    c2014.put("/v1/modos", json={"homebrew": True, "edicion_contenido": True})
+    slugs = {m["slug"] for m in c2014.get("/v1/interfaz/compendio").json()["monstruos"]}
+    assert "hb-goblin-jefe" in slugs
+    jefe = c2014.get("/v1/interfaz/ficha/monstruo/hb-goblin-jefe").json()
+    assert dict(jefe["datos"])["PG"].startswith("25")
+    assert dict(jefe["datos"])["Origen"] == "tu contenido propio"
+
+    c2014.put("/v1/ediciones/monsters/orc", json={"cambios": {"hp": 30}})
+    assert dict(c2014.get("/v1/interfaz/ficha/monstruo/orc").json()["datos"])["PG"].startswith("30")
+    c2014.put("/v1/modos", json={"edicion_contenido": False})
+    assert dict(c2014.get("/v1/interfaz/ficha/monstruo/orc").json()["datos"])["PG"].startswith("15")

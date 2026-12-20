@@ -138,3 +138,20 @@ muestra arriba en rojo, como corresponde.
   retoma); "Jugar hasta mi turno" seguía si uno se iba a otra pantalla.
 * Revisión de todo junto: bridge 183, partes 1 a 4 otra vez en el navegador
   y navegador al azar, sin errores de JavaScript.
+
+## Parte 6: contenido propio y modos (2026-12-20)
+
+* Uso real en el navegador: copiar el goblin como "Goblin Jefe" (25 PG,
+  CA 17, Fuerza 14), verlo en el compendio y elegirlo en el laboratorio;
+  cambiar el orco oficial a 30 PG desde su ficha (el formulario marca
+  "oficial: 15"); apagar el modo edición (vuelve a 15) y prenderlo; PG -5
+  (no guarda y avisa en castellano); JSON roto (avisa); apagar el goblin
+  propio (desaparece del compendio); borrarlo y volver el orco al libro.
+  Copias de un conjuro, un objeto, una raza y una clase, y una hoja armada
+  con la raza, la clase y la espada propias (el motor las usa).
+* Errores encontrados y arreglados: los errores del esquema llegaban en
+  inglés; la lista para elegir salía desordenada; lo copiado decía "SRD"
+  como origen (ahora "tu contenido propio").
+* Revisión de todo junto: bridge 184, partes 1 a 5 otra vez en el
+  navegador, sin errores de JavaScript (el único aviso de la consola es el
+  422 buscado a propósito).
