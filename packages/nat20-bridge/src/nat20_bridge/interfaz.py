@@ -42,6 +42,8 @@ from dnd5e_srd_data.nombres import nombres_es
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+from nat20_bridge.compendio import FICHAS_COMPENDIO
+from nat20_bridge.compendio import listas as listas_compendio
 from nat20_bridge.competencias import competencias
 from nat20_bridge.fichas import FICHAS
 from nat20_bridge.fichas import nombre as nombre_es_o_extra
@@ -887,10 +889,20 @@ def build_interfaz_router(state: BridgeState) -> APIRouter:
     @router.get("/v1/interfaz/ficha/{tipo}/{slug}")
     def ruta_ficha(tipo: str, slug: str) -> dict[str, Any]:
         armar = FICHAS.get(tipo)
-        ficha = armar(_loader(state), slug) if armar is not None else None
+        compendio = FICHAS_COMPENDIO.get(tipo)
+        if armar is not None:
+            ficha = armar(_loader(state), slug)
+        elif compendio is not None:
+            ficha = compendio(_loader(state), slug, _edicion(state))
+        else:
+            ficha = None
         if ficha is None:
             raise HTTPException(status_code=404, detail=f"no hay {tipo} {slug!r}")
         return ficha
+
+    @router.get("/v1/interfaz/compendio")
+    def ruta_compendio() -> dict[str, Any]:
+        return listas_compendio(_loader(state))
 
     @router.post("/v1/interfaz/elecciones")
     def ruta_elecciones(build: BuildRequest) -> dict[str, Any]:

@@ -38,6 +38,16 @@ async function vistaLaboratorio() {
     el("div", { class: "lab-resultado" })));
   await Promise.all([pintarGrupoLab(), cargarMonstruos()]);
   pintarEnemigosLab();
+  dificultadLab();
+  if (L.combate) {
+    // Volvió al laboratorio con un combate a medias: retomarlo.
+    try {
+      const r = await api("GET", `/v1/laboratorio/combate/${L.combate}`);
+      pintarCombateLab(r.vista);
+    } catch (e) {
+      L.combate = null;
+    }
+  }
 }
 
 async function pintarGrupoLab() {
@@ -222,6 +232,7 @@ function traducirMotivo(m) {
 
 async function hastaMiTurno() {
   for (let i = 0; i < 60; i++) {
+    if (!document.querySelector(".laboratorio")) return;  // se fue a otra pantalla
     const v = await pasoCombate("auto");
     if (!v || v.terminado || v.es_personaje) return;
   }

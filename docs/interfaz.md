@@ -48,6 +48,16 @@ si ya está abierto, solo abre la página).
     Correr, Destrabarse, "Turno automático" o "Terminar turno". Los
     monstruos juegan solos ("Jugar hasta mi turno"). Los muertos pierden el
     turno solos.
+* **Compendio** (arriba, "Compendio"): todo el contenido de las reglas
+  activas en secciones (razas o especies, clases, subclases, trasfondos,
+  dotes, conjuros, objetos, monstruos y estados). Buscador sin tildes y
+  filtros: conjuros por nivel, clase y escuela; objetos por tipo (armas,
+  armaduras, mágicos, equipo); monstruos por desafío y tipo; dotes por tipo;
+  subclases por clase. Cada ficha muestra sus datos en español (tiempo,
+  alcance, componentes, duración y clases de un conjuro; daño, propiedades,
+  CA, rareza y sintonía de un objeto; el bloque de un monstruo con ataques
+  ya calculados) y su descripción. Cada ficha tiene su dirección
+  (`#compendio/monstruos/goblin`) y se puede volver con "Atrás".
 * **Hoja**, con cajas fijas arriba (CA, PG, velocidad, iniciativa, bono de
   competencia, percepción pasiva) y pestañas:
   * **Construcción**: raza/especie, trasfondo, clase, nivel, subclase
@@ -95,6 +105,10 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
   es una alternativa a la visión en la oscuridad; se puede poner a mano.
 * La iniciativa de la hoja suma Alerta y Aprendiz de todo; el combate del
   motor todavía solo suma Alerta.
+* Compendio: la descripción de lo que viene del SRD sigue en inglés (lo
+  agregado de los libros está en castellano, con palabras propias); los
+  nombres de acciones de monstruos del SRD también. Las listas muestran hasta
+  400 resultados a la vez: para el resto, el buscador o los filtros.
 * Laboratorio: la estrategia automática es simple (ataca al enemigo con
   menos vida con su mejor arma, o con un truco de daño si lanza conjuros
   mejor de lo que pega). No gasta espacios de conjuro, rasgos con usos ni
@@ -113,6 +127,8 @@ JavaScript sin compilar). Las rutas que usa están en `interfaz.py`:
 | `GET /v1/interfaz/ficha/{especie\|clase\|subclase\|trasfondo}/{slug}` | Ficha de una opción para el creador: datos armados desde el motor y rasgos con descripción sin marcado de Foundry. |
 | `POST /v1/interfaz/elecciones` | Para una construcción (`build`), lo que hay que elegir y cuántas opciones; `competencias` (idiomas y herramientas fijos; sus elecciones van con `motor: false`) e `iniciados` (cada Iniciado en la magia con sus listas). |
 | `POST /v1/interfaz/hoja` | La hoja: lo del motor más bonos de habilidades/salvaciones, iniciativa, armaduras, ataques con arma, rasgos con nombre y `conjuros_clase` (trucos, cantidad, modo conocidos/preparados y nivel máximo por clase). |
+| `GET /v1/interfaz/compendio` | Monstruos (VD, tipo, PG, CA) y estados, para el compendio (lo demás sale del catálogo). |
+| `GET /v1/interfaz/ficha/{conjuro\|objeto\|monstruo\|dote\|estado}/{slug}` | Ficha del compendio: `subtitulo`, `datos` (pares etiqueta/valor en español), `secciones` (acciones de monstruos) y `descripcion` sin marcado. |
 | `GET /v1/laboratorio/monstruos` | Monstruos de la edición con nombre en español, VD, PG y CA. |
 | `POST /v1/laboratorio/simular` | `personajes` (nombre + datos guardados), `monstruos` (slug + cantidad), `veces`, `rondas`, `semilla`: estadísticas de muchas peleas. |
 | `POST /v1/laboratorio/combate` | Empieza un combate a la vista; devuelve `combate` (id), `narracion` y `vista` (orden, turno actual, opciones del personaje). |

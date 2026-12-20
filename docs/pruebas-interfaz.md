@@ -119,3 +119,22 @@ muestra arriba en rojo, como corresponde.
   combate inexistente).
 * Revisión de todo junto: bridge 182, partes 1 a 3 en el navegador otra vez y
   navegador al azar sin errores de JavaScript.
+
+## Parte 5: compendio (2026-12-20)
+
+* Las 3.753 fichas (2.453 de 2014 y 1.300 de 2024, de todos los tipos)
+  responden sin error y sin marcado de Foundry (enlaces, tiradas, consultas
+  y entidades HTML). En el bloque de los monstruos se calculan los ataques
+  (bono al golpe, alcance y daño con modificador) y las CD de salvación.
+* Uso real en el navegador: las 9 secciones con tres fichas cada una;
+  búsqueda "bola de fuego"; filtro conjuros de mago de nivel 3 (46);
+  objetos mágicos (1.038); cambio a 2024 estando en una ficha que no existe
+  en esas reglas (avisa sin error); estados de 2024; celular a 420 px.
+* Errores encontrados y arreglados: enlaces con etiqueta (`{tail}`), consultas
+  `[[lookup]]`, fórmulas `[[ceil(...)]]`, `&amp;Reference` y huecos como
+  `{monster}` quedaban en los textos; al ir a otra pantalla mientras la hoja
+  se recalculaba saltaba un error de JavaScript (ahora se descarta el cálculo
+  viejo); el combate del laboratorio se perdía al ir y volver (ahora se
+  retoma); "Jugar hasta mi turno" seguía si uno se iba a otra pantalla.
+* Revisión de todo junto: bridge 183, partes 1 a 4 otra vez en el navegador
+  y navegador al azar, sin errores de JavaScript.

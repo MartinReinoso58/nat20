@@ -4,6 +4,7 @@ libros) más los rasgos con su descripción ya limpia del marcado de Foundry."""
 
 from __future__ import annotations
 
+import html
 import re
 from typing import Any
 
@@ -49,7 +50,11 @@ _PROGRESION = {
 _EMBED = re.compile(r"@Embed\[[^\]]*\]")
 _ENLACE = re.compile(r"@\w+\[[^\]]*\]\{([^}]*)\}")
 _ENLACE_SOLO = re.compile(r"@\w+\[([^\]]*)\]")
-_REFERENCIA = re.compile(r"&Reference\[([^\]\s]*)[^\]]*\](?:\{([^}]*)\})?")
+_REFERENCIA = re.compile(r"&Reference\[([^\]}\s]*)[^\]}]*[\]}](?:\{([^}]*)\})?", re.IGNORECASE)
+_CON_ETIQUETA = re.compile(r"\[\[[^\]]*\]\]\{([^}]*)\}")
+_CONSULTA = re.compile(r"\[\[lookup[^\]]*\]\]\s?")
+_FORMULA = re.compile(r"\[\[[^\]/]*@[^\]]*\]\]")
+_HUECO = re.compile(r"\{(duration|range|monster|level|count)\}")
 _TIRADA = re.compile(r"\[\[/\w+\s*([^\]]*)\]\](?:\{([^}]*)\})?")
 _HTML = re.compile(r"<[^>]+>")
 
@@ -57,12 +62,16 @@ _HTML = re.compile(r"<[^>]+>")
 def limpiar(texto: str | None, largo: int = 900) -> str:
     """Quita el marcado de Foundry (@Embed, @UUID[...]{texto}, &Reference,
     [[/r 1d6]]) y el HTML, y corta en ``largo`` caracteres."""
-    t = texto or ""
+    t = html.unescape(texto or "")
     t = _EMBED.sub("", t)
     t = _ENLACE.sub(r"\1", t)
     t = _ENLACE_SOLO.sub(lambda m: m.group(1).rsplit(".", 1)[-1], t)
     t = _REFERENCIA.sub(lambda m: m.group(2) or m.group(1).split("=")[-1], t)
     t = _TIRADA.sub(lambda m: m.group(2) or m.group(1), t)
+    t = _CON_ETIQUETA.sub(r"\1", t)
+    t = _CONSULTA.sub("", t)
+    t = _FORMULA.sub("(según el nivel)", t)
+    t = _HUECO.sub("…", t)
     t = _HTML.sub("", t)
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
     if len(t) > largo:

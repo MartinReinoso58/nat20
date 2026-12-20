@@ -296,16 +296,23 @@ function pintarFicha(f) {
     if (f.mejora) fila("Mejora de características", `${f.mejora.puntos} puntos entre ${f.mejora.caracteristicas.join(", ")} (máx. +${f.mejora.tope})`);
     if (f.dote && !f.dote.descripcion) fila("Dote", f.dote.nombre);
   }
+  // Fichas del compendio: pares etiqueta/valor ya armados en el motor.
+  for (const [t, v] of f.datos || []) fila(t, v);
+  const secciones = (f.secciones || []).flatMap((s) => [el("h4", { text: s.titulo }),
+    ...s.filas.map((r) => el("details", { class: "rasgo", open: s.filas.length <= 6 }, el("summary", {}, r.nombre), el("p", { text: r.descripcion || "Sin descripción." })))]);
   const rasgos = (f.rasgos || []).map((r) => el("details", { class: "rasgo" },
     el("summary", {}, r.nivel ? el("span", { class: "etiqueta", text: `Nv ${r.nivel}` }) : null, " ", r.nombre),
     el("p", { text: r.descripcion || "Sin descripción." })));
   return [
     el("h3", { text: f.nombre }),
+    f.subtitulo ? el("p", { class: "subtitulo-ficha", text: f.subtitulo }) : null,
     datos.length ? el("ul", { class: "datos-ficha" }, datos) : null,
     f.dote && f.dote.descripcion ? el("details", { class: "rasgo" }, el("summary", {}, `Dote: ${f.dote.nombre}`), el("p", { text: f.dote.descripcion })) : null,
     rasgos.length ? el("h4", { text: f.tipo === "especie" ? "Rasgos" : "Rasgos por nivel" }) : null,
     ...rasgos,
-    f.descripcion ? el("details", { class: "rasgo" }, el("summary", {}, "Texto completo"), el("p", { text: f.descripcion })) : null,
+    ...secciones,
+    f.descripcion && f.datos ? el("div", { class: "texto-ficha" }, el("h4", { text: "Descripción" }), el("p", { text: f.descripcion })) : null,
+    f.descripcion && !f.datos ? el("details", { class: "rasgo" }, el("summary", {}, "Texto completo"), el("p", { text: f.descripcion })) : null,
   ].filter(Boolean);
 }
 

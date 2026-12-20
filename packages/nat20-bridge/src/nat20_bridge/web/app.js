@@ -148,12 +148,14 @@ async function cambiarEdicion(ed, silencioso) {
 
 async function navegar() {
   const h = location.hash || "#inicio";
-  document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("activo", h === `#${a.dataset.nav}`));
+  S.pedido = (S.pedido || 0) + 1;  // lo que quedó calculando de la pantalla anterior ya no pinta
+  document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("activo", h.split("/")[0] === `#${a.dataset.nav}`));
   if (h.startsWith("#pj/")) return abrirPersonaje(h.slice(4));
   if (h.startsWith("#crear/")) return abrirPersonaje(h.slice(7), "crear");
   if (h.startsWith("#subir/")) return abrirPersonaje(h.slice(7), "subir");
   if (h === "#nuevo") return nuevoPersonaje();
   if (h === "#lab") return vistaLaboratorio();
+  if (h === "#compendio" || h.startsWith("#compendio/")) return vistaCompendio(h.slice(11));
   return vistaInicio();
 }
 
@@ -469,7 +471,7 @@ async function recalcular(primera) {
   } catch (e) {
     S.elecc = null;
   }
-  if (n !== S.pedido) return;
+  if (n !== S.pedido || !S.pj) return;
   pintarElecciones();
   const errorBox = document.querySelector(".error-motor");
   try {
@@ -480,10 +482,10 @@ async function recalcular(primera) {
       hp_current: d.hp_current,
       ajustes: ajustesParaMotor(),
     });
-    if (n !== S.pedido) return;
+    if (n !== S.pedido || !S.pj) return;
     errorBox.hidden = true;
   } catch (e) {
-    if (n !== S.pedido) return;
+    if (n !== S.pedido || !S.pj) return;
     errorBox.hidden = false;
     errorBox.textContent = "El motor no acepta esto todavía: " + traducirError(e.message);
   }

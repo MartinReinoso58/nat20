@@ -165,3 +165,32 @@ def test_fichas_del_creador(c2014: TestClient, client: TestClient) -> None:
     assert c2014.get("/v1/interfaz/ficha/clase/nada").status_code == 404
     assert c2014.get("/v1/interfaz/ficha/otra/fighter").status_code == 404
     assert c2014.get("/creador.js").status_code == 200
+
+
+def test_compendio_listas_y_fichas(c2014: TestClient) -> None:
+    extra = c2014.get("/v1/interfaz/compendio").json()
+    goblin = next(m for m in extra["monstruos"] if m["slug"] == "goblin")
+    assert goblin["vd"] == "1/4" and goblin["tipo"] == "humanoide"
+    assert any(e["nombre"] == "Agarrado" for e in extra["estados"])
+
+    bola = c2014.get("/v1/interfaz/ficha/conjuro/fireball").json()
+    datos = dict(bola["datos"])
+    assert bola["subtitulo"].startswith("Nivel 3")
+    assert datos["Alcance"] == "150 pies"
+    assert datos["Componentes"].startswith("V, S, M")
+    assert "Mago" in datos["Clases"]
+
+    dragon = c2014.get("/v1/interfaz/ficha/monstruo/adult-red-dragon").json()
+    texto = " ".join(f["descripcion"] for s in dragon["secciones"] for f in s["filas"])
+    assert "[[" not in texto and "{" not in texto and "@" not in texto
+    mordisco = next(f for s in dragon["secciones"] for f in s["filas"] if f["nombre"] == "Bite")
+    assert mordisco["descripcion"].startswith("Ataque cuerpo a cuerpo: +14 al golpe")
+    assert "2d10+8 perforante" in mordisco["descripcion"]
+
+    espada = dict(c2014.get("/v1/interfaz/ficha/objeto/longsword").json()["datos"])
+    assert espada["Daño"] == "1d8 cortante" and espada["A dos manos"] == "1d10"
+    dote = c2014.get("/v1/interfaz/ficha/dote/war-caster").json()
+    assert dict(dote["datos"])["Requisito"]
+    assert c2014.get("/v1/interfaz/ficha/estado/grappled").status_code == 200
+    assert c2014.get("/v1/interfaz/ficha/monstruo/no-existe").status_code == 404
+    assert c2014.get("/v1/interfaz/ficha/cualquiera/goblin").status_code == 404
