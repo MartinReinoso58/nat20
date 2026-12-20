@@ -93,6 +93,7 @@ unknown intent key, a missing field, a value of the wrong type), whose
 | `POST /v1/encounter/difficulty` | Encounter difficulty: `{"party_levels": [3, 3, 4], "monsters": ["goblin", 0.5], "edition": "2014"}`. 2014 uses XP thresholds and the monster-count multiplier; 2024 uses the XP budget. |
 | `GET /v1/nombres-es` | Spanish display names by group (`spells`, `monsters`, `items`, `conditions`, `skills`...) and slug. |
 | `GET /v1/nombres-es/{grupo}` | Spanish names for one group. |
+| `GET /v1/interfaz/catalogo`, `POST /v1/interfaz/elecciones`, `POST /v1/interfaz/hoja`, `/v1/personajes` | The local web interface's routes (catalog, build choices, full sheet, saved characters). The interface itself is served at `/`; `nat20-bridge --abrir` opens it. See [interfaz.md](interfaz.md). |
 
 Combat and content routes read through the same overlay loader, so any
 homebrew entry you've imported is visible everywhere a canonical slug would

@@ -3,6 +3,7 @@ from __future__ import annotations
 import dataclasses
 import random
 from importlib.metadata import version
+from pathlib import Path
 from typing import Any, Literal
 
 from dnd5e_engine import (
@@ -23,11 +24,13 @@ from dnd5e_srd_data.loader import (
 )
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 from nat20_bridge import __version__
 from nat20_bridge.ediciones import EdicionesStore, ModosStore
 from nat20_bridge.homebrew import HomebrewStore
+from nat20_bridge.interfaz import build_interfaz_router
 from nat20_bridge.models import (
     ABILITY_ALIASES,
     AbilityScoresModel,
@@ -169,6 +172,9 @@ class _LongRestRequest(BaseModel):
     seed: int | None = None
 
 
+WEB_DIR = Path(__file__).parent / "web"
+
+
 def build_loader(
     store: HomebrewStore, ediciones: EdicionesStore, modos_store: ModosStore
 ) -> OverlayAssetLoader:
@@ -273,5 +279,9 @@ def create_app(state: BridgeState) -> FastAPI:
     app.include_router(build_combat_router(state))
     app.include_router(build_content_router(state))
     app.include_router(build_propio_router(state))
+    app.include_router(build_interfaz_router(state))
+    # La interfaz (la web que abre el ícono del escritorio), en "/". Va al
+    # final: las rutas /v1 de arriba se resuelven antes que estos archivos.
+    app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="interfaz")
 
     return app

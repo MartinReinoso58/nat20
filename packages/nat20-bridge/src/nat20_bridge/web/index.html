@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nat20</title>
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="barra">
+    <a class="marca" href="#inicio" title="Ir al inicio">
+      <img src="icono.svg" alt="" width="34" height="34">
+      <span>Nat20</span>
+    </a>
+    <nav class="nav">
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#nuevo" data-nav="nuevo">Nuevo personaje</a>
+    </nav>
+    <div class="reglas" role="group" aria-label="Reglas en juego">
+      <span class="reglas-titulo">Reglas</span>
+      <button type="button" data-edicion="2014">2014</button>
+      <button type="button" data-edicion="2024">2024</button>
+    </div>
+  </header>
+
+  <main id="vista" aria-live="polite">
+    <p class="cargando">Abriendo Nat20…</p>
+  </main>
+
+  <div id="aviso" class="aviso" role="status" hidden></div>
+
+  <template id="tpl-inicio">
+    <section class="inicio">
+      <div class="bienvenida">
+        <h1>Tus personajes</h1>
+        <p>Armá un personaje y Nat20 hace todas las cuentas: CA, puntos de golpe, ataques,
+          habilidades y conjuros, con las reglas que elegiste arriba.</p>
+        <a class="boton grande" href="#nuevo">+ Nuevo personaje</a>
+      </div>
+      <div class="lista-personajes"></div>
+    </section>
+  </template>
+
+  <template id="tpl-hoja">
+    <section class="hoja">
+      <div class="hoja-cabecera">
+        <input class="nombre-pj" type="text" maxlength="60" placeholder="Nombre del personaje" aria-label="Nombre del personaje">
+        <p class="resumen-pj"></p>
+        <span class="estado-guardado"></span>
+      </div>
+      <div class="error-motor" hidden></div>
+      <div class="cajas">
+        <div class="caja"><span class="caja-num" data-k="ca">–</span><span class="caja-et">Clase de armadura</span></div>
+        <div class="caja"><span class="caja-num" data-k="pg">–</span><span class="caja-et">Puntos de golpe</span></div>
+        <div class="caja"><span class="caja-num" data-k="vel">–</span><span class="caja-et">Velocidad</span></div>
+        <div class="caja"><span class="caja-num" data-k="ini">–</span><span class="caja-et">Iniciativa</span></div>
+        <div class="caja"><span class="caja-num" data-k="comp">–</span><span class="caja-et">Bono de competencia</span></div>
+        <div class="caja"><span class="caja-num" data-k="pp">–</span><span class="caja-et">Percepción pasiva</span></div>
+      </div>
+      <div class="pestanas" role="tablist">
+        <button role="tab" data-tab="construccion">Construcción</button>
+        <button role="tab" data-tab="habilidades">Características</button>
+        <button role="tab" data-tab="combate">Combate</button>
+        <button role="tab" data-tab="rasgos">Rasgos y dotes</button>
+        <button role="tab" data-tab="conjuros">Conjuros</button>
+        <button role="tab" data-tab="equipo">Equipo</button>
+        <button role="tab" data-tab="notas">Notas</button>
+      </div>
+      <div class="panel" data-panel="construccion"></div>
+      <div class="panel" data-panel="habilidades" hidden></div>
+      <div class="panel" data-panel="combate" hidden></div>
+      <div class="panel" data-panel="rasgos" hidden></div>
+      <div class="panel" data-panel="conjuros" hidden></div>
+      <div class="panel" data-panel="equipo" hidden></div>
+      <div class="panel" data-panel="notas" hidden></div>
+    </section>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>

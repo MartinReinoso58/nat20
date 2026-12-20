@@ -1,0 +1,924 @@
+"use strict";
+// Interfaz de Nat20: página sin compilar que habla con el bridge local (/v1/...).
+// Todo el cálculo lo hace el motor; acá solo se arma el personaje y se muestra.
+
+const S = {
+  modos: null,      // GET /v1/modos
+  catalogo: null,   // GET /v1/interfaz/catalogo (de la edición en juego)
+  pj: null,         // personaje abierto, como se guarda
+  elecc: null,      // POST /v1/interfaz/elecciones
+  hoja: null,       // POST /v1/interfaz/hoja
+  tab: "construccion",
+  timer: null,
+  timerGuardar: null,
+  pedido: 0,
+};
+
+const CARS = ["str", "dex", "con", "int", "wis", "cha"];
+const CAR_ES = { str: "Fuerza", dex: "Destreza", con: "Constitución", int: "Inteligencia", wis: "Sabiduría", cha: "Carisma" };
+const CAR_CORTA = { str: "FUE", dex: "DES", con: "CON", int: "INT", wis: "SAB", cha: "CAR" };
+const MATRIZ = [15, 14, 13, 12, 10, 8];
+const DANIO_ES = { acid: "ácido", bludgeoning: "contundente", cold: "frío", fire: "fuego", force: "fuerza",
+  lightning: "relámpago", necrotic: "necrótico", piercing: "perforante", poison: "veneno", psychic: "psíquico",
+  radiant: "radiante", slashing: "cortante", thunder: "trueno" };
+
+// ------------------------------------------------------------------ utilidades
+
+async function api(metodo, ruta, cuerpo) {
+  const opts = { method: metodo, headers: {} };
+  if (cuerpo !== undefined) {
+    opts.headers["Content-Type"] = "application/json";
+    opts.body = JSON.stringify(cuerpo);
+  }
+  const r = await fetch(ruta, opts);
+  if (r.status === 204) return null;
+  let datos = null;
+  try { datos = await r.json(); } catch (e) { datos = null; }
+  if (!r.ok) {
+    const det = datos && datos.detail;
+    const err = new Error(typeof det === "string" ? det : "El motor rechazó el pedido.");
+    err.status = r.status;
+    throw err;
+  }
+  return datos;
+}
+
+function el(tag, attrs, ...hijos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+    else if (k === "value") n.value = v;
+    else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const h of hijos.flat()) {
+    if (h === null || h === undefined || h === false) continue;
+    n.append(h instanceof Node ? h : document.createTextNode(String(h)));
+  }
+  return n;
+}
+
+// Primero lo que empieza con lo buscado, después lo que lo contiene.
+function filtrarYOrdenar(lista, q, extra) {
+  const out = lista.filter((o) => extra(o) && (!q || o.nombre.toLowerCase().includes(q) || o.slug.includes(q.replace(/ /g, "-"))));
+  if (q) out.sort((a, b) => (b.nombre.toLowerCase().startsWith(q) - a.nombre.toLowerCase().startsWith(q)));
+  return out.slice(0, 80);
+}
+
+function signo(n) { return n >= 0 ? `+${n}` : `${n}`; }
+function mod(v) { return Math.floor((v - 10) / 2); }
+
+function aviso(texto) {
+  const a = document.getElementById("aviso");
+  a.textContent = texto;
+  a.hidden = false;
+  clearTimeout(aviso._t);
+  aviso._t = setTimeout(() => { a.hidden = true; }, 3500);
+}
+
+function opcionesSelect(lista, actual, vacio) {
+  const opts = [];
+  if (vacio !== undefined) opts.push(el("option", { value: "", text: vacio }));
+  let esta = false;
+  for (const o of lista) {
+    if (o.slug === actual) esta = true;
+    opts.push(el("option", { value: o.slug, text: o.nombre, selected: o.slug === actual }));
+  }
+  if (actual && !esta) opts.unshift(el("option", { value: actual, text: `${actual} (no existe en estas reglas)`, selected: true }));
+  return opts;
+}
+
+function nombreDe(lista, slug) {
+  const x = (lista || []).find((o) => o.slug === slug);
+  return x ? x.nombre : slug;
+}
+
+function traducirError(msg) {
+  // Los mensajes del motor están en inglés; los más comunes, en castellano.
+  const reglas = [
+    [/needs (\w+) level (\d+); the build has (\d+)/, (m) => `La subclase necesita nivel ${m[2]} de clase (tiene ${m[3]}).`],
+    [/two suits of armor|more than one suit of armor|armor.*at most one/i, () => "Solo se puede llevar puesta una armadura."],
+    [/Shield/i, () => null],
+    [/Expertise in (\w+) needs proficiency/, (m) => `Para tener pericia en una habilidad primero hay que ser competente en ella (${m[1]}).`],
+    [/repeats skill picks/, () => "Elegiste la misma habilidad dos veces."],
+    [/attune/i, () => "Hay un problema de sintonía: como mucho 3 objetos, y solo los que la piden."],
+  ];
+  for (const [re, f] of reglas) {
+    const m = msg.match(re);
+    if (m) { const t = f(m); if (t) return t; }
+  }
+  return msg;
+}
+
+// ------------------------------------------------------------------ arranque y navegación
+
+async function cargarModos() {
+  S.modos = await api("GET", "/v1/modos");
+  pintarReglas();
+}
+
+async function cargarCatalogo() {
+  S.catalogo = await api("GET", "/v1/interfaz/catalogo");
+}
+
+function pintarReglas() {
+  document.querySelectorAll("[data-edicion]").forEach((b) => {
+    b.classList.toggle("activo", S.modos && b.dataset.edicion === S.modos.edicion);
+  });
+}
+
+async function cambiarEdicion(ed, silencioso) {
+  if (S.modos && S.modos.edicion === ed) return;
+  S.modos = await api("PUT", "/v1/modos", { edicion: ed });
+  pintarReglas();
+  await cargarCatalogo();
+  if (!silencioso) aviso(`Ahora se juega con las reglas ${ed}.`);
+}
+
+async function navegar() {
+  const h = location.hash || "#inicio";
+  document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("activo", h === `#${a.dataset.nav}`));
+  if (h.startsWith("#pj/")) return abrirPersonaje(h.slice(4));
+  if (h === "#nuevo") return nuevoPersonaje();
+  return vistaInicio();
+}
+
+async function iniciar() {
+  document.querySelectorAll("[data-edicion]").forEach((b) => {
+    b.addEventListener("click", async () => {
+      await cambiarEdicion(b.dataset.edicion);
+      if (S.pj) {
+        S.pj.edicion = S.modos.edicion;
+        pintarHoja();
+        recalcular();
+      } else {
+        navegar();
+      }
+    });
+  });
+  window.addEventListener("hashchange", navegar);
+  try {
+    await cargarModos();
+    await cargarCatalogo();
+  } catch (e) {
+    document.getElementById("vista").textContent = "No pude hablar con el motor de Nat20. Cerrá esta pestaña y abrí Nat20 de nuevo desde el ícono.";
+    return;
+  }
+  navegar();
+}
+
+// ------------------------------------------------------------------ inicio
+
+async function vistaInicio() {
+  guardarAhora();
+  S.pj = null;
+  const vista = document.getElementById("vista");
+  vista.replaceChildren(document.getElementById("tpl-inicio").content.cloneNode(true));
+  const lista = vista.querySelector(".lista-personajes");
+  const { personajes } = await api("GET", "/v1/personajes");
+  if (!personajes.length) {
+    lista.append(el("p", { class: "vacio", text: "Todavía no hay personajes. Tocá «Nuevo personaje» para armar el primero." }));
+    return;
+  }
+  for (const p of personajes) {
+    lista.append(el("article", { class: "tarjeta" },
+      el("h3", { text: p.nombre }),
+      el("p", { text: p.resumen || "Sin terminar" }),
+      el("p", {}, el("span", { class: "etiqueta", text: `Reglas ${p.edicion || "?"}` })),
+      el("div", { class: "acciones" },
+        el("a", { class: "boton chico", href: `#pj/${p.id}`, text: "Abrir" }),
+        el("button", {
+          class: "boton chico peligro", type: "button", text: "Borrar",
+          onclick: async () => {
+            if (!confirm(`¿Borrar a ${p.nombre}? No se puede deshacer.`)) return;
+            await api("DELETE", `/v1/personajes/${p.id}`);
+            vistaInicio();
+          },
+        }),
+      ),
+    ));
+  }
+}
+
+function personajeVacio() {
+  const c = S.catalogo;
+  const especie = (c.especies.find((e) => e.slug === "human") || c.especies[0] || {}).slug;
+  const clase = (c.clases.find((e) => e.slug === "fighter") || c.clases[0] || {}).slug;
+  return {
+    nombre: "Nuevo personaje",
+    edicion: S.modos.edicion,
+    resumen: "",
+    datos: {
+      build: {
+        species_slug: especie,
+        classes: { [clase]: 1 },
+        subclass_slug: null,
+        background_slug: null,
+        ability_scores: { str: 15, dex: 14, con: 13, int: 12, wis: 10, cha: 8 },
+        equipment: [],
+        attuned_items: [],
+      },
+      elecciones: {},
+      mejoras: {},
+      puntos_raza: {},
+      puntos_trasfondo: {},
+      conjuros: [],
+      hp_current: null,
+      ajustes: {},
+      notas: "",
+    },
+  };
+}
+
+async function nuevoPersonaje() {
+  const p = await api("POST", "/v1/personajes", personajeVacio());
+  location.replace(`#pj/${p.id}`);
+}
+
+// ------------------------------------------------------------------ hoja
+
+async function abrirPersonaje(id) {
+  guardarAhora();
+  let p;
+  try {
+    p = await api("GET", `/v1/personajes/${id}`);
+  } catch (e) {
+    aviso("No encontré ese personaje.");
+    location.replace("#inicio");
+    return;
+  }
+  const base = personajeVacio().datos;
+  p.datos = Object.assign(base, p.datos || {});
+  p.datos.build = Object.assign(base.build, p.datos.build || {});
+  if (p.edicion && p.edicion !== S.modos.edicion) {
+    await cambiarEdicion(p.edicion, true);
+    aviso(`Cambié las reglas a ${p.edicion}, que son las de este personaje.`);
+  }
+  p.edicion = S.modos.edicion;
+  S.pj = p;
+  S.elecc = null;
+  S.hoja = null;
+  const vista = document.getElementById("vista");
+  vista.replaceChildren(document.getElementById("tpl-hoja").content.cloneNode(true));
+  const nombre = vista.querySelector(".nombre-pj");
+  nombre.value = p.nombre;
+  nombre.addEventListener("input", () => { S.pj.nombre = nombre.value || "Sin nombre"; programarGuardar(); });
+  vista.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => mostrarTab(b.dataset.tab)));
+  mostrarTab(S.tab);
+  pintarHoja();
+  await recalcular(true);
+}
+
+function mostrarTab(tab) {
+  S.tab = tab;
+  document.querySelectorAll("[data-tab]").forEach((b) => b.classList.toggle("activo", b.dataset.tab === tab));
+  document.querySelectorAll("[data-panel]").forEach((p) => { p.hidden = p.dataset.panel !== tab; });
+}
+
+function panel(nombre) { return document.querySelector(`[data-panel="${nombre}"]`); }
+
+function pintarHoja() {
+  pintarConstruccion();
+  pintarEquipo();
+  pintarConjuros();
+  pintarNotas();
+  pintarCalculado();
+}
+
+function cambio(inmediato) {
+  clearTimeout(S.timer);
+  S.timer = setTimeout(() => recalcular(), inmediato ? 0 : 350);
+}
+
+// ---- lo que se manda al motor
+
+function largoCar(c) { return c; } // el motor acepta FUE/DES… como str/dex en inglés corto
+
+function tokens() {
+  const d = S.pj.datos;
+  const t = [];
+  if (!S.elecc) return (d._tokens || []).slice();
+  for (const e of S.elecc.elecciones) {
+    const validos = new Set(e.opciones.map((o) => o.valor));
+    const vals = (d.elecciones[e.id] || []).filter((v) => validos.has(v)).slice(0, e.cantidad);
+    for (const v of vals) if (!t.includes(v)) t.push(v);
+  }
+  for (const m of S.elecc.mejoras) {
+    const x = d.mejoras[m.id];
+    if (!x) continue;
+    if (x.modo === "dote" && x.dote) t.push(`feat:${m.clase}:${m.nivel}:${x.dote}`);
+    else if (x.modo === "+2" && x.a) t.push(`asi:${m.clase}:${m.nivel}:${largoCar(x.a)}+2`);
+    else if (x.modo === "+1" && x.a && x.b && x.a !== x.b) t.push(`asi:${m.clase}:${m.nivel}:${x.a}+1,${x.b}+1`);
+  }
+  if (S.elecc.puntos_raza) {
+    const pts = Object.entries(d.puntos_raza || {}).filter(([, v]) => v > 0);
+    if (pts.length) t.push("species:" + pts.map(([k, v]) => `${k}+${v}`).join(","));
+  }
+  if (S.elecc.trasfondo) {
+    const pts = Object.entries(d.puntos_trasfondo || {}).filter(([, v]) => v > 0);
+    if (pts.length) t.push("background:" + pts.map(([k, v]) => `${k}+${v}`).join(","));
+  }
+  d._tokens = t;
+  return t;
+}
+
+function buildParaMotor() {
+  const b = S.pj.datos.build;
+  const out = {
+    species_slug: b.species_slug,
+    classes: b.classes,
+    subclass_slug: b.subclass_slug || null,
+    background_slug: b.background_slug || null,
+    ability_scores: b.ability_scores,
+    equipment: b.equipment,
+    attuned_items: (b.attuned_items || []).filter((s) => b.equipment.includes(s)),
+    selected_choices: tokens(),
+  };
+  // La subclase solo cuenta desde su nivel.
+  const sc = subclaseValida();
+  if (!sc) out.subclass_slug = null;
+  return out;
+}
+
+function subclaseValida() {
+  const b = S.pj.datos.build;
+  if (!b.subclass_slug) return null;
+  for (const [slug, nivel] of Object.entries(b.classes)) {
+    const c = S.catalogo.clases.find((x) => x.slug === slug);
+    if (c && c.subclases.some((s) => s.slug === b.subclass_slug)) {
+      return nivel >= (c.nivel_subclase || 1) ? b.subclass_slug : null;
+    }
+  }
+  return null;
+}
+
+function ajustesParaMotor() {
+  const a = S.pj.datos.ajustes || {};
+  const out = {};
+  for (const k of ["hp_max", "ac", "base_speed"]) if (a[k] !== undefined && a[k] !== null && a[k] !== "") out[k] = Number(a[k]);
+  if (a.nota) out.nota = a.nota;
+  return Object.keys(out).length ? out : null;
+}
+
+async function recalcular(primera) {
+  if (!S.pj) return;
+  const n = ++S.pedido;
+  const d = S.pj.datos;
+  try {
+    S.elecc = await api("POST", "/v1/interfaz/elecciones", buildParaMotor());
+  } catch (e) {
+    S.elecc = null;
+  }
+  if (n !== S.pedido) return;
+  pintarElecciones();
+  const errorBox = document.querySelector(".error-motor");
+  try {
+    S.hoja = await api("POST", "/v1/interfaz/hoja", {
+      name: S.pj.nombre,
+      build: buildParaMotor(),
+      spells_known: d.conjuros,
+      hp_current: d.hp_current,
+      ajustes: ajustesParaMotor(),
+    });
+    if (n !== S.pedido) return;
+    errorBox.hidden = true;
+  } catch (e) {
+    if (n !== S.pedido) return;
+    errorBox.hidden = false;
+    errorBox.textContent = "El motor no acepta esto todavía: " + traducirError(e.message);
+  }
+  pintarCalculado();
+  if (!primera) programarGuardar();
+}
+
+// ---- guardar
+
+function resumen() {
+  const b = S.pj.datos.build;
+  const c = S.catalogo;
+  const clases = Object.entries(b.classes).map(([s, n]) => `${nombreDe(c.clases, s)} ${n}`).join(" / ");
+  return `${nombreDe(c.especies, b.species_slug)} · ${clases}`;
+}
+
+function programarGuardar() {
+  const est = document.querySelector(".estado-guardado");
+  if (est) est.textContent = "Guardando…";
+  clearTimeout(S.timerGuardar);
+  S.timerGuardar = setTimeout(guardarAhora, 700);
+}
+
+async function guardarAhora() {
+  if (!S.timerGuardar || !S.pj) return;
+  clearTimeout(S.timerGuardar);
+  S.timerGuardar = null;
+  const p = S.pj;
+  p.resumen = resumen();
+  try {
+    await api("PUT", `/v1/personajes/${p.id}`, { nombre: p.nombre, edicion: p.edicion, resumen: p.resumen, datos: p.datos });
+    const est = document.querySelector(".estado-guardado");
+    if (est && S.pj === p) est.textContent = "✓ Guardado";
+  } catch (e) {
+    aviso("No pude guardar el personaje.");
+  }
+}
+window.addEventListener("beforeunload", () => { guardarAhora(); });
+
+// ------------------------------------------------------------------ pestaña Construcción
+
+function pintarConstruccion() {
+  const p = panel("construccion");
+  const d = S.pj.datos;
+  const b = d.build;
+  const c = S.catalogo;
+
+  const especie = el("select", { onchange: (e) => { b.species_slug = e.target.value; d.puntos_raza = {}; cambio(true); } },
+    opcionesSelect(c.especies, b.species_slug, "— elegí —"));
+  const trasfondo = el("select", { onchange: (e) => { b.background_slug = e.target.value || null; d.puntos_trasfondo = {}; cambio(true); } },
+    opcionesSelect(c.trasfondos, b.background_slug, "— sin trasfondo —"));
+
+  const filasClase = el("div", {});
+  const pintarClases = () => {
+    filasClase.replaceChildren();
+    const entradas = Object.entries(b.classes);
+    entradas.forEach(([slug, nivel], i) => {
+      const sel = el("select", {
+        onchange: (e) => {
+          const nuevo = {};
+          for (const [s, n] of Object.entries(b.classes)) nuevo[s === slug ? e.target.value : s] = n;
+          b.classes = nuevo;
+          pintarClases(); cambio(true);
+        },
+      }, opcionesSelect(c.clases.filter((x) => x.slug === slug || !(x.slug in b.classes)), slug));
+      const niv = el("input", {
+        type: "number", min: 1, max: 20, value: nivel,
+        onchange: (e) => {
+          let v = Math.max(1, Math.min(20, parseInt(e.target.value, 10) || 1));
+          const otros = Object.entries(b.classes).filter(([s]) => s !== slug).reduce((a, [, n]) => a + n, 0);
+          v = Math.min(v, 20 - otros);
+          b.classes[slug] = v; e.target.value = v;
+          pintarClases(); cambio(true);
+        },
+      });
+      const fila = el("div", { class: "fila-clase" },
+        el("label", { class: "campo" }, i === 0 ? "Clase" : "Otra clase (multiclase)", sel),
+        el("label", { class: "campo" }, "Nivel", niv));
+      const info = c.clases.find((x) => x.slug === slug);
+      if (info && info.subclases.length) {
+        const propia = info.subclases.some((s) => s.slug === b.subclass_slug);
+        const habilitada = nivel >= (info.nivel_subclase || 1);
+        const sub = el("select", {
+          disabled: !habilitada,
+          onchange: (e) => { b.subclass_slug = e.target.value || null; pintarClases(); cambio(true); },
+        }, opcionesSelect(info.subclases, propia ? b.subclass_slug : null,
+          habilitada ? "— elegí subclase —" : `desde nivel ${info.nivel_subclase}`));
+        fila.append(el("label", { class: "campo" }, "Subclase", sub));
+      }
+      if (i > 0) {
+        fila.append(el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
+          onclick: () => { delete b.classes[slug]; pintarClases(); cambio(true); } }));
+      }
+      filasClase.append(fila);
+    });
+    const total = entradas.reduce((a, [, n]) => a + n, 0);
+    if (total < 20) {
+      filasClase.append(el("button", {
+        type: "button", class: "boton chico sec", text: "+ Sumar otra clase",
+        onclick: () => {
+          const libre = c.clases.find((x) => !(x.slug in b.classes));
+          if (libre) { b.classes[libre.slug] = 1; pintarClases(); cambio(true); }
+        },
+      }));
+    }
+    filasClase.append(el("p", { class: "ayuda", text: `Nivel de personaje: ${total}` }));
+  };
+  pintarClases();
+
+  // Características base
+  const stats = el("div", { class: "stats" });
+  for (const car of CARS) {
+    stats.append(el("div", { class: "stat" },
+      el("label", { text: CAR_ES[car] }),
+      el("input", {
+        type: "number", min: 1, max: 30, value: b.ability_scores[car],
+        "aria-label": CAR_ES[car],
+        oninput: (e) => { b.ability_scores[car] = Math.max(1, Math.min(30, parseInt(e.target.value, 10) || 10)); cambio(); },
+      }),
+      el("span", { class: "final", "data-final": car }),
+    ));
+  }
+  const botonMatriz = el("button", {
+    type: "button", class: "boton chico sec", text: "Usar matriz estándar (15, 14, 13, 12, 10, 8)",
+    onclick: () => { CARS.forEach((car, i) => { b.ability_scores[car] = MATRIZ[i]; }); pintarConstruccion(); cambio(true); },
+  });
+
+  // Ajustes a mano
+  const a = d.ajustes || (d.ajustes = {});
+  const campoAjuste = (k, et) => el("label", { class: "campo" }, et,
+    el("input", { type: "number", value: a[k] ?? "", placeholder: "lo calcula el motor",
+      oninput: (e) => { a[k] = e.target.value === "" ? null : Number(e.target.value); cambio(); } }));
+  const ajustes = el("details", { class: "bloque" },
+    el("summary", {}, el("b", { text: "Ajustes a mano (modo edición)" })),
+    el("p", { class: "ayuda", text: "Para una regla de tu mesa o un objeto que el motor no conoce. Dejalo vacío y lo calcula el motor. Solo se usa con el modo edición prendido." }),
+    el("div", { class: "campos" },
+      campoAjuste("hp_max", "Puntos de golpe máximos"),
+      campoAjuste("ac", "Clase de armadura"),
+      campoAjuste("base_speed", "Velocidad (pies)"),
+      el("label", { class: "campo" }, "Nota", el("input", { type: "text", value: a.nota || "",
+        oninput: (e) => { a.nota = e.target.value; cambio(); } }))));
+
+  p.replaceChildren(
+    el("div", { class: "bloque" },
+      el("h2", { text: "Origen" }),
+      el("div", { class: "campos" },
+        el("label", { class: "campo" }, S.modos.edicion === "2014" ? "Raza" : "Especie", especie),
+        el("label", { class: "campo" }, "Trasfondo", trasfondo))),
+    el("div", { class: "bloque" }, el("h2", { text: "Clase" }), filasClase),
+    el("div", { class: "bloque" },
+      el("h2", { text: "Características" }),
+      el("p", { class: "ayuda", text: "Poné los valores base, sin los bonos de raza ni de mejoras: esos se suman solos abajo." }),
+      stats, el("p", {}, botonMatriz)),
+    el("div", { class: "bloque elecciones" },
+      el("h2", { text: "Elecciones" }),
+      el("div", { class: "lista-elecciones" }, el("p", { class: "ayuda", text: "Calculando…" }))),
+    ajustes,
+  );
+  pintarElecciones();
+}
+
+function chips(opciones, elegidos, cantidad, usadosAfuera, alCambiar) {
+  const box = el("div", { class: "chips" });
+  const lleno = elegidos.length >= cantidad;
+  for (const o of opciones) {
+    const si = elegidos.includes(o.valor);
+    box.append(el("button", {
+      type: "button", class: `chip${si ? " si" : ""}`, text: o.nombre,
+      disabled: !si && (lleno || usadosAfuera.has(o.valor)),
+      title: usadosAfuera.has(o.valor) ? "Ya la elegiste en otra parte" : null,
+      onclick: () => {
+        const nuevo = si ? elegidos.filter((v) => v !== o.valor) : [...elegidos, o.valor];
+        alCambiar(nuevo);
+      },
+    }));
+  }
+  return box;
+}
+
+function cuenta(n, total) {
+  return el("span", { class: `cuenta${n === total ? " ok" : ""}`, text: n === total ? "✓ listo" : `${n} de ${total}` });
+}
+
+function repartoPuntos(titulo, puntos, tope, permitidas, fijos, valores, alCambiar) {
+  const usados = Object.values(valores).reduce((a, v) => a + (v || 0), 0);
+  const fila = el("div", { class: "chips" });
+  for (const car of CARS) {
+    if (!permitidas.includes(car)) continue;
+    const v = valores[car] || 0;
+    fila.append(el("span", { class: "chip", style: "cursor:default" },
+      `${CAR_CORTA[car]} ${v ? "+" + v : ""} `,
+      el("button", { type: "button", class: "boton chico sec", text: "−", disabled: v <= 0,
+        onclick: () => { valores[car] = v - 1; alCambiar(); } }),
+      " ",
+      el("button", { type: "button", class: "boton chico sec", text: "+", disabled: v >= tope || usados >= puntos,
+        onclick: () => { valores[car] = v + 1; alCambiar(); } })));
+  }
+  const fijosTxt = Object.entries(fijos || {}).map(([k, v]) => `${CAR_CORTA[k]} +${v}`).join(", ");
+  return el("div", { class: "eleccion" },
+    el("h3", {}, titulo, cuenta(usados, puntos)),
+    fijosTxt ? el("p", { class: "ayuda", text: `Fijos: ${fijosTxt}. Repartí los otros puntos (máximo +${tope} por característica).` })
+      : el("p", { class: "ayuda", text: `Repartí ${puntos} puntos (máximo +${tope} por característica).` }),
+    fila);
+}
+
+function pintarElecciones() {
+  const cont = document.querySelector(".lista-elecciones");
+  if (!cont || !S.pj) return;
+  const d = S.pj.datos;
+  const E = S.elecc;
+  if (!E) { cont.replaceChildren(el("p", { class: "ayuda", text: "Elegí raza y clase para ver qué hay que decidir." })); return; }
+  const filas = [];
+
+  if (E.puntos_raza) {
+    const r = E.puntos_raza;
+    const fijos = Object.keys(r.fijos || {});
+    if (r.puntos > 0) {
+      filas.push(repartoPuntos("Raza: puntos de característica a elección", r.puntos, r.tope,
+        CARS.filter((c) => !fijos.includes(c)), r.fijos, d.puntos_raza, () => { pintarElecciones(); cambio(); }));
+    } else if (fijos.length) {
+      filas.push(el("div", { class: "eleccion" }, el("h3", { text: "Raza: bonos de característica" }),
+        el("p", { class: "ayuda", text: Object.entries(r.fijos).map(([k, v]) => `${CAR_ES[k]} +${v}`).join(", ") + " (se suman solos)." })));
+    }
+  }
+  if (E.trasfondo) {
+    const t = E.trasfondo;
+    filas.push(repartoPuntos("Trasfondo: mejora de características", t.puntos, t.tope, t.opciones, null,
+      d.puntos_trasfondo, () => { pintarElecciones(); cambio(); }));
+  }
+
+  // Todo lo elegido en otras elecciones, para no repetir una habilidad.
+  const todos = new Map();
+  for (const e of E.elecciones) for (const v of d.elecciones[e.id] || []) todos.set(v, e.id);
+
+  for (const e of E.elecciones) {
+    const validos = new Set(e.opciones.map((o) => o.valor));
+    const elegidos = (d.elecciones[e.id] || []).filter((v) => validos.has(v)).slice(0, e.cantidad);
+    const afuera = new Set([...todos].filter(([, id]) => id !== e.id).map(([v]) => v));
+    // Pericia: solo en habilidades en las que ya es competente.
+    if (S.hoja && e.opciones.some((o) => o.valor.startsWith("expertise:"))) {
+      const comp = new Set(S.hoja.member.skill_proficiencies);
+      for (const o of e.opciones) {
+        const hab = o.valor.slice("expertise:".length);
+        if (!comp.has(hab) && !elegidos.includes(o.valor)) afuera.add(o.valor);
+      }
+    }
+    let control;
+    if (e.opciones.length > 24) {
+      // Listas largas (dotes): un desplegable por elección.
+      control = el("div", { class: "chips" });
+      for (let i = 0; i < e.cantidad; i++) {
+        control.append(el("select", {
+          onchange: (ev) => {
+            const nuevo = elegidos.slice(); nuevo[i] = ev.target.value;
+            d.elecciones[e.id] = nuevo.filter(Boolean); pintarElecciones(); cambio(true);
+          },
+        }, el("option", { value: "", text: "— elegí —" }),
+        e.opciones.map((o) => el("option", { value: o.valor, text: o.nombre, selected: elegidos[i] === o.valor }))));
+      }
+    } else {
+      control = chips(e.opciones, elegidos, e.cantidad, afuera, (nuevo) => {
+        d.elecciones[e.id] = nuevo; pintarElecciones(); cambio(true);
+      });
+    }
+    filas.push(el("div", { class: "eleccion" }, el("h3", {}, e.titulo, cuenta(elegidos.length, e.cantidad)), control));
+  }
+
+  for (const m of E.mejoras) {
+    const x = d.mejoras[m.id] || (d.mejoras[m.id] = { modo: "" });
+    const carSel = (k) => el("select", { onchange: (ev) => { x[k] = ev.target.value; cambio(true); } },
+      el("option", { value: "", text: "—" }),
+      CARS.map((c) => el("option", { value: c, text: CAR_ES[c], selected: x[k] === c })));
+    const fila = el("div", { class: "mejora" },
+      el("select", { onchange: (ev) => { x.modo = ev.target.value; pintarElecciones(); cambio(true); } },
+        el("option", { value: "", text: "— sin elegir —", selected: !x.modo }),
+        el("option", { value: "+2", text: "+2 a una característica", selected: x.modo === "+2" }),
+        el("option", { value: "+1", text: "+1 a dos características", selected: x.modo === "+1" }),
+        el("option", { value: "dote", text: "Una dote", selected: x.modo === "dote" })));
+    if (x.modo === "+2") fila.append(carSel("a"));
+    if (x.modo === "+1") fila.append(carSel("a"), carSel("b"));
+    if (x.modo === "dote") {
+      fila.append(el("select", { onchange: (ev) => { x.dote = ev.target.value; cambio(true); } },
+        el("option", { value: "", text: "— elegí una dote —" }),
+        S.catalogo.dotes.map((f) => el("option", { value: f.slug, text: f.nombre, selected: x.dote === f.slug }))));
+    }
+    const listo = (x.modo === "+2" && x.a) || (x.modo === "+1" && x.a && x.b && x.a !== x.b) || (x.modo === "dote" && x.dote);
+    filas.push(el("div", { class: "eleccion" }, el("h3", {}, m.titulo, cuenta(listo ? 1 : 0, 1)), fila));
+  }
+
+  if (!filas.length) filas.push(el("p", { class: "ayuda", text: "No hay nada para elegir con esta combinación." }));
+  cont.replaceChildren(...filas);
+}
+
+// ------------------------------------------------------------------ valores calculados
+
+function pintarCalculado() {
+  const H = S.hoja;
+  if (!H || !S.pj) return;
+  const m = H.member;
+  const set = (k, v) => { const n = document.querySelector(`[data-k="${k}"]`); if (n) n.textContent = v; };
+  set("ca", m.ac);
+  set("pg", `${m.hp_current}/${m.hp_max}`);
+  set("vel", `${m.base_speed} pies`);
+  set("ini", signo(H.iniciativa));
+  set("comp", signo(H.bono_competencia));
+  set("pp", H.percepcion_pasiva);
+  const res = document.querySelector(".resumen-pj");
+  if (res) res.textContent = `${resumen()} · Reglas ${H.edicion}`;
+  for (const c of H.caracteristicas) {
+    const n = document.querySelector(`[data-final="${c.slug}"]`);
+    if (n) n.textContent = `Final ${c.valor} (${signo(c.mod)})`;
+  }
+  pintarHabilidades();
+  pintarCombate();
+  pintarRasgos();
+  pintarEspacios();
+}
+
+function pintarHabilidades() {
+  const H = S.hoja;
+  const p = panel("habilidades");
+  const cars = el("div", { class: "stats" }, H.caracteristicas.map((c) =>
+    el("div", { class: "stat" }, el("label", { text: c.nombre }),
+      el("span", { class: "caja-num", text: signo(c.mod) }),
+      el("span", { class: "final", text: `${c.valor}` }))));
+  const salv = el("table", { class: "tabla" },
+    el("tr", {}, el("th", { text: "" }), el("th", { text: "Tirada de salvación" })),
+    H.salvaciones.map((s) => el("tr", {},
+      el("td", { class: "num", text: signo(s.bono) }),
+      el("td", {}, el("span", { class: `punto${s.competente ? " si" : ""}` }), s.nombre))));
+  const hab = el("table", { class: "tabla" },
+    el("tr", {}, el("th", { text: "" }), el("th", { text: "Habilidad" }), el("th", { text: "" })),
+    H.habilidades.map((h) => el("tr", {},
+      el("td", { class: "num", text: signo(h.bono) }),
+      el("td", {}, el("span", { class: `punto${h.pericia ? " doble" : h.competente ? " si" : ""}`,
+        title: h.pericia ? "Pericia" : h.competente ? "Competente" : "" }), h.nombre),
+      el("td", { class: "ayuda", text: CAR_CORTA[h.caracteristica] }))));
+  p.replaceChildren(
+    el("div", { class: "bloque" }, el("h2", { text: "Características" }), cars),
+    el("div", { class: "dos-col" },
+      el("div", { class: "bloque" }, el("h2", { text: "Salvaciones" }), salv),
+      el("div", { class: "bloque" }, el("h2", { text: "Habilidades" }),
+        el("p", { class: "ayuda", text: "● competente   ● dorado: pericia (doble bono)" }), hab)));
+}
+
+function pintarCombate() {
+  const H = S.hoja;
+  const m = H.member;
+  const d = S.pj.datos;
+  const p = panel("combate");
+  const ataques = H.ataques.length
+    ? el("table", { class: "tabla" },
+      el("tr", {}, el("th", { text: "Arma" }), el("th", { text: "Ataque" }), el("th", { text: "Daño" }), el("th", { text: "" })),
+      H.ataques.map((a) => el("tr", {},
+        el("td", { text: a.nombre }),
+        el("td", { class: "num", text: signo(a.bono) }),
+        el("td", { text: a.danio }),
+        el("td", { class: "ayuda", text: a.competente ? CAR_CORTA[a.caracteristica] : `${CAR_CORTA[a.caracteristica]}, sin competencia` }))))
+    : el("p", { class: "ayuda", text: "Sin armas. Agregalas en la pestaña Equipo." });
+  const lista = (arr) => (arr && arr.length ? arr.map((x) => DANIO_ES[x] || x).join(", ") : "ninguna");
+  const sentidos = Object.entries(m.senses || {}).filter(([, v]) => v).map(([k, v]) => `${({ darkvision: "Visión en la oscuridad", blindsight: "Vista ciega", tremorsense: "Sentir vibraciones", truesight: "Visión verdadera" })[k] || k} ${v} pies`);
+  const movs = Object.entries(m.movement_modes || {}).filter(([, v]) => v).map(([k, v]) => `${({ climb: "trepar", swim: "nadar", fly: "volar", burrow: "excavar" })[k] || k} ${v} pies`);
+  const dados = Object.entries(H.dados_golpe).map(([k, v]) => `${v}d${k}`).join(" + ");
+  p.replaceChildren(
+    el("div", { class: "bloque" }, el("h2", { text: "Ataques" }),
+      ataques,
+      H.ataques_extra ? el("p", { class: "ayuda", text: `Ataque adicional: ${H.ataques_extra + 1} ataques por acción de Atacar.` }) : null),
+    el("div", { class: "dos-col" },
+      el("div", { class: "bloque" }, el("h2", { text: "Puntos de golpe" }),
+        el("div", { class: "campos" },
+          el("label", { class: "campo" }, "Actuales",
+            el("input", { type: "number", min: 0, max: m.hp_max, value: m.hp_current,
+              onchange: (e) => { const v = parseInt(e.target.value, 10); d.hp_current = Number.isNaN(v) ? null : Math.max(0, v); cambio(true); } })),
+          el("div", { class: "campo" }, "Máximos", el("b", { text: m.hp_max })),
+          el("div", { class: "campo" }, "Dados de golpe", el("b", { text: dados || "–" })))),
+      el("div", { class: "bloque" }, el("h2", { text: "Defensas y sentidos" }),
+        el("p", {}, el("b", { text: "Resistencias: " }), lista(m.damage_resistances)),
+        el("p", {}, el("b", { text: "Inmunidades: " }), lista([...(m.damage_immunities || []), ...(m.condition_immunities || [])])),
+        el("p", {}, el("b", { text: "Sentidos: " }), sentidos.join(", ") || "normales"),
+        el("p", {}, el("b", { text: "Movimiento: " }), [`caminar ${m.base_speed} pies`, ...movs].join(", ")),
+        H.desventaja_sigilo ? el("p", { class: "ayuda", text: "La armadura da desventaja en Sigilo." }) : null)));
+}
+
+function pintarRasgos() {
+  const H = S.hoja;
+  const p = panel("rasgos");
+  const det = (r) => el("details", { class: "rasgo" }, el("summary", { text: r.nombre }), el("p", { text: r.descripcion || "Sin descripción." }));
+  p.replaceChildren(
+    el("div", { class: "bloque" }, el("h2", { text: "Rasgos" }),
+      H.rasgos.length ? H.rasgos.map(det) : el("p", { class: "ayuda", text: "Sin rasgos." })),
+    el("div", { class: "bloque" }, el("h2", { text: "Dotes" }),
+      H.dotes.length ? H.dotes.map(det) : el("p", { class: "ayuda", text: "Sin dotes." })));
+}
+
+// ------------------------------------------------------------------ conjuros
+
+function nivelMaximoConjuro() {
+  if (!S.hoja) return 0;
+  const m = S.hoja.member;
+  const niveles = [...Object.keys(m.spell_slots || {}), ...Object.keys(m.pact_slots || {})].map(Number);
+  return niveles.length ? Math.max(...niveles) : 0;
+}
+
+function pintarEspacios() {
+  const cont = document.querySelector(".espacios-cont");
+  if (!cont || !S.hoja) return;
+  const m = S.hoja.member;
+  const filas = [];
+  for (const [n, c] of Object.entries(m.spell_slots || {})) filas.push(el("div", { class: "espacio" }, el("b", { text: c }), el("span", { text: `nivel ${n}` })));
+  for (const [n, c] of Object.entries(m.pact_slots || {})) filas.push(el("div", { class: "espacio" }, el("b", { text: c }), el("span", { text: `pacto, nivel ${n}` })));
+  cont.replaceChildren(filas.length ? el("div", { class: "espacios" }, filas)
+    : el("p", { class: "ayuda", text: "Este personaje no tiene espacios de conjuro." }));
+}
+
+function pintarConjuros() {
+  const p = panel("conjuros");
+  const d = S.pj.datos;
+  const c = S.catalogo;
+  const mis = el("div", { class: "mis-items" });
+  const pintarMios = () => {
+    mis.replaceChildren();
+    const ordenados = d.conjuros.map((s) => c.conjuros.find((x) => x.slug === s) || { slug: s, nombre: s, nivel: "?" })
+      .sort((a, b) => (a.nivel - b.nivel) || a.nombre.localeCompare(b.nombre));
+    if (!ordenados.length) mis.append(el("p", { class: "ayuda", text: "Todavía no hay conjuros." }));
+    for (const sp of ordenados) {
+      mis.append(el("div", { class: "mi-item" },
+        el("span", {}, sp.nombre, " ", el("small", { class: "ayuda", text: sp.nivel === 0 ? "truco" : `nivel ${sp.nivel}` })),
+        el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
+          onclick: () => { d.conjuros = d.conjuros.filter((x) => x !== sp.slug); pintarMios(); pintarRes(); cambio(true); } })));
+    }
+  };
+  const buscar = el("input", { type: "search", placeholder: "Buscar conjuro…", oninput: () => pintarRes() });
+  const filtro = el("select", { onchange: () => pintarRes() },
+    el("option", { value: "alcance", text: "Solo los que puede lanzar" }),
+    el("option", { value: "todos", text: "Todos los niveles" }));
+  const res = el("div", { class: "resultados" });
+  const pintarRes = () => {
+    const q = buscar.value.trim().toLowerCase();
+    const max = filtro.value === "todos" ? 9 : nivelMaximoConjuro();
+    const lista = filtrarYOrdenar(c.conjuros, q, (s) => s.nivel <= max && !d.conjuros.includes(s.slug));
+    res.replaceChildren(...lista.map((s) => el("div", { class: "resultado" },
+      el("span", {}, s.nombre, " ", el("small", { text: s.nivel === 0 ? "truco" : `nivel ${s.nivel}` })),
+      el("button", { type: "button", class: "boton chico", text: "Agregar",
+        onclick: () => { d.conjuros.push(s.slug); pintarMios(); pintarRes(); cambio(true); } }))));
+    if (!lista.length) res.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
+  };
+  p.replaceChildren(
+    el("div", { class: "bloque" }, el("h2", { text: "Espacios de conjuro" }), el("div", { class: "espacios-cont" })),
+    el("div", { class: "bloque" }, el("h2", { text: "Conjuros conocidos o preparados" }),
+      el("p", { class: "ayuda", text: "Elegí los conjuros que tu personaje conoce o tiene preparados. Por ahora la interfaz no controla cuántos ni de qué lista: fijate en tu libro." }),
+      el("div", { class: "buscador" }, buscar, filtro), res, mis));
+  pintarMios();
+  pintarRes();
+  pintarEspacios();
+  pintarConjuros.refrescar = pintarRes;
+}
+
+// ------------------------------------------------------------------ equipo
+
+function pintarEquipo() {
+  const p = panel("equipo");
+  const b = S.pj.datos.build;
+  const c = S.catalogo;
+  const porSlug = new Map(c.objetos.map((o) => [o.slug, o]));
+  const mis = el("div", { class: "mis-items" });
+  const pintarMios = () => {
+    mis.replaceChildren();
+    if (!b.equipment.length) mis.append(el("p", { class: "ayuda", text: "Sin equipo todavía." }));
+    for (const slug of b.equipment) {
+      const o = porSlug.get(slug) || { slug, nombre: slug };
+      const fila = el("div", { class: "mi-item" },
+        el("span", {}, o.nombre, " ", el("small", { class: "ayuda", text: tipoObjeto(o) })));
+      const acciones = el("span", { style: "display:flex;gap:.6rem;align-items:center" });
+      if (o.sintonia) {
+        acciones.append(el("label", {},
+          el("input", { type: "checkbox", checked: (b.attuned_items || []).includes(slug),
+            onchange: (e) => {
+              const set = new Set(b.attuned_items || []);
+              if (e.target.checked) set.add(slug); else set.delete(slug);
+              b.attuned_items = [...set]; cambio(true);
+            } }), "sintonizado"));
+      }
+      acciones.append(el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
+        onclick: () => {
+          b.equipment = b.equipment.filter((x) => x !== slug);
+          b.attuned_items = (b.attuned_items || []).filter((x) => x !== slug);
+          pintarMios(); cambio(true);
+        } }));
+      fila.append(acciones);
+      mis.append(fila);
+    }
+  };
+  const buscar = el("input", { type: "search", placeholder: "Buscar objeto… (espada, cota, poción)", oninput: () => pintarRes() });
+  const tipo = el("select", { onchange: () => pintarRes() },
+    el("option", { value: "", text: "Todo" }),
+    el("option", { value: "weapon", text: "Armas" }),
+    el("option", { value: "armor", text: "Armaduras y escudos" }),
+    el("option", { value: "magic", text: "Mágicos" }),
+    el("option", { value: "item", text: "Otros" }));
+  const res = el("div", { class: "resultados" });
+  const pintarRes = () => {
+    const q = buscar.value.trim().toLowerCase();
+    const t = tipo.value;
+    const lista = filtrarYOrdenar(c.objetos, q, (o) => !(t === "magic" ? !o.magico : t && o.tipo !== t));
+    res.replaceChildren(...lista.map((o) => el("div", { class: "resultado" },
+      el("span", {}, o.nombre, " ", el("small", { text: tipoObjeto(o) })),
+      el("button", { type: "button", class: "boton chico", text: "Agregar",
+        onclick: () => { if (!b.equipment.includes(o.slug)) b.equipment.push(o.slug); pintarMios(); cambio(true); } }))));
+    if (!lista.length) res.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
+  };
+  p.replaceChildren(
+    el("div", { class: "bloque" }, el("h2", { text: "Equipo" }),
+      el("p", { class: "ayuda", text: "La armadura y el escudo que agregues cuentan como puestos (una armadura y un escudo como mucho). Los bonos de los objetos mágicos se aplican solos; los que piden sintonía, solo si marcás «sintonizado»." }),
+      el("div", { class: "buscador" }, buscar, tipo), res,
+      el("h3", { style: "margin-top:1rem", text: "Lo que lleva" }), mis));
+  pintarMios();
+  pintarRes();
+}
+
+function tipoObjeto(o) {
+  const t = { weapon: "arma", armor: o.categoria === "shield" ? "escudo" : "armadura", magic_item: "objeto mágico", item: "objeto" }[o.tipo] || "";
+  return `${t}${o.sintonia ? " · requiere sintonía" : ""}`;
+}
+
+// ------------------------------------------------------------------ notas
+
+function pintarNotas() {
+  const p = panel("notas");
+  const d = S.pj.datos;
+  p.replaceChildren(el("div", { class: "bloque" },
+    el("h2", { text: "Notas" }),
+    el("p", { class: "ayuda", text: "Historia, personalidad, idiomas, lo que quieras recordar." }),
+    el("textarea", { value: d.notas || "", oninput: (e) => { d.notas = e.target.value; programarGuardar(); } })));
+}
+
+iniciar();

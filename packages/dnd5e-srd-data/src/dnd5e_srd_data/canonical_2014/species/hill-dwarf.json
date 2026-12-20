@@ -176,6 +176,12 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "stonecunning"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "dwarven-toughness"
     }
   ],
   "languages": [
