@@ -516,26 +516,44 @@ def _choice_options(level_sources: Sequence[_LeveledSource]) -> dict[str, str]:
     return options
 
 
-def _trait_choices(tokens: Sequence[str], species: Species) -> tuple[str, ...]:
-    """The trait choices ``tokens`` pick, checked against the species' trait
-    choice pools (SRD 5.2 Dragonborn, Damage Resistance: "You have Resistance to
-    the damage type determined by your Draconic Ancestry trait"): each token in
-    a pool, no more than its count."""
+def _trait_choices(
+    tokens: Sequence[str], species: Species, level_sources: Sequence[_LeveledSource] = ()
+) -> tuple[str, ...]:
+    """The trait choices ``tokens`` pick, checked against the trait choice pools
+    of the species (SRD 5.2 Dragonborn, Damage Resistance: "You have Resistance
+    to the damage type determined by your Draconic Ancestry trait") and of the
+    classes and subclass at the levels reached (Draconic Sorcery's Elemental
+    Affinity): each token in a pool, no more than its count."""
     pools = [
         (choice.get("count", 1), set(choice.get("pool", ())))
         for entry in species.advancement
         if entry.type == "Trait"
         for choice in entry.configuration.get("choices", ())
+        if any(str(p).startswith("dr:") for p in choice.get("pool", ()))
     ]
+    for source, level in level_sources:
+        if source is None or source is species:
+            continue
+        pools += [
+            (choice.get("count", 1), set(choice.get("pool", ())))
+            for entry in source.advancement
+            if entry.type == "Trait" and entry.level <= level
+            for choice in entry.configuration.get("choices", ())
+            if any(str(p).startswith("dr:") for p in choice.get("pool", ()))
+        ]
     for token in tokens:
         if not any(token in pool for _, pool in pools):
             raise ValueError(
                 f"selected_choices token {token!r} is not a trait choice of the species"
             )
+    remaining = list(tokens)
     for count, pool in pools:
-        picked = [t for t in tokens if t in pool]
-        if len(picked) > count:
-            raise ValueError(f"selected_choices picks {picked} where the species allows {count}")
+        picked = [t for t in remaining if t in pool][:count]
+        for t in picked:
+            remaining.remove(t)
+    if remaining:
+        allowed = sum(count for count, _ in pools)
+        raise ValueError(f"selected_choices picks {list(tokens)} where the build allows {allowed}")
     return tuple(tokens)
 
 
@@ -1224,7 +1242,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         (species, spec.level),
     ]
     picked_features, picked_feats = _split_picks(choices.picks, _choice_options(level_sources))
-    traits = _trait_choices(choices.traits, species)
+    traits = _trait_choices(choices.traits, species, level_sources)
     features = list(dict.fromkeys([*leveled_feature_slugs(level_sources), *picked_features]))
     item_changes = _equipped_item_changes(spec, loader)
     changes = [*_always_on_changes(features, loader), *item_changes]

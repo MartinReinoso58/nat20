@@ -624,6 +624,16 @@ function pintarElecciones() {
     const validos = new Set(e.opciones.map((o) => o.valor));
     const elegidos = (d.elecciones[e.id] || []).filter((v) => validos.has(v)).slice(0, e.cantidad);
     const afuera = new Set([...todos].filter(([, id]) => id !== e.id).map(([v]) => v));
+    // Una dote que ya tiene (por el trasfondo, la raza u otra elección) no se repite.
+    if (S.hoja || (E.dotes_fijas || []).length) {
+      const repetibles = new Set(S.catalogo.dotes.filter((f) => f.repetible).map((f) => f.slug));
+      const propias = new Set([...(S.hoja ? S.hoja.dotes.map((f) => f.slug) : []), ...(E.dotes_fijas || [])]
+        .filter((f) => !repetibles.has(f)));
+      for (const o of e.opciones) {
+        const slug = o.valor.startsWith("species-feat:") ? o.valor.slice(13) : o.valor;
+        if (propias.has(slug) && !elegidos.includes(o.valor)) afuera.add(o.valor);
+      }
+    }
     // Pericia: solo en habilidades en las que ya es competente.
     if (S.hoja && e.opciones.some((o) => o.valor.startsWith("expertise:"))) {
       const comp = new Set(S.hoja.member.skill_proficiencies);
@@ -643,7 +653,8 @@ function pintarElecciones() {
             d.elecciones[e.id] = nuevo.filter(Boolean); pintarElecciones(); cambio(true);
           },
         }, el("option", { value: "", text: "— elegí —" }),
-        e.opciones.map((o) => el("option", { value: o.valor, text: o.nombre, selected: elegidos[i] === o.valor }))));
+        e.opciones.map((o) => el("option", { value: o.valor, text: o.nombre, selected: elegidos[i] === o.valor,
+          disabled: elegidos[i] !== o.valor && (afuera.has(o.valor) || elegidos.includes(o.valor)) }))));
       }
     } else {
       control = chips(e.opciones, elegidos, e.cantidad, afuera, (nuevo) => {
@@ -669,7 +680,9 @@ function pintarElecciones() {
     if (x.modo === "dote") {
       fila.append(el("select", { onchange: (ev) => { x.dote = ev.target.value; cambio(true); } },
         el("option", { value: "", text: "— elegí una dote —" }),
-        S.catalogo.dotes.map((f) => el("option", { value: f.slug, text: f.nombre, selected: x.dote === f.slug }))));
+        dotesParaMejora(m).map((f) => el("option", { value: f.slug,
+          text: f.requisito ? `${f.nombre} (${f.requisito})` : f.nombre, selected: x.dote === f.slug,
+          disabled: x.dote !== f.slug && !doteDisponible(f, m) }))));
     }
     const listo = (x.modo === "+2" && x.a) || (x.modo === "+1" && x.a && x.b && x.a !== x.b) || (x.modo === "dote" && x.dote);
     filas.push(el("div", { class: "eleccion" }, el("h3", {}, m.titulo, cuenta(listo ? 1 : 0, 1)), fila));
@@ -677,6 +690,25 @@ function pintarElecciones() {
 
   if (!filas.length) filas.push(el("p", { class: "ayuda", text: "No hay nada para elegir con esta combinación." }));
   cont.replaceChildren(...filas);
+}
+
+// Las dotes que tiene sentido ofrecer en una mejora de característica.
+function dotesParaMejora(m) {
+  return S.catalogo.dotes.filter((f) => {
+    if (f.slug === "ability-score-improvement") return false; // ya es la opción +2 / +1+1
+    // 2014: los dones (dracónicos, sobrenaturales) los da el DM, no una mejora.
+    if (S.modos.edicion === "2014" && f.categoria === "epic_boon") return false;
+    return true;
+  });
+}
+
+function doteDisponible(f, m) {
+  if (f.nivel_minimo && f.nivel_minimo > m.nivel_personaje) return false;
+  const fijas = (S.elecc && S.elecc.dotes_fijas) || [];
+  if (!S.hoja) return !fijas.includes(f.slug) || f.repetible;
+  const propias = new Set([...S.hoja.dotes.map((d) => d.slug), ...S.hoja.rasgos.map((r) => r.slug), ...fijas]);
+  if (!f.repetible && propias.has(f.slug)) return false;
+  return f.requiere.every((r) => propias.has(r));
 }
 
 // ------------------------------------------------------------------ valores calculados

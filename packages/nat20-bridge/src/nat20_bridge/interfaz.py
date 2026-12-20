@@ -170,6 +170,31 @@ def _catalogo_conjuros(loader: AssetLoader) -> list[dict[str, Any]]:
     return sorted(filas, key=lambda f: (f["nivel"], f["nombre"].lower()))
 
 
+def _catalogo_dotes(loader: AssetLoader) -> list[dict[str, Any]]:
+    """Las dotes con lo que la página necesita para no ofrecer una que el motor
+    rechaza: nivel mínimo (los dones épicos piden nivel 19), dotes o rasgos
+    previos y el requisito escrito (DES 13, Mediano…)."""
+    filas = []
+    for fila in _catalogo_simple(loader, "feats", "get_feat"):
+        feat = loader.get_feat(fila["slug"])
+        assert feat is not None
+        categoria = str(getattr(feat.category, "value", feat.category))
+        niveles = [p.level for p in feat.prerequisites if p.level is not None]
+        if categoria == "epic_boon":
+            niveles.append(19)
+        filas.append(
+            {
+                **fila,
+                "categoria": categoria,
+                "repetible": bool(feat.repeatable),
+                "nivel_minimo": max(niveles, default=0),
+                "requiere": sorted({f for p in feat.prerequisites for f in p.feats}),
+                "requisito": ", ".join(p.requirement for p in feat.prerequisites if p.requirement),
+            }
+        )
+    return filas
+
+
 def catalogo(state: BridgeState) -> dict[str, Any]:
     loader = _loader(state)
     return {
@@ -177,7 +202,7 @@ def catalogo(state: BridgeState) -> dict[str, Any]:
         "especies": _catalogo_simple(loader, "species", "get_species"),
         "clases": _catalogo_clases(loader),
         "trasfondos": _catalogo_simple(loader, "backgrounds", "get_background"),
-        "dotes": _catalogo_simple(loader, "feats", "get_feat"),
+        "dotes": _catalogo_dotes(loader),
         "conjuros": _catalogo_conjuros(loader),
         "habilidades": [
             {
@@ -312,6 +337,9 @@ def _mejoras(
                     "titulo": f"{nombre} nivel {lvl}: mejora de característica o dote",
                     "clase": slug,
                     "nivel": lvl,
+                    # Nivel de personaje más alto con el que pudo tomarla
+                    # (como lo cuenta el motor para los requisitos de nivel).
+                    "nivel_personaje": sum(clases.values()) - (nivel - lvl),
                     "puntos": int(entry.configuration.get("points") or 2),
                     "tope": int(entry.configuration.get("cap") or 2),
                 }
@@ -436,13 +464,23 @@ def elecciones(state: BridgeState, build: BuildRequest) -> dict[str, Any]:
         "mejoras": _mejoras(build, loader, clases),
         "puntos_raza": raza,
         "trasfondo": _trasfondo_2024(loader, build.background_slug) if edicion == "2024" else None,
+        # La dote que da el trasfondo (2024): ninguna elección puede repetirla.
+        "dotes_fijas": _dote_trasfondo(loader, build.background_slug),
     }
 
 
+def _dote_trasfondo(loader: AssetLoader, slug: str | None) -> list[str]:
+    bg = loader.get_background(slug) if slug else None
+    return [bg.starting_feat_slug] if bg is not None and bg.starting_feat_slug else []
+
+
 def catalogo_dotes(loader: AssetLoader) -> list[dict[str, Any]]:
+    """Las dotes que se pueden tomar en nivel 1 (humano variante, linaje
+    personalizado): sin dones épicos ni dotes que pidan nivel o dotes previas."""
     return [
         {"valor": f"species-feat:{f['slug']}", "nombre": f["nombre"]}
-        for f in _catalogo_simple(loader, "feats", "get_feat")
+        for f in _catalogo_dotes(loader)
+        if f["categoria"] != "epic_boon" and f["nivel_minimo"] <= 1 and not f["requiere"]
     ]
 
 

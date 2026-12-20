@@ -1619,3 +1619,27 @@ def test_each_attack_action_holds_its_own_exhalation() -> None:
     assert not [e for e in live.event_log if isinstance(e, CastFailed)]
     assert _counter(live, "breath-weapon") == 3
     assert sum(isinstance(e, SaveRolled) for e in live.event_log) == 3
+
+
+def test_a_subclass_trait_choice_is_accepted_from_its_level() -> None:
+    """Draconic Sorcery's Elemental Affinity (sorcerer 6) picks a damage
+    resistance like the Dragonborn's ancestry: accepted from level 6 only."""
+    from dnd5e_srd_data.loader import BundledAssetLoader
+
+    from dnd5e_engine import derive_sheet, make_build_spec
+
+    loader = BundledAssetLoader(edition="2024")
+
+    def sheet(level: int) -> Any:
+        spec = make_build_spec(
+            species_slug="human",
+            class_slug="sorcerer",
+            level=level,
+            subclass_slug="draconic",
+            selected_choices=("dr:fire",),
+        )
+        return derive_sheet(spec, loader=loader)
+
+    assert "fire" in sheet(6).damage_resistances
+    with pytest.raises(ValueError, match="not a trait choice"):
+        sheet(5)
