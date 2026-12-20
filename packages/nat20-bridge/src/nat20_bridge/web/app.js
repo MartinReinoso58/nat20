@@ -103,6 +103,8 @@ function traducirError(msg) {
     [/Shield/i, () => null],
     [/Expertise in (\w+) needs proficiency/, (m) => `Para tener pericia en una habilidad primero hay que ser competente en ella (${m[1]}).`],
     [/repeats skill picks/, () => "Elegiste la misma habilidad dos veces."],
+    [/would raise (\w+) to (\d+); these increases stop at (\d+)/, (m) => `Una mejora llevaría ${({ strength: "Fuerza", dexterity: "Destreza", constitution: "Constitución", intelligence: "Inteligencia", wisdom: "Sabiduría", charisma: "Carisma" })[m[1]] || m[1]} a ${m[2]}, y no puede pasar de ${m[3]}. Elegí otra característica.`],
+    [/feat '([\w-]+)' is not repeatable/, (m) => `La dote «${nombreDe(S.catalogo.dotes, m[1])}» está elegida dos veces (puede venir del trasfondo o de la raza).`],
     [/attune/i, () => "Hay un problema de sintonía: como mucho 3 objetos, y solo los que la piden."],
   ];
   for (const [re, f] of reglas) {
