@@ -66,7 +66,9 @@ async function vistaCompendio(ruta) {
   if (K.edicion !== S.modos.edicion) {
     K.extra = null; K.filtros = {}; K.edicion = S.modos.edicion;
   }
+  const nav = S.nav;
   if (!K.extra) K.extra = await api("GET", "/v1/interfaz/compendio");
+  if (nav !== S.nav) return;
   const vista = document.getElementById("vista");
   const actual = vista.querySelector(".compendio");
   if (!actual || actual.dataset.seccion !== sec || actual.dataset.edicion !== S.modos.edicion) {

@@ -75,6 +75,14 @@ si ya está abierto, solo abre la página).
     oficial" o "Editar (es tuyo)". Lo propio aparece en el creador, la hoja,
     el compendio y el laboratorio; si el motor no acepta un valor (PG
     negativos, texto donde va un número) lo dice en castellano y no guarda.
+* **Imprimir / PDF** (botón en la cabecera de la hoja): la hoja entera en
+  A4, sin pestañas ni botones: cajas (CA, PG, velocidad, iniciativa,
+  competencia, percepción pasiva, dados de golpe), características con sus
+  salvaciones, habilidades, ataques, competencias, defensas y sentidos,
+  conjuros por clase con CD y bono de ataque, equipo, rasgos y dotes con su
+  texto y notas. Se puede sacar el texto de los rasgos para que entre en una
+  sola hoja. "Imprimir o guardar en PDF" abre la ventana de imprimir del
+  navegador; ahí se elige «Guardar como PDF».
 * **Hoja**, con cajas fijas arriba (CA, PG, velocidad, iniciativa, bono de
   competencia, percepción pasiva) y pestañas:
   * **Construcción**: raza/especie, trasfondo, clase, nivel, subclase
@@ -146,6 +154,7 @@ JavaScript sin compilar). Las rutas que usa están en `interfaz.py`:
 | `POST /v1/interfaz/hoja` | La hoja: lo del motor más bonos de habilidades/salvaciones, iniciativa, armaduras, ataques con arma, rasgos con nombre y `conjuros_clase` (trucos, cantidad, modo conocidos/preparados y nivel máximo por clase). |
 | `GET /v1/interfaz/compendio` | Monstruos (VD, tipo, PG, CA) y estados, para el compendio (lo demás sale del catálogo). |
 | `GET /v1/interfaz/ficha/{conjuro\|objeto\|monstruo\|dote\|estado}/{slug}` | Ficha del compendio: `subtitulo`, `datos` (pares etiqueta/valor en español), `secciones` (acciones de monstruos) y `descripcion` sin marcado. |
+| `#imprimir/{id}` (página) | Hoja para imprimir; usa `/v1/interfaz/elecciones` y `/v1/interfaz/hoja` como la hoja normal. |
 | `GET /v1/laboratorio/monstruos` | Monstruos de la edición con nombre en español, VD, PG y CA. |
 | `POST /v1/laboratorio/simular` | `personajes` (nombre + datos guardados), `monstruos` (slug + cantidad), `veces`, `rondas`, `semilla`: estadísticas de muchas peleas. |
 | `POST /v1/laboratorio/combate` | Empieza un combate a la vista; devuelve `combate` (id), `narracion` y `vista` (orden, turno actual, opciones del personaje). |

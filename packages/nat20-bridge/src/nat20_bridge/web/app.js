@@ -148,6 +148,9 @@ async function cambiarEdicion(ed, silencioso) {
 
 async function navegar() {
   const h = location.hash || "#inicio";
+  document.title = "Nat20";
+  S.nav = (S.nav || 0) + 1;  // cada pantalla nueva invalida lo que la anterior tenía en curso
+  clearTimeout(S.timer);
   S.pedido = (S.pedido || 0) + 1;  // lo que quedó calculando de la pantalla anterior ya no pinta
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("activo", h.split("/")[0] === `#${a.dataset.nav}`));
   if (h.startsWith("#pj/")) return abrirPersonaje(h.slice(4));
@@ -157,6 +160,7 @@ async function navegar() {
   if (h === "#lab") return vistaLaboratorio();
   if (h === "#compendio" || h.startsWith("#compendio/")) return vistaCompendio(h.slice(11));
   if (h === "#propio" || h.startsWith("#propio/")) return vistaPropio(h.slice(8));
+  if (h.startsWith("#imprimir/")) return vistaImprimir(h.slice(10));
   return vistaInicio();
 }
 
@@ -253,27 +257,32 @@ function personajeVacio() {
 }
 
 async function nuevoPersonaje() {
+  const nav = S.nav;
   const p = await api("POST", "/v1/personajes", personajeVacio());
-  location.replace(`#crear/${p.id}`);
+  if (nav === S.nav) location.replace(`#crear/${p.id}`);
 }
 
 // ------------------------------------------------------------------ hoja
 
 async function abrirPersonaje(id, creador) {
   guardarAhora();
+  const nav = S.nav;
   let p;
   try {
     p = await api("GET", `/v1/personajes/${id}`);
   } catch (e) {
+    if (nav !== S.nav) return;
     aviso("No encontré ese personaje.");
     location.replace("#inicio");
     return;
   }
+  if (nav !== S.nav) return;
   const base = personajeVacio().datos;
   p.datos = Object.assign(base, p.datos || {});
   p.datos.build = Object.assign(base.build, p.datos.build || {});
   if (p.edicion && p.edicion !== S.modos.edicion) {
     await cambiarEdicion(p.edicion, true);
+    if (nav !== S.nav) return;
     aviso(`Cambié las reglas a ${p.edicion}, que son las de este personaje.`);
   }
   p.edicion = S.modos.edicion;
@@ -289,9 +298,10 @@ async function abrirPersonaje(id, creador) {
   mostrarTab(creador ? "construccion" : S.tab);
   pintarHoja();
   if (creador) iniciarCreador(creador);
-  else vista.querySelector(".hoja-cabecera").append(botonSubirNivel());
+  else vista.querySelector(".hoja-cabecera").append(botonSubirNivel(),
+    el("a", { class: "boton chico sec boton-imprimir", href: `#imprimir/${p.id}`, text: "Imprimir / PDF" }));
   await recalcular(true);
-  if (creador) irAPaso(C.paso);
+  if (creador && nav === S.nav) irAPaso(C.paso);
 }
 
 function mostrarTab(tab) {
@@ -303,6 +313,7 @@ function mostrarTab(tab) {
 function panel(nombre) { return document.querySelector(`[data-panel="${nombre}"]`); }
 
 function pintarHoja() {
+  if (!S.pj || !document.querySelector("#vista .hoja")) return;
   pintarConstruccion();
   pintarEquipo();
   pintarConjuros();
@@ -483,10 +494,10 @@ async function recalcular(primera) {
       hp_current: d.hp_current,
       ajustes: ajustesParaMotor(),
     });
-    if (n !== S.pedido || !S.pj) return;
+    if (n !== S.pedido || !S.pj || !errorBox) return;
     errorBox.hidden = true;
   } catch (e) {
-    if (n !== S.pedido || !S.pj) return;
+    if (n !== S.pedido || !S.pj || !errorBox) return;
     errorBox.hidden = false;
     errorBox.textContent = "El motor no acepta esto todavía: " + traducirError(e.message);
   }
@@ -846,7 +857,7 @@ function doteDisponible(f, m) {
 
 function pintarCalculado() {
   const H = S.hoja;
-  if (!H || !S.pj) return;
+  if (!H || !S.pj || !document.querySelector("#vista .hoja")) return;
   const m = H.member;
   const set = (k, v) => { const n = document.querySelector(`[data-k="${k}"]`); if (n) n.textContent = v; };
   set("ca", m.ac);
@@ -857,7 +868,7 @@ function pintarCalculado() {
   set("pp", H.percepcion_pasiva);
   const res = document.querySelector(".resumen-pj");
   if (res) res.textContent = `${resumen()} · Reglas ${H.edicion}`;
-  const subir = document.querySelector(".hoja-cabecera a.boton");
+  const subir = document.querySelector(".hoja-cabecera a.boton-subir");
   if (subir && typeof botonSubirNivel === "function") subir.replaceWith(botonSubirNivel());
   for (const c of H.caracteristicas) {
     const n = document.querySelector(`[data-final="${c.slug}"]`);

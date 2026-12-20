@@ -287,3 +287,51 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .avanzado summary { cursor: pointer; font-weight: 600; }
 .acciones-ficha { margin-top: 1rem; border-top: 1px solid var(--borde); padding-top: .8rem; }
 .propio .acciones, .acciones-ficha { display: flex; gap: .5rem; flex-wrap: wrap; margin-top: .6rem; }
+
+/* Hoja para imprimir */
+.barra-imprimir { display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; margin-bottom: 1rem; }
+.barra-imprimir .ayuda { flex-basis: 100%; margin: 0; }
+.hoja-impresa { background: #fff; color: #111; max-width: 210mm; margin: 0 auto; padding: 12mm; border: 1px solid var(--borde);
+  font-size: 10pt; line-height: 1.35; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+.hoja-impresa h1 { font-size: 20pt; margin: 0; color: #111; }
+.hoja-impresa h3 { font-size: 10.5pt; text-transform: uppercase; letter-spacing: .04em; color: #7a1c1c; border-bottom: 1.5px solid #7a1c1c;
+  margin: .7rem 0 .3rem; padding-bottom: 1px; }
+.hoja-impresa h4 { font-size: 10pt; margin: .4rem 0 .1rem; }
+.hoja-impresa p { margin: .1rem 0; }
+.i-cabecera { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px double #7a1c1c; padding-bottom: .3rem; }
+.i-cabecera p { color: #333; }
+.i-reglas { font-size: 8.5pt; color: #666 !important; white-space: nowrap; }
+.i-cajas { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: .5rem 0; }
+.i-caja { border: 1px solid #999; border-radius: 6px; text-align: center; padding: 3px 2px; display: flex; flex-direction: column; }
+.i-caja b { font-size: 13pt; }
+.i-caja span { font-size: 7.5pt; text-transform: uppercase; color: #555; }
+.i-cars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-bottom: .3rem; }
+.i-car { border: 1.5px solid #7a1c1c; border-radius: 8px; text-align: center; padding: 3px; display: flex; flex-direction: column; }
+.i-car-n { font-size: 7.5pt; text-transform: uppercase; color: #555; }
+.i-car b { font-size: 15pt; line-height: 1.1; }
+.i-car small { font-size: 7.5pt; color: #333; }
+.i-columnas { display: grid; grid-template-columns: 1fr 1.6fr; gap: 0 1.2rem; }
+.i-hab { list-style: none; margin: 0; padding: 0; columns: 1; }
+.i-hab li { padding: 1px 0; border-bottom: 1px dotted #ccc; }
+.i-hab b { display: inline-block; min-width: 2.2em; text-align: right; }
+.i-hab small { color: #777; font-size: 7.5pt; }
+.i-marca { display: inline-block; width: 1.1em; color: #7a1c1c; }
+.i-leyenda { font-size: 7.5pt; color: #666; }
+.i-tabla { width: 100%; border-collapse: collapse; }
+.i-tabla th { text-align: left; font-size: 8pt; color: #555; border-bottom: 1px solid #999; }
+.i-tabla td { padding: 2px 4px 2px 0; border-bottom: 1px dotted #ccc; }
+.i-rasgo { margin: .25rem 0; break-inside: avoid; }
+.i-texto { white-space: pre-line; color: #333; font-size: 9pt; }
+.hoja-impresa.sin-textos .i-rasgo .i-texto { display: none; }
+.hoja-impresa.sin-textos .i-lista { columns: 2; }
+.i-pie { margin-top: .8rem; font-size: 7.5pt; color: #888; text-align: right; }
+@media print {
+  @page { size: A4; margin: 10mm; }
+  html, body { background: #fff !important; min-height: 0 !important; }
+  .barra, .no-imprimir, #aviso { display: none !important; }
+  main#vista { padding: 0 !important; max-width: none !important; margin: 0 !important; }
+  .hoja-impresa { border: 0; box-shadow: none; padding: 0; max-width: none; }
+  .i-cajas, .i-cars, .i-columnas section, .i-conj { break-inside: avoid; }
+  h3 { break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}

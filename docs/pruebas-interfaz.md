@@ -155,3 +155,23 @@ muestra arriba en rojo, como corresponde.
 * Revisión de todo junto: bridge 184, partes 1 a 5 otra vez en el
   navegador, sin errores de JavaScript (el único aviso de la consola es el
   422 buscado a propósito).
+
+## Parte 7: imprimir y guardar en PDF (2026-12-20)
+
+* Uso real: guerrero 5 y maga 5 (con conjuros) desde su hoja a "Imprimir /
+  PDF", guardados como PDF A4 con el navegador: 2 páginas con el texto de
+  los rasgos (la maga, 3) y 1 página sin el texto. Personaje de reglas 2024
+  abierto con las reglas 2014 puestas (cambia solo); personaje que no existe
+  (avisa); "Volver a la hoja".
+* Errores encontrados y arreglados: los rasgos de la hoja venían sin limpiar
+  del marcado de Foundry y cortados en 1.500 letras (ahora limpios, 1.941
+  rasgos de 2014 y 243 de 2024 revisados sin marcado); el fondo beige salía
+  en el PDF.
+* Prueba nueva de saltar rápido entre todas las pantallas (120 saltos al
+  azar con cambios de reglas y botones, tres veces): aparecieron 4 errores de
+  JavaScript (una pantalla vieja que terminaba de cargar encima de la nueva)
+  y quedaron arreglados; después, 0 errores.
+* Revisión final de todo junto: bridge 184; partes 1 a 7 en el navegador;
+  navegador al azar por el creador; saltos al azar. El motor y los datos no
+  cambiaron en las partes 4 a 7 (sus pruebas, 5.188 y 325, pasaron con la
+  parte 3).

@@ -39,12 +39,13 @@ async function vistaPropio(ruta) {
   guardarAhora();
   S.pj = null;
   const [modo, a, b] = (ruta || "").split("/");
+  const nav = S.nav;
+  const poner = (nodo) => { if (nav === S.nav) document.getElementById("vista").replaceChildren(nodo); };
   if (!K.extra || K.edicion !== S.modos.edicion) { K.extra = await api("GET", "/v1/interfaz/compendio"); K.edicion = S.modos.edicion; K.filtros = {}; }
-  const vista = document.getElementById("vista");
-  if (modo === "copiar") return vista.replaceChildren(await pantallaCopiar(a, b));
-  if (modo === "editar") return vista.replaceChildren(await pantallaEditar({ tipo: "propio", slug: a }));
-  if (modo === "oficial") return vista.replaceChildren(await pantallaEditar({ tipo: "oficial", categoria: a, slug: b }));
-  vista.replaceChildren(await pantallaPropio());
+  if (modo === "copiar") return poner(await pantallaCopiar(a, b));
+  if (modo === "editar") return poner(await pantallaEditar({ tipo: "propio", slug: a }));
+  if (modo === "oficial") return poner(await pantallaEditar({ tipo: "oficial", categoria: a, slug: b }));
+  poner(await pantallaPropio());
 }
 
 async function pantallaPropio() {

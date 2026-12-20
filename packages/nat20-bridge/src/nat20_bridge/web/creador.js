@@ -44,6 +44,7 @@ function iniciarCreador(modo) {
 }
 
 function irAPaso(i) {
+  if (!S.pj || !document.querySelector("#vista .hoja")) return;
   const pasos = pasosCreador();
   C.paso = Math.max(0, Math.min(i, pasos.length - 1));
   C.ids = pasos.map((p) => p.id).join(",");
@@ -523,6 +524,6 @@ function pintarPasoSubir(paso) {
 
 function botonSubirNivel() {
   const total = totalNivel(S.pj.datos.build.classes);
-  return el("a", { class: "boton chico", href: `#subir/${S.pj.id}`, text: total >= 20 ? "Nivel 20" : `Subir a nivel ${total + 1}`,
+  return el("a", { class: "boton chico boton-subir", href: `#subir/${S.pj.id}`, text: total >= 20 ? "Nivel 20" : `Subir a nivel ${total + 1}`,
     "aria-disabled": total >= 20 ? "true" : null, onclick: (e) => { if (total >= 20) e.preventDefault(); } });
 }
