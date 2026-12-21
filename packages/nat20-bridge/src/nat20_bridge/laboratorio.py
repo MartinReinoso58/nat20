@@ -95,6 +95,11 @@ class SimulacionLab(CombateLab):
     rondas: int = Field(default=15, ge=1, le=MAX_RONDAS)
 
 
+class AcercarLab(BaseModel):
+    actor_id: str
+    target_id: str
+
+
 class AccionLab(BaseModel):
     model_config = {"extra": "allow"}
     actor_id: str
@@ -222,7 +227,7 @@ def _armas(member: Any, loader: AssetLoader) -> list[tuple[str, bool]]:
 # intentos fallidos (un ataque sin acción, por ejemplo) se descartan para no
 # llenar la narración de "no pudo atacar".
 _BUFFER: dict[str, list[Any]] = {}
-_FALLIDOS = ("attack_failed", "cast_failed")
+_FALLIDOS = ("attack_failed", "cast_failed", "move_failed")
 
 
 def _guardar_eventos(handle: Any) -> str:
@@ -255,18 +260,36 @@ def _es_su_turno(handle: Any, actor: str) -> bool:
     return bool(live.initiative[live.current_turn_index].entity_id == actor)
 
 
-def _celda_al_lado(live: Any, objetivo: str) -> str | None:
-    zona = live.actor_zone.get(objetivo)
-    if not zona:
-        return None
-    x, y = (int(v) for v in zona.split(","))
+def _celdas_hacia(live: Any, actor: str, objetivo: str) -> list[str]:
+    """Celdas libres para acercarse a ``objetivo``: primero las pegadas a él,
+    después las que quedan más cerca, siempre lo menos lejos posible del actor."""
+    desde, hacia = live.actor_zone.get(actor), live.actor_zone.get(objetivo)
+    if not desde or not hacia:
+        return []
+    ax, ay = (int(v) for v in desde.split(","))
+    tx, ty = (int(v) for v in hacia.split(","))
     ocupadas = set(live.actor_zone.values())
-    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1), (-1, -1), (1, 1), (-1, 1), (1, -1)):
-        nx, ny = x + dx, y + dy
-        celda = f"{nx},{ny}"
-        if 0 <= nx < 12 and 0 <= ny < 12 and celda not in ocupadas:
-            return celda
-    return None
+    candidatas = []
+    for x in range(12):
+        for y in range(12):
+            celda = f"{x},{y}"
+            if celda in ocupadas:
+                continue
+            al_objetivo = max(abs(x - tx), abs(y - ty))
+            if al_objetivo >= max(abs(ax - tx), abs(ay - ty)):
+                continue  # no acerca
+            candidatas.append((al_objetivo, max(abs(x - ax), abs(y - ay)), celda))
+    return [c for _, _, c in sorted(candidatas)[:20]]
+
+
+async def acercarse(handle: Any, actor: str, objetivo: str) -> str:
+    """Mueve al actor lo más cerca que le dé el movimiento. "" si se movió."""
+    motivo = "sin_lugar"
+    for celda in _celdas_hacia(get_live(handle), actor, objetivo):
+        motivo = await _intentar(handle, actor, intent_type="move", target_zone_id=celda)
+        if not motivo or motivo in ("speed_zero", "frightened", "combat_ended", "not_actor_turn"):
+            return motivo
+    return motivo
 
 
 _SIN_ACCIONES = ("no_action_economy", "no_actions", "not_your_turn", "combat_ended")
@@ -283,8 +306,7 @@ async def _atacar(handle: Any, actor: str, objetivo: str, armas: list[tuple[str,
             return motivo
         if distancia:
             continue
-        celda = _celda_al_lado(get_live(handle), objetivo)
-        if celda and not await _intentar(handle, actor, intent_type="move", target_zone_id=celda):
+        if not await acercarse(handle, actor, objetivo):
             motivo = await _intentar(handle, actor, **golpe)
             if not motivo or motivo in _SIN_ACCIONES:
                 return motivo
@@ -650,6 +672,16 @@ class _Laboratorio:
         eventos += await self.saltar_muertos(cid, s)
         return self.respuesta(cid, s, eventos)
 
+    async def acercar(self, cid: str, req: AcercarLab) -> dict[str, Any]:
+        s = self.sesion(cid)
+        _drain(s)
+        _BUFFER[s.handle.handle_id] = []
+        motivo = await acercarse(s.handle, req.actor_id, req.target_id)
+        eventos = [*_BUFFER.pop(s.handle.handle_id, []), *_drain(s)]
+        resp = self.respuesta(cid, s, eventos)
+        resp["fallo"] = motivo
+        return resp
+
     async def auto(self, cid: str) -> dict[str, Any]:
         s = self.sesion(cid)
         _drain(s)
@@ -711,6 +743,11 @@ def build_laboratorio_router(state: BridgeState) -> APIRouter:
     @router.post("/v1/laboratorio/combate/{cid}/accion")
     async def accion(cid: str, req: AccionLab) -> dict[str, Any]:
         return await lab.accion(cid, req)
+
+    @router.post("/v1/laboratorio/combate/{cid}/acercarse")
+    async def acercar(cid: str, req: AcercarLab) -> dict[str, Any]:
+        """Lleva al personaje lo más cerca del objetivo que le dé el movimiento."""
+        return await lab.acercar(cid, req)
 
     @router.post("/v1/laboratorio/combate/{cid}/auto")
     async def auto(cid: str) -> dict[str, Any]:

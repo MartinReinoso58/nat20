@@ -140,3 +140,34 @@ def test_narracion_en_espanol() -> None:
         nombres,
     )
     assert lineas and all("fire" not in t for t in lineas)
+
+
+def test_acercarse_al_objetivo(lab: TestClient) -> None:
+    body = {
+        "personajes": [GUERRERO],
+        "monstruos": [{"slug": "goblin", "cantidad": 1}],
+        "semilla": 2,
+    }
+    r = lab.post("/v1/laboratorio/combate", json=body).json()
+    cid = r["combate"]
+    for _ in range(4):
+        if r["vista"]["es_personaje"]:
+            break
+        r = lab.post(f"/v1/laboratorio/combate/{cid}/auto").json()
+    assert r["vista"]["es_personaje"]
+    yo = r["vista"]["actual"]
+    goblin = next(f for f in r["vista"]["orden"] if f["bando"] == "enemigo")
+
+    def distancia(v: dict[str, Any]) -> int:
+        celdas = {f["id"]: f["celda"] for f in v["orden"]}
+        (ax, ay), (bx, by) = (map(int, celdas[i].split(",")) for i in (yo, goblin["id"]))
+        return max(abs(ax - bx), abs(ay - by))
+
+    antes = distancia(r["vista"])
+    paso = lab.post(
+        f"/v1/laboratorio/combate/{cid}/acercarse",
+        json={"actor_id": yo, "target_id": goblin["id"]},
+    ).json()
+    if antes > 1:
+        assert distancia(paso["vista"]) < antes
+        assert paso["fallo"] == "" or distancia(paso["vista"]) >= 1

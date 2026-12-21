@@ -175,3 +175,9 @@ muestra arriba en rojo, como corresponde.
   navegador al azar por el creador; saltos al azar. El motor y los datos no
   cambiaron en las partes 4 a 7 (sus pruebas, 5.188 y 325, pasaron con la
   parte 3).
+* Después, en el combate a la vista: "Atacar con" un arma cuerpo a cuerpo
+  con el objetivo lejos fallaba con "no puede moverse" (el motor no mueve
+  nada si el camino entero no entra en el movimiento). Ahora el personaje se
+  acerca lo que le dé el movimiento (ruta nueva `.../acercarse`, también en
+  el turno automático) y el motivo de no poder moverse sale en castellano.
+  Un 1 natural se narra como tal.

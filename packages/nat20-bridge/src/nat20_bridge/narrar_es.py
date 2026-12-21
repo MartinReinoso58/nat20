@@ -64,6 +64,8 @@ def _turno(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
 def _ataque(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
     if e.get("is_crit"):
         res = "¡CRÍTICO!"
+    elif e.get("natural") == 1:
+        res = "1 natural, falla sí o sí"
     elif e.get("is_hit"):
         res = "impacta"
     else:
@@ -202,7 +204,15 @@ def _movido(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
 
 @_frase("move_failed")
 def _no_se_mueve(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    return f"{quien(e['actor_id'])} no puede moverse."
+    por = {
+        "insufficient_movement": "no le alcanza el movimiento",
+        "occupied": "ese lugar está ocupado",
+        "unreachable": "no hay camino libre",
+        "blocked_path": "el camino está bloqueado",
+        "frightened": "está asustado y no puede acercarse",
+        "speed_zero": "su velocidad es 0",
+    }.get(str(e.get("reason", "")), "")
+    return f"{quien(e['actor_id'])} no puede moverse" + (f": {por}." if por else ".")
 
 
 @_frase("dash_taken")

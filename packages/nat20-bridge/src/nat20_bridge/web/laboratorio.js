@@ -226,7 +226,8 @@ async function pasoCombate(ruta, cuerpo) {
 
 function traducirMotivo(m) {
   return ({ no_action_economy: "no le quedan acciones para eso este turno.", target_invalid: "ese objetivo no vale.",
-    out_of_range: "está fuera de alcance.", no_spellcasting: "no puede lanzar ese conjuro.", combat_ended: "el combate terminó.",
+    out_of_range: "está fuera de alcance.", no_llega: "se acercó, pero no le alcanzó el movimiento para llegar a pegarle.",
+    insufficient_movement: "no le alcanza el movimiento.", sin_lugar: "no hay lugar libre para acercarse.", speed_zero: "su velocidad es 0.", no_spellcasting: "no puede lanzar ese conjuro.", combat_ended: "el combate terminó.",
     action_unavailable: "esa acción no está disponible." })[m] || m;
 }
 
@@ -289,11 +290,11 @@ function accionesPersonaje(v, actual, enemigos) {
     el("button", { type: "button", class: "boton chico", text: `Atacar con ${a.nombre}`, onclick: async () => {
       let r = await pasoCombateSilencioso("accion", { actor_id: yo, intent_type: "attack", target_id: objetivo(), weapon_id: a.slug });
       if (r === "out_of_range" && !a.distancia) {
-        // Acercarse y atacar.
-        const cel = celdaAlLado(v, objetivo());
-        if (cel && (await pasoCombateSilencioso("accion", { actor_id: yo, intent_type: "move", target_zone_id: cel })) === "") {
-          r = await pasoCombateSilencioso("accion", { actor_id: yo, intent_type: "attack", target_id: objetivo(), weapon_id: a.slug });
-        }
+        // Acercarse lo que dé el movimiento y, si llega, atacar.
+        const mov = await pasoCombateSilencioso("acercarse", { actor_id: yo, target_id: objetivo() });
+        if (mov === "") r = await pasoCombateSilencioso("accion", { actor_id: yo, intent_type: "attack", target_id: objetivo(), weapon_id: a.slug });
+        else r = mov;
+        if (r === "out_of_range") r = "no_llega";
       }
       if (r) aviso(`El motor no lo permite: ${traducirMotivo(r)}`);
     } }));
@@ -335,14 +336,3 @@ async function pasoCombateSilencioso(ruta, cuerpo) {
   }
 }
 
-function celdaAlLado(v, objetivo) {
-  const f = v.orden.find((x) => x.id === objetivo);
-  if (!f || !f.celda) return null;
-  const [x, y] = f.celda.split(",").map(Number);
-  const ocupadas = new Set(v.orden.map((g) => g.celda));
-  for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, 1], [-1, 1], [1, -1]]) {
-    const c = `${x + dx},${y + dy}`;
-    if (x + dx >= 0 && y + dy >= 0 && x + dx < 12 && y + dy < 12 && !ocupadas.has(c)) return c;
-  }
-  return null;
-}
