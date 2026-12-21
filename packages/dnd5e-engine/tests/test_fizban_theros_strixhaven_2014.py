@@ -161,6 +161,11 @@ def test_sin_iniciado_de_strixhaven_no_hay_conjuros() -> None:
             "strixhaven-initiate:lorehold:str:light,sacred-flame:bless",
             "ability",
         ),
+        (
+            "lorehold-student",
+            "strixhaven-initiate:lorehold:wis:light,sacred-flame:hunters-mark",
+            "spell list",
+        ),
     ],
 )
 def test_iniciado_de_strixhaven_mal_elegido(trasfondo: str | None, token: str, error: str) -> None:

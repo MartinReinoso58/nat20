@@ -92,7 +92,8 @@ si ya está abierto, solo abre la página).
     raza 2014, mejora de trasfondo 2024, mejoras de característica o dote, el
     +1 de las medias dotes, la dote del humano variante, idiomas y
     herramientas a elección, Iniciado en la magia con su lista, trucos y
-    conjuro). Cada elección dice cuántas faltan. No deja gastar una elección
+    conjuro; Iniciado de Strixhaven con la característica, dos trucos de su
+    facultad y un conjuro de nivel 1 de sus dos listas). Cada elección dice cuántas faltan. No deja gastar una elección
     en algo que ya se tiene (una habilidad del trasfondo, el Común de la
     raza). Abajo, "Ajustes a mano" (modo edición).
   * **Características**: valores y modificadores, competencias (idiomas,
@@ -119,7 +120,6 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
 
 ## Qué no hace todavía
 
-* Iniciado de Strixhaven no tiene su elección en pantalla todavía.
 * El motor maneja una sola subclase (la de la primera clase): en multiclase,
   la subclase de la segunda clase no se puede elegir todavía.
 * Las tiradas de puntos de golpe se guardan por clase; si se cambia el nivel a

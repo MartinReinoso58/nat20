@@ -372,6 +372,7 @@ function tokenIniciado(ini) {
   const car = L.caracteristica || x.car;
   const trucos = (x.trucos || []).filter((s) => L.trucos.some((o) => o.slug === s));
   if (!car || trucos.length !== 2 || trucos[0] === trucos[1] || !L.nivel1.some((o) => o.slug === x.conjuro)) return null;
+  if (ini.tipo === "strixhaven") return `strixhaven-initiate:${ini.college}:${car}:${trucos.join(",")}:${x.conjuro}`;
   return `magic-initiate:${L.clase}:${car}:${trucos.join(",")}:${x.conjuro}`;
 }
 
@@ -410,7 +411,8 @@ function pintarIniciado(ini, k) {
   }
   const listo = !!tokenIniciado(ini);
   return el("div", { class: "eleccion" },
-    el("h3", {}, `Iniciado en la magia${k ? ` (${k + 1})` : ""}${ini.origen === "trasfondo" ? " (del trasfondo)" : ""}: lista, dos trucos y un conjuro de nivel 1`, cuenta(listo ? 1 : 0, 1)),
+    el("h3", {}, ini.tipo === "strixhaven" ? `${ini.titulo}: característica, dos trucos y un conjuro de nivel 1`
+      : `Iniciado en la magia${k ? ` (${k + 1})` : ""}${ini.origen === "trasfondo" ? " (del trasfondo)" : ""}: lista, dos trucos y un conjuro de nivel 1`, cuenta(listo ? 1 : 0, 1)),
     L && L.caracteristica ? el("p", { class: "ayuda", text: `Lanza con ${CAR_ES[L.caracteristica]}.` }) : null,
     fila);
 }

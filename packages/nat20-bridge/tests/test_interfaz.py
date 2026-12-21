@@ -213,3 +213,28 @@ def test_compendio_ve_contenido_propio_y_cambios(c2014: TestClient) -> None:
     assert dict(c2014.get("/v1/interfaz/ficha/monstruo/orc").json()["datos"])["PG"].startswith("30")
     c2014.put("/v1/modos", json={"edicion_contenido": False})
     assert dict(c2014.get("/v1/interfaz/ficha/monstruo/orc").json()["datos"])["PG"].startswith("15")
+
+
+def test_iniciado_de_strixhaven_en_pantalla(c2014: TestClient) -> None:
+    build = {
+        "species_slug": "hill-dwarf",
+        "classes": {"fighter": 4},
+        "background_slug": "lorehold-student",
+        "ability_scores": {"str": 15, "dex": 12, "con": 14, "int": 10, "wis": 12, "cha": 8},
+        "selected_choices": ["feat:fighter:4:strixhaven-initiate-prismari"],
+    }
+    inis = {
+        i["id"]: i for i in c2014.post("/v1/interfaz/elecciones", json=build).json()["iniciados"]
+    }
+    assert set(inis) == {"strixhaven:lorehold", "strixhaven:prismari"}
+    lore = inis["strixhaven:lorehold"]["listas"][0]
+    assert {t["slug"] for t in lore["trucos"]} == {"light", "sacred-flame", "thaumaturgy"}
+    nivel1 = {s["slug"] for s in lore["nivel1"]}
+    assert "bless" in nivel1 and "magic-missile" in nivel1 and "hunters-mark" not in nivel1
+    build["selected_choices"] += [
+        "strixhaven-initiate:lorehold:wis:light,sacred-flame:bless",
+        "strixhaven-initiate:prismari:cha:fire-bolt,ray-of-frost:thunderwave",
+    ]
+    hoja = c2014.post("/v1/interfaz/hoja", json={"name": "x", "build": build}).json()
+    assert hoja["conjuros_de_dotes"]["bless"] == "wis"
+    assert hoja["conjuros_de_dotes"]["fire-bolt"] == "cha"

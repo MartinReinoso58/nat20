@@ -489,7 +489,7 @@ def elecciones(state: BridgeState, build: BuildRequest) -> dict[str, Any]:
         # La dote que da el trasfondo (2024): ninguna elección puede repetirla.
         "dotes_fijas": _dote_trasfondo(loader, build.background_slug),
         "competencias": comp,
-        "iniciados": _iniciados(loader, edicion, build),
+        "iniciados": _iniciados(loader, edicion, build) + _strixhaven(loader, edicion, build),
     }
 
 
@@ -548,6 +548,64 @@ def _iniciados(loader: AssetLoader, edicion: str, build: BuildRequest) -> list[d
     if fija is not None:
         out[0]["listas"] = [o for o in opciones if o["clase"] == fija] or opciones
         out[0]["origen"] = "trasfondo"
+    return out
+
+
+# Strixhaven (2014): los trucos que ofrece cada facultad y las dos listas de
+# clase de las que sale el conjuro de nivel 1.
+_STRIXHAVEN: dict[str, tuple[tuple[str, ...], tuple[str, str]]] = {
+    "lorehold": (("light", "sacred-flame", "thaumaturgy"), ("cleric", "wizard")),
+    "prismari": (("fire-bolt", "prestidigitation", "ray-of-frost"), ("bard", "sorcerer")),
+    "quandrix": (("druidcraft", "guidance", "mage-hand"), ("druid", "wizard")),
+    "silverquill": (("sacred-flame", "thaumaturgy", "vicious-mockery"), ("bard", "cleric")),
+    "witherbloom": (("chill-touch", "druidcraft", "spare-the-dying"), ("druid", "wizard")),
+}
+
+
+def _strixhaven(loader: AssetLoader, edicion: str, build: BuildRequest) -> list[dict[str, Any]]:
+    """Cada Iniciado de Strixhaven de la construcción (por dote o por el
+    trasfondo de estudiante): dos trucos de su facultad, un conjuro de nivel 1
+    de sus dos listas y la característica (INT, SAB o CAR)."""
+    dotes = [t.rsplit(":", 1)[-1] for t in build.selected_choices]
+    dotes += _dote_trasfondo(loader, build.background_slug)
+    listas = listas_conjuros(edicion)
+    out = []
+    for college, (trucos, clases) in _STRIXHAVEN.items():
+        feat = f"strixhaven-initiate-{college}"
+        if feat not in dotes or loader.get_feat(feat) is None:
+            continue
+        nivel1 = []
+        for slug in sorted(set(listas.get(clases[0], ())) | set(listas.get(clases[1], ()))):
+            sp = loader.get_spell(slug)
+            if sp is not None and sp.level == 1:
+                nivel1.append({"slug": slug, "nombre": _nombre("spells", slug, sp.name)})
+        cantrips = []
+        for slug in trucos:
+            sp = loader.get_spell(slug)
+            if sp is not None:
+                cantrips.append({"slug": slug, "nombre": _nombre("spells", slug, sp.name)})
+        dote = loader.get_feat(feat)
+        assert dote is not None
+        nombre_lista = " o ".join(
+            _nombre("classes", c, getattr(loader.get_class(c), "name", c)).lower() for c in clases
+        )
+        out.append(
+            {
+                "id": f"strixhaven:{college}",
+                "tipo": "strixhaven",
+                "college": college,
+                "titulo": _nombre("feats", feat, dote.name),
+                "listas": [
+                    {
+                        "clase": f"strixhaven-{college}",
+                        "nombre": f"la facultad (nivel 1 de {nombre_lista})",
+                        "caracteristica": None,
+                        "trucos": _ordenar(cantrips),
+                        "nivel1": _ordenar(nivel1),
+                    }
+                ],
+            }
+        )
     return out
 
 

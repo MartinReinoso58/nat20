@@ -1008,14 +1008,20 @@ def _magic_initiate_spells(
 
 
 # Strixhaven: A Curriculum of Chaos, Strixhaven Initiate: the cantrips each
-# college offers. The level 1 spell comes from the college's class lists, which
-# no corpus entry carries, so only its level is checked.
+# college offers, and the two class spell lists its level 1 spell comes from.
 _STRIXHAVEN_CANTRIPS: Final[dict[str, frozenset[str]]] = {
     "lorehold": frozenset({"light", "sacred-flame", "thaumaturgy"}),
     "prismari": frozenset({"fire-bolt", "prestidigitation", "ray-of-frost"}),
     "quandrix": frozenset({"druidcraft", "guidance", "mage-hand"}),
     "silverquill": frozenset({"sacred-flame", "thaumaturgy", "vicious-mockery"}),
     "witherbloom": frozenset({"chill-touch", "druidcraft", "spare-the-dying"}),
+}
+_STRIXHAVEN_LISTS: Final[dict[str, tuple[str, str]]] = {
+    "lorehold": ("cleric", "wizard"),
+    "prismari": ("bard", "sorcerer"),
+    "quandrix": ("druid", "wizard"),
+    "silverquill": ("bard", "cleric"),
+    "witherbloom": ("druid", "wizard"),
 }
 
 
@@ -1047,6 +1053,14 @@ def _strixhaven_initiate_spells(
                 raise ValueError(f"unknown spell: {slug!r}")
             if spell.level != level:
                 raise ValueError(f"Strixhaven Initiate: {slug!r} is not a level {level} spell")
+            if level == 1:
+                listas = listas_conjuros("2014")
+                a, b = _STRIXHAVEN_LISTS[pick.college]
+                if slug not in listas.get(a, ()) and slug not in listas.get(b, ()):
+                    raise ValueError(
+                        f"Strixhaven Initiate ({pick.college}): {slug!r} is not on the "
+                        f"{a} or {b} spell list"
+                    )
             if slug in abilities and abilities[slug] != pick.ability:
                 raise ValueError(f"{slug!r} is chosen twice with different abilities")
             abilities[slug] = pick.ability
