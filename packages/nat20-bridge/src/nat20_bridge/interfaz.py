@@ -45,7 +45,7 @@ from pydantic import BaseModel, Field
 from nat20_bridge.compendio import FICHAS_COMPENDIO
 from nat20_bridge.compendio import listas as listas_compendio
 from nat20_bridge.competencias import competencias
-from nat20_bridge.fichas import FICHAS, limpiar
+from nat20_bridge.fichas import FICHAS, en_espanol, limpiar
 from nat20_bridge.fichas import nombre as nombre_es_o_extra
 from nat20_bridge.models import AjustesPersonaje, BuildRequest, slugify
 from nat20_bridge.sheet import derive_sheet
@@ -703,7 +703,7 @@ def _nombre_rasgo(loader: AssetLoader, slug: str) -> dict[str, str]:
     return {
         "slug": slug,
         "nombre": _nombre("features", slug, f.name),
-        "descripcion": limpiar(f.description, 4000),
+        "descripcion": limpiar(en_espanol(loader, "features", slug, f.description), 4000),
     }
 
 
@@ -714,7 +714,7 @@ def _nombre_dote(loader: AssetLoader, slug: str) -> dict[str, str]:
     return {
         "slug": slug,
         "nombre": _nombre("feats", slug, f.name),
-        "descripcion": limpiar(f.description, 4000),
+        "descripcion": limpiar(en_espanol(loader, "feats", slug, f.description), 4000),
     }
 
 

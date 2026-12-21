@@ -183,7 +183,7 @@ def test_compendio_listas_y_fichas(c2014: TestClient) -> None:
     dragon = c2014.get("/v1/interfaz/ficha/monstruo/adult-red-dragon").json()
     texto = " ".join(f["descripcion"] for s in dragon["secciones"] for f in s["filas"])
     assert "[[" not in texto and "{" not in texto and "@" not in texto
-    mordisco = next(f for s in dragon["secciones"] for f in s["filas"] if f["nombre"] == "Bite")
+    mordisco = next(f for s in dragon["secciones"] for f in s["filas"] if f["nombre"] == "Mordisco")
     assert mordisco["descripcion"].startswith("Ataque cuerpo a cuerpo: +14 al golpe")
     assert "2d10+8 perforante" in mordisco["descripcion"]
 
@@ -259,3 +259,25 @@ def test_multiclase_con_subclase_en_cada_clase(c2014: TestClient) -> None:
     # El laboratorio la recibe igual: una subclase extra antes de su nivel se descarta.
     build["classes"] = {"fighter": 3, "rogue": 2}
     assert c2014.post("/v1/interfaz/hoja", json={"name": "x", "build": build}).status_code == 422
+
+
+def test_descripciones_del_srd_en_espanol(c2014: TestClient, client: TestClient) -> None:
+    bola = c2014.get("/v1/interfaz/ficha/conjuro/fireball").json()["descripcion"]
+    assert bola.startswith("Una ráfaga brillante") and "8d6" in bola
+    assert "\n" in bola  # cada párrafo en su renglón
+    estado = c2014.get("/v1/interfaz/ficha/estado/grappled").json()["descripcion"]
+    assert "velocidad" in estado
+    # 2024: texto y nombres del SRD 5.2.1 en español.
+    oleada = client.get("/v1/interfaz/ficha/clase/fighter").json()
+    assert any(r["nombre"] == "Oleada de acción" for r in oleada["rasgos"])
+    jefe = client.get("/v1/interfaz/ficha/monstruo/goblin-boss").json()
+    filas = {f["nombre"]: f["descripcion"] for s in jefe["secciones"] for f in s["filas"]}
+    assert "Cimitarra" in filas["Ataque múltiple"]
+    # Lo que se cambia a mano se respeta (no se pisa con la traducción).
+    r = c2014.put(
+        "/v1/ediciones/spells/fireball",
+        json={"cambios": {"description": "Texto propio de la mesa."}},
+    )
+    assert r.status_code == 200, r.text
+    texto = c2014.get("/v1/interfaz/ficha/conjuro/fireball").json()["descripcion"]
+    assert texto == "Texto propio de la mesa."

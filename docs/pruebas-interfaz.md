@@ -181,3 +181,22 @@ muestra arriba en rojo, como corresponde.
   acerca lo que le dé el movimiento (ruta nueva `.../acercarse`, también en
   el turno automático) y el motivo de no poder moverse sale en castellano.
   Un 1 natural se narra como tal.
+
+## Arreglos pedidos después ("Arregla eso primero", 2026-12-21)
+
+* **Iniciado de Strixhaven** en pantalla (elegir colegio, trucos y conjuro).
+* **Multiclase con una subclase por clase**: motor (`extra_subclass_slugs`),
+  hoja, creador, subir de nivel, laboratorio, resumen e impresión.
+* **Simulación que gasta recursos**: Furia, curas, Nuevas energías, conjuros
+  con espacio, Golpe divino, Oleada de acción y Ráfaga de golpes; el resultado
+  muestra qué gastó cada uno. Errores del motor encontrados y arreglados de
+  paso: los paladines de nivel 2 a 4 nunca podían usar Golpe divino (el turno
+  se cerraba tras su único ataque); Proyectil mágico 2014 tiraba un dardo y
+  Rayo abrasador (2014 y 2024) un rayo.
+* **Descripciones del SRD en español** (SRD 5.1 y 5.2.1 en español,
+  CC-BY-4.0) en el compendio, el creador, la hoja y la impresión; párrafos y
+  tablas con su renglón; nombres de 2024 según el SRD 5.2.1.
+* Verificación: motor 5.201, datos 325 y bridge 189 pruebas sin fallas; ruff y
+  mypy limpios; 3.753 fichas y 2.184 rasgos sin marcado suelto; navegador
+  (partes 1 a 7, multiclase, Strixhaven, 240 saltos al azar y clics al azar
+  en el creador) sin errores de JavaScript.

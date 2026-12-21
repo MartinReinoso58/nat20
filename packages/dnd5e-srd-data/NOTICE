@@ -10,5 +10,14 @@ Attribution:
   5e-bits/5e-database project (https://github.com/5e-bits/5e-database), MIT.
 - Original source: System Reference Document 5.1 and 5.2 by Wizards of the
   Coast LLC, CC-BY-4.0.
+- Spanish names and descriptions (nombres_es.json, descripciones_es.json):
+  * SRD 5.1 in Spanish (Wizards of the Coast LLC, CC-BY-4.0), as carried by
+    the ravanno-dnd5e-es Foundry VTT translation by Juan J. Fernández and
+    contributors (https://github.com/ravanno/ravanno-dnd5e-es), MIT.
+  * SRD 5.2.1 in Spanish from translate-dnd5e-sdr2-es
+    (https://github.com/foundryvtt-sinregistrar/translate-dnd5e-sdr2-es),
+    CC-BY-4.0. "Dungeons & Dragons SRD 5.2.1 © Wizards of the Coast LLC."
+  Changes: joined to Nat20's entries by name or Foundry id; markup cleaned at
+  display time. Only SRD entries are included.
 
 See raw_sources/*/LICENSE for upstream license texts.

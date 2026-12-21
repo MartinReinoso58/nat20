@@ -22,12 +22,12 @@ from dnd5e_srd_data.loader import (
     MemoryAssetLoader,
     OverlayAssetLoader,
 )
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
-from nat20_bridge import __version__
+from nat20_bridge import __version__, fichas
 from nat20_bridge.ediciones import EdicionesStore, ModosStore
 from nat20_bridge.homebrew import HomebrewStore
 from nat20_bridge.interfaz import build_interfaz_router
@@ -202,6 +202,12 @@ def create_app(state: BridgeState) -> FastAPI:
     app.add_middleware(
         CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
     )
+
+    @app.middleware("http")
+    async def _edicion_de_los_nombres(request: Request, call_next: Any) -> Any:
+        # Los nombres en español dependen de las reglas activas (2014 o 2024).
+        fichas.EDICION.set(str(getattr(state.loader, "edition", "2024")))
+        return await call_next(request)
 
     # Homebrew overlay is installed ONCE here, at app creation, over the
     # engine's module-global lib loader singleton (`configure_lib_loader`).

@@ -6,11 +6,14 @@ from __future__ import annotations
 
 import html
 import re
+from contextvars import ContextVar
+from functools import cache
 from typing import Any
 
 from dnd5e_engine.rules.character import FOUNDRY_WEAPON_ID_TO_SLUG, subclass_gate_level
 from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG
-from dnd5e_srd_data.loader import AssetLoader
+from dnd5e_srd_data.descripciones import accion_es, descripcion_es, descripciones_es
+from dnd5e_srd_data.loader import AssetLoader, BundledAssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 
 from nat20_bridge.competencias import (
@@ -59,6 +62,10 @@ _TIRADA = re.compile(r"\[\[/\w+\s*([^\]]*)\]\](?:\{([^}]*)\})?")
 _HTML = re.compile(r"<[^>]+>")
 
 
+_FIN_CELDA = re.compile(r"</t[dh]>", re.I)
+_FIN_BLOQUE = re.compile(r"</(?:p|li|h[1-6]|tr|div|blockquote|section)>|<br\s*/?>", re.I)
+
+
 def limpiar(texto: str | None, largo: int = 900) -> str:
     """Quita el marcado de Foundry (@Embed, @UUID[...]{texto}, &Reference,
     [[/r 1d6]]) y el HTML, y corta en ``largo`` caracteres."""
@@ -72,7 +79,13 @@ def limpiar(texto: str | None, largo: int = 900) -> str:
     t = _CONSULTA.sub("", t)
     t = _FORMULA.sub("(según el nivel)", t)
     t = _HUECO.sub("…", t)
+    # Párrafos, listas y tablas: cada bloque en su renglón, celdas separadas.
+    t = _FIN_CELDA.sub(" · ", t)
+    t = _FIN_BLOQUE.sub("\n", t)
     t = _HTML.sub("", t)
+    t = re.sub(r"[ \t]*· *(?=\n|$)", "", t)
+    t = re.sub(r"[ \t]*\n[ \t]*", "\n", t)
+    t = re.sub(r"\n+· ", ": ", t)
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
     if len(t) > largo:
         t = t[:largo].rsplit(" ", 1)[0] + "…"
@@ -99,8 +112,98 @@ NOMBRES_EXTRA = {
 }
 
 
+@cache
+def _oficial(edicion: str) -> BundledAssetLoader:
+    return BundledAssetLoader(edition="2014" if edicion == "2014" else "2024")
+
+
+_LECTORES = {
+    "spells": ("get_spell",),
+    "items": ("get_item", "get_weapon", "get_armor"),
+    "monsters": ("get_monster",),
+    "classes": ("get_class",),
+    "subclasses": ("get_subclass",),
+    "species": ("get_species",),
+    "features": ("get_feature",),
+    "backgrounds": ("get_background",),
+    "feats": ("get_feat",),
+    "conditions": ("get_condition",),
+}
+
+
+def _original(edicion: str, grupo: str, slug: str) -> Any:
+    oficial = _oficial(edicion)
+    for lector in _LECTORES.get(grupo, ()):
+        doc = getattr(oficial, lector)(slug)
+        if doc is not None:
+            return doc
+    return None
+
+
+def en_espanol(loader: AssetLoader, grupo: str, slug: str, texto: str | None) -> str:
+    """La descripción del SRD en español, si hay traducción y nadie la cambió
+    (con el modo edición o el contenido propio se respeta lo que se escribió)."""
+    edicion = str(getattr(loader, "edition", "2024"))
+    es = descripcion_es(edicion, grupo, slug)
+    if not es:
+        return texto or ""
+    doc = _original(edicion, grupo, slug)
+    if doc is None or (getattr(doc, "description", "") or "") != (texto or ""):
+        return texto or ""
+    return es
+
+
+def accion_en_espanol(loader: AssetLoader, monstruo: str, accion: Any) -> str:
+    """Lo mismo para una acción o rasgo de un monstruo del SRD."""
+    texto = accion.description or ""
+    edicion = str(getattr(loader, "edition", "2024"))
+    es = accion_es(edicion, monstruo, accion.name)
+    original = _original(edicion, "monsters", monstruo)
+    if not es or original is None:
+        return texto
+    generica = "|" not in _clave_accion(edicion, monstruo, accion.name)
+    if generica and (accion.name.lower() == "multiattack" or not _mismos_numeros(es, texto)):
+        # 2014: la traducción es un rasgo genérico por nombre; solo sirve si
+        # trae los mismos números que el de este monstruo (alcance, CD, daño).
+        # Ataque múltiple cambia de monstruo a monstruo aunque no tenga cifras.
+        return texto
+    for clave in (
+        "special_abilities",
+        "actions",
+        "legendary_actions",
+        "reactions",
+        "bonus_actions",
+    ):
+        for otra in getattr(original, clave, None) or ():
+            if otra.name == accion.name and (otra.description or "") == texto:
+                return es
+    return texto
+
+
+def _clave_accion(edicion: str, monstruo: str, nombre_accion: str) -> str:
+    clave = re.sub(r"[^a-z0-9]+", " ", nombre_accion.lower()).strip()
+    grupo = descripciones_es().get(edicion, {}).get("monster_actions", {})
+    return f"{monstruo}|{clave}" if f"{monstruo}|{clave}" in grupo else clave
+
+
+def _mismos_numeros(es: str, en: str) -> bool:
+    numeros = re.compile(r"\d+")
+    return set(numeros.findall(limpiar(es, 99999))) <= set(numeros.findall(limpiar(en, 99999)))
+
+
+#: Las reglas del pedido en curso (lo pone el middleware de ``app.py``): los
+#: nombres de 2024 siguen la traducción del SRD 5.2.1 ("Oleada de acción").
+EDICION: ContextVar[str] = ContextVar("edicion_nombres", default="2014")
+
+
 def nombre(grupo: str, slug: str, original: str) -> str:
     """Nombre en español si lo hay (traducción del SRD o la tabla de arriba)."""
+    if EDICION.get() == "2024":
+        propio = NOMBRES_EXTRA.get(grupo, {}).get(slug) or descripcion_es(
+            "2024", f"{grupo}_names", slug
+        )
+        if propio:
+            return propio
     return (
         nombres_es().get(grupo, {}).get(slug) or NOMBRES_EXTRA.get(grupo, {}).get(slug) or original
     )
@@ -120,7 +223,7 @@ def _rasgo(loader: AssetLoader, slug: str, nivel: int | None = None) -> dict[str
         return None
     fila: dict[str, Any] = {
         "nombre": _nombre("features", slug, f.name),
-        "descripcion": limpiar(f.description),
+        "descripcion": limpiar(en_espanol(loader, "features", slug, f.description)),
     }
     if nivel is not None:
         fila["nivel"] = max(nivel, 1)
@@ -216,7 +319,7 @@ def ficha_especie(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "tipo": "especie",
         "slug": slug,
         "nombre": _nombre("species", slug, sp.name),
-        "descripcion": limpiar(sp.description, 600),
+        "descripcion": limpiar(en_espanol(loader, "species", slug, sp.description), 600),
         "tamano": _TAMANO.get(str(getattr(sp.size, "value", sp.size)), str(sp.size)),
         "velocidad": sp.movement.walk,
         "movimiento": movimiento,
@@ -259,7 +362,7 @@ def ficha_clase(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "tipo": "clase",
         "slug": slug,
         "nombre": _nombre("classes", slug, cls.name),
-        "descripcion": limpiar(cls.description, 600),
+        "descripcion": limpiar(en_espanol(loader, "classes", slug, cls.description), 600),
         "dado_golpe": str(cls.hit_die),
         "caracteristica_principal": principales,
         "salvaciones": [_CAR.get(str(s), str(s)) for s in cls.saving_throws],
@@ -288,7 +391,7 @@ def ficha_subclase(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "tipo": "subclase",
         "slug": slug,
         "nombre": _nombre("subclasses", slug, sub.name),
-        "descripcion": limpiar(sub.description, 600),
+        "descripcion": limpiar(en_espanol(loader, "subclasses", slug, sub.description), 600),
         "clase": sub.class_identifier,
         "rasgos": _rasgos_por_nivel(loader, sub),
     }
@@ -311,13 +414,18 @@ def ficha_trasfondo(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         feat = loader.get_feat(bg.starting_feat_slug)
         dote = {
             "nombre": _nombre("feats", bg.starting_feat_slug, feat.name if feat else ""),
-            "descripcion": limpiar(feat.description if feat else "", 600),
+            "descripcion": limpiar(
+                en_espanol(
+                    loader, "feats", bg.starting_feat_slug, feat.description if feat else ""
+                ),
+                600,
+            ),
         }
     return {
         "tipo": "trasfondo",
         "slug": slug,
         "nombre": _nombre("backgrounds", slug, bg.name),
-        "descripcion": limpiar(bg.description, 700),
+        "descripcion": limpiar(en_espanol(loader, "backgrounds", slug, bg.description), 700),
         "habilidades": [_habilidad(c) for c in bg.skill_proficiencies],
         "herramientas": [nombre_herramienta(t) for t in bg.tool_proficiencies or ()],
         "idiomas": [nombre_idioma(x) for x in bg.languages or ()],

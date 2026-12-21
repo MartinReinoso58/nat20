@@ -11,11 +11,12 @@ from __future__ import annotations
 import re
 from typing import Any
 
+from dnd5e_srd_data.descripciones import nombre_accion_es
 from dnd5e_srd_data.listas_conjuros import clases_del_conjuro
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 
-from nat20_bridge.fichas import limpiar, nombre
+from nat20_bridge.fichas import accion_en_espanol, en_espanol, limpiar, nombre
 
 _ESCUELA = {
     "abj": "Abjuración",
@@ -278,7 +279,7 @@ def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict
             ["Clases", ", ".join(sorted(clases)) or "ninguna lista de clase"],
             ["Origen", _origen(sp.provenance, slug)],
         ],
-        "descripcion": limpiar(sp.description, 4000),
+        "descripcion": limpiar(en_espanol(loader, "spells", slug, sp.description), 4000),
     }
 
 
@@ -364,7 +365,7 @@ def ficha_objeto(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[
         "nombre": nombre("items", slug, it.name),
         "subtitulo": _TIPO_OBJETO.get(it.item_kind, it.item_kind).capitalize(),
         "datos": datos,
-        "descripcion": limpiar(it.description, 4000),
+        "descripcion": limpiar(en_espanol(loader, "items", slug, it.description), 4000),
     }
 
 
@@ -419,6 +420,9 @@ def _salvacion(act: Any) -> str:
 
 _MARCA = re.compile(r"\[\[/(attack|damage|save|item)\s*([^\]]*)\]\](?:\{([^}]*)\})?")
 _CONSULTA = re.compile(r"\[\[lookup\s+@([\w.]+)[^\]]*\]\]")
+_NOMBRE = re.compile(r"\[\[lookup\s+@name[^\]]*\]\]")
+# [[/damage 1d4 slashing average]]: un daño escrito en el texto, no el de la acción.
+_DANIO_FIJO = re.compile(r"(\d+d\d+(?:\s*[+-]\s*\d+)?)\s+([a-z]+)\b")
 
 
 def _consulta(m: Any, clave: str) -> str:
@@ -429,7 +433,7 @@ def _consulta(m: Any, clave: str) -> str:
     return ""
 
 
-def _texto_accion(m: Any, accion: Any) -> str:
+def _texto_accion(m: Any, accion: Any, loader: AssetLoader | None = None) -> str:
     act = next(iter(accion.activities), None)
 
     def reemplazar(x: re.Match[str]) -> str:
@@ -443,14 +447,29 @@ def _texto_accion(m: Any, accion: Any) -> str:
         if cual == "attack":
             return _ataque(m, act)[0]
         if cual == "damage":
+            fija = _DANIO_FIJO.match(resto)
+            if fija:
+                tipo = fija.group(2).lower()
+                return f"{fija.group(1)} {nombre('damage_types', tipo, tipo)}"
             if getattr(act, "attack", None) is not None:
                 return _ataque(m, act)[1]
             return _danio(getattr(act, "damage", None)).removeprefix("Daño: ")
         return _salvacion(act)
 
-    texto = _MARCA.sub(reemplazar, accion.description or "")
+    original = accion_en_espanol(loader, m.slug, accion) if loader else accion.description
+    texto = _MARCA.sub(reemplazar, original or "")
+    quien = nombre("monsters", m.slug, m.name).lower()
+    texto = _NOMBRE.sub(quien, texto)
     texto = _CONSULTA.sub(lambda x: _consulta(m, x.group(1)), texto)
-    texto = texto.replace("{monster}", m.name.lower())
+    texto = texto.replace("{monster}", quien).replace("{creature}", quien).replace("{type}", quien)
+    if "{size}" in texto:
+        # "de tamaño {size} o más pequeña": un tamaño menos que el monstruo.
+        orden = list(_TAMANO)
+        i = orden.index(_valor(m.creature_size)) if _valor(m.creature_size) in orden else 1
+        texto = texto.replace("{size}", _TAMANO[orden[max(0, i - 1)]].lower())
+    # La traducción de 2014 repite el nombre en negrita al principio.
+    texto = re.sub(r"^((?:\s*<[^>]+>)*)\s*\*\*[^*]+\*\*\s*", r"\1", texto)
+    texto = texto.replace("**", "")
     return _prefijo(accion) + limpiar(texto, 1500).replace(". .", ".")
 
 
@@ -543,7 +562,13 @@ def ficha_monstruo(loader: AssetLoader, slug: str, edicion: str = "2014") -> dic
             else:
                 titulo = _TIPO_ACCION.get(clave, clave)
             filas = [
-                {"nombre": a.name, "descripcion": _texto_accion(m, a)}
+                {
+                    "nombre": nombre_accion_es(
+                        str(getattr(loader, "edition", "2024")), slug, a.name
+                    )
+                    or a.name,
+                    "descripcion": _texto_accion(m, a, loader),
+                }
                 for a in lista
                 if _valor(a.kind) == tipo
             ]
@@ -559,7 +584,7 @@ def ficha_monstruo(loader: AssetLoader, slug: str, edicion: str = "2014") -> dic
         "subtitulo": sub,
         "datos": [d for d in datos if d[1]],
         "secciones": _juntar(secciones),
-        "descripcion": limpiar(m.description, 2000),
+        "descripcion": limpiar(en_espanol(loader, "monsters", slug, m.description), 2000),
     }
 
 
@@ -604,7 +629,7 @@ def ficha_dote(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[st
         "nombre": nombre("feats", slug, f.name),
         "subtitulo": f"Dote {categoria}",
         "datos": datos,
-        "descripcion": limpiar(f.description, 4000),
+        "descripcion": limpiar(en_espanol(loader, "feats", slug, f.description), 4000),
     }
 
 
@@ -618,7 +643,7 @@ def ficha_estado(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[
         "nombre": nombre("conditions", slug, c.name),
         "subtitulo": "Estado",
         "datos": [["Origen", _origen(c.provenance, slug)]],
-        "descripcion": limpiar(c.description, 4000),
+        "descripcion": limpiar(en_espanol(loader, "conditions", slug, c.description), 4000),
     }
 
 

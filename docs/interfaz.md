@@ -130,10 +130,17 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
   es una alternativa a la visión en la oscuridad; se puede poner a mano.
 * La iniciativa de la hoja suma Alerta y Aprendiz de todo; el combate del
   motor todavía solo suma Alerta.
-* Compendio: la descripción de lo que viene del SRD sigue en inglés (lo
-  agregado de los libros está en castellano, con palabras propias); los
-  nombres de acciones de monstruos del SRD también. Las listas muestran hasta
-  400 resultados a la vez: para el resto, el buscador o los filtros.
+* Descripciones: lo del SRD se muestra en castellano con el texto del SRD en
+  español (5.1 para 2014, 5.2.1 para 2024; ambos CC-BY-4.0, ver
+  `packages/dnd5e-srd-data/NOTICE` y `tools/descripciones_es.py`). Quedan en
+  inglés las pocas entradas sin traducción (algunos objetos 2024, monstruos
+  2014 sin texto de ambientación) y, en 2014, las acciones de monstruo cuyo
+  texto traducido no coincide con los números de ese monstruo (la traducción
+  2014 trae un solo texto por nombre). Si una entrada se cambia con el modo
+  edición, se muestra lo que se escribió. En modo 2024 los nombres siguen la
+  traducción del SRD 5.2.1 (por ejemplo "Oleada de acción"). Las listas del
+  compendio muestran hasta 400 resultados a la vez: para el resto, el buscador
+  o los filtros.
 * Laboratorio: la estrategia automática ataca al enemigo con menos vida
   (con su mejor arma, o con magia si lanza conjuros mejor de lo que pega:
   primero un conjuro de daño con espacio, después un truco) y gasta sus
