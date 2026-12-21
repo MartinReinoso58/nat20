@@ -126,6 +126,20 @@ def _tiradas(datos: dict[str, Any], loader: AssetLoader) -> dict[str, list[int]]
     return out
 
 
+def _subclases_extra(slugs: Any, clases: dict[str, int], loader: AssetLoader) -> list[str]:
+    """Subclases de las otras clases, solo las que ya llegaron a su nivel."""
+    out: list[str] = []
+    for slug in slugs or []:
+        sub = loader.get_subclass(slug)
+        cls = loader.get_class(sub.class_identifier) if sub is not None else None
+        if sub is None or cls is None or sub.class_identifier not in clases:
+            continue
+        tope = subclass_gate_level(cls)
+        if tope is None or clases[sub.class_identifier] >= tope:
+            out.append(slug)
+    return out
+
+
 def peticion_personaje(p: PersonajeLab, loader: AssetLoader, indice: int) -> PartyValidateRequest:
     datos = p.datos
     b = dict(datos.get("build") or {})
@@ -138,6 +152,7 @@ def peticion_personaje(p: PersonajeLab, loader: AssetLoader, indice: int) -> Par
         tope = subclass_gate_level(cls) if cls is not None else None
         if tope is not None and nivel < tope:
             b["subclass_slug"] = None
+    b["extra_subclass_slugs"] = _subclases_extra(b.get("extra_subclass_slugs"), clases, loader)
     equipo = list(b.get("equipment") or [])
     b["attuned_items"] = [s for s in b.get("attuned_items") or [] if s in equipo]
     tiradas = _tiradas(datos, loader)

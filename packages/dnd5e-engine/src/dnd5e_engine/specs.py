@@ -157,6 +157,8 @@ class PartyMemberSpec(BaseModel):
     # on it. ``None`` for non-classed entities, fixtures, and PCs a host
     # records without a subclass.
     subclass_slug: str | None = None
+    # Multiclase: las subclases de las otras clases.
+    extra_subclass_slugs: tuple[str, ...] = ()
     # SRD §Species — species slug (e.g. ``"orc"``, ``"dragonborn"``). Carried
     # across to the live ``Combatant`` so species-feature activities resolve
     # through the USE_FEATURE repertoire gate and species @scale tables resolve.

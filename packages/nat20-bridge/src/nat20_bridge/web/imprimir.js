@@ -62,7 +62,8 @@ function hojaImpresa(p, H, E) {
   const m = H.member;
   const c = S.catalogo;
   const clases = Object.entries(b.classes).map(([s, nv]) => `${nombreDe(c.clases, s)} ${nv}`).join(" / ");
-  const sub = b.subclass_slug ? c.clases.flatMap((x) => x.subclases).find((x) => x.slug === b.subclass_slug) : null;
+  const subsPj = Object.values(mapaSubclases(b));
+  const sub = subsPj.length ? { nombre: c.clases.flatMap((x) => x.subclases).filter((x) => subsPj.includes(x.slug)).map((x) => x.nombre).join(" / ") } : null;
   const caja = (num, txt) => el("div", { class: "i-caja" }, el("b", { text: String(num) }), el("span", { text: txt }));
   const dados = Object.entries(H.dados_golpe).map(([k, v]) => `${v}d${k}`).join(" + ");
   const salv = new Map(H.salvaciones.map((s) => [s.nombre, s]));

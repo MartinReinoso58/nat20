@@ -702,6 +702,6 @@ def spend_favored_by_the_gods(ctx: ActivityResolutionContext, who: Combatant) ->
     ataque o salvación fallida, una vez por descanso corto."""
     from dnd5e_engine.lib_loader import is_2014
 
-    if not is_2014() or who.subclass_slug != "divine-soul":
+    if not is_2014() or "divine-soul" not in who.subclass_slugs:
         return False
     return spend_feature_use(ctx, who.entity_id, _FAVORED, 1)

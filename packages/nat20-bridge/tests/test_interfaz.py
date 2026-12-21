@@ -238,3 +238,24 @@ def test_iniciado_de_strixhaven_en_pantalla(c2014: TestClient) -> None:
     hoja = c2014.post("/v1/interfaz/hoja", json={"name": "x", "build": build}).json()
     assert hoja["conjuros_de_dotes"]["bless"] == "wis"
     assert hoja["conjuros_de_dotes"]["fire-bolt"] == "cha"
+
+
+def test_multiclase_con_subclase_en_cada_clase(c2014: TestClient) -> None:
+    build = {
+        "species_slug": "human",
+        "classes": {"fighter": 3, "rogue": 3},
+        "subclass_slug": "battle-master",
+        "extra_subclass_slugs": ["arcane-trickster"],
+        "ability_scores": {"str": 15, "dex": 14, "con": 13, "int": 14, "wis": 10, "cha": 8},
+    }
+    hoja = c2014.post("/v1/interfaz/hoja", json={"name": "x", "build": build})
+    assert hoja.status_code == 200, hoja.text
+    datos = hoja.json()
+    rasgos = {r["slug"] for r in datos["rasgos"]}
+    assert "arcane-trickster-spellcasting" in rasgos
+    assert any("superiority" in s for s in rasgos)
+    lanzadores = {cc["clase"]: cc for cc in datos["conjuros_clase"]}
+    assert lanzadores["rogue"]["caracteristica"] == "int"
+    # El laboratorio la recibe igual: una subclase extra antes de su nivel se descarta.
+    build["classes"] = {"fighter": 3, "rogue": 2}
+    assert c2014.post("/v1/interfaz/hoja", json={"name": "x", "build": build}).status_code == 422

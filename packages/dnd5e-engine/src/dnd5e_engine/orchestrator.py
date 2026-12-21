@@ -8344,6 +8344,7 @@ def _pc_condition_immunities(pc: PartyMemberSpec) -> list[str]:
     owners = feature_owners(
         classes=classes,
         subclass_slug=pc.subclass_slug,
+        extra_subclass_slugs=pc.extra_subclass_slugs,
         species_slug=pc.species_slug,
         level=pc.character_level,
         loader=loader,
@@ -8481,6 +8482,7 @@ def _build_pc_combatants(
                 worn_armor=worn_armor,
                 shield_equipped=shield_equipped,
                 subclass_slug=pc.subclass_slug,
+                extra_subclass_slugs=tuple(pc.extra_subclass_slugs),
                 species_slug=pc.species_slug,
                 save_proficiencies=list(pc.save_proficiencies),
                 skill_proficiencies=list(pc.skill_proficiencies),
@@ -9496,7 +9498,7 @@ def _channel_condition_2014(
 
 
 def _channel_ability(current: Combatant) -> str:
-    return "wis" if current.subclass_slug and "domain" in current.subclass_slug else "cha"
+    return "wis" if any("domain" in s for s in current.subclass_slugs) else "cha"
 
 
 def _channel_save_all(
@@ -10295,6 +10297,7 @@ def _scale_values_of(c: Combatant) -> dict[str, int | str]:
     return build_scale_values(
         class_slug=c.class_slug,
         subclass_slug=c.subclass_slug,
+        extra_subclass_slugs=c.extra_subclass_slugs,
         species_slug=c.species_slug,
         level=c.character_level,
         loader=get_lib_loader(),
@@ -10320,6 +10323,7 @@ def _granted_feature_slugs(caster: Combatant) -> frozenset[str]:
     owners = feature_owners(
         classes=_class_levels(caster),
         subclass_slug=caster.subclass_slug,
+        extra_subclass_slugs=caster.extra_subclass_slugs,
         species_slug=caster.species_slug,
         level=caster.character_level,
         loader=get_lib_loader(),
@@ -10962,6 +10966,7 @@ def _feature_spellcasting_ability(caster: Combatant, feature_id: str) -> str | N
     owners = feature_owners(
         classes=_class_levels(caster),
         subclass_slug=caster.subclass_slug,
+        extra_subclass_slugs=caster.extra_subclass_slugs,
         species_slug=caster.species_slug,
         level=caster.character_level,
         loader=loader,
@@ -11075,7 +11080,7 @@ def _resolve_feature_invocation(
         or (
             is_2014()
             and feature_id == _WILD_SHAPE_FEATURE
-            and caster.subclass_slug == _MOON_CIRCLE_2014
+            and _MOON_CIRCLE_2014 in caster.subclass_slugs
         ),
         is_free_action=(activation == "special" and selected.kind in _FREE_SPECIAL_ACTIVITY_KINDS)
         or (feature_id, selected.id) == _FONT_OF_MAGIC_CONVERT
@@ -12055,7 +12060,7 @@ def _wild_shape_failure(
         # PHB 2014: sin velocidad de nado antes del nivel 4. Círculo de la
         # Luna: VD 1 desde el nivel 2 y nivel de druida / 3 desde el 6.
         swim_blocked = druid_level < 4 and bool(form is not None and form.movement.swim)
-        if current.subclass_slug == _MOON_CIRCLE_2014:
+        if _MOON_CIRCLE_2014 in current.subclass_slugs:
             max_cr = max(max_cr, 1.0, float(druid_level // 3) if druid_level >= 6 else 1.0)
     if (
         form is None
@@ -14365,12 +14370,11 @@ def _resolve_caster_spellcasting_ability(caster: Combatant) -> str | None:
 def _subclass_spellcasting_ability(caster: Combatant) -> str | None:
     """PHB 2014: el Caballero arcano y el Embaucador arcano lanzan con la
     característica de su subclase (INT), no de su clase."""
-    if not caster.subclass_slug:
-        return None
-    sub = get_lib_loader().get_subclass(caster.subclass_slug)
-    if sub is None or not sub.spellcasting.ability:
-        return None
-    return sub.spellcasting.ability
+    for slug in (caster.subclass_slug, *caster.extra_subclass_slugs):
+        sub = get_lib_loader().get_subclass(slug) if slug else None
+        if sub is not None and sub.spellcasting.ability:
+            return sub.spellcasting.ability
+    return None
 
 
 def _spellcasting_ability_for(caster: Combatant, spell_slug: str) -> str | None:
@@ -15528,7 +15532,7 @@ def _resolve_maneuver_2014(
 def _subclass_class_level(c: Combatant, subclass: str | frozenset[str], class_slug: str) -> int:
     """Nivel de ``class_slug`` si ``c`` tiene esa subclase (o una de ellas)."""
     names = {subclass} if isinstance(subclass, str) else subclass
-    if c.subclass_slug not in names:
+    if not names & c.subclass_slugs:
         return 0
     return _class_levels(c).get(class_slug, 0)
 
@@ -15590,13 +15594,13 @@ def _ranger_rider_2014(
         live.tracked_hp.get(t.entity_id, t.hp_current) < t.hp_max for t in targets
     ):
         return "1d8", None, True
-    if c.subclass_slug == "monster-slayer" and any(
+    if "monster-slayer" in c.subclass_slugs and any(
         effect.id == _SLAYERS_PREY_ID and (effect.origin or "").endswith(f":{c.entity_id}")
         for t in targets
         for effect in live.active_effects.get(t.entity_id, ())
     ):
         return "1d6", None, True
-    if c.subclass_slug == "gloom-stalker" and live.round_number == 1:
+    if "gloom-stalker" in c.subclass_slugs and live.round_number == 1:
         return "1d8", None, True
     return None
 
@@ -15622,25 +15626,26 @@ def _divine_strike_2014(
     if _live_effect(live, c.entity_id, _GIANTS_MIGHT_ID) is not None:
         level = levels.get("fighter", 0)
         return ("1d10" if level >= 18 else "1d8" if level >= 10 else "1d6"), None, True
-    if c.subclass_slug == "path-of-the-zealot" and _rage_effect(live, c.entity_id) is not None:
+    if "path-of-the-zealot" in c.subclass_slugs and _rage_effect(live, c.entity_id) is not None:
         level = levels.get("barbarian", 0)
         if level >= 3:
             return f"1d6+{level // 2}", _chosen_suffix(c, "divine-fury") or "radiant", True
-    if c.subclass_slug == "fey-wanderer" and levels.get("ranger", 0) >= 3:
+    if "fey-wanderer" in c.subclass_slugs and levels.get("ranger", 0) >= 3:
         return ("1d6" if levels["ranger"] >= 11 else "1d4"), "psychic", True
-    if c.subclass_slug == "swarmkeeper" and levels.get("ranger", 0) >= 3:
+    if "swarmkeeper" in c.subclass_slugs and levels.get("ranger", 0) >= 3:
         return "1d6", "piercing", False
-    if c.subclass_slug == "the-genie" and levels.get("warlock", 0) >= 1:
+    if "the-genie" in c.subclass_slugs and levels.get("warlock", 0) >= 1:
         kind = _GENIE_TYPES_2014.get(_chosen_suffix(c, "genie") or "")
         if kind is not None:
             return str(proficiency_bonus_of(c)), kind, False
-    if c.subclass_slug not in _DIVINE_STRIKE_2014:
+    domain = next((s for s in sorted(c.subclass_slugs) if s in _DIVINE_STRIKE_2014), None)
+    if domain is None:
         return None
     level = _class_levels(c).get("cleric", 0)
     if level < _DIVINE_STRIKE_LEVEL:
         return None
-    damage_type = _DIVINE_STRIKE_2014[c.subclass_slug]
-    if c.subclass_slug == "nature-domain":
+    damage_type = _DIVINE_STRIKE_2014[domain]
+    if domain == "nature-domain":
         chosen = [t for t in c.chosen_traits if t.startswith("divine-strike:")]
         if chosen:
             damage_type = chosen[0].removeprefix("divine-strike:")

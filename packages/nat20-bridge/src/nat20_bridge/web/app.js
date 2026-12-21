@@ -236,6 +236,7 @@ function personajeVacio() {
         species_slug: especie,
         classes: { [clase]: 1 },
         subclass_slug: null,
+        extra_subclass_slugs: [],
         background_slug: null,
         ability_scores: { str: 15, dex: 14, con: 13, int: 12, wis: 10, cha: 8 },
         equipment: [],
@@ -422,16 +423,16 @@ function buildParaMotor() {
   const out = {
     species_slug: b.species_slug,
     classes: b.classes,
-    subclass_slug: b.subclass_slug || null,
     background_slug: b.background_slug || null,
     ability_scores: b.ability_scores,
     equipment: b.equipment,
     attuned_items: (b.attuned_items || []).filter((s) => b.equipment.includes(s)),
     selected_choices: tokens(),
   };
-  // La subclase solo cuenta desde su nivel.
-  const sc = subclaseValida();
-  if (!sc) out.subclass_slug = null;
+  // Cada subclase solo cuenta desde su nivel; multiclase: una por clase.
+  const subs = subclasesValidas();
+  out.subclass_slug = subs[0] || null;
+  out.extra_subclass_slugs = subs.slice(1);
   const tiradas = tiradasParaMotor();
   if (tiradas) { out.hp_mode = "rolled"; out.hp_rolls = tiradas; }
   return out;
@@ -456,16 +457,42 @@ function tiradasParaMotor() {
   return out;
 }
 
-function subclaseValida() {
-  const b = S.pj.datos.build;
-  if (!b.subclass_slug) return null;
-  for (const [slug, nivel] of Object.entries(b.classes)) {
-    const c = S.catalogo.clases.find((x) => x.slug === slug);
-    if (c && c.subclases.some((s) => s.slug === b.subclass_slug)) {
-      return nivel >= (c.nivel_subclase || 1) ? b.subclass_slug : null;
-    }
+// Subclases: ``subclass_slug`` guarda la de la primera clase que tenga una y
+// ``extra_subclass_slugs`` las de las demás (multiclase: una por clase).
+function claseDeSubclase(sub) {
+  const c = S.catalogo.clases.find((x) => x.subclases.some((s) => s.slug === sub));
+  return c ? c.slug : null;
+}
+
+function mapaSubclases(b) {
+  const m = {};
+  for (const s of [b.subclass_slug, ...(b.extra_subclass_slugs || [])]) {
+    if (!s) continue;
+    const clase = claseDeSubclase(s);
+    if (clase && clase in b.classes && !(clase in m)) m[clase] = s;
   }
-  return null;
+  return m;
+}
+
+function subclaseDe(b, clase) {
+  return mapaSubclases(b)[clase] || null;
+}
+
+function ponerSubclase(b, clase, sub) {
+  const m = mapaSubclases(b);
+  if (sub) m[clase] = sub; else delete m[clase];
+  const orden = Object.keys(b.classes).filter((x) => m[x]).map((x) => m[x]);
+  b.subclass_slug = orden[0] || null;
+  b.extra_subclass_slugs = orden.slice(1);
+}
+
+function subclasesValidas() {
+  const b = S.pj.datos.build;
+  const m = mapaSubclases(b);
+  return Object.entries(b.classes).filter(([slug, nivel]) => {
+    const info = S.catalogo.clases.find((x) => x.slug === slug);
+    return m[slug] && info && nivel >= (info.nivel_subclase || 1);
+  }).map(([slug]) => m[slug]);
 }
 
 function ajustesParaMotor() {
@@ -525,7 +552,11 @@ function compraPorPuntos(valores) {
 function resumen() {
   const b = S.pj.datos.build;
   const c = S.catalogo;
-  const clases = Object.entries(b.classes).map(([s, n]) => `${nombreDe(c.clases, s)} ${n}`).join(" / ");
+  const subs = mapaSubclases(b);
+  const clases = Object.entries(b.classes).map(([s, n]) => {
+    const sub = subs[s] ? (c.clases.find((x) => x.slug === s)?.subclases || []).find((x) => x.slug === subs[s]) : null;
+    return `${nombreDe(c.clases, s)} ${n}${sub ? ` (${sub.nombre})` : ""}`;
+  }).join(" / ");
   return `${nombreDe(c.especies, b.species_slug)} · ${clases}`;
 }
 
@@ -593,12 +624,11 @@ function pintarConstruccion() {
         el("label", { class: "campo" }, "Nivel", niv));
       const info = c.clases.find((x) => x.slug === slug);
       if (info && info.subclases.length) {
-        const propia = info.subclases.some((s) => s.slug === b.subclass_slug);
         const habilitada = nivel >= (info.nivel_subclase || 1);
         const sub = el("select", {
           disabled: !habilitada,
-          onchange: (e) => { b.subclass_slug = e.target.value || null; pintarClases(); cambio(true); },
-        }, opcionesSelect(info.subclases, propia ? b.subclass_slug : null,
+          onchange: (e) => { ponerSubclase(b, slug, e.target.value || null); pintarClases(); cambio(true); },
+        }, opcionesSelect(info.subclases, subclaseDe(b, slug),
           habilitada ? "— elegí subclase —" : `desde nivel ${info.nivel_subclase}`));
         fila.append(el("label", { class: "campo" }, "Subclase", sub));
       }

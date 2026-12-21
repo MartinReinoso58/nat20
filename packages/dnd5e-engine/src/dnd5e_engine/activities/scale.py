@@ -39,7 +39,7 @@ loader.
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from typing import TYPE_CHECKING, Any
 
 from dnd5e_srd_data.schema.advancement import AdvancementType
@@ -163,6 +163,7 @@ def feature_owners(
     species_slug: str | None,
     level: int,
     loader: AssetLoader,
+    extra_subclass_slugs: Sequence[str] = (),
 ) -> list[tuple[str, Class | Subclass | Species, int]]:
     """Every document that grants features to a character, with the level it
     is read at. SRD 5.2 Multiclassing: "When you gain a new level in a class, you
@@ -174,10 +175,10 @@ def feature_owners(
         cls = loader.get_class(slug)
         if cls is not None:
             owners.append((slug, cls, class_level))
-    if subclass_slug:
-        subclass = loader.get_subclass(subclass_slug)
-        if subclass is not None:
-            owners.append((subclass_slug, subclass, classes.get(subclass.class_identifier, level)))
+    for sub_slug in (subclass_slug, *extra_subclass_slugs):
+        subclass = loader.get_subclass(sub_slug) if sub_slug else None
+        if subclass is not None and sub_slug is not None:
+            owners.append((sub_slug, subclass, classes.get(subclass.class_identifier, level)))
     if species_slug:
         species = loader.get_species(species_slug)
         if species is not None:
@@ -193,6 +194,7 @@ def build_scale_values(
     level: int,
     loader: AssetLoader,
     classes: Mapping[str, int] | None = None,
+    extra_subclass_slugs: Sequence[str] = (),
 ) -> dict[str, int | str]:
     """Pre-resolve every ScaleValue on the caster's owner docs at ``level``.
 
@@ -225,6 +227,7 @@ def build_scale_values(
         species_slug=species_slug,
         level=level,
         loader=loader,
+        extra_subclass_slugs=extra_subclass_slugs,
     )
     out: dict[str, int | str] = {}
     for slug, doc, owner_level in owners:

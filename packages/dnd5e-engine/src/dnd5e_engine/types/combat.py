@@ -240,6 +240,8 @@ class Combatant(BaseModel):
     # activities can gate on it. ``None`` for monsters / NPCs /
     # fixtures / PCs a host records without a subclass.
     subclass_slug: str | None = None
+    # Multiclase: subclases de las demás clases (una por clase).
+    extra_subclass_slugs: tuple[str, ...] = ()
     # SRD §Species — species slug for PCs (e.g. "orc", "dragonborn"). Copied
     # from ``PartyMemberSpec.species_slug`` at start_combat so species-feature
     # activities resolve through the same USE_FEATURE repertoire gate as
@@ -420,6 +422,11 @@ class Combatant(BaseModel):
     # 1 acción (y al revés). Se resetean en el TurnStarted del propio actor.
     bonus_spell_cast_this_turn: bool = False
     non_cantrip_spell_cast_this_turn: bool = False
+
+    @property
+    def subclass_slugs(self) -> frozenset[str]:
+        """Todas las subclases del personaje (multiclase: una por clase)."""
+        return frozenset(s for s in (self.subclass_slug, *self.extra_subclass_slugs) if s)
 
     @model_validator(mode="before")
     @classmethod

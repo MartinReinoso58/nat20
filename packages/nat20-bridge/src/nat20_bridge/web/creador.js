@@ -145,13 +145,13 @@ function pintarPaso(paso) {
     const partes = [selectorConFicha("clase", c.clases, slug, (nuevo) => {
       const resto = Object.entries(b.classes).filter(([s]) => s !== slug && s !== nuevo);
       b.classes = Object.fromEntries([[nuevo, nivel || 1], ...resto]);
-      if (b.subclass_slug && !(c.clases.find((x) => x.slug === nuevo)?.subclases || []).some((s) => s.slug === b.subclass_slug)) b.subclass_slug = null;
+      ponerSubclase(b, nuevo, subclaseDe(b, nuevo));
       pintarConstruccion(); cambio(true); pintarPaso(paso);
     }, "Elegí la clase. A la derecha: dado de golpe, competencias y rasgos por nivel."), extra];
     if (info && info.subclases.length) {
       if ((nivel || 1) >= (info.nivel_subclase || 1)) {
-        partes.push(selectorConFicha("subclase", info.subclases, b.subclass_slug, (s) => {
-          b.subclass_slug = s; pintarConstruccion(); cambio(true);
+        partes.push(selectorConFicha("subclase", info.subclases, subclaseDe(b, slug), (s) => {
+          ponerSubclase(b, slug, s); pintarConstruccion(); cambio(true);
         }, `Subclase (desde nivel ${info.nivel_subclase}).`));
       } else {
         partes.push(el("div", { class: "bloque" }, el("p", { class: "ayuda", text: `La subclase se elige desde nivel ${info.nivel_subclase}.` })));
@@ -230,6 +230,7 @@ function ajustarAlCatalogo() {
   if (b.background_slug && !c.trasfondos.some((x) => x.slug === b.background_slug)) { b.background_slug = null; d.puntos_trasfondo = {}; }
   const subs = c.clases.flatMap((x) => x.subclases.map((s) => s.slug));
   if (b.subclass_slug && !subs.includes(b.subclass_slug)) b.subclass_slug = null;
+  b.extra_subclass_slugs = (b.extra_subclass_slugs || []).filter((s) => subs.includes(s));
 }
 
 function selectorConFicha(tipo, lista, actual, alElegir, ayuda) {
@@ -332,7 +333,7 @@ function revisionCreador() {
   if (!S.pj.nombre || S.pj.nombre === "Nuevo personaje") pend.push("Nombre (paso 1)");
   if (!b.background_slug) pend.push("Trasfondo sin elegir");
   const info = S.catalogo.clases.find((x) => x.slug === Object.keys(b.classes)[0]);
-  if (info && info.subclases.length && Object.values(b.classes)[0] >= (info.nivel_subclase || 1) && !b.subclass_slug) pend.push("Subclase sin elegir");
+  if (info && info.subclases.length && Object.values(b.classes)[0] >= (info.nivel_subclase || 1) && !subclaseDe(b, info.slug)) pend.push("Subclase sin elegir");
   const error = document.querySelector(".error-motor");
   const errorTxt = error && !error.hidden ? error.textContent : "";
   const H = S.hoja;
@@ -493,16 +494,15 @@ function pintarPasoSubir(paso) {
     cont.replaceChildren(caja);
     const partes = [];
     if (info && info.subclases.length && nivelClase >= (info.nivel_subclase || 1)) {
-      const propia = info.subclases.some((s) => s.slug === d.build.subclass_slug);
-      if (!propia && Object.keys(d.build.classes)[0] === slug) {
-        partes.push(selectorConFicha("subclase", info.subclases, d.build.subclass_slug, (s) => {
-          d.build.subclass_slug = s; pintarConstruccion(); cambio(true);
+      const actual = subclaseDe(d.build, slug);
+      if (!actual || nivelClase === info.nivel_subclase) {
+        partes.push(selectorConFicha("subclase", info.subclases, actual, (s) => {
+          ponerSubclase(d.build, slug, s); pintarConstruccion(); cambio(true); pintarPaso(paso);
         }, `En este nivel ${nombreDe(c.clases, slug)} elige subclase.`));
-      } else if (!propia) {
-        partes.push(el("div", { class: "bloque" }, el("p", { class: "ayuda", text: "Por ahora Nat20 maneja una sola subclase: la de la primera clase." })));
       }
     }
-    Promise.all([ficha("clase", slug), d.build.subclass_slug ? ficha("subclase", d.build.subclass_slug) : null]).then(([fc, fs]) => {
+    const suya = subclaseDe(d.build, slug);
+    Promise.all([ficha("clase", slug), suya ? ficha("subclase", suya) : null]).then(([fc, fs]) => {
       const nuevos = [
         ...((fc && fc.rasgos) || []).filter((r) => r.nivel === nivelClase),
         ...((fs && fs.clase === slug && fs.rasgos) || []).filter((r) => r.nivel === nivelClase),

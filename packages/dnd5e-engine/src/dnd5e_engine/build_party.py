@@ -61,6 +61,7 @@ def build_party_member(
         class_slug=build_spec.class_slug,
         classes=dict(build_spec.classes),
         subclass_slug=build_spec.subclass_slug,
+        extra_subclass_slugs=build_spec.extra_subclass_slugs,
         species_slug=build_spec.species_slug,
         base_speed=sheet.base_speed if instance.base_speed is None else instance.base_speed,
         equipment=build_spec.equipment,

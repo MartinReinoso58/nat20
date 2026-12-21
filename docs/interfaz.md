@@ -86,6 +86,8 @@ si ya está abierto, solo abre la página).
 * **Hoja**, con cajas fijas arriba (CA, PG, velocidad, iniciativa, bono de
   competencia, percepción pasiva) y pestañas:
   * **Construcción**: raza/especie, trasfondo, clase, nivel, subclase
+    (en multiclase, cada clase elige la suya al llegar a su nivel; se guarda
+    en `subclass_slug` + `extra_subclass_slugs`)
     (se habilita en su nivel), multiclase, características base (con botón de
     matriz estándar), y **Elecciones**: todo lo que la combinación pide
     elegir (habilidades, pericia, estilos de combate, invocaciones, puntos de
@@ -120,8 +122,6 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
 
 ## Qué no hace todavía
 
-* El motor maneja una sola subclase (la de la primera clase): en multiclase,
-  la subclase de la segunda clase no se puede elegir todavía.
 * Las tiradas de puntos de golpe se guardan por clase; si se cambia el nivel a
   mano en Construcción, los niveles sin tirada usan el promedio.
 * Los idiomas y herramientas se muestran en la hoja pero el motor no los usa

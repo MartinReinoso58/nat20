@@ -429,13 +429,24 @@ def _elecciones_clases(
         restr = {"", "primary"} if idx == 0 else {"", "secondary"}
         lista += _trait_elecciones(cls, nivel, restr, f"clase:{slug}", nombre)
         lista += _pool_elecciones(cls, nivel, f"clase:{slug}", nombre, loader)
-    sub = loader.get_subclass(build.subclass_slug) if build.subclass_slug else None
-    if sub is not None and sub.class_identifier in clases:
+    for sub in _subclases(loader, build).values():
+        if sub.class_identifier not in clases:
+            continue
         nivel = clases[sub.class_identifier]
         nombre = _nombre("subclasses", sub.slug, sub.name)
         lista += _trait_elecciones(sub, nivel, {""}, f"subclase:{sub.slug}", nombre)
         lista += _pool_elecciones(sub, nivel, f"subclase:{sub.slug}", nombre, loader)
     return lista
+
+
+def _subclases(loader: AssetLoader, build: BuildRequest) -> dict[str, Any]:
+    """Las subclases del personaje por clase (multiclase: una por clase)."""
+    out: dict[str, Any] = {}
+    for slug in (build.subclass_slug, *build.extra_subclass_slugs):
+        sub = loader.get_subclass(slug) if slug else None
+        if sub is not None:
+            out.setdefault(sub.class_identifier, sub)
+    return out
 
 
 def _trasfondo_2024(loader: AssetLoader, slug: str | None) -> dict[str, Any] | None:
@@ -726,14 +737,15 @@ def _conjuros_clase(
     conoce o prepara, y hasta qué nivel de conjuro llega."""
     tablas = cantidades_conjuros(edicion)
     out = []
-    sub = loader.get_subclass(build.subclass_slug) if build.subclass_slug else None
+    subs = _subclases(loader, build)
     for slug, nivel in _clases(build).items():
         cls = loader.get_class(slug)
         if cls is None:
             continue
         clave: str = slug
         fuente: Any = cls
-        if slug not in tablas and sub is not None and sub.class_identifier == slug:
+        sub = subs.get(slug)
+        if slug not in tablas and sub is not None:
             clave, fuente = sub.slug, sub
         tabla = tablas.get(clave)
         prog = str(
