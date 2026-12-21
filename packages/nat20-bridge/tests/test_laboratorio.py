@@ -171,3 +171,33 @@ def test_acercarse_al_objetivo(lab: TestClient) -> None:
     if antes > 1:
         assert distancia(paso["vista"]) < antes
         assert paso["fallo"] == "" or distancia(paso["vista"]) >= 1
+
+
+def test_la_simulacion_gasta_recursos(lab: TestClient) -> None:
+    barbaro = {
+        "nombre": "Conan",
+        "datos": {
+            "build": {
+                "species_slug": "human",
+                "classes": {"barbarian": 3},
+                "ability_scores": {"str": 16, "dex": 14, "con": 16, "int": 8, "wis": 10, "cha": 8},
+                "equipment": ["greataxe"],
+                "attuned_items": [],
+            },
+            "_tokens": [],
+            "conjuros": [],
+        },
+    }
+    body = {
+        "personajes": [GUERRERO, MAGA, barbaro],
+        "monstruos": [{"slug": "ogre", "cantidad": 2}],
+        "veces": 6,
+        "semilla": 3,
+    }
+    res = lab.post("/v1/laboratorio/simular", json=body).json()
+    pjs = {p["nombre"]: p for p in res["personajes"]}
+    gastos = {p: {r["nombre"]: r["por_pelea"] for r in pjs[p]["recursos"]} for p in pjs}
+    # Furia una sola vez por pelea (dura toda la pelea), Oleada de acción una.
+    assert gastos["Conan"]["Furia"] == 1.0
+    assert gastos["Tordek"]["Oleada de acción"] == 1.0
+    assert any("espacio de conjuro" in r for r in gastos["Merlina"])

@@ -181,19 +181,29 @@ function resultadoSimulacion(r) {
       el("td", { text: p.nombre }), el("td", { text: p.danio_por_ronda }), el("td", { text: p.danio_total }),
       el("td", { text: p.acierto === null ? "–" : `${p.acierto}%` }), el("td", { text: `${p.cae}%` }), el("td", { text: `${p.muere}%` }),
       el("td", { text: `${p.pg_final} / ${p.pg_max}` }))));
+  // Lo que gastó cada uno, en promedio por combate.
+  const conGastos = r.personajes.filter((p) => (p.recursos || []).length || p.curacion);
+  const gastos = conGastos.length ? el("div", {},
+    el("h3", { text: "Qué gastó cada uno (promedio por combate)", style: "margin-top:1rem" }),
+    el("ul", { class: "lista-gastos" }, conGastos.map((p) => el("li", {},
+      el("b", { text: `${p.nombre}: ` }),
+      [...(p.recursos || []).map((x) => `${x.nombre} ×${x.por_pelea}`),
+        ...(p.curacion ? [`curó ${p.curacion} PG`] : [])].join(" · ")))))
+    : null;
   return el("div", { class: "bloque" },
     el("h2", { text: `Resultado de ${r.veces} combates` }),
     el("div", { class: "cajas" },
       caja(`${r.victorias}%`, "Ganan", "bien"), caja(`${r.derrotas}%`, "Pierden", "mal"),
       caja(`${r.sin_terminar}%`, "Sin terminar"), caja(r.rondas_promedio, "Rondas en promedio")),
     tabla,
+    gastos,
     el("h3", { text: "Cuántas rondas duró", style: "margin-top:1rem" }),
     el("div", { class: "histograma", role: "img", "aria-label": "Cantidad de combates según cuántas rondas duraron" },
       Object.entries(r.histograma_rondas).map(([ronda, n]) => el("div", { class: "barra-h", title: `${n} combates de ${ronda} rondas` },
         el("span", { class: "barra-n", text: String(n) }),
         el("span", { class: "barra-v", style: `height:${Math.max(4, Math.round(120 * n / maxH))}px` }),
         el("span", { class: "barra-x", text: ronda })))),
-    el("p", { class: "ayuda", text: `Estrategia automática: cada personaje ataca al enemigo con menos vida con su mejor arma, o con un truco de daño si no tiene armas o si su característica mágica es más alta que Fuerza y Destreza. No gasta espacios de conjuro. Semilla ${r.semilla} · ${r.segundos} s.` }));
+    el("p", { class: "ayuda", text: `Estrategia automática: cada personaje ataca al enemigo con menos vida con su mejor arma, o con magia si no tiene armas o si su característica mágica es más alta que Fuerza y Destreza (primero conjuros con espacio, después trucos). Gasta sus recursos como un jugador: Furia, Oleada de acción, Nuevas energías, Ráfaga de golpes, Golpe divino y curas a quien quede a la mitad de sus PG, hasta que se le acaban. Semilla ${r.semilla} · ${r.segundos} s.` }));
 }
 
 // ---- combate a la vista

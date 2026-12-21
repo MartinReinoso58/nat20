@@ -109,3 +109,79 @@ def test_cada_conjuro_2014_se_lanza_sin_romper(edicion_2014: None, slug: str) ->
         intent["slot_level"] = spell.level
     act(handle, "char:wiz", **intent)
     assert len(live.event_log) > before
+
+
+@pytest.mark.usefixtures("edicion_2014")
+@pytest.mark.parametrize(
+    ("spell", "slot", "cantidad"),
+    [
+        ("magic-missile", 1, 3),
+        ("magic-missile", 3, 5),
+        ("scorching-ray", 2, 3),
+        ("scorching-ray", 4, 5),
+    ],
+)
+def test_dardos_y_rayos_segun_el_espacio(spell: str, slot: int, cantidad: int) -> None:
+    """PHB 2014: tres dardos (+1 por nivel sobre 1) y tres rayos (+1 por nivel sobre 2)."""
+    from dnd5e_engine.events import CastFailed, DamageApplied
+    from tests.c20_support import act, events, foe, pc, start
+
+    handle, live = start(
+        [
+            pc(
+                class_slug="wizard",
+                character_level=9,
+                intelligence=18,
+                attack_bonus=30,
+                spells_known=[spell],
+                spell_slots={1: 4, 2: 3, 3: 3, 4: 3},
+            )
+        ],
+        seed=2,
+        encounter=[foe(hp_current=300, hp_max=300)],
+    )
+    act(
+        handle,
+        "char:hero",
+        intent_type="cast_spell",
+        spell_id=spell,
+        target_id="mon:foe",
+        target_ids=["mon:foe"] * cantidad,
+        slot_level=slot,
+    )
+    assert events(live, CastFailed) == []
+    assert len(events(live, DamageApplied)) == cantidad
+
+
+def test_rayo_abrasador_2024_tambien_tira_tres_rayos() -> None:
+    from dnd5e_engine.events import DamageApplied
+    from tests.c20_support import act, events, foe, pc, start
+
+    set_lib_loader_for_tests(BundledAssetLoader())
+    try:
+        handle, live = start(
+            [
+                pc(
+                    class_slug="wizard",
+                    character_level=5,
+                    intelligence=18,
+                    attack_bonus=30,
+                    spells_known=["scorching-ray"],
+                    spell_slots={2: 3},
+                )
+            ],
+            seed=2,
+            encounter=[foe(hp_current=300, hp_max=300)],
+        )
+        act(
+            handle,
+            "char:hero",
+            intent_type="cast_spell",
+            spell_id="scorching-ray",
+            target_id="mon:foe",
+            target_ids=["mon:foe"] * 3,
+            slot_level=2,
+        )
+        assert len(events(live, DamageApplied)) == 3
+    finally:
+        set_lib_loader_for_tests(None)

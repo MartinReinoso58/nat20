@@ -542,3 +542,35 @@ def test_forma_salvaje_elemental_de_la_luna(
         assert _feature_use_spent(live, "char:hero", "wild-shape") == 2
     else:
         assert fallos == ["invalid_form"]
+
+
+def test_golpe_divino_con_un_solo_ataque() -> None:
+    """Paladín 3 (sin Ataque adicional): el turno sigue abierto tras impactar
+    para poder gastar el Golpe divino; sin espacios, el turno termina."""
+    for seed in range(1, 30):
+        handle, live = start(
+            [
+                pc(
+                    class_slug="paladin",
+                    character_level=3,
+                    strength=16,
+                    attack_bonus=20,
+                    spell_slots={1: 3},
+                )
+            ],
+            seed=seed,
+        )
+        _espadazo(handle)
+        if combatant(live).smite_hits_this_turn:
+            break
+    assert live.initiative[live.current_turn_index].entity_id == "char:hero"
+    _smite(handle, 1)
+    assert events(live, CastFailed) == []
+    assert len(_radiante(live)) == 1
+    act(handle, "char:hero", intent_type="pass")
+    sin_espacios, live2 = start(
+        [pc(class_slug="paladin", character_level=3, strength=16, attack_bonus=20, spell_slots={})],
+        seed=seed,
+    )
+    _espadazo(sin_espacios)
+    assert live2.initiative[live2.current_turn_index].entity_id != "char:hero"

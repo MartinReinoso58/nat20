@@ -134,10 +134,16 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
   agregado de los libros está en castellano, con palabras propias); los
   nombres de acciones de monstruos del SRD también. Las listas muestran hasta
   400 resultados a la vez: para el resto, el buscador o los filtros.
-* Laboratorio: la estrategia automática es simple (ataca al enemigo con
-  menos vida con su mejor arma, o con un truco de daño si lanza conjuros
-  mejor de lo que pega). No gasta espacios de conjuro, rasgos con usos ni
-  acciones adicionales por su cuenta; para eso está el combate a la vista.
+* Laboratorio: la estrategia automática ataca al enemigo con menos vida
+  (con su mejor arma, o con magia si lanza conjuros mejor de lo que pega:
+  primero un conjuro de daño con espacio, después un truco) y gasta sus
+  recursos como un jugador: Furia al empezar, cura con Palabra de curación o
+  Curar heridas a quien quede a la mitad de sus PG, Nuevas energías, Oleada de
+  acción, Ráfaga de golpes y Golpe divino (2014) al impactar. Los conjuros de
+  área solo se tiran si no agarran a un aliado. El resultado muestra qué gastó
+  cada uno en promedio por combate y cuánto curó. No usa conjuros de control,
+  invocaciones ni otros rasgos (Canalizar divinidad, maniobras…): para eso está
+  el combate a la vista.
   Los enemigos son monstruos del compendio (no personajes contra
   personajes). El tablero es una grilla de 12 × 12 que no se dibuja.
 

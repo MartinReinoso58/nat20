@@ -13,6 +13,7 @@ import contextlib
 import statistics
 import time
 from collections import Counter
+from dataclasses import dataclass
 from typing import Any
 
 from dnd5e_engine import (
@@ -69,6 +70,39 @@ _TRUCOS_DE_DANIO = (
     "infestation",
     "primal-savagery",
 )
+# Conjuros con espacio que la estrategia automática usa para pegar, del que
+# más pega al que menos (los de área solo si no agarran a un aliado).
+_CONJUROS_DE_DANIO = (
+    "finger-of-death",
+    "disintegrate",
+    "blight",
+    "vampiric-touch",
+    "fireball",
+    "scorching-ray",
+    "melfs-acid-arrow",
+    "acid-arrow",
+    "shatter",
+    "inflict-wounds",
+    "guiding-bolt",
+    "chromatic-orb",
+    "ice-knife",
+    "ray-of-sickness",
+    "magic-missile",
+)
+# Radio en casillas de los de área: si un aliado queda adentro, no se tira.
+_AREA = {"fireball": 4, "shatter": 2, "ice-knife": 1}
+# Conjuros de varios rayos o dardos: cuántos tiran al nivel del conjuro.
+_RAYOS = {"magic-missile": 3, "scorching-ray": 3}
+# Curas: primero la de acción adicional, que deja la acción para pegar.
+_CURAS = ("healing-word", "cure-wounds")
+# Nombres para el resumen de la simulación.
+_RECURSOS_ES = {
+    "rage": "Furia",
+    "action-surge": "Oleada de acción",
+    "second-wind": "Nuevas energías",
+    "flurry": "Ráfaga de golpes",
+    "divine-smite": "Golpe divino",
+}
 MAX_SIMULACIONES = 500
 MAX_RONDAS = 30
 
@@ -339,15 +373,266 @@ async def _truco(handle: Any, actor: str, objetivo: str, trucos: list[str]) -> s
     return motivo
 
 
+# ── recursos: espacios de conjuro y rasgos de usos limitados ────────────────
+
+# Lo que gastó cada personaje en cada pelea: {handle: {(actor, recurso): veces}}.
+_USOS: dict[str, Counter[tuple[str, str]]] = {}
+
+
+def _anotar(handle: Any, actor: str, recurso: str) -> None:
+    _USOS.setdefault(handle.handle_id, Counter())[(actor, recurso)] += 1
+
+
+def _actividad(loader: AssetLoader, rasgo: str, nombre: str = "") -> str | None:
+    """El id de la actividad de un rasgo (la primera, o la que se llama ``nombre``)."""
+    doc = loader.get_feature(rasgo)
+    acts = getattr(doc, "activities", None) if doc is not None else None
+    lista = list(acts.values() if isinstance(acts, dict) else acts or [])
+    for a in lista:
+        if not nombre or getattr(a, "name", "") == nombre:
+            return str(a.id)
+    return None
+
+
+async def _rasgo(
+    handle: Any, actor: str, loader: AssetLoader, rasgo: str, nombre: str = "", **extra: Any
+) -> str:
+    """Usa un rasgo de usos limitados. "" si el motor lo hizo."""
+    act = _actividad(loader, rasgo, nombre)
+    if act is None:
+        return "sin_rasgo"
+    return await _intentar(
+        handle, actor, intent_type="use_feature", feature_id=rasgo, activity_id=act, **extra
+    )
+
+
+async def _gastar(handle: Any, actor: str, loader: AssetLoader, rasgo: str) -> bool:
+    """Usa el rasgo y lo anota en lo gastado. True si el motor lo hizo."""
+    if await _rasgo(handle, actor, loader, rasgo):
+        return False
+    _anotar(handle, actor, rasgo)
+    return True
+
+
+def _espacios(live: Any, actor: str) -> dict[int, int]:
+    """Espacios que le quedan, contando los de pacto del brujo."""
+    quedan = dict(live.spell_slots_by_entity.get(actor, {}))
+    for nivel, n in live.pact_slots_by_entity.get(actor, {}).items():
+        quedan[nivel] = quedan.get(nivel, 0) + n
+    return quedan
+
+
+async def _con_espacio(handle: Any, actor: str, nivel: int, rayos: int = 0, **intent: Any) -> str:
+    """Lanza con el espacio más bajo que quede, desde ``nivel``. Con ``rayos``
+    (Proyectil mágico, Rayo abrasador), todos van al mismo objetivo y suman uno
+    por cada nivel de espacio por encima del del conjuro."""
+    motivo = "no_slot"
+    quedan = _espacios(get_live(handle), actor)
+    for espacio in range(max(1, nivel), 10):
+        # Sin espacio el motor rechaza el conjuro y además termina el turno.
+        if not quedan.get(espacio):
+            continue
+        if rayos:
+            intent["target_ids"] = (intent["target_id"],) * (rayos + espacio - nivel)
+        motivo = await _intentar(handle, actor, slot_level=espacio, **intent)
+        if motivo != "no_slot":
+            return motivo
+    return motivo
+
+
+def _cerca(live: Any, a: str, b: str) -> int:
+    za, zb = live.actor_zone.get(a), live.actor_zone.get(b)
+    if not za or not zb:
+        return 99
+    ax, ay = (int(v) for v in za.split(","))
+    bx, by = (int(v) for v in zb.split(","))
+    return max(abs(ax - bx), abs(ay - by))
+
+
+async def _conjuro_de_danio(
+    handle: Any, actor: str, objetivo: str, conjuros: list[tuple[str, int]]
+) -> str:
+    """El conjuro con espacio que más pega y se pueda lanzar."""
+    motivo = "sin_conjuros"
+    live = get_live(handle)
+    aliados = _vivos(live, set(live.party_ids))
+    for slug, nivel in conjuros:
+        radio = _AREA.get(slug)
+        if radio is not None and any(_cerca(live, objetivo, a) <= radio for a in aliados):
+            continue
+        intent: dict[str, Any] = {
+            "intent_type": "cast_spell",
+            "spell_id": slug,
+            "target_id": objetivo,
+        }
+        motivo = await _con_espacio(handle, actor, nivel, _RAYOS.get(slug, 0), **intent)
+        if not motivo:
+            _anotar(handle, actor, f"espacio:{slug}")
+            return ""
+        if motivo in _SIN_ACCIONES:
+            return motivo
+    return motivo
+
+
+async def _curar(handle: Any, actor: str, curas: list[tuple[str, int]]) -> None:
+    """Si un compañero está a la mitad de sus PG o menos (o caído), lo cura."""
+    live = get_live(handle)
+    heridos = [
+        c
+        for c in live.initiative
+        if c.entity_id not in live.encounter_ids
+        and c.entity_id not in live.dead_ids
+        and live.tracked_hp.get(c.entity_id, c.hp_current) * 2 <= c.hp_max
+    ]
+    if not heridos:
+        return
+    herido = min(heridos, key=lambda c: live.tracked_hp.get(c.entity_id, 0) / max(1, c.hp_max))
+    for slug, nivel in curas:
+        intent: dict[str, Any] = {
+            "intent_type": "cast_spell",
+            "spell_id": slug,
+            "target_id": herido.entity_id,
+        }
+        motivo = await _con_espacio(handle, actor, nivel, **intent)
+        if (
+            motivo
+            and herido.entity_id != actor
+            and not await acercarse(handle, actor, herido.entity_id)
+        ):
+            motivo = await _con_espacio(handle, actor, nivel, **intent)
+        if not motivo:
+            _anotar(handle, actor, f"espacio:{slug}")
+            return
+
+
+async def _golpe_divino(handle: Any, actor: str, loader: AssetLoader) -> None:
+    """PHB 2014: tras impactar cuerpo a cuerpo, gasta el espacio más bajo."""
+    live = get_live(handle)
+    yo = next((c for c in live.initiative if c.entity_id == actor), None)
+    for objetivo in list(getattr(yo, "smite_hits_this_turn", ()) or ()):
+        quedan = live.spell_slots_by_entity.get(actor, {})
+        espacio = next((n for n in range(1, 6) if quedan.get(n)), None)
+        if espacio is None:
+            return
+        if await _rasgo(
+            handle, actor, loader, "divine-smite", target_id=objetivo, slot_level=espacio
+        ):
+            return
+        _anotar(handle, actor, "divine-smite")
+        live = get_live(handle)
+
+
+async def _antes_de_actuar(
+    handle: Any, actor: str, member: Any, loader: AssetLoader, curas: list[tuple[str, int]]
+) -> None:
+    """Furia al empezar, curar a quien lo necesite y Nuevas energías si está mal."""
+    clases = member.classes or {}
+    live = get_live(handle)
+    furioso = "effect:rage" in live.active_effect_ids.get(actor, [])
+    if clases.get("barbarian") and not furioso:
+        await _gastar(handle, actor, loader, "rage")
+    if curas:
+        await _curar(handle, actor, curas)
+    live = get_live(handle)
+    if clases.get("fighter") and live.tracked_hp.get(actor, member.hp_max) * 2 <= member.hp_max:
+        await _gastar(handle, actor, loader, "second-wind")
+    if getattr(loader, "edition", "2024") != "2014":
+        # 2024: la Ráfaga es una acción adicional suelta; el motor cierra el
+        # turno al terminar la acción de Atacar, así que va primero.
+        live = get_live(handle)
+        enemigos = _vivos(live, set(live.encounter_ids))
+        if enemigos:
+            await _rafaga(
+                handle, actor, member, loader, min(enemigos, key=lambda e: _cerca(live, actor, e))
+            )
+
+
+async def _rafaga(handle: Any, actor: str, member: Any, loader: AssetLoader, objetivo: str) -> None:
+    """Monje: Ráfaga de golpes con la acción adicional (gasta ki)."""
+    if (member.classes or {}).get("monk", 0) < 2:
+        return
+    motivo = await _rasgo(handle, actor, loader, "flurry-of-blows")
+    if motivo == "sin_rasgo":
+        motivo = await _rasgo(handle, actor, loader, "monks-focus", "Flurry of Blows")
+    if motivo:
+        return
+    _anotar(handle, actor, "flurry")
+    for _ in range(3):
+        if await _atacar(handle, actor, objetivo, [("unarmed-strike", False)]):
+            return
+
+
+def _conocidos(member: Any, loader: AssetLoader, slugs: tuple[str, ...]) -> list[tuple[str, int]]:
+    out = []
+    for slug in slugs:
+        if slug in (member.spells_known or ()):
+            sp = loader.get_spell(slug)
+            if sp is not None and sp.level >= 1:
+                out.append((slug, int(sp.level)))
+    return out
+
+
+async def _magia(
+    handle: Any,
+    actor: str,
+    objetivo: str,
+    conjuros: list[tuple[str, int]],
+    trucos: list[str],
+    armas: list[tuple[str, bool]],
+) -> str:
+    """Lanzador: conjuro con espacio, si no un truco, si no el arma."""
+    motivo = await _conjuro_de_danio(handle, actor, objetivo, conjuros) if conjuros else "x"
+    if motivo and motivo not in _SIN_ACCIONES and trucos:
+        motivo = await _truco(handle, actor, objetivo, trucos)
+    if motivo and motivo not in _SIN_ACCIONES:
+        motivo = await _atacar(handle, actor, objetivo, armas)
+    return motivo
+
+
+@dataclass
+class _Plan:
+    """Lo que el personaje puede usar en su turno automático."""
+
+    armas: list[tuple[str, bool]]
+    trucos: list[str]
+    conjuros: list[tuple[str, int]]
+    armas_primero: bool
+    paladin: bool
+    oleada: bool
+
+
+async def _accion(handle: Any, actor: str, objetivo: str, plan: _Plan) -> str:
+    """Un paso del turno: conjuro, truco o ataque, y Golpe divino si impactó."""
+    if (plan.trucos or plan.conjuros) and not plan.armas_primero:
+        motivo = await _magia(handle, actor, objetivo, plan.conjuros, plan.trucos, plan.armas)
+    else:
+        motivo = await _atacar(handle, actor, objetivo, plan.armas)
+        if motivo and motivo not in _SIN_ACCIONES and plan.trucos:
+            motivo = await _truco(handle, actor, objetivo, plan.trucos)
+    return motivo
+
+
 async def turno_automatico(handle: Any, actor: str, member: Any, loader: AssetLoader) -> None:
     """Juega el turno de un personaje con la estrategia simple y lo termina.
-    Sin armas, o si lanza conjuros mejor de lo que pega, prueba primero sus
-    trucos de daño."""
+
+    Gasta sus recursos como lo haría un jugador: Furia al empezar, cura a un
+    compañero malherido, Nuevas energías si está a la mitad, conjuros con
+    espacio antes que trucos (si es lanzador), Golpe divino al impactar,
+    Oleada de acción cuando se le acaba la acción y Ráfaga de golpes."""
     armas = _armas(member, loader)
-    trucos = [s for s in _TRUCOS_DE_DANIO if s in (member.spells_known or ())]
     magia = max(member.intelligence, member.wisdom, member.charisma)
-    armas_primero = bool(armas) and magia <= max(member.strength, member.dexterity)
-    for _ in range(8):
+    clases = member.classes or {}
+    plan = _Plan(
+        armas=armas,
+        trucos=[s for s in _TRUCOS_DE_DANIO if s in (member.spells_known or ())],
+        conjuros=_conocidos(member, loader, _CONJUROS_DE_DANIO),
+        armas_primero=bool(armas) and magia <= max(member.strength, member.dexterity),
+        paladin=clases.get("paladin", 0) >= 2,
+        oleada=clases.get("fighter", 0) >= 2,
+    )
+    await _antes_de_actuar(handle, actor, member, loader, _conocidos(member, loader, _CURAS))
+    objetivo = ""
+    for _ in range(10):
         if not _es_su_turno(handle, actor):
             return
         live = get_live(handle)
@@ -355,16 +640,17 @@ async def turno_automatico(handle: Any, actor: str, member: Any, loader: AssetLo
         if not enemigos:
             break
         objetivo = min(enemigos, key=lambda e: live.tracked_hp.get(e, 999))
-        if trucos and not armas_primero:
-            motivo = await _truco(handle, actor, objetivo, trucos)
-            if motivo and motivo not in _SIN_ACCIONES:
-                motivo = await _atacar(handle, actor, objetivo, armas)
-        else:
-            motivo = await _atacar(handle, actor, objetivo, armas)
-            if motivo and motivo not in _SIN_ACCIONES and trucos:
-                motivo = await _truco(handle, actor, objetivo, trucos)
+        motivo = await _accion(handle, actor, objetivo, plan)
+        if plan.paladin:
+            await _golpe_divino(handle, actor, loader)
+        if motivo and plan.oleada and motivo not in ("combat_ended", "not_your_turn"):
+            plan.oleada = False
+            if await _gastar(handle, actor, loader, "action-surge"):
+                continue
         if motivo:
             break
+    if objetivo and _es_su_turno(handle, actor) and _vivos(get_live(handle), {objetivo}):
+        await _rafaga(handle, actor, member, loader, objetivo)
     if _es_su_turno(handle, actor):
         await _intentar(handle, actor, intent_type="pass")
 
@@ -423,6 +709,7 @@ async def _una_pelea(
     golpes: Counter[str] = Counter()
     ataques: Counter[str] = Counter()
     caidos: set[str] = set()
+    curacion: Counter[str] = Counter()
     pasos = 0
     try:
         while pasos < 400 * rondas:
@@ -442,10 +729,13 @@ async def _una_pelea(
                     golpes[ev.attacker_id] += int(ev.is_hit)
                 elif ev.type in ("unconscious", "death"):
                     caidos.add(ev.target_id)
+                elif ev.type == "healing_applied":
+                    curacion[actor] += ev.amount
         live = get_live(handle)
         ronda_final = live.round_number
         pg = {e: live.tracked_hp.get(e, 0) for e in miembros}
     finally:
+        usos = _USOS.pop(handle.handle_id, Counter())
         final = await end_combat(handle)
     return {
         "resultado": final.outcome.ended_reason,
@@ -456,11 +746,39 @@ async def _una_pelea(
         "caidos": caidos,
         "muertos": {d.target_id for d in final.outcome.deaths},
         "pg": pg,
+        "usos": usos,
+        "curacion": dict(curacion),
     }
 
 
+def _recursos(
+    corridas: list[dict[str, Any]], eid: str, loader: AssetLoader
+) -> list[dict[str, Any]]:
+    """Lo que gastó un personaje, en promedio por pelea."""
+    total: Counter[str] = Counter()
+    for c in corridas:
+        for (actor, recurso), veces in c["usos"].items():
+            if actor == eid:
+                total[recurso] += veces
+    out = []
+    for recurso, veces in total.most_common():
+        if recurso.startswith("espacio:"):
+            slug = recurso.removeprefix("espacio:")
+            sp = loader.get_spell(slug)
+            nombre = f"{nombre_es('spells', slug, sp.name if sp else slug)} (espacio de conjuro)"
+        elif recurso == "divine-smite":
+            nombre = "Golpe divino (espacio de conjuro)"
+        else:
+            nombre = _RECURSOS_ES.get(recurso, recurso)
+        out.append({"nombre": nombre, "por_pelea": round(veces / len(corridas), 1)})
+    return out
+
+
 def _resumen(
-    corridas: list[dict[str, Any]], party: list[Any], nombres: dict[str, str]
+    corridas: list[dict[str, Any]],
+    party: list[Any],
+    nombres: dict[str, str],
+    loader: AssetLoader,
 ) -> dict[str, Any]:
     n = len(corridas)
     resultados = Counter(c["resultado"] for c in corridas)
@@ -484,6 +802,8 @@ def _resumen(
                 "cae": round(100 * sum(eid in c["caidos"] for c in corridas) / n),
                 "muere": round(100 * sum(eid in c["muertos"] for c in corridas) / n),
                 "pg_final": round(statistics.mean(c["pg"].get(eid, 0) for c in corridas), 1),
+                "curacion": round(statistics.mean(c["curacion"].get(eid, 0) for c in corridas), 1),
+                "recursos": _recursos(corridas, eid, loader),
             }
         )
     rondas_todas = [c["rondas"] for c in corridas]
@@ -517,7 +837,7 @@ async def simular(state: BridgeState, req: SimulacionLab) -> dict[str, Any]:
             )
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=str(exc)) from exc
-    out = _resumen(corridas, party, nombres)
+    out = _resumen(corridas, party, nombres, state.loader)
     out["semilla"] = base
     out["segundos"] = round(time.perf_counter() - inicio, 2)
     return out
@@ -711,6 +1031,7 @@ class _Laboratorio:
 
     async def terminar(self, cid: str) -> dict[str, Any]:
         s = self.sesion(cid)
+        _USOS.pop(s.handle.handle_id, None)
         final = await end_combat(s.handle)
         del self.state.sessions[cid]
         self.miembros.pop(cid, None)

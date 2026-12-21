@@ -9214,6 +9214,7 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
         and not _offhand_window_open(current)
         and current.flurry_strikes_remaining <= 0
         and not _monk_2014_bonus_window_open(live, current)
+        and not _divine_smite_2014_window_open(live, current)
         and not (is_2014() and "polearm-master" in current.feats and current.bonus_action_available)
         and not (
             is_2014()
@@ -10200,6 +10201,22 @@ def _ki_available(live: _LiveCombat, current: Combatant) -> int:
     if cap is None:
         return 0
     return max(0, cap - _feature_use_spent(live, current.entity_id, _KI))
+
+
+def _divine_smite_2014_window_open(live: _LiveCombat, current: Combatant) -> bool:
+    """PHB 2014 Golpe divino: se decide al impactar, así que tras el último
+    ataque de la acción el turno sigue abierto mientras quede un impacto
+    cuerpo a cuerpo sin castigar y un espacio para pagarlo (hasta que lo use o
+    pase). Sin esto un paladín de nivel 2 a 4, con un solo ataque, nunca podía
+    usarlo. Siempre False en modo 2024."""
+    if not is_2014():
+        return False
+    actor = _find_combatant(live, current.entity_id) or current
+    if not actor.smite_hits_this_turn:
+        return False
+    if _DIVINE_SMITE_2014[0] not in _granted_feature_slugs(actor):
+        return False
+    return any(_slot_available(live, actor.entity_id, n) for n in range(1, 10))
 
 
 def _monk_2014_bonus_window_open(live: _LiveCombat, current: Combatant) -> bool:

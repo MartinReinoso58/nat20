@@ -335,3 +335,4 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
   h3 { break-after: avoid; }
   a { color: inherit; text-decoration: none; }
 }
+.lista-gastos { margin: .3rem 0 .4rem; padding-left: 1.1rem; line-height: 1.6; }

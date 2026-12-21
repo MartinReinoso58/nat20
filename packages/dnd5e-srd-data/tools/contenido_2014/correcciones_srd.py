@@ -33,6 +33,16 @@ CORRECCIONES: dict[tuple[str, str], dict[str, Any]] = {
     ("items", "periapt-of-wound-closure"): {"rarity": "uncommon"},
     ("items", "rod-of-absorption"): {"rarity": "very_rare"},
     ("items", "staff-of-healing"): {"rarity": "rare"},
+    # Manual del Jugador 2014: Proyectil mágico crea tres dardos (uno más por
+    # cada nivel de espacio por encima del 1) y Rayo abrasador tres rayos (uno
+    # más por cada nivel por encima del 2). El corpus traía un solo dardo y
+    # los rayos fijos en tres. ``{0: ...}`` cambia la primera actividad.
+    ("spells", "magic-missile"): {
+        "activities": {0: {"target": {"affects": {"count": "2 + @item.level"}}}}
+    },
+    ("spells", "scorching-ray"): {
+        "activities": {0: {"target": {"affects": {"count": "1 + @item.level"}}}}
+    },
 }
 
 
@@ -41,6 +51,9 @@ def _merge(target: dict[str, Any], changes: dict[str, Any]) -> bool:
     for key, value in changes.items():
         if isinstance(value, dict) and isinstance(target.get(key), dict):
             changed |= _merge(target[key], value)
+        elif isinstance(value, dict) and isinstance(target.get(key), list):
+            for index, cambios in value.items():
+                changed |= _merge(target[key][index], cambios)
         elif target.get(key) != value:
             target[key] = value
             changed = True
