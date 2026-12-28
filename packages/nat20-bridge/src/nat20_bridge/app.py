@@ -43,6 +43,7 @@ from nat20_bridge.models import (
 from nat20_bridge.routes_combat import build_combat_router
 from nat20_bridge.routes_content import build_content_router
 from nat20_bridge.routes_propio import build_propio_router
+from nat20_bridge.sala_host import instalar_sala
 from nat20_bridge.sheet import derive_sheet
 from nat20_bridge.state import BridgeState, ajustes_en_uso
 
@@ -288,6 +289,7 @@ def create_app(state: BridgeState) -> FastAPI:
     app.include_router(build_propio_router(state))
     app.include_router(build_interfaz_router(state))
     app.include_router(build_laboratorio_router(state))
+    instalar_sala(app, state)
     # La interfaz (la web que abre el ícono del escritorio), en "/". Va al
     # final: las rutas /v1 de arriba se resuelven antes que estos archivos.
     app.mount("/", StaticFiles(directory=WEB_DIR, html=True), name="interfaz")

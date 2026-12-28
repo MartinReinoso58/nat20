@@ -131,6 +131,12 @@ def _modos_get(state: BridgeState) -> dict[str, Any]:
 
 
 def _modos_put(state: BridgeState, req: _ModosRequest) -> dict[str, Any]:
+    if state.edicion_fija is not None and req.edicion not in (None, state.edicion_fija):
+        raise HTTPException(
+            status_code=409,
+            detail=f"Hay una partida online abierta con las reglas {state.edicion_fija}. "
+            "Cerrala para cambiar de reglas.",
+        )
     try:
         _modos(state).cambiar(
             edicion=req.edicion,
