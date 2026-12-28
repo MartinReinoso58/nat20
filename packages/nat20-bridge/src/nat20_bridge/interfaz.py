@@ -39,12 +39,15 @@ from dnd5e_engine.rules.skills import SKILL_ABILITIES, SKILL_CODE_TO_SLUG
 from dnd5e_srd_data.listas_conjuros import cantidades_conjuros, listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
+from dnd5e_srd_data.traducciones import texto_es
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from nat20_bridge.compendio import FICHAS_COMPENDIO
 from nat20_bridge.compendio import listas as listas_compendio
 from nat20_bridge.competencias import competencias
+from nat20_bridge.consulta import FICHAS_CONSULTA, lista_reglas, opciones_de_clase
+from nat20_bridge.errores_es import MOTIVOS, error_es
 from nat20_bridge.fichas import FICHAS, en_espanol, limpiar
 from nat20_bridge.fichas import nombre as nombre_es_o_extra
 from nat20_bridge.models import AjustesPersonaje, BuildRequest, slugify
@@ -110,7 +113,11 @@ def _catalogo_clases(loader: AssetLoader) -> list[dict[str, Any]]:
         if sub is None:
             continue
         subclases.setdefault(sub.class_identifier, []).append(
-            {"slug": slug, "nombre": _nombre("subclasses", slug, sub.name)}
+            {
+                "slug": slug,
+                "nombre": _nombre("subclasses", slug, sub.name),
+                "libro": _libro(slug, sub),
+            }
         )
     filas = []
     for slug in loader.list_slugs("classes"):
@@ -125,6 +132,7 @@ def _catalogo_clases(loader: AssetLoader) -> list[dict[str, Any]]:
                 "salvaciones": [str(s) for s in cls.saving_throws],
                 "lanzador": str(cls.spellcasting.progression) != "none",
                 "nivel_subclase": subclass_gate_level(cls),
+                "libro": _libro(slug, cls),
                 "subclases": _ordenar(subclases.get(slug, [])),
             }
         )
@@ -166,6 +174,11 @@ def _catalogo_objetos(loader: AssetLoader) -> dict[str, list[dict[str, Any]]]:
             fila["categoria"] = _texto_enum(getattr(item, "armor_category", None))
             armaduras.append(fila)
         objetos.append(fila)
+    _con_libro(
+        objetos,
+        loader.get_item,
+        lambda f: "Guía del Dungeon Master" if f["magico"] else "Manual del Jugador",
+    )
     return {
         "armas": _ordenar(armas),
         "armaduras": _ordenar(armaduras),
@@ -173,14 +186,26 @@ def _catalogo_objetos(loader: AssetLoader) -> dict[str, list[dict[str, Any]]]:
     }
 
 
-def _libro(slug: str, entrada: Any) -> str:
-    """Libro de origen. Lo del SRD está en el Manual del Jugador de su edición."""
+def _libro(slug: str, entrada: Any, defecto: str = "Manual del Jugador") -> str:
+    """Libro de origen. Lo del SRD está en el libro básico de su edición
+    (Manual del Jugador, de Monstruos o Guía del Dungeon Master)."""
     if slug.startswith("hb-"):
         return "Contenido propio"
     url = str(getattr(getattr(entrada, "provenance", None), "source_url", None) or "")
     if not url.startswith("libro:"):
-        return "Manual del Jugador"
+        return defecto
     return url.removeprefix("libro:").removesuffix(" (2014)")
+
+
+def _con_libro(
+    filas: list[dict[str, Any]], buscar: Any, defecto: Any = "Manual del Jugador"
+) -> list[dict[str, Any]]:
+    """Suma el libro de origen a cada fila (``defecto`` puede depender de la fila)."""
+    for f in filas:
+        f["libro"] = _libro(
+            f["slug"], buscar(f["slug"]), defecto(f) if callable(defecto) else defecto
+        )
+    return filas
 
 
 def _catalogo_conjuros(loader: AssetLoader, edicion: str) -> list[dict[str, Any]]:
@@ -227,7 +252,9 @@ def _catalogo_dotes(loader: AssetLoader) -> list[dict[str, Any]]:
                 "repetible": bool(feat.repeatable),
                 "nivel_minimo": max(niveles, default=0),
                 "requiere": sorted({f for p in feat.prerequisites for f in p.feats}),
-                "requisito": ", ".join(p.requirement for p in feat.prerequisites if p.requirement),
+                "requisito": ", ".join(
+                    texto_es(p.requirement) for p in feat.prerequisites if p.requirement
+                ),
             }
         )
     return filas
@@ -237,11 +264,17 @@ def catalogo(state: BridgeState) -> dict[str, Any]:
     loader = _loader(state)
     return {
         "edicion": _edicion(state),
-        "especies": _catalogo_simple(loader, "species", "get_species"),
+        "especies": _con_libro(
+            _catalogo_simple(loader, "species", "get_species"), loader.get_species
+        ),
         "clases": _catalogo_clases(loader),
-        "trasfondos": _catalogo_simple(loader, "backgrounds", "get_background"),
-        "dotes": _catalogo_dotes(loader),
+        "trasfondos": _con_libro(
+            _catalogo_simple(loader, "backgrounds", "get_background"), loader.get_background
+        ),
+        "dotes": _con_libro(_catalogo_dotes(loader), loader.get_feat),
         "conjuros": _catalogo_conjuros(loader, _edicion(state)),
+        # Código de rechazo del motor -> frase (la web no tiene que traducir).
+        "motivos": MOTIVOS,
         "habilidades": [
             {
                 "slug": s,
@@ -831,7 +864,7 @@ def hoja(state: BridgeState, req: HojaRequest) -> dict[str, Any]:
             ajustes=ajustes_en_uso(state, req.ajustes),
         )
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     pb = derivada.proficiency_bonus
     mods = {c: _mod(getattr(member, _LARGO[c])) for c in CARACTERISTICAS}
     salvaciones = [
@@ -991,7 +1024,7 @@ def build_interfaz_router(state: BridgeState) -> APIRouter:
     @router.get("/v1/interfaz/ficha/{tipo}/{slug}")
     def ruta_ficha(tipo: str, slug: str) -> dict[str, Any]:
         armar = FICHAS.get(tipo)
-        compendio = FICHAS_COMPENDIO.get(tipo)
+        compendio = FICHAS_COMPENDIO.get(tipo) or FICHAS_CONSULTA.get(tipo)
         if armar is not None:
             ficha = armar(_loader(state), slug)
         elif compendio is not None:
@@ -1004,7 +1037,14 @@ def build_interfaz_router(state: BridgeState) -> APIRouter:
 
     @router.get("/v1/interfaz/compendio")
     def ruta_compendio() -> dict[str, Any]:
-        return listas_compendio(_loader(state))
+        loader = _loader(state)
+        listas = listas_compendio(loader)
+        _con_libro(listas["monstruos"], loader.get_monster, "Manual de Monstruos")
+        return {
+            **listas,
+            "opciones": opciones_de_clase(loader),
+            "reglas": lista_reglas(_edicion(state)),
+        }
 
     @router.post("/v1/interfaz/elecciones")
     def ruta_elecciones(build: BuildRequest) -> dict[str, Any]:

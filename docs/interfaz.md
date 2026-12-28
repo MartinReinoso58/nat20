@@ -132,11 +132,11 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
   motor todavía solo suma Alerta.
 * Descripciones: lo del SRD se muestra en castellano con el texto del SRD en
   español (5.1 para 2014, 5.2.1 para 2024; ambos CC-BY-4.0, ver
-  `packages/dnd5e-srd-data/NOTICE` y `tools/descripciones_es.py`). Quedan en
-  inglés las pocas entradas sin traducción (algunos objetos 2024, monstruos
-  2014 sin texto de ambientación) y, en 2014, las acciones de monstruo cuyo
-  texto traducido no coincide con los números de ese monstruo (la traducción
-  2014 trae un solo texto por nombre). Si una entrada se cambia con el modo
+  `packages/dnd5e-srd-data/NOTICE` y `tools/descripciones_es.py`). Lo que esas
+  traducciones no cubren (y los nombres de lo cargado desde libros) sale de
+  `textos_es.json`, una tabla propia que se edita a mano. Los rechazos del
+  motor los traduce `errores_es.py`. `test_traduccion.py` falla si algo
+  visible queda en inglés. Si una entrada se cambia con el modo
   edición, se muestra lo que se escribió. En modo 2024 los nombres siguen la
   traducción del SRD 5.2.1 (por ejemplo "Oleada de acción"). Las listas del
   compendio muestran hasta 400 resultados a la vez: para el resto, el buscador

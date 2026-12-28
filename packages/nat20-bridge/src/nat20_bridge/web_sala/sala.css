@@ -1,0 +1,56 @@
+main { max-width: 1300px; }
+.panel-sala { background: var(--papel); border: 1px solid var(--borde); border-radius: var(--radio);
+  padding: 1rem 1.1rem; box-shadow: var(--sombra); margin-bottom: 1rem; }
+.entrada { max-width: 420px; margin: 2rem auto; }
+.entrada label { display: block; margin: .8rem 0 .25rem; font-weight: 600; }
+.entrada .boton { margin-top: 1.1rem; width: 100%; }
+.entrada .cambiar { background: none; border: 0; color: var(--rojo); text-decoration: underline; cursor: pointer;
+  font: inherit; padding: .8rem 0 0; }
+.panel-sala input:not([type=checkbox]), .panel-sala select, .panel-sala textarea { font: inherit; padding: .45rem .6rem;
+  border: 1px solid var(--borde); border-radius: 6px; background: #fff; color: var(--tinta); max-width: 100%; }
+.entrada input { width: 100%; }
+.error { color: var(--rojo); font-weight: 600; min-height: 1.3em; }
+.punto-texto { font-size: .85rem; color: #e9dcc0; }
+
+.sala { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+@media (max-width: 860px) { .sala { grid-template-columns: minmax(0, 1fr); } }
+.gente { display: grid; gap: .6rem; }
+.persona { border: 1px solid var(--borde); border-radius: 8px; padding: .6rem .75rem; background: #fff; }
+.persona.yo { border-color: var(--oro); }
+.persona .arriba { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+.persona .arriba strong { font-size: 1.02rem; }
+.punto { width: .65rem; height: .65rem; border-radius: 50%; background: #c9bfae; flex: none; }
+.punto.si { background: #3c9a4c; }
+.persona .der { margin-left: auto; display: flex; gap: .35rem; flex-wrap: wrap; }
+.pj-linea { margin: .35rem 0 0; }
+.barra-pg { height: .55rem; border-radius: 4px; background: #eadfca; overflow: hidden; margin: .35rem 0; }
+.barra-pg div { height: 100%; background: var(--verde); }
+.barra-pg div.mal { background: var(--rojo-claro); }
+.datos-pj { display: flex; gap: .4rem .9rem; flex-wrap: wrap; font-size: .9rem; color: var(--tinta-suave); align-items: center; }
+.datos-pj input { width: 4.5rem; padding: .25rem .4rem !important; }
+.datos-pj input.estados { width: 12rem; }
+
+.registro { height: 24rem; overflow-y: auto; border: 1px solid var(--borde); border-radius: 8px; background: #fff;
+  padding: .5rem .7rem; }
+.registro p { margin: .3rem 0; overflow-wrap: anywhere; }
+.registro .hora { color: var(--tinta-suave); font-size: .75rem; margin-right: .35rem; }
+.registro .tirada { background: #fbf3e0; border-left: 3px solid var(--oro); padding: .3rem .5rem; border-radius: 4px; }
+.registro .secreta { border-left-color: #6b5b95; background: #f1eef8; }
+.registro .total { font-size: 1.25rem; font-weight: 700; }
+.registro small { color: var(--tinta-suave); }
+.fila { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .6rem; }
+.fila input[type=text] { flex: 1; min-width: 8rem; }
+.dados { display: flex; gap: .35rem; flex-wrap: wrap; margin-top: .6rem; }
+.tiradas-hoja { columns: 2; column-gap: 1rem; margin-top: .5rem; }
+@media (max-width: 480px) { .tiradas-hoja { columns: 1; } }
+.tiradas-hoja button { display: flex; justify-content: space-between; width: 100%; border: 0; background: none; font: inherit;
+  padding: .2rem .35rem; cursor: pointer; border-radius: 4px; color: var(--tinta); break-inside: avoid; }
+.tiradas-hoja button:hover { background: #f3ead7; }
+textarea { width: 100%; min-height: 6rem; resize: vertical; }
+.notas-leer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.link { width: 100%; font-family: ui-monospace, monospace; }
+/* En el celular, primero los dados y el chat. */
+@media (max-width: 860px) { .sala > :last-child { order: -1; } }
+.persona { position: relative; }
+.persona.con-retrato { padding-right: 4.2rem; }
+.persona .retrato { position: absolute; right: .75rem; bottom: .6rem; }

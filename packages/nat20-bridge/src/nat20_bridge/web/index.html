@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nat20</title>
   <link rel="icon" href="icono.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="estilo.css?v=3">
+  <link rel="stylesheet" href="estilo.css?v=5">
 </head>
 <body>
   <header class="barra">
@@ -17,8 +17,9 @@
       <a href="#inicio" data-nav="inicio">Inicio</a>
       <a href="#nuevo" data-nav="nuevo">Nuevo personaje</a>
       <a href="#lab" data-nav="lab">Laboratorio</a>
-      <a href="#compendio" data-nav="compendio">Compendio</a>
       <a href="#propio" data-nav="propio">Contenido propio</a>
+      <a href="/anfitrion.html" class="nav-online">Jugar online</a>
+      <a href="#ayuda" data-nav="ayuda">Ayuda</a>
     </nav>
     <div class="reglas" role="group" aria-label="Reglas en juego">
       <span class="reglas-titulo">Reglas</span>
@@ -26,6 +27,24 @@
       <button type="button" data-edicion="2024">2024</button>
     </div>
   </header>
+  <nav class="consulta" aria-label="Consultar las reglas">
+    <span class="consulta-titulo">Consultar:</span>
+    <a href="#compendio/razas" data-consulta="razas" data-alt="Especies">Razas</a>
+    <a href="#compendio/clases" data-consulta="clases">Clases</a>
+    <a href="#compendio/subclases" data-consulta="subclases">Subclases</a>
+    <a href="#compendio/trasfondos" data-consulta="trasfondos">Trasfondos</a>
+    <a href="#compendio/conjuros" data-consulta="conjuros">Conjuros</a>
+    <a href="#compendio/objetos" data-consulta="objetos">Objetos</a>
+    <a href="#compendio/dotes" data-consulta="dotes">Dotes</a>
+    <a href="#compendio/opciones" data-consulta="opciones">Maniobras</a>
+    <a href="#compendio/monstruos" data-consulta="monstruos">Monstruos</a>
+    <a href="#compendio/estados" data-consulta="estados">Estados</a>
+    <a href="#compendio/reglas" data-consulta="reglas">Reglas</a>
+    <form class="buscador-general" role="search">
+      <input type="search" name="q" placeholder="Buscar en todo…" aria-label="Buscar en todo">
+    </form>
+    <button type="button" class="boton chico boton-dados" aria-haspopup="dialog">🎲 Dados</button>
+  </nav>
 
   <main id="vista" aria-live="polite">
     <p class="cargando">Abriendo Nat20…</p>
@@ -80,11 +99,13 @@
     </section>
   </template>
 
-  <script src="app.js?v=5"></script>
-  <script src="creador.js?v=2"></script>
-  <script src="laboratorio.js"></script>
-  <script src="compendio.js?v=2"></script>
-  <script src="propio.js"></script>
-  <script src="imprimir.js?v=2"></script>
+  <script src="app.js?v=7"></script>
+  <script src="creador.js?v=3"></script>
+  <script src="laboratorio.js?v=2"></script>
+  <script src="compendio.js?v=4"></script>
+  <script src="dados.js"></script>
+  <script src="ayuda.js"></script>
+  <script src="propio.js?v=2"></script>
+  <script src="imprimir.js?v=3"></script>
 </body>
 </html>

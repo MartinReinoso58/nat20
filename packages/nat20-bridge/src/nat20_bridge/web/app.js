@@ -136,11 +136,22 @@ function pintarReglas() {
   document.querySelectorAll("[data-edicion]").forEach((b) => {
     b.classList.toggle("activo", S.modos && b.dataset.edicion === S.modos.edicion);
   });
+  // Algunos nombres cambian en 2024 (Razas → Especies).
+  document.querySelectorAll("[data-alt]").forEach((a) => {
+    a.dataset.orig = a.dataset.orig || a.textContent;
+    a.textContent = S.modos && S.modos.edicion === "2024" ? a.dataset.alt : a.dataset.orig;
+  });
 }
 
 async function cambiarEdicion(ed, silencioso) {
   if (S.modos && S.modos.edicion === ed) return;
-  S.modos = await api("PUT", "/v1/modos", { edicion: ed });
+  try {
+    S.modos = await api("PUT", "/v1/modos", { edicion: ed });
+  } catch (e) {
+    aviso(e.message || "No pude cambiar las reglas.");  // p. ej. hay una partida online abierta
+    pintarReglas();
+    throw e;
+  }
   pintarReglas();
   await cargarCatalogo();
   if (!silencioso) aviso(`Ahora se juega con las reglas ${ed}.`);
@@ -153,6 +164,8 @@ async function navegar() {
   clearTimeout(S.timer);
   S.pedido = (S.pedido || 0) + 1;  // lo que quedó calculando de la pantalla anterior ya no pinta
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("activo", h.split("/")[0] === `#${a.dataset.nav}`));
+  const consulta = h.startsWith("#compendio/") ? h.split("/")[1] : "";
+  document.querySelectorAll("[data-consulta]").forEach((a) => a.classList.toggle("activo", a.dataset.consulta === consulta));
   if (h.startsWith("#pj/")) return abrirPersonaje(h.slice(4));
   if (h.startsWith("#crear/")) return abrirPersonaje(h.slice(7), "crear");
   if (h.startsWith("#subir/")) return abrirPersonaje(h.slice(7), "subir");
@@ -161,13 +174,25 @@ async function navegar() {
   if (h === "#compendio" || h.startsWith("#compendio/")) return vistaCompendio(h.slice(11));
   if (h === "#propio" || h.startsWith("#propio/")) return vistaPropio(h.slice(8));
   if (h.startsWith("#imprimir/")) return vistaImprimir(h.slice(10));
+  if (h === "#buscar" || h.startsWith("#buscar/")) return vistaBuscar(h.slice(8));
+  if (h === "#ayuda" || h.startsWith("#ayuda/")) return vistaAyuda(h.slice(7));
   return vistaInicio();
 }
 
 async function iniciar() {
+  const buscador = document.querySelector(".buscador-general");
+  if (buscador) {
+    const campo = buscador.querySelector("input");
+    let espera = null;
+    const ir = () => { const q = campo.value.trim(); location.hash = q ? `#buscar/${encodeURIComponent(q)}` : "#buscar"; };
+    buscador.addEventListener("submit", (e) => { e.preventDefault(); clearTimeout(espera); ir(); });
+    campo.addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(ir, 300); });
+  }
+  const dados = document.querySelector(".boton-dados");
+  if (dados) dados.addEventListener("click", () => abrirDados());
   document.querySelectorAll("[data-edicion]").forEach((b) => {
     b.addEventListener("click", async () => {
-      await cambiarEdicion(b.dataset.edicion);
+      try { await cambiarEdicion(b.dataset.edicion); } catch { return; }
       if (S.pj) {
         S.pj.edicion = S.modos.edicion;
         pintarHoja();
@@ -193,7 +218,7 @@ async function iniciar() {
 // ------------------------------------------------------------------ inicio
 
 async function vistaInicio() {
-  guardarAhora();
+  if (!(await salirDelPersonaje())) return;
   S.pj = null;
   const vista = document.getElementById("vista");
   vista.replaceChildren(document.getElementById("tpl-inicio").content.cloneNode(true));
@@ -266,7 +291,9 @@ async function nuevoPersonaje() {
 // ------------------------------------------------------------------ hoja
 
 async function abrirPersonaje(id, creador) {
-  guardarAhora();
+  if (!(await salirDelPersonaje())) return;
+  // Una subida de nivel que quedó a medias (se fue a otra pantalla) no sigue.
+  if (typeof C !== "undefined" && creador !== "subir") C.subida = null;
   const nav = S.nav;
   let p;
   try {
@@ -354,7 +381,7 @@ function cajaRetrato() {
         "aria-label": p.retrato ? "Cambiar la imagen del personaje" : "Subir una imagen del personaje", onclick: () => elegir.click() },
         p.retrato ? el("img", { class: "retrato", src: p.retrato, alt: "" }) : el("span", { class: "retrato vacio", text: "+ Imagen" })),
       p.retrato ? el("button", { type: "button", class: "enlace-chico", text: "Quitar",
-        onclick: () => { p.retrato = null; pintar(); programarGuardar(); } }) : null,
+        onclick: () => { p.retrato = null; pintar(); programarGuardar(); } }) : "",
       elegir);
   };
   pintar();
@@ -623,27 +650,63 @@ function resumen() {
 }
 
 function programarGuardar() {
+  // Durante una subida de nivel no se guarda nada hasta terminarla: así,
+  // cancelar, recargar o salir deja el personaje como estaba.
+  if (subiendoNivel()) {
+    const est = document.querySelector(".estado-guardado");
+    if (est) est.textContent = "Se guarda al terminar la subida";
+    return;
+  }
   const est = document.querySelector(".estado-guardado");
   if (est) est.textContent = "Guardando…";
   clearTimeout(S.timerGuardar);
   S.timerGuardar = setTimeout(guardarAhora, 700);
 }
 
-async function guardarAhora() {
-  if (!S.timerGuardar || !S.pj) return;
+function subiendoNivel() {
+  return typeof C !== "undefined" && C.modo === "subir" && C.subida && !C.subida.terminada && !!S.pj;
+}
+
+// Guarda lo pendiente. Los guardados van en fila (uno espera al anterior) y
+// la promesa termina cuando el servidor ya tiene la última versión, así quien
+// lee después (Inicio, la hoja) no ve datos viejos. Con forzar, guarda
+// aunque no haya cambios programados.
+function guardarAhora(forzar) {
+  if ((!S.timerGuardar && !forzar) || !S.pj) return S.enCurso || Promise.resolve();
   clearTimeout(S.timerGuardar);
   S.timerGuardar = null;
   const p = S.pj;
   p.resumen = resumen();
-  try {
-    await api("PUT", `/v1/personajes/${p.id}`, { nombre: p.nombre, edicion: p.edicion, resumen: p.resumen, datos: p.datos, retrato: p.retrato || null });
-    const est = document.querySelector(".estado-guardado");
-    if (est && S.pj === p) est.textContent = "✓ Guardado";
-  } catch (e) {
-    aviso("No pude guardar el personaje.");
-  }
+  const cuerpo = JSON.stringify({ nombre: p.nombre, edicion: p.edicion, resumen: p.resumen, datos: p.datos, retrato: p.retrato || null });
+  const previo = S.enCurso || Promise.resolve();
+  const este = previo.then(async () => {
+    const est = () => (S.pj === p ? document.querySelector(".estado-guardado") : null);
+    try {
+      await api("PUT", `/v1/personajes/${p.id}`, JSON.parse(cuerpo));
+      if (est()) est().textContent = "✓ Guardado";
+    } catch (e) {
+      // Se reintenta solo; mientras tanto, se avisa arriba.
+      if (est()) est().textContent = "No se pudo guardar: reintentando…";
+      aviso("No pude guardar el personaje. Lo vuelvo a intentar en unos segundos.");
+      if (S.pj === p && !S.timerGuardar) S.timerGuardar = setTimeout(guardarAhora, 4000);
+    }
+  });
+  S.enCurso = este;
+  este.finally(() => { if (S.enCurso === este) S.enCurso = null; });
+  return este;
 }
-window.addEventListener("beforeunload", () => { guardarAhora(); });
+
+// Antes de cambiar de pantalla: espera el guardado. Devuelve false si
+// mientras tanto ya se fue a otra pantalla.
+async function salirDelPersonaje() {
+  const n = S.nav;
+  await guardarAhora();
+  return n === S.nav;
+}
+window.addEventListener("beforeunload", (e) => {
+  guardarAhora();
+  if (S.enCurso) { e.preventDefault(); e.returnValue = ""; }  // todavía guardando
+});
 
 // ------------------------------------------------------------------ pestaña Construcción
 
@@ -1360,7 +1423,7 @@ function pintarEquipo() {
       onclick: () => {
         b.equipment = b.equipment.filter((x) => x !== slug);
         b.attuned_items = (b.attuned_items || []).filter((x) => x !== slug);
-        pintarMios(); cambio(true);
+        pintarMios(); pintarRes(); cambio(true);
       } }));
     fila.append(acciones);
     return fila;

@@ -278,7 +278,8 @@ def generar_2024(base: Path, foundry: Path | None) -> dict[str, dict[str, str]]:
             if isinstance(english, str):
                 candidatos += ids.get(_norm(english), [])
             texto = next((textos[c] for c in candidatos if c in textos), None)
-            if texto:
+            # La traducción de "nightmare" trae por error el texto de otra criatura.
+            if texto and (folder, blob["slug"]) != ("monsters", "nightmare"):
                 mapping[blob["slug"]] = texto
             nombre = next((nombres_id[c] for c in candidatos if c in nombres_id), None)
             if nombre:

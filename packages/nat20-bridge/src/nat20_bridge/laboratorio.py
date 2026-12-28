@@ -33,7 +33,9 @@ from dnd5e_srd_data.loader import AssetLoader
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
 
+from nat20_bridge.errores_es import error_es
 from nat20_bridge.fichas import nombre as nombre_es
+from nat20_bridge.fichas import nombre_libre
 from nat20_bridge.models import (
     AjustesPersonaje,
     BuildRequest,
@@ -769,7 +771,7 @@ def _recursos(
         elif recurso == "divine-smite":
             nombre = "Golpe divino (espacio de conjuro)"
         else:
-            nombre = _RECURSOS_ES.get(recurso, recurso)
+            nombre = _RECURSOS_ES.get(recurso) or nombre_libre(recurso)
         out.append({"nombre": nombre, "por_pelea": round(veces / len(corridas), 1)})
     return out
 
@@ -836,7 +838,7 @@ async def simular(state: BridgeState, req: SimulacionLab) -> dict[str, Any]:
                 )
             )
         except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
+            raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     out = _resumen(corridas, party, nombres, state.loader)
     out["semilla"] = base
     out["segundos"] = round(time.perf_counter() - inicio, 2)
@@ -975,7 +977,7 @@ class _Laboratorio:
                 rng_seed=semilla,
             )
         except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
+            raise HTTPException(status_code=422, detail=error_es(exc)) from exc
         s = CombatSession(handle=res.handle, names=nombres, grid=escena, seed=semilla)
         state.sessions[cid] = s
         self.miembros[cid] = {m.entity_id: m for m in party}
@@ -994,7 +996,7 @@ class _Laboratorio:
         try:
             intent = PlayerIntent(**campos)
         except ValueError as exc:
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
+            raise HTTPException(status_code=422, detail=error_es(exc)) from exc
         try:
             await submit_player_intent(s.handle, req.actor_id, intent)
         except IntentRejectedError as exc:
@@ -1002,7 +1004,7 @@ class _Laboratorio:
             raise HTTPException(status_code=409, detail=exc.reason) from exc
         except ValueError as exc:
             _drain(s)
-            raise HTTPException(status_code=422, detail=str(exc)) from exc
+            raise HTTPException(status_code=422, detail=error_es(exc)) from exc
         eventos = _drain(s)
         eventos += await self.saltar_muertos(cid, s)
         return self.respuesta(cid, s, eventos)

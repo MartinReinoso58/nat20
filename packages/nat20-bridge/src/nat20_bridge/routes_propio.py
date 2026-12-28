@@ -27,6 +27,7 @@ from nat20_bridge.ediciones import (
     EdicionNoEncontradaError,
     ModosStore,
 )
+from nat20_bridge.errores_es import error_es
 from nat20_bridge.homebrew import (
     HOMEBREW_CATEGORIES,
     HomebrewNotFoundError,
@@ -131,6 +132,12 @@ def _modos_get(state: BridgeState) -> dict[str, Any]:
 
 
 def _modos_put(state: BridgeState, req: _ModosRequest) -> dict[str, Any]:
+    if state.edicion_fija is not None and req.edicion not in (None, state.edicion_fija):
+        raise HTTPException(
+            status_code=409,
+            detail=f"Hay una partida online abierta con las reglas {state.edicion_fija}. "
+            "Cerrala para cambiar de reglas.",
+        )
     try:
         _modos(state).cambiar(
             edicion=req.edicion,
@@ -138,7 +145,7 @@ def _modos_put(state: BridgeState, req: _ModosRequest) -> dict[str, Any]:
             edicion_contenido=req.edicion_contenido,
         )
     except EdicionInvalidaError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     _refresh(state)
     return _modos_body(state)
 
@@ -181,7 +188,7 @@ def _homebrew_crear_desde(
             status_code=404, detail=f"no existe {category} {slug_origen!r} para copiar"
         ) from exc
     except HomebrewValidationError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     _refresh(state)
     return _homebrew(state).resumen(slug)
 
@@ -195,7 +202,7 @@ def _homebrew_patch(state: BridgeState, slug: str, req: _HomebrewPatchRequest) -
     except HomebrewNotFoundError as exc:
         raise HTTPException(status_code=404, detail=f"no hay contenido propio {slug!r}") from exc
     except HomebrewValidationError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     _refresh(state)
     return resumen
 
@@ -213,7 +220,7 @@ def _ediciones_comparar(
     try:
         guardada = _ediciones(state).get(ed, checked, slug)
     except EdicionInvalidaError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     oficial = getattr(_oficial(ed), GETTERS[checked])(slug)
     if oficial is None:
         raise HTTPException(status_code=404, detail=f"no existe {category} {slug!r}")
@@ -238,7 +245,7 @@ def _ediciones_put(
     try:
         oficial_loader = _oficial(ed)
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     cambios = req.cambios
     reemplazar = req.reemplazar
     if req.entrada is not None:
@@ -261,7 +268,7 @@ def _ediciones_put(
     except EdicionNoEncontradaError as exc:
         raise HTTPException(status_code=404, detail=f"no existe {category} {slug!r}") from exc
     except EdicionInvalidaError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     _refresh(state)
     return fila
 
@@ -276,7 +283,7 @@ def _ediciones_activo(
     except EdicionNoEncontradaError as exc:
         raise HTTPException(status_code=404, detail=f"no hay edición de {slug!r}") from exc
     except EdicionInvalidaError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     _refresh(state)
     return fila
 
@@ -289,7 +296,7 @@ def _ediciones_delete(
     try:
         quitada = _ediciones(state).quitar(ed, checked, slug)
     except EdicionInvalidaError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     if not quitada:
         raise HTTPException(status_code=404, detail=f"no hay edición de {slug!r}")
     _refresh(state)

@@ -356,3 +356,59 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .enlace-chico { border: 0; background: none; color: var(--tinta-suave); font-size: .75rem; cursor: pointer; text-decoration: underline; padding: 0; }
 .tarjeta-cabeza { display: flex; align-items: center; gap: .6rem; }
 .i-retrato { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 1px solid #999; margin-right: .6rem; }
+
+/* Barra de consulta: debajo del menú, con buscador y dados */
+.consulta { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .2rem; padding: .35rem 1rem; background: #3b2f29; border-top: 1px solid rgba(255, 255, 255, .08); }
+.consulta-titulo { color: #b8a98f; font-size: .85rem; margin-right: .3rem; }
+.consulta a { color: #e9dcc0; text-decoration: none; padding: .25rem .45rem; border-radius: 6px; font-size: .9rem; }
+.consulta a:hover, .consulta a.activo { background: rgba(255, 255, 255, .12); color: #fff; }
+.buscador-general { margin-left: auto; }
+.buscador-general input { width: 11rem; max-width: 60vw; padding: .3rem .6rem; border-radius: 6px; border: 1px solid #6d5d50; background: #fffdf8; }
+.boton-dados { margin-left: .3rem; }
+.nav { flex-wrap: wrap; }
+.resultados-busqueda { display: flex; flex-direction: column; }
+.resultados-busqueda a { padding: .35rem .2rem; border-bottom: 1px solid var(--borde); color: var(--tinta); text-decoration: none; }
+.resultados-busqueda a:hover { background: #fbf7ef; }
+.resultados-busqueda small { color: var(--tinta-suave); }
+
+/* Lanzador de dados */
+.panel-dados { position: fixed; right: 1rem; top: 6.5rem; width: min(24rem, calc(100vw - 2rem)); max-height: calc(100vh - 8rem); overflow: auto; z-index: 50;
+  background: var(--papel); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: 0 8px 30px rgba(40, 20, 10, .25); padding: .8rem 1rem; }
+.dados-cabeza { display: flex; justify-content: space-between; align-items: center; }
+.dados-cabeza h2 { margin: 0; font-size: 1.2rem; }
+.dados-opciones { display: flex; gap: .8rem; margin: .5rem 0; }
+.dados-num input { width: 5rem; }
+.dados-botones { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4rem; margin: .4rem 0; }
+.dado { padding: .6rem 0; border-radius: 8px; border: 1px solid var(--borde); background: #fbf3e3; font-weight: 700; font-size: 1rem; cursor: pointer; color: var(--rojo); }
+.dado:hover { background: #f3e4c6; }
+.dado.d20 { background: var(--rojo); color: #fff; border-color: var(--rojo); }
+.dados-libre { display: flex; gap: .4rem; margin: .4rem 0; }
+.dados-libre input { flex: 1; }
+.dados-resultado { display: flex; align-items: center; gap: .8rem; padding: .6rem; background: #fbf7ef; border-radius: 8px; margin-top: .4rem; }
+.dados-total { font-size: 2.2rem; font-weight: 800; color: var(--rojo); min-width: 3rem; text-align: center; font-family: Georgia, serif; }
+.dados-historial ul { padding-left: 1rem; margin: .3rem 0; font-size: .85rem; }
+
+@media (max-width: 700px) {
+  .consulta { padding: .3rem .5rem; }
+  .buscador-general { margin-left: 0; flex: 1 1 100%; }
+  .buscador-general input { width: 100%; max-width: none; }
+}
+
+/* Ayuda */
+.ayuda-grilla { display: grid; grid-template-columns: 15rem 1fr; gap: 1rem; align-items: start; }
+.ayuda-temas { display: flex; flex-direction: column; position: sticky; top: .5rem; padding: .5rem; }
+.ayuda-temas a { padding: .45rem .6rem; border-radius: 6px; color: var(--tinta); text-decoration: none; }
+.ayuda-temas a.activo, .ayuda-temas a:hover { background: #f3e9d6; color: var(--rojo); }
+.ayuda-paso { margin: 0 0 1rem; }
+.ayuda-paso figcaption { display: grid; grid-template-columns: 2rem 1fr; column-gap: .5rem; align-items: baseline; }
+.ayuda-paso figcaption p { grid-column: 2; margin: .2rem 0 .6rem; color: var(--tinta-suave); }
+.ayuda-num { display: inline-flex; width: 1.7rem; height: 1.7rem; border-radius: 50%; background: var(--rojo); color: #fff; align-items: center; justify-content: center; font-weight: 700; }
+.ayuda-paso img { width: 100%; border: 1px solid var(--borde); border-radius: 8px; }
+@media (max-width: 860px) { .ayuda-grilla { grid-template-columns: 1fr; } .ayuda-temas { position: static; } }
+
+/* Compendio: grupos y familias */
+.comp-grupo { margin: .4rem 0 0; padding: .3rem .5rem; background: #efe5d1; font-size: .85rem; position: sticky; top: 0; }
+.comp-familia > summary { cursor: pointer; padding: .45rem .5rem; border-bottom: 1px solid var(--borde); font-weight: 600; }
+.comp-familia > summary small { font-weight: 400; color: var(--tinta-suave); }
+.comp-familia .comp-item { padding-left: 1.4rem; }
+.texto-ficha p, .rasgo p { white-space: pre-line; }

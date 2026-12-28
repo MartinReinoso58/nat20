@@ -4,7 +4,7 @@
 // PDF" en la ventana de imprimir).
 
 async function vistaImprimir(id) {
-  guardarAhora();
+  if (!(await salirDelPersonaje())) return;
   S.pj = null;
   const nav = S.nav;
   const vista = document.getElementById("vista");
