@@ -68,6 +68,9 @@ class BridgeState:
     # Se guardan junto a homebrew.json. Los arma ``create_app``.
     ediciones_store: EdicionesStore | None = None
     modos_store: ModosStore | None = None
+    # Con una partida online abierta, las reglas de su campaña: no se pueden
+    # cambiar hasta cerrarla, porque valen para todos los que están jugando.
+    edicion_fija: str | None = None
 
     @property
     def data_dir(self) -> Path:

@@ -1,0 +1,10 @@
+.caja-host { background: var(--papel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1rem 1.1rem;
+  box-shadow: var(--sombra); margin: 1rem 0; }
+.caja-host input, .caja-host select { font: inherit; padding: .45rem .6rem; border: 1px solid var(--borde); border-radius: 6px; background: #fff; }
+.fila-host { display: flex; gap: .5rem; flex-wrap: wrap; align-items: center; margin-top: .6rem; }
+.fila-host input { flex: 1; min-width: 10rem; }
+.caja-host ul { margin: .5rem 0; padding-left: 1.2rem; }
+.caja-host li { margin: .3rem 0; }
+.link-host { font-family: ui-monospace, monospace; }
+.error-host { color: var(--rojo); font-weight: 600; }
+.clave-nueva { font-family: ui-monospace, monospace; font-size: 1.2rem; }

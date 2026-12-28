@@ -1,0 +1,248 @@
+{
+  "intro": "Cada pantalla de Nat20 explicada paso a paso. Elegí un tema a la izquierda.",
+  "temas": [
+    {
+      "id": "inicio",
+      "titulo": "Inicio y menú",
+      "intro": "La pantalla de entrada: tus personajes y el menú para ir a todas partes.",
+      "pasos": [
+        {
+          "titulo": "Menú de arriba",
+          "texto": "Inicio, Nuevo personaje, Laboratorio, Contenido propio, Jugar online y Ayuda. Tocá uno para ir a esa pantalla.",
+          "marca": ".nav",
+          "imagen": "inicio-1.png"
+        },
+        {
+          "titulo": "Reglas 2014 o 2024",
+          "texto": "Elegí con qué reglas se juega. Todo Nat20 cambia: razas, clases, conjuros y objetos.",
+          "marca": ".reglas",
+          "imagen": "inicio-2.png"
+        },
+        {
+          "titulo": "Consultar",
+          "texto": "La segunda barra abre cada parte de las reglas sin armar un personaje: razas, clases, conjuros, objetos, dotes, maniobras, monstruos, estados y un resumen de reglas.",
+          "marca": ".consulta",
+          "imagen": "inicio-3.png"
+        },
+        {
+          "titulo": "Buscar en todo",
+          "texto": "Escribí un nombre y aparece todo lo que coincide, de cualquier sección.",
+          "marca": ".buscador-general",
+          "imagen": "inicio-4.png"
+        },
+        {
+          "titulo": "Dados",
+          "texto": "Abre el lanzador de dados, que queda a mano en cualquier pantalla.",
+          "marca": ".boton-dados",
+          "imagen": "inicio-5.png"
+        },
+        {
+          "titulo": "Tus personajes",
+          "texto": "Cada tarjeta es un personaje guardado: «Abrir» muestra su hoja y «Borrar» lo elimina.",
+          "marca": ".lista-personajes",
+          "imagen": "inicio-6.png"
+        }
+      ]
+    },
+    {
+      "id": "crear",
+      "titulo": "Crear un personaje",
+      "intro": "El creador te lleva paso a paso. Podés volver a cualquier paso tocándolo arriba.",
+      "pasos": [
+        {
+          "titulo": "Nuevo personaje",
+          "texto": "En Inicio, tocá «+ Nuevo personaje».",
+          "marca": "a.boton.grande",
+          "imagen": "crear-1.png"
+        },
+        {
+          "titulo": "Los pasos",
+          "texto": "Reglas, raza, clase, trasfondo, características, elecciones, conjuros, equipo y revisión. El paso actual está resaltado.",
+          "marca": ".pasos",
+          "imagen": "crear-2.png"
+        },
+        {
+          "titulo": "Siguiente",
+          "texto": "Cuando terminás un paso, «Siguiente →» pasa al que sigue.",
+          "marca": "text=Siguiente →",
+          "imagen": "crear-3.png"
+        },
+        {
+          "titulo": "Características",
+          "texto": "Repartí la matriz estándar con los desplegables (si elegís un valor que ya tiene otra, se intercambian) o escribí los valores a mano. Abajo se ve cuántos puntos llevás gastados.",
+          "marca": ".matriz",
+          "imagen": "crear-4.png"
+        }
+      ]
+    },
+    {
+      "id": "hoja",
+      "titulo": "La hoja del personaje",
+      "intro": "Todo lo que el personaje es y puede hacer. Nat20 hace las cuentas solo y guarda cada cambio.",
+      "pasos": [
+        {
+          "titulo": "Imagen del personaje",
+          "texto": "Tocá el círculo para subir una foto o un dibujo. Se ve también en Inicio y al imprimir. «Quitar» la saca.",
+          "marca": ".caja-retrato",
+          "imagen": "hoja-1.png"
+        },
+        {
+          "titulo": "Nombre",
+          "texto": "Escribí el nombre acá. Se guarda solo.",
+          "marca": ".nombre-pj",
+          "imagen": "hoja-2.png"
+        },
+        {
+          "titulo": "Los números principales",
+          "texto": "Clase de armadura, puntos de golpe, velocidad, iniciativa, bono de competencia y percepción pasiva.",
+          "marca": ".cajas",
+          "imagen": "hoja-3.png"
+        },
+        {
+          "titulo": "Pestañas",
+          "texto": "Construcción, Características, Combate, Rasgos y dotes, Conjuros, Equipo y Notas.",
+          "marca": ".pestanas",
+          "imagen": "hoja-4.png"
+        },
+        {
+          "titulo": "Subir de nivel e imprimir",
+          "texto": "«Subir de nivel» te guía para el nivel siguiente. «Imprimir / PDF» arma la hoja para papel o PDF.",
+          "marca": ".hoja-cabecera .boton-imprimir",
+          "imagen": "hoja-5.png"
+        }
+      ]
+    },
+    {
+      "id": "conjuros",
+      "titulo": "Elegir conjuros",
+      "intro": "En la pestaña Conjuros de la hoja.",
+      "pasos": [
+        {
+          "titulo": "Lo que ya tiene",
+          "texto": "Los conjuros elegidos, separados por nivel. Arriba, cuántos trucos y conjuros le tocan.",
+          "marca": ".clases-conjuros .mis-items",
+          "imagen": "conjuros-1.png"
+        },
+        {
+          "titulo": "Filtros",
+          "texto": "Elegí la clase, el nivel o el libro con los botones. «Todos» los muestra a todos.",
+          "marca": "[data-panel=conjuros] .filtro-chips",
+          "imagen": "conjuros-2.png"
+        },
+        {
+          "titulo": "Agregar",
+          "texto": "Tocá «Agregar» al lado del conjuro. Si ya tiene todos los que le tocan, dice «Completo».",
+          "marca": "[data-panel=conjuros] .resultados",
+          "imagen": "conjuros-3.png"
+        }
+      ]
+    },
+    {
+      "id": "equipo",
+      "titulo": "Equipo",
+      "intro": "En la pestaña Equipo de la hoja.",
+      "pasos": [
+        {
+          "titulo": "Lo que lleva",
+          "texto": "Todo lo que tiene, separado en armas, armaduras, equipo de aventuras y objetos mágicos. «Quitar» lo saca; «sintonizado» activa los objetos que lo piden.",
+          "marca": "[data-panel=equipo] .mis-items",
+          "imagen": "equipo-1.png"
+        },
+        {
+          "titulo": "Tipo de equipo",
+          "texto": "Las pestañas eligen qué mirar: armas, armaduras y escudos, equipo de aventuras u objetos mágicos.",
+          "marca": "[data-panel=equipo] .pestanias-equipo",
+          "imagen": "equipo-2.png"
+        },
+        {
+          "titulo": "Filtro y búsqueda",
+          "texto": "Afiná por tipo (o por rareza en los mágicos) y buscá por nombre. «Agregar» lo suma.",
+          "marca": "[data-panel=equipo] .filtro-chips",
+          "imagen": "equipo-3.png"
+        }
+      ]
+    },
+    {
+      "id": "consultar",
+      "titulo": "Consultar reglas",
+      "intro": "Para leer sin armar un personaje.",
+      "pasos": [
+        {
+          "titulo": "Elegí una sección",
+          "texto": "Tocá Conjuros, Objetos, Maniobras, Reglas o cualquier otra en la barra «Consultar».",
+          "marca": ".consulta",
+          "imagen": "consultar-1.png"
+        },
+        {
+          "titulo": "Lista con buscador y filtros",
+          "texto": "Escribí para buscar y usá los filtros para achicar la lista.",
+          "marca": ".comp-lista",
+          "imagen": "consultar-2.png"
+        },
+        {
+          "titulo": "La ficha",
+          "texto": "Al tocar un nombre, a la derecha aparece todo lo que hace.",
+          "marca": ".comp-ficha",
+          "imagen": "consultar-3.png"
+        }
+      ]
+    },
+    {
+      "id": "dados",
+      "titulo": "Lanzar dados",
+      "intro": "El botón «🎲 Dados» abre el lanzador en cualquier pantalla.",
+      "pasos": [
+        {
+          "titulo": "Cantidad y modificador",
+          "texto": "Cuántos dados tirar y qué sumar o restar.",
+          "marca": ".dados-opciones",
+          "imagen": "dados-1.png"
+        },
+        {
+          "titulo": "Ventaja y desventaja",
+          "texto": "Para un d20: con ventaja se tiran dos y vale el más alto; con desventaja, el más bajo.",
+          "marca": ".panel-dados .filtro-chips",
+          "imagen": "dados-2.png"
+        },
+        {
+          "titulo": "Los dados",
+          "texto": "Tocá un dado para tirarlo. El resultado grande es el total; debajo, cada dado.",
+          "marca": ".dados-botones",
+          "imagen": "dados-3.png"
+        },
+        {
+          "titulo": "Fórmula libre",
+          "texto": "Escribí algo como 2d6+3 o 1d8+1d6 y tocá «Tirar».",
+          "marca": ".dados-libre",
+          "imagen": "dados-4.png"
+        }
+      ]
+    },
+    {
+      "id": "laboratorio",
+      "titulo": "Laboratorio de combate",
+      "intro": "Para probar a tus personajes contra monstruos: un combate visible o muchas simulaciones con estadísticas.",
+      "pasos": [
+        {
+          "titulo": "Armá el grupo",
+          "texto": "Elegí tus personajes y los monstruos que van a pelear.",
+          "marca": ".lab-grilla",
+          "imagen": "laboratorio-1.png"
+        }
+      ]
+    },
+    {
+      "id": "online",
+      "titulo": "Jugar online",
+      "intro": "Uno abre la partida en su compu y los amigos entran por un link, hasta 8 personas.",
+      "pasos": [
+        {
+          "titulo": "Abrir una partida",
+          "texto": "Tocá «Jugar online» en el menú y seguí los pasos. Te da un link para mandar a tus amigos. Tu compu tiene que quedar prendida mientras juegan.",
+          "marca": ".nav-online",
+          "imagen": "online-1.png"
+        }
+      ]
+    }
+  ]
+}

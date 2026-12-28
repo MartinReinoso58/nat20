@@ -36,7 +36,7 @@ const CAMPOS = {
 const NO_EDITABLES = new Set(["slug", "foundry_uuid", "entry_kind", "item_kind", "provenance", "review", "class_identifier"]);
 
 async function vistaPropio(ruta) {
-  guardarAhora();
+  if (!(await salirDelPersonaje())) return;
   S.pj = null;
   const [modo, a, b] = (ruta || "").split("/");
   const nav = S.nav;

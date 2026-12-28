@@ -1,0 +1,2 @@
+/* La interfaz abierta por un jugador: sin lo que maneja quien hostea. */
+.reglas, [data-nav="lab"], [data-nav="propio"], .nav a[href="/anfitrion.html"] { display: none !important; }

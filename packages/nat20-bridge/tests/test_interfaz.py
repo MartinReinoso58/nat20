@@ -309,3 +309,18 @@ def test_catalogo_equipo_por_tipo_y_conjuros_por_libro(c2014: TestClient) -> Non
     libros = {s["slug"]: s["libro"] for s in cat["conjuros"]}
     assert libros["fireball"] == "Manual del Jugador"
     assert libros["toll-the-dead"] == "Guía de Xanathar para todo"
+
+
+def test_consulta_maniobras_opciones_y_reglas(c2014: TestClient) -> None:
+    comp = c2014.get("/v1/interfaz/compendio").json()
+    tipos = {o["tipo"] for o in comp["opciones"]}
+    assert {"Maniobra", "Invocación sobrenatural", "Metamagia"} <= tipos
+    derribo = next(o for o in comp["opciones"] if o["nombre"] == "Derribo")
+    ficha = c2014.get(f"/v1/interfaz/ficha/opcion/{derribo['slug']}").json()
+    assert "derribado" in ficha["descripcion"]
+    invocacion = next(o for o in comp["opciones"] if o["tipo"] == "Invocación sobrenatural")
+    assert c2014.get(f"/v1/interfaz/ficha/opcion/{invocacion['slug']}").json()["descripcion"]
+    assert {r["slug"] for r in comp["reglas"]} >= {"combate", "acciones", "descansos"}
+    agot = c2014.get("/v1/interfaz/ficha/regla/agotamiento").json()
+    assert "velocidad a la mitad" in agot["secciones"][0]["filas"][0]["descripcion"]
+    assert c2014.get("/v1/interfaz/ficha/regla/nada").status_code == 404
