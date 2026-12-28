@@ -170,7 +170,10 @@ _REGLAS: tuple[tuple[str, Callable[[_M], str]], ...] = (
         rf"feat {_Q} needs (.+)",
         lambda m: f"La dote «{_n('feats', m[1])}» pide {_requisitos(m[2])}.",
     ),
-    (r"does not take that feat|build lacks it", lambda m: "Hay elecciones de una dote que no tiene."),
+    (
+        r"does not take that feat|build lacks it",
+        lambda m: "Hay elecciones de una dote que no tiene.",
+    ),
     (rf"species {_Q} grants no feat", lambda m: "Esa raza no da ninguna dote."),
     (r"repeats skill picks", lambda m: "Elegiste la misma habilidad dos veces."),
     (
@@ -200,7 +203,10 @@ _REGLAS: tuple[tuple[str, Callable[[_M], str]], ...] = (
         rf"(?:Magic|Strixhaven) Initiate.*?: {_Q} is",
         lambda m: f"El conjuro «{_n('spells', m[1])}» no vale para esa dote.",
     ),
-    (r"Magic Initiate|magic-initiate", lambda m: "Falta algo en las elecciones de «Iniciado en la magia»."),
+    (
+        r"Magic Initiate|magic-initiate",
+        lambda m: "Falta algo en las elecciones de «Iniciado en la magia».",
+    ),
     (r"Strixhaven Initiate", lambda m: "Falta algo en las elecciones de «Iniciado de Strixhaven»."),
     (
         r"selected_choices picks .* where the build allows (.+)",
@@ -226,9 +232,15 @@ _REGLAS: tuple[tuple[str, Callable[[_M], str]], ...] = (
     (r"more than one suit of armor", lambda m: "Solo se puede llevar puesta una armadura."),
     (r"more than one Shield", lambda m: "Solo se puede llevar un escudo."),
     (r"ac_calc_mode", lambda m: "Esa forma de calcular la CA no vale con la armadura puesta."),
-    (r"does not equal the sum of classes", lambda m: "Los niveles de las clases no suman el total."),
+    (
+        r"does not equal the sum of classes",
+        lambda m: "Los niveles de las clases no suman el total.",
+    ),
     (r"needs class_slug or classes", lambda m: "Falta elegir la clase."),
-    (r"must be a positive int|levels must be positive", lambda m: "El nivel tiene que ser al menos 1."),
+    (
+        r"must be a positive int|levels must be positive",
+        lambda m: "El nivel tiene que ser al menos 1.",
+    ),
     (r"party must be non-empty", lambda m: "Falta elegir al menos un personaje."),
     (r"encounter must", lambda m: "Falta elegir al menos un enemigo."),
     (r"start cell", lambda m: "Un combatiente empieza en un lugar bloqueado o fuera del mapa."),

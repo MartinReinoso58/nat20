@@ -411,7 +411,7 @@ def _danio(dmg: Any, mod: int = 0) -> str:
         caras = getattr(p, "denomination", None)
         tipos = getattr(p, "types", None) or ()
         propia = getattr(p, "custom", None)
-        if getattr(propia, "enabled", False) and str(propia.formula).isdigit():
+        if propia is not None and propia.enabled and str(propia.formula).isdigit():
             partes.append(f"{propia.formula} {'/'.join(_dano(_valor(t)) for t in tipos)}".strip())
             continue
         if not (numero and caras):
@@ -494,7 +494,9 @@ _MARCA = re.compile(
 _CONSULTA = re.compile(r"\[\[lookup\s+@([\w.]+)([^\]]*)\]\]")
 _NOMBRE = re.compile(r"\[\[lookup\s+@name[^\]]*\]\]")
 # [[/damage 1d4 slashing average]]: un daño escrito en el texto, no el de la acción.
-_DANIO_FIJO = re.compile(r"(\d+d\d+(?:\s*[+-]\s*\d+)?)\s+(?!average\b|extended\b)([a-z]+)\b")
+_DANIO_FIJO = re.compile(
+    r"(\d+d\d+(?:\s*[+-]\s*\d+)?)\s+(?:type=)?(?!average\b|extended\b)([a-z]+)\b"
+)
 
 
 _PLANTILLA = {
@@ -700,6 +702,7 @@ _TIPOS_DANIO = (
 )
 #: La traducción respeta el orden del inglés ("un 90-pies cono"); acá se acomoda.
 _ORDEN = (
+    (r" \S+(?:/\S+)+ de daño del tipo elegido", " de daño del tipo elegido"),
     (rf"\b(\d+(?:d\d+)?(?:[+-]\d+)?) ({_TIPOS_DANIO}) de daño\b", r"\1 de daño \2"),
     (
         rf"\bun(?:a|\(a\))? {_N} de largo(?:,| y| por) {_N} de ancho (?:de )?línea",

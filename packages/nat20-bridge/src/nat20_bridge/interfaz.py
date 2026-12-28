@@ -39,12 +39,14 @@ from dnd5e_engine.rules.skills import SKILL_ABILITIES, SKILL_CODE_TO_SLUG
 from dnd5e_srd_data.listas_conjuros import cantidades_conjuros, listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
+from dnd5e_srd_data.traducciones import texto_es
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
 
 from nat20_bridge.compendio import FICHAS_COMPENDIO
 from nat20_bridge.compendio import listas as listas_compendio
 from nat20_bridge.competencias import competencias
+from nat20_bridge.errores_es import MOTIVOS, error_es
 from nat20_bridge.fichas import FICHAS, en_espanol, limpiar
 from nat20_bridge.fichas import nombre as nombre_es_o_extra
 from nat20_bridge.models import AjustesPersonaje, BuildRequest, slugify
@@ -227,7 +229,9 @@ def _catalogo_dotes(loader: AssetLoader) -> list[dict[str, Any]]:
                 "repetible": bool(feat.repeatable),
                 "nivel_minimo": max(niveles, default=0),
                 "requiere": sorted({f for p in feat.prerequisites for f in p.feats}),
-                "requisito": ", ".join(p.requirement for p in feat.prerequisites if p.requirement),
+                "requisito": ", ".join(
+                    texto_es(p.requirement) for p in feat.prerequisites if p.requirement
+                ),
             }
         )
     return filas
@@ -242,6 +246,8 @@ def catalogo(state: BridgeState) -> dict[str, Any]:
         "trasfondos": _catalogo_simple(loader, "backgrounds", "get_background"),
         "dotes": _catalogo_dotes(loader),
         "conjuros": _catalogo_conjuros(loader, _edicion(state)),
+        # Código de rechazo del motor -> frase (la web no tiene que traducir).
+        "motivos": MOTIVOS,
         "habilidades": [
             {
                 "slug": s,
@@ -831,7 +837,7 @@ def hoja(state: BridgeState, req: HojaRequest) -> dict[str, Any]:
             ajustes=ajustes_en_uso(state, req.ajustes),
         )
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
+        raise HTTPException(status_code=422, detail=error_es(exc)) from exc
     pb = derivada.proficiency_bonus
     mods = {c: _mod(getattr(member, _LARGO[c])) for c in CARACTERISTICAS}
     salvaciones = [

@@ -173,3 +173,29 @@ JavaScript sin compilar). Las rutas que usa están en `interfaz.py`:
 | `POST /v1/laboratorio/combate` | Empieza un combate a la vista; devuelve `combate` (id), `narracion` y `vista` (orden, turno actual, opciones del personaje). |
 | `GET /v1/laboratorio/combate/{id}`, `POST .../accion`, `POST .../auto`, `POST .../terminar` | Ver, hacer una acción (como un `PlayerIntent` del motor, con `actor_id`), jugar el turno de quien toque, cerrar. |
 | `GET/POST /v1/personajes`, `GET/PUT/DELETE /v1/personajes/{id}` | Personajes guardados. |
+- **Traducción**: todo lo que se ve está en español en las dos reglas, y
+  `test_traduccion.py` falla si algo queda en inglés. Los datos del motor
+  siguen en inglés: el español sale de `nombres_es.json` y
+  `descripciones_es.json` (SRD) y de `textos_es.json` (tabla propia, a mano).
+  Lo que edita el usuario se muestra tal cual. Los rechazos del motor los
+  traduce `errores_es.py`.
+
+## Para programar
+
+La página está en `packages/nat20-bridge/src/nat20_bridge/web/` (HTML, CSS y
+JavaScript sin compilar). Las rutas que usa están en `interfaz.py`:
+
+| Ruta | Qué hace |
+|---|---|
+| `GET /v1/interfaz/catalogo` | Especies, clases con subclases, trasfondos, dotes, armas, armaduras, objetos, conjuros y habilidades, con nombre en español cuando lo hay. |
+| `GET /v1/interfaz/ficha/{especie\|clase\|subclase\|trasfondo}/{slug}` | Ficha de una opción para el creador: datos armados desde el motor y rasgos con descripción sin marcado de Foundry. |
+| `POST /v1/interfaz/elecciones` | Para una construcción (`build`), lo que hay que elegir y cuántas opciones; `competencias` (idiomas y herramientas fijos; sus elecciones van con `motor: false`) e `iniciados` (cada Iniciado en la magia con sus listas). |
+| `POST /v1/interfaz/hoja` | La hoja: lo del motor más bonos de habilidades/salvaciones, iniciativa, armaduras, ataques con arma, rasgos con nombre y `conjuros_clase` (trucos, cantidad, modo conocidos/preparados y nivel máximo por clase). |
+| `GET /v1/interfaz/compendio` | Monstruos (VD, tipo, PG, CA) y estados, para el compendio (lo demás sale del catálogo). |
+| `GET /v1/interfaz/ficha/{conjuro\|objeto\|monstruo\|dote\|estado}/{slug}` | Ficha del compendio: `subtitulo`, `datos` (pares etiqueta/valor en español), `secciones` (acciones de monstruos) y `descripcion` sin marcado. |
+| `#imprimir/{id}` (página) | Hoja para imprimir; usa `/v1/interfaz/elecciones` y `/v1/interfaz/hoja` como la hoja normal. |
+| `GET /v1/laboratorio/monstruos` | Monstruos de la edición con nombre en español, VD, PG y CA. |
+| `POST /v1/laboratorio/simular` | `personajes` (nombre + datos guardados), `monstruos` (slug + cantidad), `veces`, `rondas`, `semilla`: estadísticas de muchas peleas. |
+| `POST /v1/laboratorio/combate` | Empieza un combate a la vista; devuelve `combate` (id), `narracion` y `vista` (orden, turno actual, opciones del personaje). |
+| `GET /v1/laboratorio/combate/{id}`, `POST .../accion`, `POST .../auto`, `POST .../terminar` | Ver, hacer una acción (como un `PlayerIntent` del motor, con `actor_id`), jugar el turno de quien toque, cerrar. |
+| `GET/POST /v1/personajes`, `GET/PUT/DELETE /v1/personajes/{id}` | Personajes guardados. |

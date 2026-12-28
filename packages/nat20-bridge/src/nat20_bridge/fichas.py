@@ -133,6 +133,7 @@ def limpiar(texto: str | None, largo: int = 900) -> str:
     t = re.sub(r"[ \t]*· *(?=\n|$)", "", t)
     t = re.sub(r"[ \t]*\n[ \t]*", "\n", t)
     t = re.sub(r"\n+· ", ": ", t)
+    t = re.sub(r"(\w) +([.,;])(?=\s|$)", r"\1\2", t)
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
     t = sin_repetir(t)
     if len(t) > largo:
@@ -274,6 +275,37 @@ def nombre(grupo: str, slug: str, original: str) -> str:
 
 
 _nombre = nombre
+
+#: Efectos que arma el motor con nombre propio (no son una entrada).
+_EFECTOS_ES = {
+    "dispelling-evil-and-good": "Disipar el bien y el mal",
+    "grappled": "Agarrado",
+    "hexblades-curse": "Maldición del filo maléfico",
+    "menacing-attack": "Ataque amenazador",
+    "sentinel": "Centinela",
+    "slayers-prey": "Presa del cazador de monstruos",
+    "surprised": "Sorprendido",
+    "turned": "Expulsado",
+    "vow-of-enmity": "Voto de enemistad",
+    "wild-shape": "Forma salvaje",
+    "opportunity-attack": "Ataque de oportunidad",
+}
+
+
+def nombre_libre(texto: str) -> str:
+    """El nombre en español de algo que solo viene nombrado (un efecto, una
+    reacción, un recurso), sin decir de qué tipo es."""
+    texto = texto.rsplit(":", 1)[-1]
+    slug = re.sub(r"[^a-z0-9]+", "-", re.sub("['’]", "", texto.lower())).strip("-")
+    if slug in _EFECTOS_ES:
+        return _EFECTOS_ES[slug]
+    for grupo in ("features", "spells", "conditions", "items", "feats"):
+        doc = _original(EDICION.get(), grupo, slug)
+        if doc is not None:
+            es = nombre(grupo, slug, str(doc.name))
+            return es[:1].upper() + es[1:]
+    suelto = etiqueta_es(EDICION.get(), slug.replace("-", " "))
+    return suelto[:1].upper() + suelto[1:] if suelto != slug.replace("-", " ") else texto
 
 
 def _habilidad(codigo_o_slug: str) -> str:
