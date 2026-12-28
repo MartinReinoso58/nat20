@@ -189,6 +189,8 @@ function persona(g) {
     if (g.rol !== "master") caja.append(el("p", { class: "pj-linea ayuda", text: "Todavía no eligió personaje." }));
     return caja;
   }
+  if (p.retrato) caja.classList.add("con-retrato");
+  if (p.retrato) caja.append(el("img", { class: "retrato chico", src: `/sala/retrato/${g.uid}?v=${p.retrato}`, alt: "" }));
   caja.append(el("p", { class: "pj-linea" }, el("strong", { text: p.nombre }), ` ${p.resumen}`));
   if (!p.listo) { caja.append(el("p", { class: "ayuda", text: "El personaje está a medio armar." })); return caja; }
   const pct = Math.round(100 * p.pg / Math.max(1, p.pg_max));
@@ -211,7 +213,7 @@ function persona(g) {
 const pintarMiPersonaje = hacer(async () => {
   const e = V.estado, caja = document.getElementById("mi-pj");
   const yo = e.gente.find((g) => g.uid === e.yo);
-  const { personajes } = await api("GET", "/v1/personajes");
+  const { personajes } = await api("GET", "/v1/personajes?corta=1");
   if (V.estado !== e || caja.contains(document.activeElement)) return;
   const pid = yo.personaje ? yo.personaje.pid : "";
   const base = e.url_nat20 || "/app/";

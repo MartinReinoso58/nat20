@@ -282,6 +282,23 @@ def test_subir_de_nivel_mantiene_el_danio(m: Mundo) -> None:
     assert ua not in m.campana["mesa"]
 
 
+def test_retrato(m: Mundo) -> None:
+    ana, beto = m.jugador("Ana"), m.jugador("Beto")
+    png = "data:image/png;base64,aG9sYQ=="
+    pid = ana.post("/v1/personajes", json={**PJ, "retrato": png}).json()["id"]
+    ana.put("/sala/mesa", json={"pid": pid})
+    ua = _uid(ana)
+    assert "aG9sYQ" not in beto.get("/sala/estado").text
+    assert "retrato" not in ana.get("/v1/personajes?corta=1").json()["personajes"][0]
+    assert ana.get("/v1/personajes").json()["personajes"][0]["retrato"] == png
+    r = beto.get(f"/sala/retrato/{ua}")
+    assert (r.content, r.headers["content-type"]) == (b"hola", "image/png")
+    assert beto.get(f"/sala/retrato/{_uid(beto)}").status_code == 404
+    rota = {**PJ, "retrato": "data:image/png;base64,%%%"}
+    if ana.put(f"/v1/personajes/{pid}", json=rota).status_code == 200:
+        assert beto.get(f"/sala/retrato/{ua}").status_code == 404
+
+
 def test_personaje_roto_no_rompe_la_sala(m: Mundo) -> None:
     ana = m.jugador("Ana")
     for datos in ({}, {"build": "x"}, {"build": {"species_slug": "nada", "classes": {"z": 99}}}):

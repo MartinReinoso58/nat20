@@ -12,6 +12,8 @@ La PC del que hostea corre dos aplicaciones distintas:
 from __future__ import annotations
 
 import asyncio
+import base64
+import binascii
 import hashlib
 import re
 import secrets
@@ -43,6 +45,7 @@ DURACION_SESION: Final = 12 * 3600.0
 MAX_PERSONAJES: Final = 20
 MAX_ESPERAS_POR_PERSONA: Final = 6
 
+_IMAGEN = re.compile(r"^data:(image/(?:png|jpeg|webp|gif));base64,", re.ASCII)
 _TERMINO = re.compile(r"([+-]?)(?:(\d{0,3})d(\d{1,4})|(\d{1,4}))")
 
 
@@ -420,6 +423,8 @@ class Sala:
             "pid": pid,
             "nombre": str(p["nombre"])[:60],
             "resumen": str(p.get("resumen") or "")[:120],
+            # Solo la huella: la imagen se pide una vez, con ``retrato``.
+            "retrato": self._huella(p["retrato"])[:12] if p.get("retrato") else "",
             **datos,
         }
         self.store.guardar()
@@ -450,6 +455,17 @@ class Sala:
             raise SalaError("Ese personaje está a medio armar.", 409)
         campos = ("caracteristicas", "salvaciones", "habilidades", "ataques", "iniciativa")
         return {"nombre": m["nombre"], **{k: h[k] for k in campos}}
+
+    def retrato(self, de: str) -> tuple[bytes, str]:
+        m = self.campana["mesa"].get(de)
+        imagen = (self.leer_personaje(de, m["pid"]).get("retrato") if m else None) or ""
+        tipo = _IMAGEN.match(imagen)
+        if tipo is None:
+            raise SalaError("No tiene imagen.", 404)
+        try:
+            return base64.b64decode(imagen[tipo.end() :], validate=True), tipo.group(1)
+        except binascii.Error as exc:
+            raise SalaError("Esa imagen no se puede abrir.", 404) from exc
 
     # ── chat y dados ─────────────────────────────────────────────────────────
 

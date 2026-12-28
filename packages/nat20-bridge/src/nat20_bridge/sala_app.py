@@ -345,8 +345,16 @@ def _rutas_personajes(app: FastAPI, sala: Sala) -> None:
     """Las mismas rutas que usa la interfaz, pero cada uno ve solo los suyos."""
 
     @app.get("/v1/personajes")
-    async def lista(request: Request) -> dict[str, Any]:
-        return {"personajes": sala.lista_personajes(request.state.uid)}
+    async def lista(request: Request, corta: bool = False) -> dict[str, Any]:
+        filas = sala.lista_personajes(request.state.uid)
+        if corta:  # la partida la pide seguido: sin las imágenes
+            filas = [{k: v for k, v in f.items() if k != "retrato"} for f in filas]
+        return {"personajes": filas}
+
+    @app.get("/sala/retrato/{de}")
+    async def retrato(de: str) -> Response:
+        datos, tipo = sala.retrato(de)
+        return Response(datos, media_type=tipo)
 
     @app.post("/v1/personajes")
     async def nuevo(req: PersonajeRequest, request: Request) -> dict[str, Any]:

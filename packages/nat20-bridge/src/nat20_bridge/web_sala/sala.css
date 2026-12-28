@@ -51,3 +51,6 @@ textarea { width: 100%; min-height: 6rem; resize: vertical; }
 .link { width: 100%; font-family: ui-monospace, monospace; }
 /* En el celular, primero los dados y el chat. */
 @media (max-width: 860px) { .sala > :last-child { order: -1; } }
+.persona { position: relative; }
+.persona.con-retrato { padding-right: 4.2rem; }
+.persona .retrato { position: absolute; right: .75rem; bottom: .6rem; }
