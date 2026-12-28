@@ -22,6 +22,7 @@ uv run --with playwright --with pytest-xdist pytest tests_navegador \
 | `test_creador.py` | armar un personaje entero, matriz, puntos, idiomas, cambio de reglas, guardado |
 | `test_hoja.py` | conjuros y equipo (listas completas y filtros), imagen, PG, subir de nivel, multiclase |
 | `test_pantallas.py` | inicio, combate, simulación, compendio, contenido propio, impresión, celular |
+| `test_online.py` | partida entre dos: entrar, chat, dados, personajes; sin salir a internet |
 | `test_azar.py` | clics al azar (solo si se pide) |
 
 `conocidos.py` lista los errores avisados y sin arreglar. Al arreglar uno, su

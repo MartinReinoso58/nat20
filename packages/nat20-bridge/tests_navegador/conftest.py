@@ -33,11 +33,15 @@ def pytest_collection_modifyitems(items: list[pytest.Item]) -> None:
 
 
 @pytest.fixture(scope="session")
-def servidor(tmp_path_factory: pytest.TempPathFactory) -> Iterator[str]:
+def datos(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    return tmp_path_factory.mktemp("datos")
+
+
+@pytest.fixture(scope="session")
+def servidor(datos: Path) -> Iterator[str]:
     with socket.socket() as s:
         s.bind(("127.0.0.1", 0))
         puerto = s.getsockname()[1]
-    datos = tmp_path_factory.mktemp("datos")
     registro = (datos / "motor.log").open("w")
     proc = subprocess.Popen(
         [
@@ -102,7 +106,7 @@ def pagina(navegador: Any, servidor: str, motor: httpx.Client) -> Iterator[Any]:
     pag = ctx.new_page()
     pag.set_default_timeout(8000)
     errores: list[str] = []
-    pag.on("pageerror", lambda e: errores.append(f"JavaScript: {e}"))
+    pag.on("pageerror", lambda e: errores.append(f"JavaScript: {e.stack or e}"))
     pag.on(
         "response", lambda r: errores.append(f"{r.status} en {r.url}") if r.status >= 500 else None
     )

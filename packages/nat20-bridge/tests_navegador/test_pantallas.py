@@ -212,8 +212,9 @@ def test_compendio_filtros(pagina, motor, edicion):
         abrir(pagina, f"#compendio/{seccion}")
         cuenta = pagina.locator(".comp-cuenta")
         total = int(cuenta.inner_text().split()[0])
-        for i in range(pagina.locator(".comp-filtros select").count()):
-            filtro = pagina.locator(".comp-filtros select").nth(i)
+        filtros = pagina.locator(".comp-filtros label:not(:has-text('Ordenar')) select")
+        for i in range(filtros.count()):
+            filtro = filtros.nth(i)
             valores = [
                 v for v in filtro.locator("option").evaluate_all("o => o.map(x => x.value)") if v
             ]
@@ -228,3 +229,80 @@ def test_compendio_filtros(pagina, motor, edicion):
             if i == 0:  # nivel, tipo, desafío...: cada cosa cae en una sola opción
                 assert suma == total, f"{seccion}: {suma} de {total}"
     assert not vacios
+
+
+def test_buscador_general_no_come_letras(pagina):
+    abrir(pagina, "#inicio")
+    pagina.get_by_label("Buscar en todo").click()
+    for trozo in ("bola", " ", "de", " ", "fuego"):
+        pagina.keyboard.type(trozo, delay=50)
+        pagina.wait_for_timeout(400)
+    expect(pagina.get_by_label("Buscar en todo")).to_have_value("bola de fuego")
+    expect(pagina.locator(".resultados-busqueda a").first).to_contain_text("Bola de fuego")
+
+
+def test_dados(pagina):
+    abrir(pagina, "#inicio")
+    pagina.locator(".boton-dados").click()
+    dados = pagina.locator("#panel-dados")
+    for formula, minimo, maximo in (("2d6+3", 5, 15), ("1d20 - 1", 0, 19), ("4d4", 4, 16)):
+        dados.locator(".dados-formula").fill(formula)
+        dados.locator(".dados-libre button").click()
+        assert minimo <= int(dados.locator(".dados-total").inner_text()) <= maximo
+    dados.locator(".dados-formula").fill("abc")
+    dados.locator(".dados-libre button").click()
+    expect(pagina.locator("#aviso")).to_contain_text("No entiendo esa fórmula")
+    pagina.reload()
+    pagina.locator(".boton-dados").click()
+    expect(dados).not_to_contain_text("null", timeout=1000)
+
+
+@pytest.mark.parametrize("edicion", ["2014", "2024"])
+def test_compendio_alfabetico(pagina, motor, edicion):
+    """Todo se abre en orden alfabético (pedido de Martin)."""
+    motor.put("/v1/modos", json={"edicion": edicion})
+    abrir(pagina, "#compendio/razas")
+    secciones = pagina.locator(".comp-secciones a").evaluate_all(
+        "a => a.map(x => x.hash.split('/')[1])"
+    )
+    assert len(secciones) == 11
+    for seccion in secciones:
+        abrir(pagina, f"#compendio/{seccion}")
+        lista = ".comp-resultados > .comp-item > span, .comp-resultados summary > span"
+        assert pagina.locator(lista).count() > 3
+        assert pagina.locator(lista).evaluate_all("""(s) => {
+          const n = s.map((x) => normal(x.textContent)), o = [...n].sort((a, b) => a.localeCompare(b, 'es'));
+          return n.every((x, i) => x === o[i]); }"""), seccion
+
+
+@pytest.mark.parametrize("seccion", ["objetos", "conjuros", "monstruos", "subclases"])
+def test_compendio_orden(pagina, seccion):
+    """Ordenado por libro, tipo, etc.: no se corta sin avisar y los grupos van en orden."""
+    abrir(pagina, f"#compendio/{seccion}")
+    total = int(pagina.locator(".comp-cuenta").inner_text().split()[0])
+    orden = pagina.locator(".comp-filtros label", has_text="Ordenar").locator("select")
+    for valor in orden.locator("option").evaluate_all("o => o.map(x => x.value)"):
+        orden.select_option(valor)
+        assert (
+            pagina.locator(".comp-item").count() == total
+            or pagina.locator(".comp-resultados .ayuda").count()
+        ), f"{valor}: cortado sin aviso"
+        if valor == "clase":
+            assert pagina.locator(
+                ".comp-grupo"
+            ).evaluate_all("""(g) => {
+              const n = g.map((x) => normal(x.textContent)); return n.join() === [...n].sort().join(); }""")
+
+
+def test_ayuda(pagina):
+    abrir(pagina, "#ayuda")
+    temas = pagina.locator(".ayuda-temas a")
+    for i in range(temas.count()):
+        temas.nth(i).click()
+        expect(pagina.locator(".ayuda-tema h2")).to_have_text(temas.nth(i).inner_text())
+        fotos = pagina.locator(".ayuda-paso img")
+        for k in range(fotos.count()):
+            fotos.nth(k).scroll_into_view_if_needed()
+            pagina.wait_for_function(
+                "k => document.querySelectorAll('.ayuda-paso img')[k].naturalWidth > 0", arg=k
+            )

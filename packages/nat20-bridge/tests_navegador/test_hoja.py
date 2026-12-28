@@ -88,7 +88,6 @@ def test_subir_de_nivel(pagina, crear, motor):
     pagina.locator(".boton-subir").click()
     pagina.locator(".tarjeta-opcion", has_text="Guerrero 2").click()
     paso(pagina, "Listo")
-    esperar_guardado(pagina)
     pagina.get_by_role("button", name="Ver la hoja completa").click()
     expect(pagina.locator(".pestanas")).to_be_visible()
     esperar_calculo(pagina)
@@ -112,14 +111,30 @@ def test_cancelar_la_subida(pagina, crear, motor, espera_ms):
 
 
 def test_salir_a_mitad_de_la_subida_no_sube(pagina, crear, motor):
-    """Irse sin terminar (Inicio, o recargar) no debería dejar el nivel subido."""
+    """Recargar o irse sin terminar no deja el nivel subido."""
     pid = crear()
     abrir(pagina, f"#subir/{pid}")
     pagina.locator(".tarjeta-opcion", has_text="Guerrero 2").click()
-    esperar_guardado(pagina)
+    pagina.wait_for_timeout(1200)
+    pagina.on("dialog", lambda d: d.accept())
     pagina.reload()
     esperar_calculo(pagina)
     expect(pagina.locator(".tarjeta-opcion").first).to_contain_text("Guerrero 2")
+    assert motor.get(f"/v1/personajes/{pid}").json()["datos"]["build"]["classes"] == {"fighter": 1}
+
+
+def test_salir_con_la_subida_completa_avisa(pagina, crear, motor):
+    """En «Listo», irse por el menú no puede perder la subida sin decir nada."""
+    pid = crear()
+    abrir(pagina, f"#subir/{pid}")
+    pagina.locator(".tarjeta-opcion", has_text="Guerrero 2").click()
+    paso(pagina, "Listo")
+    preguntas: list[str] = []
+    pagina.on("dialog", lambda d: (preguntas.append(d.message), d.accept()))
+    pagina.locator("nav [data-nav=inicio]").click()
+    pagina.wait_for_timeout(1000)
+    clases = motor.get(f"/v1/personajes/{pid}").json()["datos"]["build"]["classes"]
+    assert clases == {"fighter": 2} or preguntas or pagina.locator("#aviso:visible").count()
 
 
 def test_multiclase_y_subclases(pagina, crear):
@@ -182,15 +197,15 @@ def test_subir_sin_elegir_clase_no_muestra_null(pagina, crear):
     ("edicion", "build"),
     [("2014", {"species_slug": "variant-human"}), ("2024", {"background_slug": "sage"})],
 )
-def test_repartir_puntos_no_muestra_error_en_ingles(pagina, crear, motor, edicion, build):
-    """Con los puntos a medio repartir no va un error rojo en inglés."""
+def test_repartir_puntos_no_muestra_error(pagina, crear, motor, edicion, build):
+    """Con los puntos a medio repartir no va un error rojo."""
     abrir(pagina, f"#pj/{crear(edicion=edicion, **build)}")
     expect(pagina.locator(".error-motor")).to_be_hidden()
     mas = pagina.locator(".eleccion .chip button", has_text="+").first
     with pagina.expect_response("**/v1/interfaz/hoja"):
         mas.click()
     pagina.wait_for_timeout(200)
-    assert "must spend" not in pagina.locator(".error-motor").inner_text()
+    expect(pagina.locator(".error-motor")).to_be_hidden(timeout=1500)
 
 
 PNG = base64.b64decode(
