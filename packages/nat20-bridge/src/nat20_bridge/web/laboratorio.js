@@ -238,14 +238,20 @@ function traducirMotivo(m) {
   return ({ no_action_economy: "no le quedan acciones para eso este turno.", target_invalid: "ese objetivo no vale.",
     out_of_range: "está fuera de alcance.", no_llega: "se acercó, pero no le alcanzó el movimiento para llegar a pegarle.",
     insufficient_movement: "no le alcanza el movimiento.", sin_lugar: "no hay lugar libre para acercarse.", speed_zero: "su velocidad es 0.", no_spellcasting: "no puede lanzar ese conjuro.", combat_ended: "el combate terminó.",
-    action_unavailable: "esa acción no está disponible." })[m] || m;
+    action_unavailable: "esa acción no está disponible." })[m] || (S.catalogo.motivos || {})[m] || m;
 }
 
 async function hastaMiTurno() {
-  for (let i = 0; i < 60; i++) {
-    if (!document.querySelector(".laboratorio")) return;  // se fue a otra pantalla
-    const v = await pasoCombate("auto");
-    if (!v || v.terminado || v.es_personaje) return;
+  if (L.jugando) return;  // un segundo clic no arranca otro bucle
+  L.jugando = true;
+  try {
+    for (let i = 0; i < 60; i++) {
+      if (!document.querySelector(".laboratorio")) return;  // se fue a otra pantalla
+      const v = await pasoCombate("auto");
+      if (!v || v.terminado || v.es_personaje) return;
+    }
+  } finally {
+    L.jugando = false;
   }
 }
 

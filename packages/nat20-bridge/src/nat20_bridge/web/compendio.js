@@ -134,7 +134,7 @@ function pintarFiltrosCompendio(sec) {
 // Familia de una raza: Elfo, Enano, Genasi... ("Elfo de los bosques" → "Elfo").
 // Si no es de una familia conocida, su primera palabra.
 const FAMILIAS_RAZA = [
-  [/semielf|half-?elf/, "Semielfo"], [/semiorc|half-?orc/, "Semiorco"], [/\belf|elfo/, "Elfo"], [/enan|dwarf|duergar/, "Enano"],
+  [/semielf|half-?elf/, "Semielfo"], [/semiorc|half-?orc/, "Semiorco"], [/\belf|elfo|eladrin/, "Elfo"], [/enan|dwarf|duergar/, "Enano"],
   [/median|halfling/, "Mediano"], [/gnom|gnome/, "Gnomo"], [/genasi/, "Genasi"], [/human|humano/, "Humano"],
   [/tiefling/, "Tiefling"], [/aasimar/, "Aasimar"], [/draconid|dragonborn/, "Dracónido"], [/cambiaform|shifter/, "Cambiaformas"],
 ];
