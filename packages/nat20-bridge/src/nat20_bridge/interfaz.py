@@ -40,7 +40,7 @@ from dnd5e_srd_data.listas_conjuros import cantidades_conjuros, listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 from nat20_bridge.compendio import FICHAS_COMPENDIO
 from nat20_bridge.compendio import listas as listas_compendio
@@ -140,6 +140,10 @@ def _catalogo_simple(loader: AssetLoader, categoria: str, getter: str) -> list[d
     return _ordenar(filas)
 
 
+def _texto_enum(v: Any) -> str:
+    return str(getattr(v, "value", v) or "")
+
+
 def _catalogo_objetos(loader: AssetLoader) -> dict[str, list[dict[str, Any]]]:
     armas, armaduras, objetos = [], [], []
     for slug in loader.list_slugs("items"):
@@ -153,10 +157,13 @@ def _catalogo_objetos(loader: AssetLoader) -> dict[str, list[dict[str, Any]]]:
             "sintonia": bool(item.requires_attunement),
             "magico": bool(getattr(item, "magical", False)) or item.item_kind == "magic_item",
         }
+        if fila["magico"]:
+            fila["rareza"] = _texto_enum(item.rarity)
         if item.item_kind == "weapon":
+            fila["categoria"] = _texto_enum(getattr(item, "weapon_category", None))
             armas.append(fila)
         elif item.item_kind == "armor":
-            fila["categoria"] = getattr(item, "armor_category", None)
+            fila["categoria"] = _texto_enum(getattr(item, "armor_category", None))
             armaduras.append(fila)
         objetos.append(fila)
     return {
@@ -164,6 +171,16 @@ def _catalogo_objetos(loader: AssetLoader) -> dict[str, list[dict[str, Any]]]:
         "armaduras": _ordenar(armaduras),
         "objetos": _ordenar(objetos),
     }
+
+
+def _libro(slug: str, entrada: Any) -> str:
+    """Libro de origen. Lo del SRD está en el Manual del Jugador de su edición."""
+    if slug.startswith("hb-"):
+        return "Contenido propio"
+    url = str(getattr(getattr(entrada, "provenance", None), "source_url", None) or "")
+    if not url.startswith("libro:"):
+        return "Manual del Jugador"
+    return url.removeprefix("libro:").removesuffix(" (2014)")
 
 
 def _catalogo_conjuros(loader: AssetLoader, edicion: str) -> list[dict[str, Any]]:
@@ -185,6 +202,7 @@ def _catalogo_conjuros(loader: AssetLoader, edicion: str) -> list[dict[str, Any]
                 "concentracion": bool(sp.concentration),
                 "ritual": bool(sp.ritual),
                 "clases": sorted(por_conjuro.get(slug, [])),
+                "libro": _libro(slug, sp),
             }
         )
     return sorted(filas, key=lambda f: (f["nivel"], f["nombre"].lower()))
@@ -907,6 +925,7 @@ class PersonajesStore:
                 "nombre": p.get("nombre", "Sin nombre"),
                 "edicion": p.get("edicion"),
                 "resumen": p.get("resumen", ""),
+                "retrato": p.get("retrato"),
                 "actualizado": p.get("actualizado", ""),
             }
             for pid, p in self._datos.items()
@@ -930,6 +949,10 @@ class PersonajesStore:
         return True
 
 
+_RETRATO_MAX = 400_000
+_RETRATO = re.compile(r"^data:image/(png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$")
+
+
 class PersonajeRequest(BaseModel):
     """Un personaje como lo guarda la interfaz. ``build`` y ``elecciones`` se
     guardan tal cual; el bridge no los interpreta al guardar."""
@@ -938,6 +961,15 @@ class PersonajeRequest(BaseModel):
     edicion: str | None = None
     resumen: str = ""
     datos: dict[str, Any] = Field(default_factory=dict)
+    # Imagen del personaje, ya achicada en el navegador (data:image/...;base64).
+    retrato: str | None = Field(default=None, max_length=_RETRATO_MAX)
+
+    @field_validator("retrato")
+    @classmethod
+    def _retrato_es_imagen(cls, v: str | None) -> str | None:
+        if v is not None and not _RETRATO.match(v):
+            raise ValueError("el retrato tiene que ser una imagen PNG, JPEG, WebP o GIF")
+        return v or None
 
 
 _ID = re.compile(r"^[a-z0-9]{1,32}$")

@@ -155,6 +155,11 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
   border-bottom: 1px solid #f3ece0; gap: .5rem; }
 .resultado:last-child { border-bottom: 0; }
 .resultado small { color: var(--tinta-suave); }
+.resultados.altos { max-height: 26rem; }
+.resultados .grupo { position: sticky; top: 0; margin: 0; padding: .35rem .6rem; background: #efe5d1; font-size: .9rem; }
+.resultados .grupo-libro { margin: 0; padding: .3rem .6rem; background: #fbf7ef; color: var(--tinta-suave); font-size: .8rem; }
+.mis-items .grupo { margin: .4rem 0 0; font-size: .9rem; }
+.filtro-chips { align-items: center; margin-bottom: .5rem; }
 .mis-items { display: flex; flex-direction: column; gap: .3rem; margin-top: .6rem; }
 .mi-item { display: flex; align-items: center; gap: .6rem; justify-content: space-between; padding: .35rem .6rem;
   background: #fbf7ef; border-radius: 7px; }
@@ -336,3 +341,18 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
   a { color: inherit; text-decoration: none; }
 }
 .lista-gastos { margin: .3rem 0 .4rem; padding-left: 1.1rem; line-height: 1.6; }
+
+/* Pestañas del equipo: armas, armaduras, equipo de aventuras, mágicos */
+.pestanias-equipo { display: flex; flex-wrap: wrap; gap: .25rem; border-bottom: 2px solid var(--borde); margin-bottom: .6rem; }
+.pestanias-equipo button { border: 0; background: none; padding: .45rem .8rem; cursor: pointer; font: inherit; color: var(--tinta-suave); border-bottom: 3px solid transparent; margin-bottom: -2px; }
+.pestanias-equipo button.activo { color: var(--rojo); border-bottom-color: currentColor; font-weight: 600; }
+
+/* Imagen del personaje */
+.caja-retrato { display: flex; flex-direction: column; align-items: center; gap: .15rem; align-self: center; }
+.retrato-boton { border: 0; padding: 0; background: none; cursor: pointer; border-radius: 50%; }
+.retrato { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--oro); display: block; background: var(--papel); }
+.retrato.vacio { display: flex; align-items: center; justify-content: center; font-size: .75rem; color: var(--tinta-suave); border-style: dashed; }
+.retrato.chico { width: 44px; height: 44px; font-size: 1.1rem; font-family: Georgia, serif; color: var(--rojo); flex: none; }
+.enlace-chico { border: 0; background: none; color: var(--tinta-suave); font-size: .75rem; cursor: pointer; text-decoration: underline; padding: 0; }
+.tarjeta-cabeza { display: flex; align-items: center; gap: .6rem; }
+.i-retrato { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 1px solid #999; margin-right: .6rem; }

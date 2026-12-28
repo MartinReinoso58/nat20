@@ -125,7 +125,8 @@ function hojaImpresa(p, H, E) {
 
   return el("article", { class: "hoja-impresa" },
     el("header", { class: "i-cabecera" },
-      el("div", {}, el("h1", { text: p.nombre }),
+      p.retrato ? el("img", { class: "i-retrato", src: p.retrato, alt: "" }) : null,
+      el("div", { style: "flex:1" }, el("h1", { text: p.nombre }),
         el("p", { text: [nombreDe(c.especies, b.species_slug), clases, sub ? sub.nombre : null, nombreDe(c.trasfondos, b.background_slug)].filter(Boolean).join(" · ") })),
       el("p", { class: "i-reglas", text: `D&D 5e · reglas ${H.edicion}` })),
     el("div", { class: "i-cajas" },
