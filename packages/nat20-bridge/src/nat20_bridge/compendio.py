@@ -9,14 +9,18 @@ en palabras propias para lo agregado de los libros)."""
 from __future__ import annotations
 
 import re
+from types import SimpleNamespace
 from typing import Any
 
+from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG
 from dnd5e_srd_data.descripciones import nombre_accion_es
 from dnd5e_srd_data.listas_conjuros import clases_del_conjuro
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
+from dnd5e_srd_data.traducciones import accion_propia, corregir, etiqueta_es, texto_es
 
 from nat20_bridge.fichas import accion_en_espanol, en_espanol, limpiar, nombre
+from nat20_bridge.marcas import car_de_habilidad, marca, prueba, salvacion
 
 _ESCUELA = {
     "abj": "Abjuración",
@@ -178,11 +182,17 @@ _ALINEAMIENTO = {
     "neutral evil": "neutral malvado",
     "chaotic evil": "caótico malvado",
     "unaligned": "sin alineamiento",
-    "any alignment": "cualquier alineamiento",
-    "any non-good alignment": "cualquier alineamiento no bueno",
-    "any non-lawful alignment": "cualquier alineamiento no legal",
-    "any chaotic alignment": "cualquier alineamiento caótico",
-    "any evil alignment": "cualquier alineamiento malvado",
+    **{
+        f"any{en}{fin}": f"cualquier alineamiento{es}"
+        for en, es in {
+            "": "",
+            " non-good": " no bueno",
+            " non-lawful": " no legal",
+            " chaotic": " caótico",
+            " evil": " malvado",
+        }.items()
+        for fin in ("", " alignment")
+    },
 }
 
 
@@ -229,18 +239,18 @@ def _tiempo(ct: Any) -> str:
         tiempo = _cantidad(ct.value, tiempo)
     elif ct.value and ct.value > 1:
         tiempo = f"{ct.value} {tiempo}"
-    return f"{tiempo} ({ct.condition})" if ct.condition else tiempo
+    return f"{tiempo} ({texto_es(ct.condition)})" if ct.condition else tiempo
 
 
 def _alcance(r: Any) -> str:
     unidad = _valor(r.units)
     if unidad == "ft":
-        alcance = f"{r.value} pies"
+        alcance = f"{r.value} pies" if r.value else "según el nivel"
     elif unidad == "mi":
         alcance = _cantidad(r.value, "milla")
     else:
         alcance = _ALCANCE.get(unidad, unidad)
-    return f"{alcance} ({r.special})" if r.special else alcance
+    return f"{alcance} ({texto_es(r.special)})" if r.special else alcance
 
 
 def _duracion(d: Any) -> str:
@@ -263,7 +273,7 @@ def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict
     componentes = [c for c in ("V", "S", "M") if c in tiene]
     comp = ", ".join(componentes)
     if sp.materials.value:
-        comp += f" ({sp.materials.value})"
+        comp += f" ({texto_es(sp.materials.value)})"
     clases = [_CLASES.get(c, c) for c in clases_del_conjuro(edicion, slug)]
     extras = [t for t, si in (("ritual", sp.ritual), ("concentración", sp.concentration)) if si]
     return {
@@ -349,7 +359,8 @@ def ficha_objeto(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[
         datos.append(
             [
                 "Sintonía",
-                re.sub(r"@\w+\[[^\]]*$", "", limpiar(it.attunement_constraint)).strip() or "sí",
+                re.sub(r"@\w+\[[^\]]*$", "", limpiar(texto_es(it.attunement_constraint))).strip()
+                or "sí",
             ]
         )
     if it.uses and it.uses.max:
@@ -399,6 +410,10 @@ def _danio(dmg: Any, mod: int = 0) -> str:
         numero = getattr(p, "number", None)
         caras = getattr(p, "denomination", None)
         tipos = getattr(p, "types", None) or ()
+        propia = getattr(p, "custom", None)
+        if getattr(propia, "enabled", False) and str(propia.formula).isdigit():
+            partes.append(f"{propia.formula} {'/'.join(_dano(_valor(t)) for t in tipos)}".strip())
+            continue
         if not (numero and caras):
             continue
         dado = f"{numero}d{caras}"
@@ -408,40 +423,187 @@ def _danio(dmg: Any, mod: int = 0) -> str:
     return "Daño: " + " + ".join(partes) if partes else ""
 
 
-def _salvacion(act: Any) -> str:
+def _cd(m: Any, dc: Any) -> str:
+    """La CD de una actividad: un número escrito o la que sale del monstruo."""
+    formula = str(getattr(dc, "formula", "") or "")
+    if formula.isdigit():
+        return formula
+    calculo = _valor(getattr(dc, "calculation", "") or "")
+    pasiva = re.match(r"@skills\.(\w+)\.passive", formula)
+    if pasiva:
+        return str(10 + _bono_habilidad(m, pasiva.group(1)))
+    car = re.match(r"@abilities\.(\w+)\.dc", formula)
+    if car or calculo in _CAR:
+        valor = getattr(m.ability_scores, car.group(1) if car else calculo, 10)
+        return str(8 + m.proficiency_bonus + _mod(valor))
+    if "@prof" in formula:
+        # Sin característica a la vista, las CD del bloque salen de Constitución.
+        mod = _mod(m.ability_scores.con) if "@mod" in formula else 0
+        return str(8 + m.proficiency_bonus + mod)
+    return ""
+
+
+def _bono_habilidad(m: Any, codigo: str) -> int:
+    slug = SKILL_CODE_TO_SLUG.get(codigo, codigo)
+    bono = m.skills.model_dump().get(slug)
+    if bono is not None:
+        return int(bono)
+    return _mod(getattr(m.ability_scores, car_de_habilidad(slug), 10))
+
+
+def _salvacion(m: Any, act: Any, larga: bool = False) -> str:
     sv = getattr(act, "save", None)
     if sv is None:
         return "salvación"
-    habilidades = [_CAR.get(_valor(a), _valor(a)) for a in (getattr(sv, "ability", None) or ())]
-    cd = getattr(getattr(sv, "dc", None), "formula", "") or ""
-    texto = "/".join(habilidades) or "salvación"
+    cars = [_valor(a) for a in (sv.ability or ())]
+    cd = _cd(m, getattr(sv, "dc", None))
+    if larga:
+        return salvacion(cars, cd)
+    texto = "/".join(_CAR.get(c, c) for c in cars) or "salvación"
     return f"CD {cd} {texto}" if cd else texto
 
 
-_MARCA = re.compile(r"\[\[/(attack|damage|save|item)\s*([^\]]*)\]\](?:\{([^}]*)\})?")
-_CONSULTA = re.compile(r"\[\[lookup\s+@([\w.]+)[^\]]*\]\]")
+def _prueba(m: Any, act: Any, resto: str) -> str:
+    """[[/check]]: lo que diga la marca y, si falta, lo de la actividad."""
+    ck = getattr(act, "check", None)
+    dado = dict(re.findall(r"(\w+)=(\S+)", resto))
+    habilidades = [dado["skill"]] if "skill" in dado else list(getattr(ck, "associated", ()) or ())
+    car = dado.get("ability") or _valor(getattr(ck, "ability", "") or "")
+    cd = dado.get("dc", "")
+    if not cd.isdigit():
+        cd = _cd(m, SimpleNamespace(formula=cd) if cd else getattr(ck, "dc", None))
+    return prueba(car, habilidades, cd)
+
+
+def _curacion(m: Any, act: Any, resto: str) -> str:
+    cura = getattr(act, "healing", None)
+    numero, caras = getattr(cura, "number", None), getattr(cura, "denomination", None)
+    bono = str(getattr(cura, "bonus", "") or "")
+    car = re.match(r"@abilities\.(\w+)\.mod", bono)
+    if car:
+        bono = str(_mod(getattr(m.ability_scores, car.group(1), 10)))
+    texto = f"{numero}d{caras}" if numero and caras else ""
+    if bono.lstrip("+-").isdigit() and int(bono):
+        texto += _signo(int(bono)) if texto else bono
+    return f"{texto} puntos de golpe" + (" temporales" if "temp" in resto.split() else "")
+
+
+_MARCA = re.compile(
+    r"\[\[/(attack|damage|save|item|check|healing|heal)\b\s*([^\]]*)\]\](?:\{([^}]*)\})?"
+)
+_CONSULTA = re.compile(r"\[\[lookup\s+@([\w.]+)([^\]]*)\]\]")
 _NOMBRE = re.compile(r"\[\[lookup\s+@name[^\]]*\]\]")
 # [[/damage 1d4 slashing average]]: un daño escrito en el texto, no el de la acción.
 _DANIO_FIJO = re.compile(r"(\d+d\d+(?:\s*[+-]\s*\d+)?)\s+([a-z]+)\b")
 
 
-def _consulta(m: Any, clave: str) -> str:
+_PLANTILLA = {
+    "cone": "cono",
+    "cube": "cubo",
+    "cylinder": "cilindro",
+    "line": "línea",
+    "sphere": "esfera",
+}
+_OBJETIVO = {"creature": "criatura", "enemy": "enemigo", "ally": "aliado", "object": "objeto"}
+_UNIDAD = {"ft": "pies", "minute": "minuto", "hour": "hora", "round": "asalto", "day": "día"}
+
+
+def _campo(objeto: Any, ruta: str) -> Any:
+    for parte in ruta.split("."):
+        objeto = getattr(objeto, re.sub(r"([A-Z])", r"_\1", parte).lower(), None)
+    return objeto
+
+
+def _cd_conjuros(m: Any) -> str:
+    """La CD de sus conjuros, con la característica que nombra el bloque."""
+    for a in (*m.actions, *m.special_abilities, *m.legendary_actions):
+        visto = re.search(r"(?:using|uses) (\w+) as (?:the|its) spellcasting", a.description or "")
+        if visto:
+            car = visto.group(1)[:3].lower()
+            return str(8 + m.proficiency_bonus + _mod(getattr(m.ability_scores, car, 10)))
+    return ""
+
+
+def _consulta(m: Any, accion: Any, ruta: str, resto: str) -> str:
+    """[[lookup @save.dc.value activity=...]]: un dato del bloque o de la acción."""
+    clave = ruta.lower()
     if "legact" in clave and m.legendary_action_uses:
         return f"Puede hacer {m.legendary_action_uses} acciones legendarias por ronda."
     if "legres" in clave and m.legendary_resistance_uses:
         return f"{m.legendary_resistance_uses}/día"
-    return ""
+    if ruta == "attributes.spell.dc":
+        return _cd_conjuros(m)
+    if ruta.startswith(("skills.", "abilities.")):
+        return _cd(m, SimpleNamespace(formula=f"@{ruta}"))
+    if ruta == "item.requirements":
+        return "muere fuera de su plano"
+    pedida = re.search(r"activity=(\w+)", resto)
+    acto = next(
+        (a for a in accion.activities if pedida is None or a.id == pedida.group(1)),
+        next(iter(accion.activities), None),
+    )
+    if ruta.startswith("item.range."):
+        alcance = getattr(acto, "range", None)
+        valor = _campo(alcance, ruta.removeprefix("item.range."))
+        return str(valor or getattr(alcance, "value", None) or "")
+    if ruta in ("save.dc.value", "check.dc.value", "save.dc.formula", "check.dc.formula"):
+        return _cd(m, _campo(acto, ruta.rsplit(".", 1)[0]))
+    if ruta == "damage.onSave":
+        return "Mitad" if "capitalize" in resto else "mitad"
+    if ruta == "healing.formula":
+        return _curacion(m, acto, "").removesuffix(" puntos de golpe")
+    if ruta == "target.affects.labels.statblock":
+        cuantas = str(_campo(acto, "target.affects.count") or "")
+        tipo = _valor(_campo(acto, "target.affects.type") or "creature")
+        return f"{'una' if cuantas == '1' else 'cada'} {_OBJETIVO.get(tipo, 'criatura')}"
+    valor = _campo(acto, ruta)
+    texto = "" if valor is None else _valor(valor)
+    for tabla, final in ((_PLANTILLA, "template.type"), (_OBJETIVO, "affects.type")):
+        if ruta.endswith(final):
+            return tabla.get(texto, texto)
+    if ruta.endswith("units"):
+        return _UNIDAD.get(texto, texto)
+    return limpiar(texto_es(texto))
+
+
+def nombre_accion(edicion: str, monstruo: str, original: str) -> str:
+    """El nombre de una acción o rasgo en español (o el original)."""
+    es = nombre_accion_es(edicion, monstruo, original)
+    return corregir(es) if es else accion_propia(original) or original
 
 
 def _texto_accion(m: Any, accion: Any, loader: AssetLoader | None = None) -> str:
-    act = next(iter(accion.activities), None)
+    edicion = str(getattr(loader, "edition", "2024"))
+    crudo = accion.description or ""
+
+    def actividad(resto: str, campo: str) -> Any:
+        """La que nombra la marca (``activity=...``) o la primera que sirve."""
+        pedida = re.search(r"activity=(\w+)", resto)
+        actos = list(accion.activities)
+        for a in actos:
+            if pedida and a.id == pedida.group(1):
+                return a
+        con_campo = [a for a in actos if getattr(a, campo, None)]
+        if campo == "damage" and "extended" not in resto:
+            con_campo = [a for a in con_campo if a.damage.parts] or con_campo
+        return next(iter(con_campo or actos), None)
+
+    def etiqueta_de(texto: str) -> str:
+        es = nombre_accion_es(edicion, m.slug, texto)
+        return corregir(es) if es else etiqueta_es(edicion, texto)
 
     def reemplazar(x: re.Match[str]) -> str:
         cual, resto, etiqueta = x.group(1), x.group(2).strip(), x.group(3)
         if etiqueta:
-            return etiqueta
+            return etiqueta_de(etiqueta)
         if cual == "item":
-            return resto
+            if re.fullmatch(r"\.?mm\w+(\.\w+)*|\.\w+", resto):
+                # Un identificador interno: el nombre está en el texto original.
+                visto = re.search(r"\[\[/item " + re.escape(resto) + r"\]\]\{([^}]*)\}", crudo)
+                return etiqueta_de(visto.group(1)) if visto else "Lanzamiento de conjuros"
+            return etiqueta_de(re.sub(r"\s*activity=.*", "", resto))
+        campo = {"attack": "attack", "damage": "damage", "save": "save", "check": "check"}
+        act = actividad(resto, campo.get(cual, "healing"))
         if act is None:
             return ""
         if cual == "attack":
@@ -451,16 +613,26 @@ def _texto_accion(m: Any, accion: Any, loader: AssetLoader | None = None) -> str
             if fija:
                 tipo = fija.group(2).lower()
                 return f"{fija.group(1)} {nombre('damage_types', tipo, tipo)}"
+            if re.match(r"\d", resto):
+                return marca("damage", resto) or ""
             if getattr(act, "attack", None) is not None:
-                return _ataque(m, act)[1]
-            return _danio(getattr(act, "damage", None)).removeprefix("Daño: ")
-        return _salvacion(act)
+                danio = _ataque(m, act)[1]
+            else:
+                danio = _danio(getattr(act, "damage", None))
+            return danio if "extended" in resto else danio.removeprefix("Daño: ")
+        if cual == "check":
+            return _prueba(m, act, resto)
+        if cual in ("heal", "healing"):
+            return _curacion(m, act, resto)
+        return _salvacion(m, act, larga="format=long" in resto)
 
     original = accion_en_espanol(loader, m.slug, accion) if loader else accion.description
     texto = _MARCA.sub(reemplazar, original or "")
+    # "Golpe (solo forma de vampiro){Golpe}": la etiqueta repite el nombre.
+    texto = re.sub(r"(?<=[\w)])\{[^{}]+\}", "", texto)
     quien = nombre("monsters", m.slug, m.name).lower()
     texto = _NOMBRE.sub(quien, texto)
-    texto = _CONSULTA.sub(lambda x: _consulta(m, x.group(1)), texto)
+    texto = _CONSULTA.sub(lambda x: _consulta(m, accion, x.group(1), x.group(2)), texto)
     texto = texto.replace("{monster}", quien).replace("{creature}", quien).replace("{type}", quien)
     if "{size}" in texto:
         # "de tamaño {size} o más pequeña": un tamaño menos que el monstruo.
@@ -470,7 +642,64 @@ def _texto_accion(m: Any, accion: Any, loader: AssetLoader | None = None) -> str
     # La traducción de 2014 repite el nombre en negrita al principio.
     texto = re.sub(r"^((?:\s*<[^>]+>)*)\s*\*\*[^*]+\*\*\s*", r"\1", texto)
     texto = texto.replace("**", "")
-    return _prefijo(accion) + limpiar(texto, 1500).replace(". .", ".")
+    return _prefijo(accion) + _ordenar(limpiar(texto, 1500), quien)
+
+
+# Nombres de monstruo que son femeninos (la traducción dice "el [[nombre]]").
+_FEMENINOS = frozenset(
+    "alfombra araña armadura arpía avispa bestia broza bruja cabra comadreja dríada draña erinia "
+    "esfinge espada estirge gárgola hidra hiena lagartija lamia lechuza mantícora marilith medusa "
+    "momia mula musaraña naga orca pantera quimera rana rata saga salamandra serpiente sombra "
+    "tarasca víbora yegua".split()
+)
+_N = r"(\d+)[- ]pies"
+_TIPOS_DANIO = "ácido|contundente|frío|fuego|fuerza|relámpago|necrótico|perforante|veneno|psíquico|radiante|cortante|trueno"
+#: La traducción respeta el orden del inglés ("un 90-pies cono"); acá se acomoda.
+_ORDEN = (
+    (rf"\b(\d+(?:d\d+)?(?:[+-]\d+)?) ({_TIPOS_DANIO}) de daño\b", r"\1 de daño \2"),
+    (
+        rf"\bun(?:a|\(a\))? {_N} de largo(?:,| y| por) {_N} de ancho (?:de )?línea",
+        r"una línea de \1 pies de largo y \2 pies de ancho",
+    ),
+    (r"(una línea de [^.;]{5,45} de ancho) de línea", r"\1"),
+    (rf"\bun(?:a|\(a\))? {_N}\.? cono", r"un cono de \1 pies"),
+    (
+        rf"\buna {_N} de radio, {_N} de altura cilindro centrada",
+        r"un cilindro de \1 pies de radio y \2 pies de altura centrado",
+    ),
+    (r"\bun\(a\) 1-pies cubo del/de la objeto", "un cubo de 1 pie del objeto"),
+    (
+        r"\bun(?:a|\(a\)) (Grande|Mediana|Enorme|Pequeña) o más pequeña criatura",
+        r"una criatura \1 o más pequeña",
+    ),
+    (r"\bun\(a\) (línea|criatura|esfera)", r"una \1"),
+    (r"\bun\(a\) ", "un "),
+    (r"\bel/la ", "el "),
+    (r"\buna (humanoide|enemigo|aliado)\b", r"un \1"),
+    (r"\bun criatura\b", "una criatura"),
+    (r"(\d)-pies\b", r"\1 pies"),
+    (r"\(\s+", "("),
+    (r"\s+([.,;)])", r"\1"),
+    (r"\.\s*(?=[,.](?:\s|$))", ""),
+)
+
+
+def _ordenar(texto: str, quien: str) -> str:
+    """Artículos que concuerdan con el monstruo y frases en orden castellano."""
+    n = re.escape(quien)
+    if quien.split(" ")[0] in _FEMENINOS:
+        cambios = {"el": "la", "un": "una", "del": "de la", "al": "a la", "este": "esta"}
+
+        def articulo(m: re.Match[str]) -> str:
+            nuevo = cambios[m.group(1).lower()]
+            return nuevo.capitalize() if m.group(1)[0].isupper() else nuevo
+
+        texto = re.sub(rf"\b(el|un|del|al|este)(?= {n}\b)", articulo, texto, flags=re.IGNORECASE)
+    else:
+        texto = re.sub(rf"\b([Dd]e|[Aa]) el (?={n}\b)", lambda m: m.group(1) + "l ", texto)
+    for patron, cambio in _ORDEN:
+        texto = re.sub(patron, cambio, texto)
+    return texto
 
 
 def _prefijo(accion: Any) -> str:
@@ -542,7 +771,7 @@ def ficha_monstruo(loader: AssetLoader, slug: str, edicion: str = "2014") -> dic
             ", ".join(nombres_es().get("conditions", {}).get(x, x) for x in m.condition_immunities),
         ],
         ["Sentidos", _sentidos(m.senses)],
-        ["Idiomas", ", ".join(m.languages)],
+        ["Idiomas", ", ".join(texto_es(x) for x in m.languages)],
         ["Desafío", f"{vd(m.cr)} (bono de competencia +{m.proficiency_bonus})"],
         ["Origen", _origen(m.provenance, slug)],
     ]
@@ -563,10 +792,7 @@ def ficha_monstruo(loader: AssetLoader, slug: str, edicion: str = "2014") -> dic
                 titulo = _TIPO_ACCION.get(clave, clave)
             filas = [
                 {
-                    "nombre": nombre_accion_es(
-                        str(getattr(loader, "edition", "2024")), slug, a.name
-                    )
-                    or a.name,
+                    "nombre": nombre_accion(str(getattr(loader, "edition", "2024")), slug, a.name),
                     "descripcion": _texto_accion(m, a, loader),
                 }
                 for a in lista
@@ -576,7 +802,7 @@ def ficha_monstruo(loader: AssetLoader, slug: str, edicion: str = "2014") -> dic
     tipo = _TIPO_CRIATURA.get(_valor(m.creature_type), _valor(m.creature_type))
     sub = f"{tipo.capitalize()} {_TAMANO.get(_valor(m.creature_size), '').lower()}"
     if m.alignment:
-        sub += f", {_ALINEAMIENTO.get(m.alignment.lower(), m.alignment)}"
+        sub += f", {_ALINEAMIENTO.get(m.alignment.lower(), texto_es(m.alignment))}"
     return {
         "tipo": "monstruo",
         "slug": slug,
@@ -614,7 +840,7 @@ def ficha_dote(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[st
             requisitos.append(f"nivel {p.level}")
         requisitos += [_REQUISITO.get(x) or nombre("feats", x, x) for x in p.feats]
         if p.requirement:
-            requisitos.append(p.requirement)
+            requisitos.append(texto_es(p.requirement))
     categoria = _CATEGORIA_DOTE.get(_valor(f.category), _valor(f.category))
     datos = [
         ["Tipo", categoria],
