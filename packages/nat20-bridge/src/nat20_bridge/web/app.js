@@ -540,13 +540,19 @@ async function recalcular(primera) {
 // Compra por puntos (PHB): de 8 a 15, 27 puntos; 14 cuesta 7 y 15 cuesta 9.
 const COSTO_PUNTOS = { 8: 0, 9: 1, 10: 2, 11: 3, 12: 4, 13: 5, 14: 7, 15: 9 };
 function compraPorPuntos(valores) {
-  const vals = CARS.map((c) => valores[c]);
-  if (vals.some((v) => !(v in COSTO_PUNTOS))) {
-    return el("p", { class: "ayuda", "data-k": "compra", text: "Compra por puntos: no aplica (hay valores fuera de 8 a 15)." });
+  const fuera = CARS.filter((c) => !(valores[c] in COSTO_PUNTOS));
+  const usados = CARS.reduce((a, c) => a + (COSTO_PUNTOS[valores[c]] ?? 0), 0);
+  let texto = `Compra por puntos: ${usados} de 27`;
+  if (usados > 27) texto += ` (te pasaste por ${usados - 27})`;
+  else if (usados < 27) texto += ` (te quedan ${27 - usados})`;
+  else if (!fuera.length) texto += " ✓";
+  if (fuera.length) {
+    texto += `. Sin contar ${fuera.map((c) => `${CAR_ES[c]} ${valores[c]}`).join(", ")}: con puntos se compra de 8 a 15, antes de los bonos.`;
   }
-  const usados = vals.reduce((a, v) => a + COSTO_PUNTOS[v], 0);
-  const texto = usados === 27 ? "Compra por puntos: 27 de 27 ✓" : `Compra por puntos: ${usados} de 27${usados > 27 ? " (te pasaste)" : ""}`;
-  return el("p", { class: `ayuda${usados > 27 ? " alerta" : ""}`, "data-k": "compra", text: texto });
+  return el("p", { class: `ayuda${usados > 27 || fuera.length ? " alerta" : ""}`, "data-k": "compra", text: texto });
+}
+function costoTexto(v) {
+  return v in COSTO_PUNTOS ? `Cuesta ${COSTO_PUNTOS[v]}` : "Fuera de 8 a 15";
 }
 
 function resumen() {
@@ -664,9 +670,14 @@ function pintarConstruccion() {
           b.ability_scores[car] = Math.max(1, Math.min(30, parseInt(e.target.value, 10) || 10));
           const n = document.querySelector('[data-k="compra"]');
           if (n) n.replaceWith(compraPorPuntos(b.ability_scores));
+          const costo = document.querySelector(`[data-costo="${car}"]`);
+          if (costo) costo.textContent = costoTexto(b.ability_scores[car]);
           cambio();
         },
+        // Al salir del casillero se ve el valor que se está usando (vacío = 10, tope 30).
+        onchange: (e) => { e.target.value = b.ability_scores[car]; },
       }),
+      el("span", { class: "final", "data-costo": car, text: costoTexto(b.ability_scores[car]) }),
       el("span", { class: "final", "data-final": car }),
     ));
   }
@@ -782,7 +793,21 @@ function pintarElecciones() {
   const todos = new Map();
   for (const e of E.elecciones) for (const v of d.elecciones[e.id] || []) todos.set(v, e.id);
 
+  // Los idiomas que ya sabe no están entre las opciones: se muestran aparte,
+  // antes de la primera elección de idioma (o al final si no hay ninguna).
+  const sabidos = (E.competencias && E.competencias.idiomas) || [];
+  let faltanSabidos = sabidos.length > 0;
+  const mostrarSabidos = () => {
+    if (!faltanSabidos) return;
+    faltanSabidos = false;
+    filas.push(el("div", { class: "eleccion", "data-k": "idiomas-sabidos" },
+      el("h3", { text: "Idiomas que ya sabe" }),
+      el("div", { class: "chips" }, sabidos.map((n) => el("span", { class: "chip si", style: "cursor:default", text: n }))),
+      el("p", { class: "ayuda", text: "Vienen con el personaje: no gastan elecciones." })));
+  };
+
   for (const e of E.elecciones) {
+    if (e.opciones.some((o) => o.valor.startsWith("idioma:"))) mostrarSabidos();
     const validos = new Set(e.opciones.map((o) => o.valor));
     const elegidos = (d.elecciones[e.id] || []).filter((v) => validos.has(v)).slice(0, e.cantidad);
     const afuera = new Set([...todos].filter(([, id]) => id !== e.id).map(([v]) => v));
@@ -835,6 +860,8 @@ function pintarElecciones() {
     }
     filas.push(el("div", { class: "eleccion" }, el("h3", {}, e.titulo, cuenta(elegidos.length, e.cantidad)), control));
   }
+
+  mostrarSabidos();
 
   (E.iniciados || []).forEach((ini, k) => filas.push(pintarIniciado(ini, k)));
 

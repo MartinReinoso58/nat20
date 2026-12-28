@@ -169,7 +169,7 @@ function pintarPaso(paso) {
   if (paso.id === "caracteristicas") {
     cont.replaceChildren(el("div", { class: "bloque" },
       el("h2", { text: "Matriz estándar" }),
-      intro("Repartí la matriz estándar (15, 14, 13, 12, 10, 8) o usá la compra por puntos (27 puntos, de 8 a 15). Los valores van sin los bonos: esos se suman solos y se ven en «Final». Abajo se pueden poner a mano."),
+      intro("Repartí la matriz estándar (15, 14, 13, 12, 10, 8): si elegís un valor que ya tiene otra característica, se intercambian. O usá la compra por puntos (27 puntos, de 8 a 15). Los valores van sin los bonos: esos se suman solos y se ven en «Final». Abajo se pueden poner a mano."),
       el("div", { class: "matriz" }, ...matrizEstandar())));
     return;
   }
@@ -190,18 +190,25 @@ function pintarPaso(paso) {
   }
 }
 
+// Poner un valor de la matriz. Si ya lo tenía otra característica, esa se queda
+// con el valor de la matriz que sobra (con todo repartido, es un intercambio).
+function ponerDeMatriz(valores, car, valor) {
+  const antes = valores[car];
+  const otra = CARS.find((c) => c !== car && valores[c] === valor);
+  valores[car] = valor;
+  if (!otra) return;
+  const usados = CARS.filter((c) => c !== otra).map((c) => valores[c]);
+  valores[otra] = MATRIZ.find((v) => !usados.includes(v)) ?? antes;
+}
+
 // Asignar la matriz estándar con desplegables: cada valor se usa una vez.
 function matrizEstandar() {
   const b = S.pj.datos.build;
-  const usados = (excepto) => CARS.filter((c) => c !== excepto).map((c) => b.ability_scores[c]);
   return CARS.map((car) => {
-    const quedan = MATRIZ.slice();
-    for (const v of usados(car)) { const k = quedan.indexOf(v); if (k >= 0) quedan.splice(k, 1); }
     return el("label", { class: "campo" }, CAR_ES[car],
       el("select", { onchange: (e) => {
-        b.ability_scores[car] = Number(e.target.value); pintarConstruccion(); pintarPaso({ id: "caracteristicas" }); cambio(true);
-      } }, MATRIZ.map((v) => el("option", { value: v, text: String(v), selected: b.ability_scores[car] === v,
-        disabled: b.ability_scores[car] !== v && !quedan.includes(v) })),
+        ponerDeMatriz(b.ability_scores, car, Number(e.target.value)); pintarConstruccion(); pintarPaso({ id: "caracteristicas" }); cambio(true);
+      } }, MATRIZ.map((v) => el("option", { value: v, text: String(v), selected: b.ability_scores[car] === v })),
       MATRIZ.includes(b.ability_scores[car]) ? null : el("option", { value: b.ability_scores[car], text: `${b.ability_scores[car]} (a mano)`, selected: true })));
   });
 }
