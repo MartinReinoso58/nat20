@@ -494,7 +494,7 @@ _MARCA = re.compile(
 _CONSULTA = re.compile(r"\[\[lookup\s+@([\w.]+)([^\]]*)\]\]")
 _NOMBRE = re.compile(r"\[\[lookup\s+@name[^\]]*\]\]")
 # [[/damage 1d4 slashing average]]: un daño escrito en el texto, no el de la acción.
-_DANIO_FIJO = re.compile(r"(\d+d\d+(?:\s*[+-]\s*\d+)?)\s+([a-z]+)\b")
+_DANIO_FIJO = re.compile(r"(\d+d\d+(?:\s*[+-]\s*\d+)?)\s+(?!average\b|extended\b)([a-z]+)\b")
 
 
 _PLANTILLA = {
@@ -524,7 +524,7 @@ def _cd_conjuros(m: Any) -> str:
     return ""
 
 
-def _consulta(m: Any, accion: Any, ruta: str, resto: str) -> str:
+def _consulta(m: Any, accion: Any, ruta: str, resto: str) -> str:  # noqa: C901
     """[[lookup @save.dc.value activity=...]]: un dato del bloque o de la acción."""
     clave = ruta.lower()
     if "legact" in clave and m.legendary_action_uses:
@@ -572,7 +572,9 @@ def nombre_accion(edicion: str, monstruo: str, original: str) -> str:
     return corregir(es) if es else accion_propia(original) or original
 
 
-def _texto_accion(m: Any, accion: Any, loader: AssetLoader | None = None) -> str:
+def _texto_accion(  # noqa: C901
+    m: Any, accion: Any, loader: AssetLoader | None = None
+) -> str:
     edicion = str(getattr(loader, "edition", "2024"))
     crudo = accion.description or ""
 
@@ -592,7 +594,7 @@ def _texto_accion(m: Any, accion: Any, loader: AssetLoader | None = None) -> str
         es = nombre_accion_es(edicion, m.slug, texto)
         return corregir(es) if es else etiqueta_es(edicion, texto)
 
-    def reemplazar(x: re.Match[str]) -> str:
+    def reemplazar(x: re.Match[str]) -> str:  # noqa: C901
         cual, resto, etiqueta = x.group(1), x.group(2).strip(), x.group(3)
         if etiqueta:
             return etiqueta_de(etiqueta)
@@ -647,13 +649,55 @@ def _texto_accion(m: Any, accion: Any, loader: AssetLoader | None = None) -> str
 
 # Nombres de monstruo que son femeninos (la traducción dice "el [[nombre]]").
 _FEMENINOS = frozenset(
-    "alfombra araña armadura arpía avispa bestia broza bruja cabra comadreja dríada draña erinia "
-    "esfinge espada estirge gárgola hidra hiena lagartija lamia lechuza mantícora marilith medusa "
-    "momia mula musaraña naga orca pantera quimera rana rata saga salamandra serpiente sombra "
-    "tarasca víbora yegua".split()
+    {
+        "alfombra",
+        "araña",
+        "armadura",
+        "arpía",
+        "avispa",
+        "bestia",
+        "broza",
+        "bruja",
+        "cabra",
+        "comadreja",
+        "dríada",
+        "draña",
+        "erinia",
+        "esfinge",
+        "espada",
+        "estirge",
+        "gárgola",
+        "hidra",
+        "hiena",
+        "lagartija",
+        "lamia",
+        "lechuza",
+        "mantícora",
+        "marilith",
+        "medusa",
+        "momia",
+        "mula",
+        "musaraña",
+        "naga",
+        "orca",
+        "pantera",
+        "quimera",
+        "rana",
+        "rata",
+        "saga",
+        "salamandra",
+        "serpiente",
+        "sombra",
+        "tarasca",
+        "víbora",
+        "yegua",
+    }
 )
 _N = r"(\d+)[- ]pies"
-_TIPOS_DANIO = "ácido|contundente|frío|fuego|fuerza|relámpago|necrótico|perforante|veneno|psíquico|radiante|cortante|trueno"
+_TIPOS_DANIO = (
+    "ácido|contundente|frío|fuego|fuerza|relámpago|necrótico|"
+    "perforante|veneno|psíquico|radiante|cortante|trueno"
+)
 #: La traducción respeta el orden del inglés ("un 90-pies cono"); acá se acomoda.
 _ORDEN = (
     (rf"\b(\d+(?:d\d+)?(?:[+-]\d+)?) ({_TIPOS_DANIO}) de daño\b", r"\1 de daño \2"),
