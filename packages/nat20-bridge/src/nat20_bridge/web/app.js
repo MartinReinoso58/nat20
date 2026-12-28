@@ -205,7 +205,7 @@ async function vistaInicio() {
   }
   for (const p of personajes) {
     lista.append(el("article", { class: "tarjeta" },
-      el("h3", { text: p.nombre }),
+      el("div", { class: "tarjeta-cabeza" }, retratoChico(p.retrato, p.nombre), el("h3", { text: p.nombre })),
       el("p", { text: p.resumen || "Sin terminar" }),
       el("p", {}, el("span", { class: "etiqueta", text: `Reglas ${p.edicion || "?"}` })),
       el("div", { class: "acciones" },
@@ -292,6 +292,7 @@ async function abrirPersonaje(id, creador) {
   S.hoja = null;
   const vista = document.getElementById("vista");
   vista.replaceChildren(document.getElementById("tpl-hoja").content.cloneNode(true));
+  vista.querySelector(".hoja-cabecera").prepend(cajaRetrato());
   const nombre = vista.querySelector(".nombre-pj");
   nombre.value = p.nombre;
   nombre.addEventListener("input", () => { S.pj.nombre = nombre.value || "Sin nombre"; programarGuardar(); });
@@ -303,6 +304,61 @@ async function abrirPersonaje(id, creador) {
     el("a", { class: "boton chico sec boton-imprimir", href: `#imprimir/${p.id}`, text: "Imprimir / PDF" }));
   await recalcular(true);
   if (creador && nav === S.nav) irAPaso(C.paso);
+}
+
+// ---- imagen del personaje
+
+function retratoChico(src, nombre) {
+  return src ? el("img", { class: "retrato chico", src, alt: "" })
+    : el("span", { class: "retrato chico vacio", "aria-hidden": "true", text: (nombre || "?").trim().charAt(0).toUpperCase() });
+}
+
+// La imagen se achica en el navegador (cuadrada, 320 px) antes de guardarla.
+function achicarImagen(archivo, lado = 320) {
+  return new Promise((ok, mal) => {
+    const lector = new FileReader();
+    lector.onerror = () => mal(new Error("no se pudo leer"));
+    lector.onload = () => {
+      const img = new Image();
+      img.onerror = () => mal(new Error("no es una imagen"));
+      img.onload = () => {
+        const corte = Math.min(img.width, img.height);
+        const lienzo = document.createElement("canvas");
+        lienzo.width = lienzo.height = lado;
+        const ctx = lienzo.getContext("2d");
+        ctx.fillStyle = "#fffdf8";
+        ctx.fillRect(0, 0, lado, lado);
+        ctx.drawImage(img, (img.width - corte) / 2, (img.height - corte) / 2, corte, corte, 0, 0, lado, lado);
+        ok(lienzo.toDataURL("image/jpeg", 0.85));
+      };
+      img.src = lector.result;
+    };
+    lector.readAsDataURL(archivo);
+  });
+}
+
+function cajaRetrato() {
+  const caja = el("div", { class: "caja-retrato" });
+  const elegir = el("input", { type: "file", accept: "image/png,image/jpeg,image/webp,image/gif", hidden: true,
+    onchange: async (e) => {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!f) return;
+      try { S.pj.retrato = await achicarImagen(f); } catch { aviso("No pude abrir esa imagen. Probá con un JPG o PNG."); return; }
+      pintar(); programarGuardar();
+    } });
+  const pintar = () => {
+    const p = S.pj;
+    caja.replaceChildren(
+      el("button", { type: "button", class: "retrato-boton", title: p.retrato ? "Cambiar la imagen" : "Subir una imagen del personaje",
+        "aria-label": p.retrato ? "Cambiar la imagen del personaje" : "Subir una imagen del personaje", onclick: () => elegir.click() },
+        p.retrato ? el("img", { class: "retrato", src: p.retrato, alt: "" }) : el("span", { class: "retrato vacio", text: "+ Imagen" })),
+      p.retrato ? el("button", { type: "button", class: "enlace-chico", text: "Quitar",
+        onclick: () => { p.retrato = null; pintar(); programarGuardar(); } }) : null,
+      elegir);
+  };
+  pintar();
+  return caja;
 }
 
 function mostrarTab(tab) {
@@ -580,7 +636,7 @@ async function guardarAhora() {
   const p = S.pj;
   p.resumen = resumen();
   try {
-    await api("PUT", `/v1/personajes/${p.id}`, { nombre: p.nombre, edicion: p.edicion, resumen: p.resumen, datos: p.datos });
+    await api("PUT", `/v1/personajes/${p.id}`, { nombre: p.nombre, edicion: p.edicion, resumen: p.resumen, datos: p.datos, retrato: p.retrato || null });
     const est = document.querySelector(".estado-guardado");
     if (est && S.pj === p) est.textContent = "✓ Guardado";
   } catch (e) {
@@ -1089,6 +1145,34 @@ function infoConjuro(slug) {
   return S.catalogo.conjuros.find((x) => x.slug === slug) || { slug, nombre: slug, nivel: 0, clases: [] };
 }
 
+function nombreNivel(n) { return n === 0 ? "Trucos" : `Nivel ${n}`; }
+
+// Junta una lista en grupos [clave, elementos], ordenados por clave.
+function agrupar(lista, clave) {
+  const m = new Map();
+  for (const o of lista) { const k = clave(o); if (!m.has(k)) m.set(k, []); m.get(k).push(o); }
+  return [...m].sort((a, b) => (a[0] > b[0]) - (a[0] < b[0]));
+}
+
+// Botones para elegir uno (clase, nivel...): [valor, texto].
+function filtroChips(etiqueta, opciones, actual, alElegir) {
+  return el("div", { class: "chips filtro-chips", role: "group", "aria-label": etiqueta },
+    el("span", { class: "ayuda", text: `${etiqueta}:` }),
+    opciones.map(([v, t]) => el("button", { type: "button", class: `chip${v === actual ? " si" : ""}`,
+      "aria-pressed": v === actual ? "true" : "false", text: t, onclick: () => alElegir(v) })));
+}
+
+// Libro de origen, corto. El manual va primero y lo propio al final.
+const LIBRO_CORTO = {
+  "Manual del Jugador": "Manual del Jugador",
+  "Guía de Xanathar para todo": "Xanathar",
+  "Caldero de Tasha para todo": "Tasha",
+  "El tesoro de los dragones de Fizban": "Fizban",
+  "Strixhaven: un plan de estudios caótico": "Strixhaven",
+};
+function libroCorto(l) { return LIBRO_CORTO[l] || l; }
+function ordenLibro(l) { return `${l === "Manual del Jugador" ? 0 : l === "Contenido propio" ? 2 : 1}${l || ""}`; }
+
 function cuentaConjuros(cc, lista) {
   let trucos = 0, otros = 0;
   for (const s of lista) { if (infoConjuro(s).nivel === 0) trucos++; else otros++; }
@@ -1097,7 +1181,7 @@ function cuentaConjuros(cc, lista) {
 
 function pintarConjuros() {
   const p = panel("conjuros");
-  S.busq = S.busq || { q: "", clase: "", otras: false };
+  S.busq = S.busq || { q: "", clase: "", nivel: "", libro: "", otras: false };
   p.replaceChildren(
     el("div", { class: "bloque" }, el("h2", { text: "Espacios de conjuro" }), el("div", { class: "espacios-cont" })),
     el("div", { class: "clases-conjuros" }),
@@ -1106,7 +1190,7 @@ function pintarConjuros() {
   pintarConjurosClases();
 }
 
-function pintarConjurosClases() {
+function pintarConjurosClases(desdeArriba) {
   const cont = document.querySelector(".clases-conjuros");
   if (!cont || !S.hoja) return;
   migrarConjuros();
@@ -1121,15 +1205,18 @@ function pintarConjurosClases() {
     const lista = el("div", { class: "mis-items" });
     const ordenados = mios.map(infoConjuro).sort((a, b) => (a.nivel - b.nivel) || a.nombre.localeCompare(b.nombre));
     if (!ordenados.length) lista.append(el("p", { class: "ayuda", text: "Todavía no elegiste conjuros para esta clase." }));
-    for (const sp of ordenados) {
+    for (const [nivel, delNivel] of agrupar(ordenados, (sp) => sp.nivel)) {
+     lista.append(el("h3", { class: "grupo", text: nombreNivel(nivel) }));
+     for (const sp of delNivel) {
       const fuera = !sp.clases.includes(cc.lista);
       const alto = sp.nivel > cc.nivel_maximo;
       lista.append(el("div", { class: "mi-item" },
-        el("span", {}, sp.nombre, " ", el("small", { class: "ayuda", text: sp.nivel === 0 ? "truco" : `nivel ${sp.nivel}` }),
+        el("span", {}, sp.nombre, " ", sp.libro ? el("small", { class: "ayuda", text: libroCorto(sp.libro) }) : null,
           fuera ? el("small", { class: "alerta", text: " · no es de esta lista" }) : null,
           alto ? el("small", { class: "alerta", text: " · todavía no lo puede lanzar" }) : null),
         el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
           onclick: () => { porClase[cc.clase] = mios.filter((x) => x !== sp.slug); sincronizarConjuros(); pintarConjurosClases(); cambio(true); } })));
+    }
     }
     const contador = (txt, a, b) => el("span", { class: `contador${a > b ? " pasado" : a === b ? " lleno" : ""}` }, `${txt}: ${a} de ${b}`);
     bloques.push(el("div", { class: "bloque" },
@@ -1153,7 +1240,12 @@ function pintarConjurosClases() {
       el("div", { class: "mis-items" }, deDotes.map(([s, car]) => el("div", { class: "mi-item" },
         el("span", {}, infoConjuro(s).nombre, " ", el("small", { class: "ayuda", text: `${infoConjuro(s).nivel === 0 ? "truco" : "nivel " + infoConjuro(s).nivel} · ${CAR_ES[car] || car}` })))))));
   }
+  // Agregar o quitar no vuelve la lista arriba; cambiar un filtro, sí.
+  const antes = cont.querySelector(".resultados");
+  const scroll = antes && !desdeArriba ? antes.scrollTop : 0;
   cont.replaceChildren(...bloques);
+  const res = cont.querySelector(".resultados");
+  if (res) res.scrollTop = scroll;
 }
 
 function buscadorConjuros(lanzadoras) {
@@ -1163,99 +1255,167 @@ function buscadorConjuros(lanzadoras) {
   const porClase = conjurosPorClase();
   const mios = porClase[cc.clase] || [];
   const n = cuentaConjuros(cc, mios);
-  const res = el("div", { class: "resultados" });
+  const res = el("div", { class: "resultados altos" });
+  const niveles = [];
+  for (let i = cc.trucos > 0 ? 0 : 1; i <= cc.nivel_maximo; i++) niveles.push(i);
+  if (!niveles.includes(B.nivel)) B.nivel = "";
+  const deLaClase = (s) => (B.otras || s.clases.includes(cc.lista)) && niveles.includes(s.nivel);
+  const libros = [...new Set(S.catalogo.conjuros.filter(deLaClase).map((s) => s.libro).filter(Boolean))]
+    .sort((a, b) => ordenLibro(a).localeCompare(ordenLibro(b)));
+  if (!libros.includes(B.libro)) B.libro = "";
   const pintarRes = () => {
     const q = B.q.trim().toLowerCase();
     const lista = filtrarYOrdenar(S.catalogo.conjuros, q, (s) => !mios.includes(s.slug)
-      && (B.otras || s.clases.includes(cc.lista))
-      && (s.nivel === 0 ? cc.trucos > 0 : s.nivel <= cc.nivel_maximo));
-    res.replaceChildren(...lista.map((s) => {
+      && deLaClase(s)
+      && (B.nivel === "" || s.nivel === B.nivel)
+      && (!B.libro || s.libro === B.libro), 5000);
+    const fila = (s) => {
       const lleno = s.nivel === 0 ? n.trucos >= cc.trucos : n.otros >= cc.cantidad;
       return el("div", { class: "resultado" },
-        el("span", {}, s.nombre, " ", el("small", { text: s.nivel === 0 ? "truco" : `nivel ${s.nivel}` })),
+        el("span", { text: s.nombre }),
         el("button", { type: "button", class: "boton chico", text: lleno ? "Completo" : "Agregar", disabled: lleno,
           title: lleno ? "Ya tiene todos los que le corresponden; quitá uno para cambiarlo" : null,
           onclick: () => { porClase[cc.clase] = [...mios, s.slug]; sincronizarConjuros(); pintarConjurosClases(); cambio(true); } }));
-    }));
+    };
+    res.replaceChildren(...agrupar(lista, (s) => s.nivel).flatMap(([nivel, delNivel]) => [
+      el("h3", { class: "grupo", text: `${nombreNivel(nivel)} (${delNivel.length})` }),
+      ...agrupar(delNivel, (s) => ordenLibro(s.libro)).flatMap(([, delLibro]) => [
+        delLibro[0].libro ? el("h4", { class: "grupo-libro", text: `${libroCorto(delLibro[0].libro)} (${delLibro.length})` }) : null,
+        ...delLibro.map(fila)])]).filter(Boolean));
     if (!lista.length) res.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
   };
   const buscar = el("input", { type: "search", placeholder: "Buscar conjuro…", value: B.q,
     oninput: (e) => { B.q = e.target.value; pintarRes(); } });
-  const selClase = lanzadoras.length > 1 ? el("select", { onchange: (e) => { B.clase = e.target.value; pintarConjurosClases(); } },
-    lanzadoras.map((x) => el("option", { value: x.clase, text: `Para ${x.nombre}`, selected: x.clase === B.clase }))) : null;
+  const elegir = (campo) => (v) => { B[campo] = v; pintarConjurosClases(true); };
+  const chipsClase = filtroChips("Clase", lanzadoras.map((x) => [x.clase, x.nombre]), B.clase, elegir("clase"));
+  const chipsNivel = filtroChips("Nivel", [["", "Todos"], ...niveles.map((i) => [i, nombreNivel(i)])], B.nivel, elegir("nivel"));
+  const chipsLibro = libros.length ? filtroChips("Libro", [["", "Todos"], ...libros.map((l) => [l, libroCorto(l)])], B.libro, elegir("libro")) : null;
   const otras = el("label", { class: "ayuda", style: "display:flex;gap:.3rem;align-items:center" },
-    el("input", { type: "checkbox", checked: B.otras, onchange: (e) => { B.otras = e.target.checked; pintarRes(); } }),
+    el("input", { type: "checkbox", checked: B.otras, onchange: (e) => { B.otras = e.target.checked; pintarConjurosClases(true); } }),
     "Incluir otras listas (Secretos mágicos y similares)");
   pintarRes();
   return el("div", { class: "bloque" }, el("h2", { text: "Agregar conjuros" }),
     el("p", { class: "ayuda", text: `Se muestran los de la lista de ${cc.nombre.toLowerCase()} que ya puede lanzar.` }),
-    el("div", { class: "buscador" }, buscar, selClase, otras), res);
+    chipsClase, chipsNivel, chipsLibro, el("div", { class: "buscador" }, buscar, otras), res);
 }
 
 // ------------------------------------------------------------------ equipo
 
+// Los cuatro grupos del equipo, como en el Manual: armas, armaduras, equipo de
+// aventuras y, aparte, los objetos mágicos (también las armas y armaduras mágicas).
+const GRUPOS_EQUIPO = [
+  ["arma", "Armas"], ["armadura", "Armaduras y escudos"], ["aventura", "Equipo de aventuras"], ["magico", "Objetos mágicos"],
+];
+const SUBTIPOS_EQUIPO = {
+  arma: [["simple_melee", "Sencillas cuerpo a cuerpo"], ["simple_ranged", "Sencillas a distancia"],
+    ["martial_melee", "Marciales cuerpo a cuerpo"], ["martial_ranged", "Marciales a distancia"]],
+  armadura: [["light", "Ligeras"], ["medium", "Intermedias"], ["heavy", "Pesadas"], ["shield", "Escudos"]],
+  magico: [["common", "Comunes"], ["uncommon", "Poco comunes"], ["rare", "Raros"], ["very_rare", "Muy raros"],
+    ["legendary", "Legendarios"], ["artifact", "Artefactos"]],
+};
+function grupoObjeto(o) {
+  if (o.magico) return "magico";
+  return { weapon: "arma", armor: "armadura" }[o.tipo] || "aventura";
+}
+function subtipoObjeto(o) {
+  const g = grupoObjeto(o);
+  return g === "magico" ? (o.rareza || "") : g === "aventura" ? "" : (o.categoria || "");
+}
+function nombreSubtipo(g, v) { return ((SUBTIPOS_EQUIPO[g] || []).find(([k]) => k === v) || [v, v || "Otros"])[1]; }
+
 function pintarEquipo() {
   const p = panel("equipo");
   const b = S.pj.datos.build;
+  b.equipment = b.equipment || [];
   const c = S.catalogo;
   const porSlug = new Map(c.objetos.map((o) => [o.slug, o]));
+  const E = S.busqEq = S.busqEq || { grupo: "arma", sub: "", q: "" };
   const mis = el("div", { class: "mis-items" });
   const pintarMios = () => {
     mis.replaceChildren();
     if (!b.equipment.length) mis.append(el("p", { class: "ayuda", text: "Sin equipo todavía." }));
-    for (const slug of b.equipment) {
-      const o = porSlug.get(slug) || { slug, nombre: slug };
-      const fila = el("div", { class: "mi-item" },
-        el("span", {}, o.nombre, " ", el("small", { class: "ayuda", text: tipoObjeto(o) })));
-      const acciones = el("span", { style: "display:flex;gap:.6rem;align-items:center" });
-      if (o.sintonia) {
-        acciones.append(el("label", {},
-          el("input", { type: "checkbox", checked: (b.attuned_items || []).includes(slug),
-            onchange: (e) => {
-              const set = new Set(b.attuned_items || []);
-              if (e.target.checked) set.add(slug); else set.delete(slug);
-              b.attuned_items = [...set]; cambio(true);
-            } }), "sintonizado"));
-      }
-      acciones.append(el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
-        onclick: () => {
-          b.equipment = b.equipment.filter((x) => x !== slug);
-          b.attuned_items = (b.attuned_items || []).filter((x) => x !== slug);
-          pintarMios(); cambio(true);
-        } }));
-      fila.append(acciones);
-      mis.append(fila);
+    const mios = b.equipment.map((slug) => porSlug.get(slug) || { slug, nombre: slug });
+    for (const [g, titulo] of GRUPOS_EQUIPO) {
+      const delGrupo = mios.filter((o) => grupoObjeto(o) === g);
+      if (!delGrupo.length) continue;
+      mis.append(el("h3", { class: "grupo", text: `${titulo} (${delGrupo.length})` }));
+      for (const o of delGrupo) mis.append(filaMia(o));
     }
   };
-  const buscar = el("input", { type: "search", placeholder: "Buscar objeto… (espada, cota, poción)", oninput: () => pintarRes() });
-  const tipo = el("select", { onchange: () => pintarRes() },
-    el("option", { value: "", text: "Todo" }),
-    el("option", { value: "weapon", text: "Armas" }),
-    el("option", { value: "armor", text: "Armaduras y escudos" }),
-    el("option", { value: "magic", text: "Mágicos" }),
-    el("option", { value: "item", text: "Otros" }));
-  const res = el("div", { class: "resultados" });
+  const filaMia = (o) => {
+    const slug = o.slug;
+    const fila = el("div", { class: "mi-item" },
+      el("span", {}, o.nombre, " ", el("small", { class: "ayuda", text: tipoObjeto(o) })));
+    const acciones = el("span", { style: "display:flex;gap:.6rem;align-items:center" });
+    if (o.sintonia) {
+      acciones.append(el("label", {},
+        el("input", { type: "checkbox", checked: (b.attuned_items || []).includes(slug),
+          onchange: (e) => {
+            const set = new Set(b.attuned_items || []);
+            if (e.target.checked) set.add(slug); else set.delete(slug);
+            b.attuned_items = [...set]; cambio(true);
+          } }), "sintonizado"));
+    }
+    acciones.append(el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
+      onclick: () => {
+        b.equipment = b.equipment.filter((x) => x !== slug);
+        b.attuned_items = (b.attuned_items || []).filter((x) => x !== slug);
+        pintarMios(); cambio(true);
+      } }));
+    fila.append(acciones);
+    return fila;
+  };
+  const buscar = el("input", { type: "search", placeholder: "Buscar objeto… (espada, cota, poción)", value: E.q,
+    oninput: (e) => { E.q = e.target.value; pintarRes(); } });
+  const res = el("div", { class: "resultados altos" });
   const pintarRes = () => {
-    const q = buscar.value.trim().toLowerCase();
-    const t = tipo.value;
-    const lista = filtrarYOrdenar(c.objetos, q, (o) => !(t === "magic" ? !o.magico : t && o.tipo !== t));
-    res.replaceChildren(...lista.map((o) => el("div", { class: "resultado" },
+    const lista = filtrarYOrdenar(c.objetos, E.q.trim().toLowerCase(),
+      (o) => grupoObjeto(o) === E.grupo && (!E.sub || subtipoObjeto(o) === E.sub), 5000);
+    const orden = (SUBTIPOS_EQUIPO[E.grupo] || []).map(([k]) => k);
+    const fila = (o) => el("div", { class: "resultado" },
       el("span", {}, o.nombre, " ", el("small", { text: tipoObjeto(o) })),
-      el("button", { type: "button", class: "boton chico", text: "Agregar",
-        onclick: () => { if (!b.equipment.includes(o.slug)) b.equipment.push(o.slug); pintarMios(); cambio(true); } }))));
+      el("button", { type: "button", class: "boton chico", text: b.equipment.includes(o.slug) ? "Ya lo lleva" : "Agregar",
+        disabled: b.equipment.includes(o.slug),
+        onclick: () => { if (!b.equipment.includes(o.slug)) b.equipment.push(o.slug); pintarMios(); pintarRes(); cambio(true); } }));
+    const grupos = agrupar(lista, subtipoObjeto).sort((x, y) => (orden.indexOf(x[0]) + 1 || 99) - (orden.indexOf(y[0]) + 1 || 99));
+    const conTitulo = orden.length && !E.sub;
+    const scroll = res.scrollTop;
+    res.replaceChildren(...grupos.flatMap(([sub, objs]) => [
+      conTitulo ? el("h3", { class: "grupo", text: `${nombreSubtipo(E.grupo, sub)} (${objs.length})` }) : null,
+      ...objs.map(fila)]).filter(Boolean));
+    res.scrollTop = scroll;
     if (!lista.length) res.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
   };
+  const elegir = (campo) => (v) => { E[campo] = v; if (campo === "grupo") E.sub = ""; res.scrollTop = 0; pintarEquipo(); };
+  const subs = SUBTIPOS_EQUIPO[E.grupo];
   p.replaceChildren(
-    el("div", { class: "bloque" }, el("h2", { text: "Equipo" }),
+    el("div", { class: "bloque" }, el("h2", { text: "Lo que lleva" }),
       el("p", { class: "ayuda", text: "La armadura y el escudo que agregues cuentan como puestos (una armadura y un escudo como mucho). Los bonos de los objetos mágicos se aplican solos; los que piden sintonía, solo si marcás «sintonizado»." }),
-      el("div", { class: "buscador" }, buscar, tipo), res,
-      el("h3", { style: "margin-top:1rem", text: "Lo que lleva" }), mis));
+      mis),
+    el("div", { class: "bloque" }, el("h2", { text: "Agregar equipo" }),
+      el("nav", { class: "pestanias-equipo" }, GRUPOS_EQUIPO.map(([g, t]) => el("button", {
+        type: "button", class: g === E.grupo ? "activo" : "", "aria-pressed": g === E.grupo ? "true" : "false",
+        text: t, onclick: () => elegir("grupo")(g) }))),
+      subs ? filtroChips(E.grupo === "magico" ? "Rareza" : "Tipo", [["", "Todos"], ...subs], E.sub, elegir("sub")) : null,
+      el("div", { class: "buscador" }, buscar), res));
   pintarMios();
   pintarRes();
 }
 
+const SINGULAR_EQUIPO = {
+  simple_melee: "arma sencilla cuerpo a cuerpo", simple_ranged: "arma sencilla a distancia",
+  martial_melee: "arma marcial cuerpo a cuerpo", martial_ranged: "arma marcial a distancia",
+  light: "armadura ligera", medium: "armadura intermedia", heavy: "armadura pesada", shield: "escudo",
+  common: "común", uncommon: "poco común", rare: "raro", very_rare: "muy raro", legendary: "legendario", artifact: "artefacto",
+};
 function tipoObjeto(o) {
-  const t = { weapon: "arma", armor: o.categoria === "shield" ? "escudo" : "armadura", magic_item: "objeto mágico", item: "objeto" }[o.tipo] || "";
+  const g = grupoObjeto(o);
+  let t;
+  if (g === "magico") {
+    const base = { weapon: "arma mágica", armor: o.categoria === "shield" ? "escudo mágico" : "armadura mágica" }[o.tipo] || "objeto mágico";
+    t = o.rareza ? `${base} · ${SINGULAR_EQUIPO[o.rareza] || o.rareza}` : base;
+  } else if (g === "aventura") t = "equipo de aventuras";
+  else t = SINGULAR_EQUIPO[o.categoria] || (g === "arma" ? "arma" : "armadura");
   return `${t}${o.sintonia ? " · requiere sintonía" : ""}`;
 }
 
