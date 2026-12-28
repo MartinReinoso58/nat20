@@ -64,7 +64,8 @@
     }
   ],
   "languages": [
-    "common"
+    "common",
+    "halfling"
   ],
   "movement": {
     "burrow": null,
@@ -96,7 +97,7 @@
     "tremorsense": null,
     "truesight": null
   },
-  "size": "medium",
+  "size": "small",
   "slug": "mark-of-healing-eberron",
   "trait_grants": []
 }

@@ -12,7 +12,12 @@ from typing import Any
 
 from dnd5e_engine.rules.character import FOUNDRY_WEAPON_ID_TO_SLUG, subclass_gate_level
 from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG
-from dnd5e_srd_data.descripciones import accion_es, descripcion_es, descripciones_es
+from dnd5e_srd_data.descripciones import (
+    accion_es,
+    descripcion_es,
+    descripciones_es,
+    explicacion_es,
+)
 from dnd5e_srd_data.loader import AssetLoader, BundledAssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 from dnd5e_srd_data.traducciones import (
@@ -193,6 +198,14 @@ def en_espanol(loader: AssetLoader, grupo: str, slug: str, texto: str | None) ->
     """La descripción del SRD en español, si hay traducción y nadie la cambió
     (con el modo edición o el contenido propio se respeta lo que se escribió)."""
     edicion = str(getattr(loader, "edition", "2024"))
+    larga = explicacion_es(edicion, grupo, slug)
+    if larga:
+        doc = _original(edicion, grupo, slug)
+        if doc is not None and (getattr(doc, "description", "") or "") == (texto or ""):
+            if grupo != "classes":
+                return larga
+            # Las clases del SRD traen sus datos de juego: van detrás.
+            return f"{larga}\n\n{corregir(descripcion_es(edicion, grupo, slug) or '')}".strip()
     es = descripcion_es(edicion, grupo, slug)
     if texto_es(texto) != (texto or ""):
         return texto_es(texto)
@@ -319,7 +332,7 @@ def _rasgo(loader: AssetLoader, slug: str, nivel: int | None = None) -> dict[str
         return None
     fila: dict[str, Any] = {
         "nombre": _nombre("features", slug, f.name),
-        "descripcion": limpiar(en_espanol(loader, "features", slug, f.description)),
+        "descripcion": limpiar(en_espanol(loader, "features", slug, f.description), 4000),
     }
     if nivel is not None:
         fila["nivel"] = max(nivel, 1)
@@ -415,7 +428,7 @@ def ficha_especie(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "tipo": "especie",
         "slug": slug,
         "nombre": _nombre("species", slug, sp.name),
-        "descripcion": limpiar(en_espanol(loader, "species", slug, sp.description), 600),
+        "descripcion": limpiar(en_espanol(loader, "species", slug, sp.description), 4000),
         "tamano": _TAMANO.get(str(getattr(sp.size, "value", sp.size)), str(sp.size)),
         "velocidad": sp.movement.walk,
         "movimiento": movimiento,
@@ -458,7 +471,7 @@ def ficha_clase(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "tipo": "clase",
         "slug": slug,
         "nombre": _nombre("classes", slug, cls.name),
-        "descripcion": limpiar(en_espanol(loader, "classes", slug, cls.description), 600),
+        "descripcion": limpiar(en_espanol(loader, "classes", slug, cls.description), 9000),
         "dado_golpe": str(cls.hit_die),
         "caracteristica_principal": principales,
         "salvaciones": [_CAR.get(str(s), str(s)) for s in cls.saving_throws],
@@ -487,7 +500,7 @@ def ficha_subclase(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "tipo": "subclase",
         "slug": slug,
         "nombre": _nombre("subclasses", slug, sub.name),
-        "descripcion": limpiar(en_espanol(loader, "subclasses", slug, sub.description), 600),
+        "descripcion": limpiar(en_espanol(loader, "subclasses", slug, sub.description), 4000),
         "clase": sub.class_identifier,
         "rasgos": _rasgos_por_nivel(loader, sub),
     }
@@ -521,7 +534,7 @@ def ficha_trasfondo(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "tipo": "trasfondo",
         "slug": slug,
         "nombre": _nombre("backgrounds", slug, bg.name),
-        "descripcion": limpiar(en_espanol(loader, "backgrounds", slug, bg.description), 700),
+        "descripcion": limpiar(en_espanol(loader, "backgrounds", slug, bg.description), 4000),
         "habilidades": [_habilidad(c) for c in bg.skill_proficiencies],
         "herramientas": [nombre_herramienta(t) for t in bg.tool_proficiencies or ()],
         "idiomas": [nombre_idioma(x) for x in bg.languages or ()],

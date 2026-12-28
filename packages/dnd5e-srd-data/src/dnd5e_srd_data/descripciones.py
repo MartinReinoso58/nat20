@@ -35,6 +35,21 @@ def descripcion_es(edicion: str, grupo: str, slug: str) -> str | None:
     return descripciones_es().get(edicion, {}).get(grupo, {}).get(slug)
 
 
+@cache
+def explicaciones_es() -> dict[str, dict[str, dict[str, str]]]:
+    """Explicaciones largas del contenido de los libros, escritas para Nat20 con
+    palabras propias: edición -> grupo -> slug -> texto. Se mantienen a mano; el
+    dato canónico conserva su resumen corto."""
+    raw = files("dnd5e_srd_data").joinpath("explicaciones_es.json").read_text(encoding="utf-8")
+    data: dict[str, dict[str, dict[str, str]]] = json.loads(raw)
+    return data
+
+
+def explicacion_es(edicion: str, grupo: str, slug: str) -> str | None:
+    """La explicación larga de ``slug`` (``None`` si no hay)."""
+    return explicaciones_es().get(edicion, {}).get(grupo, {}).get(slug)
+
+
 def accion_es(edicion: str, monstruo: str, nombre: str) -> str | None:
     """La descripción en español de una acción o rasgo de monstruo."""
     clave = re.sub(r"[^a-z0-9]+", " ", nombre.lower()).strip()
@@ -49,4 +64,11 @@ def nombre_accion_es(edicion: str, monstruo: str, nombre: str) -> str | None:
     return grupo.get(f"{monstruo}|{clave}") or grupo.get(clave)
 
 
-__all__ = ["accion_es", "descripcion_es", "descripciones_es", "nombre_accion_es"]
+__all__ = [
+    "accion_es",
+    "descripcion_es",
+    "descripciones_es",
+    "explicacion_es",
+    "explicaciones_es",
+    "nombre_accion_es",
+]
