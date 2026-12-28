@@ -1,18 +1,20 @@
 """Narración en español de los eventos de combate del motor (para el
 laboratorio de la interfaz). Trabaja sobre los eventos ya pasados a dict
-(``model_dump``). Lo que no tiene frase propia cae en la narración en inglés
-de ``narrate``, para no perder nada."""
+(``model_dump``). Un evento sin frase propia no se cuenta: una prueba revisa
+que todos los que narra el motor la tengan."""
 
 from __future__ import annotations
 
+import logging
 from collections.abc import Callable, Sequence
 from typing import Any
 
-from dnd5e_engine.events import CombatEvent
 from dnd5e_srd_data.nombres import nombres_es
-from pydantic import TypeAdapter
 
-from nat20_bridge.narrate import narrate
+from nat20_bridge.errores_es import motivo_es
+from nat20_bridge.fichas import nombre, nombre_libre
+
+_LOG = logging.getLogger(__name__)
 
 _CAR = {
     "str": "Fuerza",
@@ -28,8 +30,7 @@ _CAR = {
     "wisdom": "Sabiduría",
     "charisma": "Carisma",
 }
-_SILENCIO = {"turn_ended", "round_ended", "intent_submitted", "zone_transit_started"}
-_EVENTO: TypeAdapter[Any] = TypeAdapter(CombatEvent)
+_SILENCIO = {"turn_ended", "round_ended", "intent_submitted", "turn_phase"}
 
 _Frase = Callable[[dict[str, Any], Callable[[str | None], str]], str]
 _FRASES: dict[str, _Frase] = {}
@@ -47,7 +48,10 @@ def _es(grupo: str, slug: str | None) -> str:
     if not slug:
         return ""
     limpio = slug.rsplit(":", 1)[-1]
-    return nombres_es().get(grupo, {}).get(limpio) or limpio.replace("-", " ").replace("_", " ")
+    suelto = limpio.replace("-", " ").replace("_", " ")
+    if grupo in ("spells", "features", "items", "monsters"):
+        return nombre(grupo, limpio, suelto)
+    return nombres_es().get(grupo, {}).get(limpio) or suelto
 
 
 @_frase("round_started")
@@ -83,7 +87,8 @@ def _ataque(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
 @_frase("damage_applied")
 def _danio(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
     tipo = _es("damage_types", e.get("damage_type"))
-    return f"{quien(e['target_id'])} recibe {e['amount']} de daño {tipo}."
+    de = "" if tipo.endswith(("nte", "ico")) else "de "
+    return f"{quien(e['target_id'])} recibe {e['amount']} de daño {de}{tipo}."
 
 
 @_frase("healing_applied")
@@ -120,31 +125,21 @@ def _sin_estado(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
 
 @_frase("spell_cast")
 def _conjuro(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    nombre = _es("spells", e.get("spell_id"))
+    conjuro = _es("spells", e.get("spell_id"))
     if e.get("slot_level"):
-        return f"{quien(e['actor_id'])} lanza {nombre} (espacio de nivel {e['slot_level']})."
-    return f"{quien(e['actor_id'])} lanza {nombre}."
+        return f"{quien(e['actor_id'])} lanza {conjuro} (espacio de nivel {e['slot_level']})."
+    return f"{quien(e['actor_id'])} lanza {conjuro}."
 
 
 @_frase("cast_failed")
 def _conjuro_falla(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    motivo = MOTIVOS.get(str(e.get("reason")), str(e.get("reason", "")))
+    motivo = motivo_es(e.get("reason"))
     return f"{quien(e['actor_id'])} no pudo lanzar {_es('spells', e.get('spell_id'))} ({motivo})."
-
-
-MOTIVOS = {
-    "no_action_economy": "no le quedan acciones",
-    "target_invalid": "objetivo no válido",
-    "out_of_range": "fuera de alcance",
-    "no_spellcasting": "no lanza conjuros",
-    "no_slots": "sin espacios de conjuro",
-    "action_unavailable": "acción no disponible",
-}
 
 
 @_frase("attack_failed")
 def _ataque_falla(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    motivo = MOTIVOS.get(str(e.get("reason")), str(e.get("reason", "")))
+    motivo = motivo_es(e.get("reason"))
     return f"{quien(e['actor_id'])} no pudo atacar ({motivo})."
 
 
@@ -173,7 +168,7 @@ def _estable(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
 
 @_frase("knocked_out")
 def _noqueado(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    return f"{quien(e['target_id'])} queda noqueado."
+    return f"{quien(e['target_id'])} queda inconsciente, sin morir."
 
 
 @_frase("zone_transit")
@@ -204,15 +199,7 @@ def _movido(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
 
 @_frase("move_failed")
 def _no_se_mueve(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    por = {
-        "insufficient_movement": "no le alcanza el movimiento",
-        "occupied": "ese lugar está ocupado",
-        "unreachable": "no hay camino libre",
-        "blocked_path": "el camino está bloqueado",
-        "frightened": "está asustado y no puede acercarse",
-        "speed_zero": "su velocidad es 0",
-    }.get(str(e.get("reason", "")), "")
-    return f"{quien(e['actor_id'])} no puede moverse" + (f": {por}." if por else ".")
+    return f"{quien(e['actor_id'])} no puede moverse: {motivo_es(e.get('reason'))}."
 
 
 @_frase("dash_taken")
@@ -232,37 +219,37 @@ def _pg_temporales(e: dict[str, Any], quien: Callable[[str | None], str]) -> str
 
 @_frase("reaction_triggered")
 def _reaccion(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    return f"{quien(e['actor_id'])} reacciona: {e['reaction_name']}."
+    return f"{quien(e['actor_id'])} reacciona: {nombre_libre(e['reaction_name'])}."
 
 
 @_frase("concentration_dropped")
 def _suelta(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    return f"{quien(e['target_id'])} pierde la concentración en {e['effect_name']}."
+    return f"{quien(e['target_id'])} pierde la concentración en {nombre_libre(e['effect_name'])}."
 
 
 @_frase("effect_applied")
 def _efecto(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
     ef = e["effect"]
     conc = " (concentración)" if (ef.get("flags") or {}).get("concentration") else ""
-    return f"{ef['name']} afecta a {quien(ef['target_id'])}{conc}."
+    return f"{nombre_libre(ef['name'])} afecta a {quien(ef['target_id'])}{conc}."
 
 
 @_frase("effect_expired")
 def _efecto_fin(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    nombre = str(e.get("effect_id", "")).rsplit(":", 1)[-1].replace("-", " ")
-    return f"Termina {nombre} sobre {quien(e['target_id'])}."
+    efecto = nombre_libre(str(e.get("effect_id", "")).rsplit(":", 1)[-1])
+    return f"Termina {efecto} sobre {quien(e['target_id'])}."
 
 
 @_frase("recharge_rolled")
 def _recarga(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
     res = "se recarga" if e.get("succeeded") else "no se recarga"
-    accion = str(e.get("action_slug", "")).replace("-", " ")
-    return f"{accion.capitalize()} de {quien(e['monster_id'])} {res} (sacó {e['roll']})."
+    accion = nombre_libre(str(e.get("action_slug", "")))
+    return f"{accion} de {quien(e['monster_id'])} {res} (sacó {e['roll']})."
 
 
 @_frase("legendary_action_used")
 def _legendaria(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
-    accion = str(e.get("action_slug", "")).replace("-", " ")
+    accion = nombre_libre(str(e.get("action_slug", "")))
     return f"{quien(e['actor_id'])} usa la acción legendaria {accion}."
 
 
@@ -291,7 +278,7 @@ def _fin(e: dict[str, Any], quien: Callable[[str | None], str]) -> str:
 
 
 def narrar(eventos: Sequence[dict[str, Any]], nombres: dict[str, str]) -> list[str]:
-    """Una línea por evento con frase propia; los demás, en inglés."""
+    """Una línea por evento."""
 
     def quien(eid: str | None) -> str:
         return nombres.get(eid or "", eid or "alguien")
@@ -302,18 +289,13 @@ def narrar(eventos: Sequence[dict[str, Any]], nombres: dict[str, str]) -> list[s
         if tipo in _SILENCIO:
             continue
         fn = _FRASES.get(tipo)
-        if fn is not None:
-            try:
-                lineas.append(fn(e, quien))
-                continue
-            except (KeyError, TypeError):
-                pass
+        if fn is None:
+            _LOG.warning("evento sin frase en español: %s", tipo)
+            continue
         try:
-            texto = narrate([_EVENTO.validate_python(e)], nombres)
-        except ValueError:
-            texto = ""
-        if texto:
-            lineas.append(texto)
+            lineas.append(fn(e, quien))
+        except (KeyError, TypeError):
+            _LOG.warning("no se pudo narrar %s", tipo, exc_info=True)
     return lineas
 
 

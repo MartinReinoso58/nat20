@@ -15,12 +15,20 @@ from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG
 from dnd5e_srd_data.descripciones import accion_es, descripcion_es, descripciones_es
 from dnd5e_srd_data.loader import AssetLoader, BundledAssetLoader
 from dnd5e_srd_data.nombres import nombres_es
+from dnd5e_srd_data.traducciones import (
+    corregir,
+    etiqueta_es,
+    nombre_propio,
+    termino_es,
+    texto_es,
+)
 
 from nat20_bridge.competencias import (
     idiomas_a_eleccion_en_texto,
     nombre_herramienta,
     nombre_idioma,
 )
+from nat20_bridge.marcas import marca, sin_repetir
 
 _CAR = {
     "str": "Fuerza",
@@ -50,31 +58,70 @@ _PROGRESION = {
     "artificer": "medio lanzador (artífice)",
 }
 
+#: Las reglas del pedido en curso (lo pone el middleware de ``app.py``): los
+#: nombres de 2024 siguen la traducción del SRD 5.2.1 ("Oleada de acción").
+EDICION: ContextVar[str] = ContextVar("edicion_nombres", default="2014")
+
 _EMBED = re.compile(r"@Embed\[[^\]]*\]")
 _ENLACE = re.compile(r"@\w+\[[^\]]*\]\{([^}]*)\}")
 _ENLACE_SOLO = re.compile(r"@\w+\[([^\]]*)\]")
-_REFERENCIA = re.compile(r"&Reference\[([^\]}\s]*)[^\]}]*[\]}](?:\{([^}]*)\})?", re.IGNORECASE)
+_REFERENCIA = re.compile(
+    r"&Reference\[([^\]}]*?)(?:\s+apply=\w+)?\s*[\]}](?:\{([^}]*)\})?", re.IGNORECASE
+)
 _CON_ETIQUETA = re.compile(r"\[\[[^\]]*\]\]\{([^}]*)\}")
 _CONSULTA = re.compile(r"\[\[lookup[^\]]*\]\]\s?")
 _FORMULA = re.compile(r"\[\[[^\]/]*@[^\]]*\]\]")
 _HUECO = re.compile(r"\{(duration|range|monster|level|count)\}")
-_TIRADA = re.compile(r"\[\[/\w+\s*([^\]]*)\]\](?:\{([^}]*)\})?")
+_TIRADA = re.compile(r"\[\[/(\w+)\s*([^\]]*)\]\](?:\{([^}]*)\})?")
+# "(actualmente [[lookup @scale.monk.die]])": depende del personaje.
+_ACTUAL = re.compile(
+    r"\s*\([Aa]ctualmente,?\s*\[\[lookup[^\]]*\]\]\)|;\s*actualmente,?\s*\[\[lookup[^\]]*\]\]"
+    r"|<p>(?:(?!</p>).)*?:(?:\s|</?\w+>)*\[\[lookup[^\]]*\]\](?:\s|</(?!p>)\w+>)*</p>"
+)
 _HTML = re.compile(r"<[^>]+>")
 
 
+# Avisos para quien usa Foundry ("esta actividad ya aplica el efecto...") y
+# créditos de imágenes que acá no se muestran.
+_NOTA_FOUNDRY = re.compile(
+    r"<section[^>]*secret[^>]*>(?:(?!</section>).)*?(?:Notas? de Foundry|Foundry Note)"
+    r"(?:(?!</section>).)*</section>"
+    r"|<p>\s*(?:<\w+>\s*)*\*\*\s*(?:<\w+>\s*)*Notas? de Fo?undry(?:(?!</p>).)*</p>"
+    r"|<ul>\s*<li>\s*<em>Token artwork by(?:(?!</ul>).)*</ul>",
+    re.IGNORECASE | re.DOTALL,
+)
+
 _FIN_CELDA = re.compile(r"</t[dh]>", re.I)
 _FIN_BLOQUE = re.compile(r"</(?:p|li|h[1-6]|tr|div|blockquote|section)>|<br\s*/?>", re.I)
+
+
+def _etiqueta(texto: str) -> str:
+    return etiqueta_es(EDICION.get(), texto)
+
+
+def _tirada(m: re.Match[str]) -> str:
+    if m.group(3):
+        return _etiqueta(m.group(3))
+    texto = marca(m.group(1), m.group(2))
+    return _etiqueta(m.group(2)) if texto is None else texto
+
+
+def _referencia(m: re.Match[str]) -> str:
+    regla = m.group(1).split("=")[-1]
+    return m.group(2) or termino_es(regla) or regla
 
 
 def limpiar(texto: str | None, largo: int = 900) -> str:
     """Quita el marcado de Foundry (@Embed, @UUID[...]{texto}, &Reference,
     [[/r 1d6]]) y el HTML, y corta en ``largo`` caracteres."""
     t = html.unescape(texto or "")
+    t = _NOTA_FOUNDRY.sub("", t)
     t = _EMBED.sub("", t)
-    t = _ENLACE.sub(r"\1", t)
+    t = _ENLACE.sub(lambda m: _etiqueta(m.group(1)), t)
     t = _ENLACE_SOLO.sub(lambda m: m.group(1).rsplit(".", 1)[-1], t)
-    t = _REFERENCIA.sub(lambda m: m.group(2) or m.group(1).split("=")[-1], t)
-    t = _TIRADA.sub(lambda m: m.group(2) or m.group(1), t)
+    t = _REFERENCIA.sub(_referencia, t)
+    t = _ACTUAL.sub("", t)
+    t = _TIRADA.sub(_tirada, t)
     t = _CON_ETIQUETA.sub(r"\1", t)
     t = _CONSULTA.sub("", t)
     t = _FORMULA.sub("(según el nivel)", t)
@@ -86,7 +133,9 @@ def limpiar(texto: str | None, largo: int = 900) -> str:
     t = re.sub(r"[ \t]*· *(?=\n|$)", "", t)
     t = re.sub(r"[ \t]*\n[ \t]*", "\n", t)
     t = re.sub(r"\n+· ", ": ", t)
+    t = re.sub(r"(\w) +([.,;])(?=\s|$)", r"\1\2", t)
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
+    t = sin_repetir(t)
     if len(t) > largo:
         t = t[:largo].rsplit(" ", 1)[0] + "…"
     return t
@@ -145,17 +194,22 @@ def en_espanol(loader: AssetLoader, grupo: str, slug: str, texto: str | None) ->
     (con el modo edición o el contenido propio se respeta lo que se escribió)."""
     edicion = str(getattr(loader, "edition", "2024"))
     es = descripcion_es(edicion, grupo, slug)
+    if texto_es(texto) != (texto or ""):
+        return texto_es(texto)
     if not es:
         return texto or ""
     doc = _original(edicion, grupo, slug)
     if doc is None or (getattr(doc, "description", "") or "") != (texto or ""):
         return texto or ""
-    return es
+    return corregir(es)
 
 
 def accion_en_espanol(loader: AssetLoader, monstruo: str, accion: Any) -> str:
     """Lo mismo para una acción o rasgo de un monstruo del SRD."""
     texto = accion.description or ""
+    propio = texto_es(texto)
+    if propio != texto:
+        return propio
     edicion = str(getattr(loader, "edition", "2024"))
     es = accion_es(edicion, monstruo, accion.name)
     original = _original(edicion, "monsters", monstruo)
@@ -176,7 +230,7 @@ def accion_en_espanol(loader: AssetLoader, monstruo: str, accion: Any) -> str:
     ):
         for otra in getattr(original, clave, None) or ():
             if otra.name == accion.name and (otra.description or "") == texto:
-                return es
+                return corregir(es)
     return texto
 
 
@@ -191,13 +245,24 @@ def _mismos_numeros(es: str, en: str) -> bool:
     return set(numeros.findall(limpiar(es, 99999))) <= set(numeros.findall(limpiar(en, 99999)))
 
 
-#: Las reglas del pedido en curso (lo pone el middleware de ``app.py``): los
-#: nombres de 2024 siguen la traducción del SRD 5.2.1 ("Oleada de acción").
-EDICION: ContextVar[str] = ContextVar("edicion_nombres", default="2014")
+@cache
+def _nombres_oficiales(grupo: str, slug: str) -> frozenset[str]:
+    """Cómo puede venir escrito el nombre original sin que nadie lo haya
+    cambiado: el de los datos (en cualquiera de las dos reglas) o el slug."""
+    docs = (_original(e, grupo, slug) for e in ("2014", "2024"))
+    nombres = {str(d.name).lower() for d in docs if d is not None}
+    return frozenset(nombres | {"", slug, slug.replace("-", " ")} if nombres else ())
 
 
 def nombre(grupo: str, slug: str, original: str) -> str:
-    """Nombre en español si lo hay (traducción del SRD o la tabla de arriba)."""
+    """Nombre en español si lo hay (tabla propia, traducción del SRD o la de
+    arriba). Si alguien le cambió el nombre a la entrada, se respeta."""
+    oficiales = _nombres_oficiales(grupo, slug)
+    if oficiales and original.lower() not in oficiales:
+        return original
+    corregido = nombre_propio(EDICION.get(), grupo, slug)
+    if corregido:
+        return corregido
     if EDICION.get() == "2024":
         propio = NOMBRES_EXTRA.get(grupo, {}).get(slug) or descripcion_es(
             "2024", f"{grupo}_names", slug
@@ -210,6 +275,37 @@ def nombre(grupo: str, slug: str, original: str) -> str:
 
 
 _nombre = nombre
+
+#: Efectos que arma el motor con nombre propio (no son una entrada).
+_EFECTOS_ES = {
+    "dispelling-evil-and-good": "Disipar el bien y el mal",
+    "grappled": "Agarrado",
+    "hexblades-curse": "Maldición del filo maléfico",
+    "menacing-attack": "Ataque amenazador",
+    "sentinel": "Centinela",
+    "slayers-prey": "Presa del cazador de monstruos",
+    "surprised": "Sorprendido",
+    "turned": "Expulsado",
+    "vow-of-enmity": "Voto de enemistad",
+    "wild-shape": "Forma salvaje",
+    "opportunity-attack": "Ataque de oportunidad",
+}
+
+
+def nombre_libre(texto: str) -> str:
+    """El nombre en español de algo que solo viene nombrado (un efecto, una
+    reacción, un recurso), sin decir de qué tipo es."""
+    texto = texto.rsplit(":", 1)[-1]
+    slug = re.sub(r"[^a-z0-9]+", "-", re.sub("['’]", "", texto.lower())).strip("-")
+    if slug in _EFECTOS_ES:
+        return _EFECTOS_ES[slug]
+    for grupo in ("features", "spells", "conditions", "items", "feats"):
+        doc = _original(EDICION.get(), grupo, slug)
+        if doc is not None:
+            es = nombre(grupo, slug, str(doc.name))
+            return es[:1].upper() + es[1:]
+    suelto = etiqueta_es(EDICION.get(), slug.replace("-", " "))
+    return suelto[:1].upper() + suelto[1:] if suelto != slug.replace("-", " ") else texto
 
 
 def _habilidad(codigo_o_slug: str) -> str:
