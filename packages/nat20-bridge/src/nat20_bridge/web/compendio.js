@@ -41,8 +41,12 @@ const SECCIONES = {
   },
   objetos: {
     titulo: () => "Objetos", tipo: "objeto",
-    lista: () => S.catalogo.objetos.map((o) => ({ ...o, clase_obj: o.magico ? "magico" : o.tipo, detalle: `${{ weapon: "arma", armor: "armadura", magic_item: "mágico", item: "equipo" }[o.tipo] || o.tipo}${o.magico && o.tipo !== "magic_item" ? " mágica" : ""}${o.sintonia ? " · sintonía" : ""}` })),
-    filtros: () => [["clase_obj", "Tipo", [["weapon", "Armas"], ["armor", "Armaduras"], ["magico", "Mágicos"], ["item", "Equipo"]]]],
+    lista: () => S.catalogo.objetos.map((o) => ({ ...o, clase_obj: grupoObjeto(o), sub_obj: subtipoObjeto(o), detalle: tipoObjeto(o) })),
+    filtros: () => [
+      ["clase_obj", "Tipo", GRUPOS_EQUIPO],
+      ["sub_obj", "Clase", [...SUBTIPOS_EQUIPO.arma, ...SUBTIPOS_EQUIPO.armadura]],
+      ["rareza", "Rareza", SUBTIPOS_EQUIPO.magico],
+    ],
   },
   monstruos: {
     titulo: () => "Monstruos", tipo: "monstruo",

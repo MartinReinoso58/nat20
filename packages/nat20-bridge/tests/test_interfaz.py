@@ -281,3 +281,31 @@ def test_descripciones_del_srd_en_espanol(c2014: TestClient, client: TestClient)
     assert r.status_code == 200, r.text
     texto = c2014.get("/v1/interfaz/ficha/conjuro/fireball").json()["descripcion"]
     assert texto == "Texto propio de la mesa."
+
+
+def test_imagen_del_personaje(tmp_path: Path) -> None:
+    c = TestClient(create_app(BridgeState(homebrew_path=tmp_path / "homebrew.json")))
+    img = "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ=="
+    pid = c.post("/v1/personajes", json={"nombre": "Ana", "retrato": img}).json()["id"]
+    assert c.get(f"/v1/personajes/{pid}").json()["retrato"] == img
+    assert c.get("/v1/personajes").json()["personajes"][0]["retrato"] == img
+    # Solo imágenes, y no gigantes.
+    malo = {"nombre": "Ana", "retrato": "javascript:alert(1)"}
+    assert c.put(f"/v1/personajes/{pid}", json=malo).status_code == 422
+    grande = {"nombre": "Ana", "retrato": "data:image/png;base64," + "A" * 500_000}
+    assert c.put(f"/v1/personajes/{pid}", json=grande).status_code == 422
+    # Quitarla.
+    c.put(f"/v1/personajes/{pid}", json={"nombre": "Ana", "retrato": None})
+    assert c.get(f"/v1/personajes/{pid}").json()["retrato"] is None
+
+
+def test_catalogo_equipo_por_tipo_y_conjuros_por_libro(c2014: TestClient) -> None:
+    cat = c2014.get("/v1/interfaz/catalogo").json()
+    por_slug = {o["slug"]: o for o in cat["objetos"]}
+    assert por_slug["longsword"]["categoria"] == "martial_melee"
+    assert por_slug["plate-armor"]["categoria"] == "heavy"
+    assert por_slug["shield"]["categoria"] == "shield"
+    assert all(o["rareza"] for o in cat["objetos"] if o["magico"])
+    libros = {s["slug"]: s["libro"] for s in cat["conjuros"]}
+    assert libros["fireball"] == "Manual del Jugador"
+    assert libros["toll-the-dead"] == "Guía de Xanathar para todo"
