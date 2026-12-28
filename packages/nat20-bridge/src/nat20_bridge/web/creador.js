@@ -216,19 +216,38 @@ function matrizEstandar() {
 
 async function cambiarReglasCreador(ed) {
   if (S.modos.edicion === ed) return;
+  const antes = S.modos.edicion;
+  const pj = S.pj;
   await cambiarEdicion(ed);
-  S.pj.edicion = ed;
-  ajustarAlCatalogo();
+  if (!pj || S.pj !== pj) return;  // ya se fue a otra pantalla
+  pj.edicion = ed;
+  ajustarAlCatalogo(antes);
   pintarHoja();
   await recalcular();
-  irAPaso(C.paso);
+  if (S.pj === pj && document.querySelector(".modo-creador")) irAPaso(C.paso);
 }
 
-// Tras cambiar de reglas, lo que no existe en la otra edición vuelve a algo válido.
-function ajustarAlCatalogo() {
+const _POR_EDICION = ["species_slug", "background_slug", "classes", "subclass_slug", "extra_subclass_slugs"];
+
+// Tras cambiar de reglas, lo que no existe en la otra edición vuelve a algo
+// válido. Lo que tenía con las reglas de antes se recuerda, así al volver a
+// esas reglas recupera su raza, clase y trasfondo.
+function ajustarAlCatalogo(edicionAntes) {
   const c = S.catalogo;
   const d = S.pj.datos;
   const b = d.build;
+  d.por_edicion = d.por_edicion || {};
+  if (edicionAntes) {
+    d.por_edicion[edicionAntes] = JSON.parse(JSON.stringify({
+      build: Object.fromEntries(_POR_EDICION.map((k) => [k, b[k]])),
+      puntos_raza: d.puntos_raza || {}, puntos_trasfondo: d.puntos_trasfondo || {},
+    }));
+  }
+  const guardado = d.por_edicion[S.modos.edicion];
+  if (guardado) {
+    Object.assign(b, JSON.parse(JSON.stringify(guardado.build)));
+    d.puntos_raza = guardado.puntos_raza; d.puntos_trasfondo = guardado.puntos_trasfondo;
+  }
   if (!c.especies.some((x) => x.slug === b.species_slug)) {
     b.species_slug = (c.especies.find((x) => x.slug === "human") || c.especies[0]).slug;
     d.puntos_raza = {};
@@ -248,11 +267,23 @@ function selectorConFicha(tipo, lista, actual, alElegir, ayuda) {
   let elegido = actual;
   let q = "";
   const pintarLista = () => {
-    const filas = filtrarYOrdenar(lista, q.trim(), null, 1000);
-    resultados.replaceChildren(...filas.map((o) => el("button", {
+    const base = q.trim() ? lista : [...lista].sort((x, y) => normal(x.nombre).localeCompare(normal(y.nombre), "es"));
+    const filas = filtrarYOrdenar(base, q.trim(), null, 1000);
+    const boton = (o) => el("button", {
       type: "button", role: "option", class: `opcion${o.slug === elegido ? " elegida" : ""}`, "aria-selected": o.slug === elegido ? "true" : "false",
       onclick: () => { elegido = o.slug; pintarLista(); mostrarFicha(o.slug); alElegir(o.slug); },
-    }, o.nombre)));
+    }, o.nombre);
+    if (tipo === "especie" && typeof familiaDe === "function") {
+      // Razas agrupadas por familia: "Elfo" se abre y muestra todos los elfos.
+      const familias = new Map();
+      for (const o of filas) { const f = familiaDe(o); if (!familias.has(f)) familias.set(f, []); familias.get(f).push(o); }
+      const orden = [...familias.entries()].sort((x, y) => normal(x[0]).localeCompare(normal(y[0]), "es"));
+      resultados.replaceChildren(...orden.map(([fam, os]) => os.length === 1 ? boton(os[0])
+        : el("details", { class: "comp-familia", open: !!q.trim() || os.some((o) => o.slug === elegido) },
+          el("summary", { text: `${fam} · ${os.length} variantes` }), ...os.map(boton))));
+    } else {
+      resultados.replaceChildren(...filas.map(boton));
+    }
     if (!filas.length) resultados.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
   };
   const mostrarFicha = async (slug) => {
@@ -432,6 +463,12 @@ function pintarPasoSubir(paso) {
   const c = S.catalogo;
   const sub = C.subida;
   const nuevoNivel = sub.nivelAntes + 1;
+  if (paso.id !== "subir-clase" && !sub.clase) {
+    cont.replaceChildren(el("div", { class: "bloque" },
+      el("p", { text: "Primero elegí en qué clase sube, en el paso 1." }),
+      el("button", { type: "button", class: "boton", text: "Ir al paso 1", onclick: () => irAPaso(0) })));
+    return;
+  }
   if (paso.id === "subir-clase") {
     if (sub.nivelAntes >= 20) {
       cont.replaceChildren(el("div", { class: "bloque" }, el("p", { text: "Este personaje ya está en nivel 20, el máximo." })));

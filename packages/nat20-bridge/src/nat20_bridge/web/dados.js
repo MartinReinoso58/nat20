@@ -102,6 +102,6 @@ function pintarDados() {
       el("span", {}, el("b", { text: ultimo.formula }), ultimo.modo !== "normal" ? ` (${ultimo.modo})` : "", el("br"), el("small", { text: ultimo.detalle })))
       : el("p", { class: "ayuda", text: "Tocá un dado para tirarlo." }),
     DADOS.historial.length > 1 ? el("details", { class: "dados-historial" }, el("summary", {}, `Tiradas anteriores (${DADOS.historial.length - 1})`),
-      el("ul", {}, DADOS.historial.slice(1).map((r) => el("li", {}, el("b", { text: String(r.total) }), ` · ${r.formula} · ${r.detalle} `, el("small", { text: r.hora }))))) : null,
+      el("ul", {}, DADOS.historial.slice(1).map((r) => el("li", {}, el("b", { text: String(r.total) }), ` · ${r.formula} · ${r.detalle} `, el("small", { text: r.hora }))))) : "",
   );
 }

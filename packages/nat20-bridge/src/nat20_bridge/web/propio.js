@@ -118,7 +118,7 @@ function selectorOficial(textoBoton, alElegir, filtroCat, soloOficial) {
   const pintar = () => {
     const q = buscar.value.trim();
     const todos = q ? CATEGORIAS[cat].lista() : [...CATEGORIAS[cat].lista()].sort((x, y) => x.nombre.localeCompare(y.nombre, "es"));
-    const lista = filtrarYOrdenar(todos, q, (o) => !soloOficial || !o.slug.startsWith("hb-"), 40);
+    const lista = filtrarYOrdenar(todos, q, (o) => !soloOficial || !o.slug.startsWith("hb-"), 5000);
     res.replaceChildren(...lista.map((o) => el("div", { class: `resultado${elegido === o.slug ? " elegido" : ""}` },
       el("span", { text: o.nombre }),
       el("button", { type: "button", class: "boton chico", text: textoBoton, onclick: () => alElegir(cat, o.slug) }))));

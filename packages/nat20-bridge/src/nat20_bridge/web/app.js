@@ -130,6 +130,8 @@ async function cargarModos() {
 
 async function cargarCatalogo() {
   S.catalogo = await api("GET", "/v1/interfaz/catalogo");
+  // Las fichas guardadas del creador pueden haber cambiado (contenido propio, reglas).
+  if (typeof C !== "undefined" && C.fichas) C.fichas.clear();
 }
 
 function pintarReglas() {
@@ -192,6 +194,11 @@ async function iniciar() {
   if (dados) dados.addEventListener("click", () => abrirDados());
   document.querySelectorAll("[data-edicion]").forEach((b) => {
     b.addEventListener("click", async () => {
+      if (S.pj && document.querySelector("#vista .hoja")) {
+        // En la hoja o el creador: lo que no existe en las otras reglas se ajusta.
+        try { await cambiarReglasCreador(b.dataset.edicion); } catch { return; }
+        return;
+      }
       try { await cambiarEdicion(b.dataset.edicion); } catch { return; }
       if (S.pj) {
         S.pj.edicion = S.modos.edicion;
@@ -284,7 +291,9 @@ function personajeVacio() {
 
 async function nuevoPersonaje() {
   const nav = S.nav;
-  const p = await api("POST", "/v1/personajes", personajeVacio());
+  const vacio = personajeVacio();
+  vacio.datos.sin_tocar = true;  // si sale sin cambiar nada, se borra (ver salirDelPersonaje)
+  const p = await api("POST", "/v1/personajes", vacio);
   if (nav === S.nav) location.replace(`#crear/${p.id}`);
 }
 
@@ -435,13 +444,16 @@ function tokens() {
     else if (x.modo === "+2" && x.a) t.push(`asi:${m.clase}:${m.nivel}:${largoCar(x.a)}+2`);
     else if (x.modo === "+1" && x.a && x.b && x.a !== x.b) t.push(`asi:${m.clase}:${m.nivel}:${x.a}+1,${x.b}+1`);
   }
+  // Los puntos a repartir se mandan recién cuando están todos puestos: a
+  // medio repartir el motor los rechaza, y la pantalla ya muestra cuántos faltan.
+  const suma = (o) => Object.values(o || {}).reduce((x, v) => x + (v > 0 ? v : 0), 0);
   if (S.elecc.puntos_raza) {
     const pts = Object.entries(d.puntos_raza || {}).filter(([, v]) => v > 0);
-    if (pts.length) t.push("species:" + pts.map(([k, v]) => `${k}+${v}`).join(","));
+    if (pts.length && suma(d.puntos_raza) === S.elecc.puntos_raza.puntos) t.push("species:" + pts.map(([k, v]) => `${k}+${v}`).join(","));
   }
   if (S.elecc.trasfondo) {
     const pts = Object.entries(d.puntos_trasfondo || {}).filter(([, v]) => v > 0);
-    if (pts.length) t.push("background:" + pts.map(([k, v]) => `${k}+${v}`).join(","));
+    if (pts.length && suma(d.puntos_trasfondo) === S.elecc.trasfondo.puntos) t.push("background:" + pts.map(([k, v]) => `${k}+${v}`).join(","));
   }
   d._tokens = t;
   return t;
@@ -603,7 +615,7 @@ async function recalcular(primera) {
       name: S.pj.nombre,
       build: buildParaMotor(),
       spells_known: d.conjuros,
-      hp_current: d.hp_current,
+      hp_current: d.hp_current,  // el motor lo limita al máximo (ver pintarCalculado)
       ajustes: ajustesParaMotor(),
     });
     if (n !== S.pedido || !S.pj || !errorBox) return;
@@ -657,6 +669,7 @@ function programarGuardar() {
     if (est) est.textContent = "Se guarda al terminar la subida";
     return;
   }
+  if (S.pj) delete S.pj.datos.sin_tocar;
   const est = document.querySelector(".estado-guardado");
   if (est) est.textContent = "Guardando…";
   clearTimeout(S.timerGuardar);
@@ -676,6 +689,7 @@ function guardarAhora(forzar) {
   clearTimeout(S.timerGuardar);
   S.timerGuardar = null;
   const p = S.pj;
+  delete p.datos.sin_tocar;
   p.resumen = resumen();
   const cuerpo = JSON.stringify({ nombre: p.nombre, edicion: p.edicion, resumen: p.resumen, datos: p.datos, retrato: p.retrato || null });
   const previo = S.enCurso || Promise.resolve();
@@ -700,6 +714,13 @@ function guardarAhora(forzar) {
 // mientras tanto ya se fue a otra pantalla.
 async function salirDelPersonaje() {
   const n = S.nav;
+  const pj = S.pj;
+  const destino = location.hash;
+  // Un personaje nuevo que no se tocó no queda guardado vacío.
+  if (pj && pj.datos.sin_tocar && !S.timerGuardar && !destino.endsWith(`/${pj.id}`)) {
+    try { await api("DELETE", `/v1/personajes/${pj.id}`); } catch { /* ya no estaba */ }
+    S.pj = null;
+  }
   await guardarAhora();
   return n === S.nav;
 }
@@ -1039,7 +1060,9 @@ function pintarCalculado() {
   const m = H.member;
   const set = (k, v) => { const n = document.querySelector(`[data-k="${k}"]`); if (n) n.textContent = v; };
   set("ca", m.ac);
-  set("pg", `${m.hp_current}/${m.hp_max}`);
+  // Si bajó el máximo (bajó de nivel, cambió la Constitución), los actuales no lo pasan.
+  if (S.pj && S.pj.datos.hp_current != null && S.pj.datos.hp_current >= m.hp_max) S.pj.datos.hp_current = null;
+  set("pg", `${Math.min(m.hp_current ?? m.hp_max, m.hp_max)}/${m.hp_max}`);
   set("vel", `${m.base_speed} pies`);
   set("ini", signo(H.iniciativa));
   set("comp", signo(H.bono_competencia));
@@ -1140,7 +1163,13 @@ function pintarCombate() {
         el("div", { class: "campos" },
           el("label", { class: "campo" }, "Actuales",
             el("input", { type: "number", min: 0, max: m.hp_max, value: m.hp_current,
-              onchange: (e) => { const v = parseInt(e.target.value, 10); d.hp_current = Number.isNaN(v) ? null : Math.max(0, v); cambio(true); } })),
+              onchange: (e) => {
+                const v = parseInt(e.target.value, 10);
+                // Entre 0 y el máximo; vacío o el máximo = sin daño.
+                d.hp_current = Number.isNaN(v) || v >= m.hp_max ? null : Math.max(0, v);
+                e.target.value = d.hp_current ?? m.hp_max;
+                cambio(true);
+              } })),
           el("div", { class: "campo" }, "Máximos", el("b", { text: m.hp_max })),
           el("div", { class: "campo" }, "Dados de golpe", el("b", { text: dados || "–" })))),
       el("div", { class: "bloque" }, el("h2", { text: "Defensas y sentidos" }),
@@ -1397,7 +1426,10 @@ function pintarEquipo() {
   const pintarMios = () => {
     mis.replaceChildren();
     if (!b.equipment.length) mis.append(el("p", { class: "ayuda", text: "Sin equipo todavía." }));
-    const mios = b.equipment.map((slug) => porSlug.get(slug) || { slug, nombre: slug });
+    // Un objeto repetido (dos dagas) se muestra una vez con la cantidad.
+    const cuenta = new Map();
+    for (const slug of b.equipment) cuenta.set(slug, (cuenta.get(slug) || 0) + 1);
+    const mios = [...cuenta.keys()].map((slug) => ({ ...(porSlug.get(slug) || { slug, nombre: slug }), cantidad: cuenta.get(slug) }));
     for (const [g, titulo] of GRUPOS_EQUIPO) {
       const delGrupo = mios.filter((o) => grupoObjeto(o) === g);
       if (!delGrupo.length) continue;
@@ -1408,7 +1440,7 @@ function pintarEquipo() {
   const filaMia = (o) => {
     const slug = o.slug;
     const fila = el("div", { class: "mi-item" },
-      el("span", {}, o.nombre, " ", el("small", { class: "ayuda", text: tipoObjeto(o) })));
+      el("span", {}, o.nombre, o.cantidad > 1 ? el("b", { text: ` ×${o.cantidad}` }) : null, " ", el("small", { class: "ayuda", text: tipoObjeto(o) })));
     const acciones = el("span", { style: "display:flex;gap:.6rem;align-items:center" });
     if (o.sintonia) {
       acciones.append(el("label", {},
@@ -1419,10 +1451,11 @@ function pintarEquipo() {
             b.attuned_items = [...set]; cambio(true);
           } }), "sintonizado"));
     }
-    acciones.append(el("button", { type: "button", class: "boton chico peligro", text: "Quitar",
+    acciones.append(el("button", { type: "button", class: "boton chico peligro",
+      text: o.cantidad > 1 ? "Quitar uno" : "Quitar",
       onclick: () => {
-        b.equipment = b.equipment.filter((x) => x !== slug);
-        b.attuned_items = (b.attuned_items || []).filter((x) => x !== slug);
+        b.equipment.splice(b.equipment.lastIndexOf(slug), 1);
+        if (!b.equipment.includes(slug)) b.attuned_items = (b.attuned_items || []).filter((x) => x !== slug);
         pintarMios(); pintarRes(); cambio(true);
       } }));
     fila.append(acciones);
@@ -1432,20 +1465,28 @@ function pintarEquipo() {
     oninput: (e) => { E.q = e.target.value; pintarRes(); } });
   const res = el("div", { class: "resultados altos" });
   const pintarRes = () => {
-    const lista = filtrarYOrdenar(c.objetos, E.q.trim().toLowerCase(),
-      (o) => grupoObjeto(o) === E.grupo && (!E.sub || subtipoObjeto(o) === E.sub), 5000);
+    // Al escribir se busca en todos los grupos; sin texto, en la pestaña elegida.
+    const q = E.q.trim().toLowerCase();
+    const lista = filtrarYOrdenar(c.objetos, q,
+      (o) => q || (grupoObjeto(o) === E.grupo && (!E.sub || subtipoObjeto(o) === E.sub)), 5000);
     const orden = (SUBTIPOS_EQUIPO[E.grupo] || []).map(([k]) => k);
     const fila = (o) => el("div", { class: "resultado" },
       el("span", {}, o.nombre, " ", el("small", { text: tipoObjeto(o) })),
-      el("button", { type: "button", class: "boton chico", text: b.equipment.includes(o.slug) ? "Ya lo lleva" : "Agregar",
-        disabled: b.equipment.includes(o.slug),
-        onclick: () => { if (!b.equipment.includes(o.slug)) b.equipment.push(o.slug); pintarMios(); pintarRes(); cambio(true); } }));
-    const grupos = agrupar(lista, subtipoObjeto).sort((x, y) => (orden.indexOf(x[0]) + 1 || 99) - (orden.indexOf(y[0]) + 1 || 99));
-    const conTitulo = orden.length && !E.sub;
+      el("button", { type: "button", class: "boton chico", text: b.equipment.includes(o.slug) ? "Agregar otro" : "Agregar",
+        onclick: () => { b.equipment.push(o.slug); pintarMios(); pintarRes(); cambio(true); } }));
     const scroll = res.scrollTop;
-    res.replaceChildren(...grupos.flatMap(([sub, objs]) => [
-      conTitulo ? el("h3", { class: "grupo", text: `${nombreSubtipo(E.grupo, sub)} (${objs.length})` }) : null,
-      ...objs.map(fila)]).filter(Boolean));
+    if (q) {
+      res.replaceChildren(...GRUPOS_EQUIPO.flatMap(([g, titulo]) => {
+        const objs = lista.filter((o) => grupoObjeto(o) === g);
+        return objs.length ? [el("h3", { class: "grupo", text: `${titulo} (${objs.length})` }), ...objs.map(fila)] : [];
+      }));
+    } else {
+      const grupos = agrupar(lista, subtipoObjeto).sort((x, y) => (orden.indexOf(x[0]) + 1 || 99) - (orden.indexOf(y[0]) + 1 || 99));
+      const conTitulo = orden.length && !E.sub;
+      res.replaceChildren(...grupos.flatMap(([sub, objs]) => [
+        conTitulo ? el("h3", { class: "grupo", text: `${nombreSubtipo(E.grupo, sub)} (${objs.length})` }) : null,
+        ...objs.map(fila)]).filter(Boolean));
+    }
     res.scrollTop = scroll;
     if (!lista.length) res.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
   };
