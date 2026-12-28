@@ -73,8 +73,9 @@ function irAPaso(i) {
   window.scrollTo({ top: 0 });
 }
 
-function terminarCreador() {
-  guardarAhora();
+async function terminarCreador() {
+  if (C.subida) C.subida.terminada = true;
+  await guardarAhora(true);
   location.hash = `#pj/${S.pj.id}`;
 }
 
@@ -403,8 +404,13 @@ function iniciarSubida() {
 function totalNivel(clases) { return Object.values(clases).reduce((a, n) => a + n, 0); }
 
 function cancelarSubida() {
+  // Nada de la subida llegó al servidor (ver programarGuardar): alcanza con
+  // volver a los datos de antes y abrir la hoja.
+  clearTimeout(S.timerGuardar);
+  S.timerGuardar = null;
   S.pj.datos = C.subida.antes;
-  guardarAhora().then(() => { location.hash = `#pj/${S.pj.id}`; });
+  C.subida.terminada = true;
+  location.hash = `#pj/${S.pj.id}`;
 }
 
 // Aplica la subida a la clase elegida (o la cambia si ya se había elegido otra).

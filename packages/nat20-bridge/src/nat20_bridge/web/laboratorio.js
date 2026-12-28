@@ -14,7 +14,7 @@ const L = {
 };
 
 async function vistaLaboratorio() {
-  guardarAhora();
+  if (!(await salirDelPersonaje())) return;
   S.pj = null;
   if (L.edicion !== S.modos.edicion) {
     L.monstruos = null; L.enemigos = []; L.grupo.clear(); L.edicion = S.modos.edicion;
