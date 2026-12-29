@@ -57,6 +57,14 @@ def test_las_razas_de_los_libros_y_sus_rasgos_tienen_explicacion() -> None:
     assert faltan == []
 
 
+@pytest.mark.parametrize("grupo", ["features", "feats", "backgrounds", "subclasses"])
+def test_todo_lo_de_los_libros_2014_tiene_explicacion(grupo: str) -> None:
+    textos = explicaciones_es()["2014"][grupo]
+    slugs = [a.stem for a in sorted((CARPETA["2014"] / grupo).glob("*.json"))]
+    faltan = [s for s in slugs if s not in textos and _propio(_doc("2014", grupo, s))]
+    assert faltan == []
+
+
 @pytest.mark.parametrize(
     "patron", [r"  ", r" \n", r"\n{3,}", r"—", r"\bvos\b", r"desc\.", r"\bBC\b"]
 )
