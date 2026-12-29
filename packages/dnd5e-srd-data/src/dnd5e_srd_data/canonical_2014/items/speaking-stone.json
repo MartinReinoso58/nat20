@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Env\u00eda mensajes entre piedras vinculadas.",
+  "description": "Un gnomo con la Marca de la Escritura lanza recado hacia otra piedra parlante.",
   "item_kind": "magic_item",
   "name": "Speaking Stone (Piedra parlante)",
   "passive_effects": [],

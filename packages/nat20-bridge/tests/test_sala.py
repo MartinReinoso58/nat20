@@ -122,7 +122,7 @@ def test_altas_simultaneas_no_pasan_de_ocho(m: Mundo) -> None:
 
 def test_sin_sesion_no_se_ve_nada(m: Mundo) -> None:
     c = m.cliente()
-    publicas = {"/", "/sala.js", "/sala.css", "/estilo.css", "/icono.svg"}
+    publicas = {"/", "/sala.js", "/sala.css", "/mapa.js", "/mapa.css", "/estilo.css", "/icono.svg"}
     for ruta in publicas:
         assert c.get(ruta).status_code == 200
     app = m.app.app

@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a wizard",
   "cost_gp": null,
-  "description": "Libro de conjuros de adivinaci\u00f3n y encantamiento; lanzas sin componentes gastando cargas.",
+  "description": "Libro de conjuros de cristal; conoces mano de mago, astilla mental y mensaje. 3 cargas: lanzas un conjuro sin componentes.",
   "item_kind": "magic_item",
   "name": "Crystalline Chronicle (Cr\u00f3nica cristalina)",
   "passive_effects": [],

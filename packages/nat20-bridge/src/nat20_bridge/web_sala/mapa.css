@@ -1,0 +1,34 @@
+/* El mapa de combate de la partida. */
+#mapa { grid-column: 1 / -1; }
+.mapa-cabeza { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.mapa-cabeza h2 { margin: 0; }
+.mapa-herramientas { display: flex; flex-wrap: wrap; gap: .35rem; flex: 1; }
+.mapa-zoom { display: flex; gap: .25rem; }
+.mapa-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 1rem; margin-top: .7rem; align-items: start; }
+@media (max-width: 980px) { .mapa-cuerpo { grid-template-columns: minmax(0, 1fr); } }
+.mapa-marco { overflow: auto; max-height: 75vh; border: 1px solid var(--borde); border-radius: 8px; background: #2b2118; }
+.mapa-capas { position: relative; width: max-content; }
+.mapa-lienzo { display: block; cursor: crosshair; }
+.mapa-clima { position: absolute; inset: 0; pointer-events: none; }
+.mapa-lado { display: grid; gap: .7rem; }
+.mapa-bloque { border: 1px solid var(--borde); border-radius: 8px; background: #fff; padding: .6rem .75rem; }
+.mapa-bloque h3 { margin: 0 0 .35rem; font-size: 1.02rem; }
+.mapa-bloque h4 { margin: .7rem 0 .3rem; font-size: .9rem; color: var(--tinta-suave); }
+.mapa-bloque input[type=number] { width: 4.6rem; }
+.mapa-bloque input[type=search], .mapa-bloque input[type=text] { width: 100%; }
+.mapa-pista { margin: .5rem 0 0; min-height: 1.3em; }
+.mapa-res { display: grid; gap: .1rem; margin: .3rem 0; max-height: 12rem; overflow: auto; }
+.enlace { background: none; border: 0; padding: .15rem .2rem; text-align: left; color: var(--rojo); cursor: pointer; font: inherit; }
+.enlace:hover { text-decoration: underline; }
+.orden-turnos { margin: 0; padding-left: 1.4rem; }
+.orden-turnos li.ahora { font-weight: 700; }
+.orden-turnos li.ahora::marker { content: "▶ "; color: var(--oro); }
+.botones-accion { display: grid; gap: .3rem; }
+.boton-accion { display: grid; text-align: left; gap: .1rem; border: 1px solid var(--borde); border-radius: 6px; background: #fbf6ea;
+  padding: .35rem .55rem; cursor: pointer; font: inherit; color: var(--tinta); }
+.boton-accion:hover { border-color: var(--oro); background: #f6ecd4; }
+.boton-accion.activo { border-color: var(--rojo); background: #fbe4dc; }
+.boton-accion small { color: var(--tinta-suave); }
+.opcion-radio { display: grid; grid-template-columns: auto auto 1fr; gap: .4rem; align-items: start; margin: .25rem 0; cursor: pointer; }
+.opcion-radio .muestra { width: 1.2rem; height: .35rem; border-radius: 2px; margin-top: .55rem; }
+.opcion-radio small { color: var(--tinta-suave); }

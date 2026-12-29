@@ -54,3 +54,7 @@ textarea { width: 100%; min-height: 6rem; resize: vertical; }
 .persona { position: relative; }
 .persona.con-retrato { padding-right: 4.2rem; }
 .persona .retrato { position: absolute; right: .75rem; bottom: .6rem; }
+.registro .aviso-mapa { color: var(--tinta-suave); font-style: italic; }
+.registro .accion-mapa { background: #fbeee8; border-left: 3px solid var(--rojo); padding: .3rem .5rem; border-radius: 4px; margin: .3rem 0; }
+.registro .accion-mapa p { margin: 0; }
+.registro .accion-mapa ul { margin: .2rem 0 0; padding-left: 1.2rem; }

@@ -134,7 +134,11 @@ armó: al abrirlo, Nat20 cambia a esas reglas.
   español (5.1 para 2014, 5.2.1 para 2024; ambos CC-BY-4.0, ver
   `packages/dnd5e-srd-data/NOTICE` y `tools/descripciones_es.py`). Lo que esas
   traducciones no cubren (y los nombres de lo cargado desde libros) sale de
-  `textos_es.json`, una tabla propia que se edita a mano. Los rechazos del
+  `textos_es.json`, una tabla propia que se edita a mano. Las explicaciones
+  largas de lo que viene de libros (razas, rasgos, clases, subclases, dotes,
+  trasfondos, conjuros y objetos) están en `explicaciones_es.json`, escritas
+  con palabras propias: el dato del motor conserva su resumen corto.
+  Los rechazos del
   motor los traduce `errores_es.py`. `test_traduccion.py` falla si algo
   visible queda en inglés. Si una entrada se cambia con el modo
   edición, se muestra lo que se escribió. En modo 2024 los nombres siguen la

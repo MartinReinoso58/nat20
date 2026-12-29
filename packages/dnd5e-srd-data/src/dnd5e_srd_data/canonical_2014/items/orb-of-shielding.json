@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Foco: una vez por d\u00eda reduce en 1d4 el da\u00f1o de un tipo.",
+  "description": "Foco: reacci\u00f3n para reducir en 1d4 el da\u00f1o del tipo de su material.",
   "item_kind": "magic_item",
   "name": "Orb of Shielding (Orbe de escudo)",
   "passive_effects": [],

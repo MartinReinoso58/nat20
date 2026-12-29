@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a wizard",
   "cost_gp": null,
-  "description": "Libro de conjuros de transmutaci\u00f3n; convierte objetos no m\u00e1gicos y prepara un conjuro extra.",
+  "description": "Libro de conjuros con conjuros de transmutaci\u00f3n; 3 cargas: convierte un objeto no m\u00e1gico en otro.",
   "item_kind": "magic_item",
   "name": "Alchemical Compendium (Compendio alqu\u00edmico)",
   "passive_effects": [],

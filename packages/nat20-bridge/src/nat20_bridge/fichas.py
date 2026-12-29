@@ -91,7 +91,11 @@ _HTML = re.compile(r"<[^>]+>")
 _NOTA_FOUNDRY = re.compile(
     r"<section[^>]*secret[^>]*>(?:(?!</section>).)*?(?:Notas? de Foundry|Foundry Note)"
     r"(?:(?!</section>).)*</section>"
-    r"|<p>\s*(?:<\w+>\s*)*\*\*\s*(?:<\w+>\s*)*Notas? de Fo?undry(?:(?!</p>).)*</p>"
+    r"|<p[^>]*>[\s*]*(?:<\w+[^>]*>[\s*]*)*Notas? de Fo?undry(?:(?!</p>).)*</p>"
+    r"|<section[^>]*fvtt advice[^>]*>(?:(?!</section>).)*Foundry(?:(?!</section>).)*</section>"
+    r"|<p[^>]*>[\s*]*(?:<\w+[^>]*>[\s*]*)*Puedes arrastrar tus? elecci(?:(?!</p>).)*</p>"
+    r"|<p><em>(?:Además, (?:se recomienda ir eliminando|la guía de precios)|El precio se ha"
+    r" calculado)(?:(?!</p>).)*</p>"
     r"|<ul>\s*<li>\s*<em>Token artwork by(?:(?!</ul>).)*</ul>",
     re.IGNORECASE | re.DOTALL,
 )
@@ -135,6 +139,7 @@ def limpiar(texto: str | None, largo: int = 900) -> str:
     t = _FIN_CELDA.sub(" · ", t)
     t = _FIN_BLOQUE.sub("\n", t)
     t = _HTML.sub("", t)
+    t = re.sub(r"\*\*([^*\n]+)\*\*", r"\1", t)
     t = re.sub(r"[ \t]*· *(?=\n|$)", "", t)
     t = re.sub(r"[ \t]*\n[ \t]*", "\n", t)
     t = re.sub(r"\n+· ", ": ", t)

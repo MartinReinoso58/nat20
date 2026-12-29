@@ -130,6 +130,9 @@ class Sala:
         self._visto: dict[str, float] = {}
         self._personajes: dict[str, PersonajesStore] = {}
         self._cifrando = 0
+        from nat20_bridge.sala_mapa import MapaSala  # aquí: sala_mapa usa ``tirar`` de este módulo
+
+        self.mapa = MapaSala(self)
 
     # ── abrir y cerrar ───────────────────────────────────────────────────────
 
@@ -407,6 +410,7 @@ class Sala:
                 "ca": h["member"]["ac"],
                 "iniciativa": h["iniciativa"],
                 "percepcion": h["percepcion_pasiva"],
+                "velocidad": int(h["member"].get("base_speed") or 30),
             }
         c = self.campana
         if c["id"] != cid or uid not in c["miembros"]:
@@ -529,6 +533,7 @@ class Sala:
             "notas": c["notas"],
             "notas_master": c["notas_master"] if master else None,
             "registro": self._registro(uid, registro_desde),
+            "mapa": self.mapa.estado(uid),
         }
 
 

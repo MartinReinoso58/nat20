@@ -9,7 +9,7 @@ Para equipar uno, poné su identificador (columna de la izquierda) en
 `equipment`; si pide sintonía, también en `attuned_items`. Lo que figura en
 **Se aplica solo** se suma a la hoja o al combate sin hacer nada más.
 
-Total: 1250 objetos.
+Total: 1229 objetos.
 
 ## Armas (452)
 
@@ -380,7 +380,7 @@ Total: 1250 objetos.
 | `staff-of-charming` | Staff of Charming | SRD 5.1 | rara | sí | — |
 | `staff-of-fire` | Staff of Fire | SRD 5.1 | muy rara | sí | resistencia fire |
 | `staff-of-frost` | Staff of Frost | SRD 5.1 | muy rara | sí | resistencia cold |
-| `staff-of-healing` | Staff of Healing | SRD 5.1 | muy rara | sí | — |
+| `staff-of-healing` | Staff of Healing | SRD 5.1 | rara | sí | — |
 | `staff-of-power` | Staff of Power | SRD 5.1 | muy rara | sí | +2 ataque y daño, CA 2, salvaciones 2, ataque de conjuro 2 |
 | `staff-of-striking` | Staff of Striking | SRD 5.1 | muy rara | sí | +3 ataque y daño |
 | `staff-of-swarming-insects` | Staff of Swarming Insects | SRD 5.1 | rara | sí | — |
@@ -468,7 +468,7 @@ Total: 1250 objetos.
 | `whip-3` | Whip +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
 | `wooden-staff` | Wooden Staff | SRD 5.1 | común |  | — |
 
-## Armaduras y escudos (172)
+## Armaduras y escudos (151)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
@@ -501,22 +501,15 @@ Total: 1250 objetos.
 | `cast-off-armor-breastplate` | Cast-Off Armor (Armadura desmontable) (Breastplate) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-chain-mail` | Cast-Off Armor (Armadura desmontable) (Chain Mail) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-chain-shirt` | Cast-Off Armor (Armadura desmontable) (Chain Shirt) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-crystal` | Cast-Off Armor (Armadura desmontable) (Crystal) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-half-plate-armor` | Cast-Off Armor (Armadura desmontable) (Half Plate Armor) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-hide-armor` | Cast-Off Armor (Armadura desmontable) (Hide Armor) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-leather-armor` | Cast-Off Armor (Armadura desmontable) (Leather Armor) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-orb` | Cast-Off Armor (Armadura desmontable) (Orb) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-padded-armor` | Cast-Off Armor (Armadura desmontable) (Padded Armor) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-plate-armor` | Cast-Off Armor (Armadura desmontable) (Plate Armor) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-ring-mail` | Cast-Off Armor (Armadura desmontable) (Ring Mail) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-rod` | Cast-Off Armor (Armadura desmontable) (Rod) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-scale-mail` | Cast-Off Armor (Armadura desmontable) (Scale Mail) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-splint-armor` | Cast-Off Armor (Armadura desmontable) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-sprig-of-mistletoe` | Cast-Off Armor (Armadura desmontable) (Sprig of Mistletoe) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-studded-leather-armor` | Cast-Off Armor (Armadura desmontable) (Studded Leather Armor) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-totem` | Cast-Off Armor (Armadura desmontable) (Totem) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-wand` | Cast-Off Armor (Armadura desmontable) (Wand) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-yew-wand` | Cast-Off Armor (Armadura desmontable) (Yew Wand) | Guía de Xanathar para todo | común |  | — |
 | `chain-mail` | Chain Mail | SRD 5.1 | común |  | — |
 | `chain-mail-1` | Chain Mail +1 | SRD 5.1 | rara |  | +1 CA |
 | `chain-mail-2` | Chain Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
@@ -552,22 +545,15 @@ Total: 1250 objetos.
 | `mariners-armor-breastplate` | Mariner's Armor (Armadura de marinero) (Breastplate) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-chain-mail` | Mariner's Armor (Armadura de marinero) (Chain Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-chain-shirt` | Mariner's Armor (Armadura de marinero) (Chain Shirt) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-crystal` | Mariner's Armor (Armadura de marinero) (Crystal) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-half-plate-armor` | Mariner's Armor (Armadura de marinero) (Half Plate Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-hide-armor` | Mariner's Armor (Armadura de marinero) (Hide Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-leather-armor` | Mariner's Armor (Armadura de marinero) (Leather Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-orb` | Mariner's Armor (Armadura de marinero) (Orb) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-padded-armor` | Mariner's Armor (Armadura de marinero) (Padded Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-plate-armor` | Mariner's Armor (Armadura de marinero) (Plate Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-ring-mail` | Mariner's Armor (Armadura de marinero) (Ring Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-rod` | Mariner's Armor (Armadura de marinero) (Rod) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-scale-mail` | Mariner's Armor (Armadura de marinero) (Scale Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-splint-armor` | Mariner's Armor (Armadura de marinero) (Splint Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-sprig-of-mistletoe` | Mariner's Armor (Armadura de marinero) (Sprig of Mistletoe) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-studded-leather-armor` | Mariner's Armor (Armadura de marinero) (Studded Leather Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-totem` | Mariner's Armor (Armadura de marinero) (Totem) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-wand` | Mariner's Armor (Armadura de marinero) (Wand) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-yew-wand` | Mariner's Armor (Armadura de marinero) (Yew Wand) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mithral-breastplate` | Mithral Breastplate | SRD 5.1 | poco común |  | — |
 | `mithral-chain-mail` | Mithral Chain Mail | SRD 5.1 | poco común |  | — |
 | `mithral-chain-shirt` | Mithral Chain Shirt | SRD 5.1 | poco común |  | — |
@@ -613,22 +599,15 @@ Total: 1250 objetos.
 | `smoldering-armor-breastplate` | Smoldering Armor (Armadura ardiente) (Breastplate) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-chain-mail` | Smoldering Armor (Armadura ardiente) (Chain Mail) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-chain-shirt` | Smoldering Armor (Armadura ardiente) (Chain Shirt) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-crystal` | Smoldering Armor (Armadura ardiente) (Crystal) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-half-plate-armor` | Smoldering Armor (Armadura ardiente) (Half Plate Armor) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-hide-armor` | Smoldering Armor (Armadura ardiente) (Hide Armor) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-leather-armor` | Smoldering Armor (Armadura ardiente) (Leather Armor) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-orb` | Smoldering Armor (Armadura ardiente) (Orb) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-padded-armor` | Smoldering Armor (Armadura ardiente) (Padded Armor) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-plate-armor` | Smoldering Armor (Armadura ardiente) (Plate Armor) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-ring-mail` | Smoldering Armor (Armadura ardiente) (Ring Mail) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-rod` | Smoldering Armor (Armadura ardiente) (Rod) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-scale-mail` | Smoldering Armor (Armadura ardiente) (Scale Mail) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-splint-armor` | Smoldering Armor (Armadura ardiente) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-sprig-of-mistletoe` | Smoldering Armor (Armadura ardiente) (Sprig of Mistletoe) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-studded-leather-armor` | Smoldering Armor (Armadura ardiente) (Studded Leather Armor) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-totem` | Smoldering Armor (Armadura ardiente) (Totem) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-wand` | Smoldering Armor (Armadura ardiente) (Wand) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-yew-wand` | Smoldering Armor (Armadura ardiente) (Yew Wand) | Guía de Xanathar para todo | común |  | — |
 | `spellguard-shield` | Spellguard Shield | SRD 5.1 | muy rara | sí | — |
 | `splint-armor` | Splint Armor | SRD 5.1 | común |  | — |
 | `splint-armor-1` | Splint Armor +1 | SRD 5.1 | rara |  | +1 CA |
@@ -675,8 +654,8 @@ Total: 1250 objetos.
 | `arrow-3` | Arrow +3 | SRD 5.1 | muy rara |  | — |
 | `arrow-of-slaying` | Arrow of Slaying | SRD 5.1 | muy rara |  | — |
 | `astral-shard` | Astral Shard (Cristal astral) | Caldero de Tasha para todo | rara | sí | — |
-| `astromancy-archive` | Astromancy Archive (Archivo de astromancia) | Caldero de Tasha para todo | poco común | sí | — |
-| `atlas-of-endless-horizons` | Atlas of Endless Horizons (Atlas de horizontes infinitos) | Caldero de Tasha para todo | poco común | sí | — |
+| `astromancy-archive` | Astromancy Archive (Archivo de astromancia) | Caldero de Tasha para todo | rara | sí | — |
+| `atlas-of-endless-horizons` | Atlas of Endless Horizons (Atlas de horizontes infinitos) | Caldero de Tasha para todo | rara | sí | — |
 | `baba-yagas-mortar-and-pestle` | Baba Yaga's Mortar and Pestle (Mortero y maja de Baba Yaga) | Caldero de Tasha para todo | artefacto | sí | — |
 | `bag-of-beans` | Bag of Beans | SRD 5.1 | rara |  | — |
 | `bag-of-devouring` | Bag of Devouring | SRD 5.1 | muy rara |  | — |
@@ -845,7 +824,7 @@ Total: 1250 objetos.
 | `hat-of-vermin` | Hat of Vermin (Sombrero de alimañas) | Guía de Xanathar para todo | común |  | — |
 | `hat-of-wizardry` | Hat of Wizardry (Sombrero de magia) | Guía de Xanathar para todo | común | sí | — |
 | `headband-of-intellect` | Headband of Intellect | SRD 5.1 | poco común | sí | — |
-| `heart-weavers-primer` | Heart Weaver's Primer (Manual del tejedor de corazones) | Caldero de Tasha para todo | muy rara | sí | — |
+| `heart-weavers-primer` | Heart Weaver's Primer (Manual del tejedor de corazones) | Caldero de Tasha para todo | rara | sí | — |
 | `helm-of-brilliance` | Helm of Brilliance | SRD 5.1 | muy rara | sí | — |
 | `helm-of-comprehending-languages` | Helm of Comprehending Languages | SRD 5.1 | poco común |  | — |
 | `helm-of-telepathy` | Helm of Telepathy | SRD 5.1 | poco común | sí | — |
@@ -889,14 +868,14 @@ Total: 1250 objetos.
 | `keycharm` | Keycharm (Amuleto llave) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `kyrzins-ooze` | Kyrzin's Ooze (Cieno de Kyrzin) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | — |
 | `lantern-of-revealing` | Lantern of Revealing | SRD 5.1 | poco común |  | — |
-| `libram-of-souls-and-flesh` | Libram of Souls and Flesh (Libram de almas y carne) | Caldero de Tasha para todo | poco común | sí | — |
-| `lifewell-tattoo` | Lifewell Tattoo (Tatuaje de reserva de vida) | Caldero de Tasha para todo | rara | sí | — |
+| `libram-of-souls-and-flesh` | Libram of Souls and Flesh (Libram de almas y carne) | Caldero de Tasha para todo | rara | sí | — |
+| `lifewell-tattoo` | Lifewell Tattoo (Tatuaje de reserva de vida) | Caldero de Tasha para todo | muy rara | sí | — |
 | `living-armor` | Living Armor (Armadura viva) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | CA +1 |
 | `living-gloves` | Living Gloves (Guantes vivos) | Eberron: Surgiendo de la Última Guerra | poco común | sí | — |
 | `lock-of-trickery` | Lock of Trickery (Candado de trucos) | Guía de Xanathar para todo | común |  | — |
 | `lorehold-primer` | Manual de Sapiéntium (Lorehold Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
 | `lubas-tarokka-of-souls` | Luba's Tarokka of Souls (Tarokka de las almas de Luba) | Caldero de Tasha para todo | artefacto | sí | — |
-| `lyre-of-building` | Lyre of Building (Lira de construcción) | Caldero de Tasha para todo | poco común | sí | — |
+| `lyre-of-building` | Lyre of Building (Lira de construcción) | Caldero de Tasha para todo | rara | sí | — |
 | `mantle-of-spell-resistance` | Mantle of Spell Resistance | SRD 5.1 | rara | sí | — |
 | `manual-of-bodily-health` | Manual of Bodily Health | SRD 5.1 | muy rara |  | — |
 | `manual-of-gainful-exercise` | Manual of Gainful Exercise | SRD 5.1 | muy rara |  | — |
@@ -906,7 +885,7 @@ Total: 1250 objetos.
 | `masquerade-tattoo` | Masquerade Tattoo (Tatuaje de mascarada) | Caldero de Tasha para todo | común | sí | — |
 | `medallion-of-thoughts` | Medallion of Thoughts | SRD 5.1 | poco común | sí | — |
 | `mighty-servant-of-leuk-o` | Mighty Servant of Leuk-o (Sirviente poderoso de Leuk-o) | Caldero de Tasha para todo | artefacto | sí | — |
-| `mirror-of-life-trapping` | Mirror of Life Trapping | SRD 5.1 | poco común |  | — |
+| `mirror-of-life-trapping` | Mirror of Life Trapping | SRD 5.1 | muy rara |  | — |
 | `mystery-key` | Mystery Key (Llave misteriosa) | Guía de Xanathar para todo | común |  | — |
 | `natures-mantle` | Nature's Mantle (Manto de la naturaleza) | Caldero de Tasha para todo | poco común | sí | — |
 | `necklace-of-adaptation` | Necklace of Adaptation | SRD 5.1 | poco común | sí | — |
@@ -924,12 +903,12 @@ Total: 1250 objetos.
 | `perfume-of-bewitching` | Perfume of Bewitching (Perfume de embrujo) | Guía de Xanathar para todo | común |  | — |
 | `periapt-of-health` | Periapt of Health | SRD 5.1 | poco común |  | — |
 | `periapt-of-proof-against-poison` | Periapt of Proof against Poison | SRD 5.1 | rara |  | — |
-| `periapt-of-wound-closure` | Periapt of Wound Closure | SRD 5.1 | rara | sí | — |
+| `periapt-of-wound-closure` | Periapt of Wound Closure | SRD 5.1 | poco común | sí | — |
 | `philter-of-love` | Philter of Love | SRD 5.1 | poco común |  | — |
 | `pipe-of-smoke-monsters` | Pipe of Smoke Monsters (Pipa de monstruos de humo) | Guía de Xanathar para todo | común |  | — |
 | `pipes-of-haunting` | Pipes of Haunting | SRD 5.1 | poco común |  | — |
 | `pipes-of-the-sewers` | Pipes of the Sewers | SRD 5.1 | poco común | sí | — |
-| `planecallers-codex` | Planecaller's Codex (Códice del llamaplanos) | Caldero de Tasha para todo | muy rara | sí | — |
+| `planecallers-codex` | Planecaller's Codex (Códice del llamaplanos) | Caldero de Tasha para todo | rara | sí | — |
 | `platinum-scarf` | Bufanda de platino (Platinum Scarf) | El tesoro de los dragones de Fizban | legendaria | sí | — |
 | `pole-of-angling` | Pole of Angling (Vara de pesca) | Guía de Xanathar para todo | común |  | — |
 | `pole-of-collapsing` | Pole of Collapsing (Vara de colapso) | Guía de Xanathar para todo | común |  | — |
@@ -980,7 +959,7 @@ Total: 1250 objetos.
 | `pyxis-of-pandemonium` | Píxide del pandemonio (Pyxis of Pandemonium) | Odiseas míticas de Theros | legendaria |  | — |
 | `quandrix-primer` | Manual de Quándrix (Quandrix Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
 | `restorative-ointment` | Restorative Ointment | SRD 5.1 | poco común |  | — |
-| `revelers-concertina` | Reveler's Concertina (Concertina del juerguista) | Caldero de Tasha para todo | poco común | sí | CD de conjuros +2 |
+| `revelers-concertina` | Reveler's Concertina (Concertina del juerguista) | Caldero de Tasha para todo | rara | sí | CD de conjuros +2 |
 | `rhythm-makers-drum-1` | Rhythm-Maker's Drum (Tambor del percusionista) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
 | `rhythm-makers-drum-2` | Rhythm-Maker's Drum (Tambor del percusionista) +2 | Caldero de Tasha para todo | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
 | `rhythm-makers-drum-3` | Rhythm-Maker's Drum (Tambor del percusionista) +3 | Caldero de Tasha para todo | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
@@ -1023,7 +1002,7 @@ Total: 1250 objetos.
 | `robe-of-stars` | Robe of Stars | SRD 5.1 | muy rara | sí | — |
 | `robe-of-the-archmagi` | Robe of the Archmagi | SRD 5.1 | legendaria | sí | ataque de conjuro +2, CD de conjuros +2 |
 | `robe-of-useful-items` | Robe of Useful Items | SRD 5.1 | poco común |  | — |
-| `rod-of-absorption` | Rod of Absorption | SRD 5.1 | legendaria | sí | — |
+| `rod-of-absorption` | Rod of Absorption | SRD 5.1 | muy rara | sí | — |
 | `rod-of-alertness` | Rod of Alertness | SRD 5.1 | muy rara | sí | — |
 | `rod-of-lordly-might` | Rod of Lordly Might | SRD 5.1 | legendaria | sí | — |
 | `rod-of-resurrection` | Rod of Resurrection (Vara de la resurrección) | Guía del Dungeon Master (2014) | legendaria | sí | — |
@@ -1045,7 +1024,7 @@ Total: 1250 objetos.
 | `scarab-of-protection` | Scarab of Protection | SRD 5.1 | legendaria | sí | — |
 | `scribes-pen` | Scribe's Pen (Pluma de escriba) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `scroll-of-protection` | Scroll of Protection (Pergamino de protección) | Guía del Dungeon Master (2014) | rara |  | — |
-| `shadowfell-brand-tattoo` | Shadowfell Brand Tattoo (Tatuaje de marca del Shadowfell) | Caldero de Tasha para todo | muy rara | sí | — |
+| `shadowfell-brand-tattoo` | Shadowfell Brand Tattoo (Tatuaje de marca del Shadowfell) | Caldero de Tasha para todo | rara | sí | — |
 | `shadowfell-shard` | Shadowfell Shard (Cristal del Shadowfell) | Caldero de Tasha para todo | rara | sí | — |
 | `shiftweave` | Shiftweave (Hilo cambiante) | Eberron: Surgiendo de la Última Guerra | común |  | — |
 | `silver-horn-of-valhalla` | Silver Horn of Valhalla | SRD 5.1 | rara |  | — |
@@ -1088,7 +1067,7 @@ Total: 1250 objetos.
 | `tentacle-rod` | Tentacle Rod (Vara tentacular) | Guía del Dungeon Master (2014) | rara | sí | — |
 | `tome-of-clear-thought` | Tome of Clear Thought | SRD 5.1 | muy rara |  | — |
 | `tome-of-leadership-and-influence` | Tome of Leadership and Influence | SRD 5.1 | muy rara |  | — |
-| `tome-of-the-stilled-tongue` | Tome of the Stilled Tongue (Tomo de la lengua detenida) | Guía del Dungeon Master (2014) | artefacto | sí | — |
+| `tome-of-the-stilled-tongue` | Tome of the Stilled Tongue (Tomo de la lengua detenida) | Guía del Dungeon Master (2014) | legendaria | sí | — |
 | `tome-of-understanding` | Tome of Understanding | SRD 5.1 | muy rara |  | — |
 | `topaz-annihilator` | Aniquilador de topacio (Topaz Annihilator) | El tesoro de los dragones de Fizban | legendaria | sí | — |
 | `unbreakable-arrow` | Unbreakable Arrow (Flecha irrompible) | Guía de Xanathar para todo | común |  | — |

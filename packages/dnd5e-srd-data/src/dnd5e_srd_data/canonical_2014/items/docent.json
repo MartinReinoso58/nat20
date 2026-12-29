@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a warforged",
   "cost_gp": null,
-  "description": "Compa\u00f1ero sintiente para forjados: +1 a Percepci\u00f3n y Perspicacia, consejo y conjuros menores.",
+  "description": "Compa\u00f1ero consciente para forjados: conoce idiomas y una habilidad, te estabiliza y lanza detectar magia o detectar el bien y el mal.",
   "item_kind": "magic_item",
   "name": "Docent (Docente)",
   "passive_effects": [],

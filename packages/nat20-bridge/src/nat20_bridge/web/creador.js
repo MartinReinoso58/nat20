@@ -96,6 +96,7 @@ function refrescarCreador() {
 }
 
 function pintarPaso(paso) {
+  if (!S.pj) return;  // se está yendo a otra pantalla
   if (paso.id.startsWith("subir-")) return pintarPasoSubir(paso);
   const cont = panel("creador");
   const d = S.pj.datos;
@@ -458,6 +459,7 @@ function aplicarSubida(slug) {
 }
 
 function pintarPasoSubir(paso) {
+  if (!S.pj) return;
   const cont = panel("creador");
   const d = S.pj.datos;
   const c = S.catalogo;

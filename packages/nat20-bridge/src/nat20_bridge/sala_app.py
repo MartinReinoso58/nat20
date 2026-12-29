@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import Awaitable, Callable, MutableMapping
+from functools import partial
 from pathlib import Path
 from typing import Any, Final, Literal
 from urllib.parse import urlsplit
@@ -41,6 +42,8 @@ _PUBLICAS: Final = {
     ("GET", "/"),
     ("GET", "/sala.js"),
     ("GET", "/sala.css"),
+    ("GET", "/mapa.js"),
+    ("GET", "/mapa.css"),
     ("GET", "/estilo.css"),
     ("GET", "/icono.svg"),
     ("POST", "/sala/invitacion"),
@@ -223,6 +226,77 @@ class _Notas(BaseModel):
     notas_master: str | None = Field(default=None, max_length=20000)
 
 
+class _Imagen(BaseModel):
+    imagen: str = Field(max_length=MAX_CUERPO)
+
+
+class _Config(BaseModel):
+    cols: int | None = Field(default=None, ge=5, le=80)
+    filas: int | None = Field(default=None, ge=5, le=80)
+    quitar_imagen: bool = False
+
+
+class _Clima(BaseModel):
+    tipo: str = Field(max_length=20)
+    vision: int | None = Field(default=None, ge=0, le=1000)
+
+
+class _Pared(BaseModel):
+    tipo: str = Field(max_length=20)
+    x1: int = Field(ge=0, le=80)
+    y1: int = Field(ge=0, le=80)
+    x2: int = Field(ge=0, le=80)
+    y2: int = Field(ge=0, le=80)
+
+
+class _Ficha(BaseModel):
+    tipo: Literal["pj", "monstruo", "otro"] = "pj"
+    de: str = Field(default="", max_length=32)
+    slug: str = Field(default="", max_length=100)
+    nombre: str = Field(default="", max_length=40)
+    x: int = Field(ge=0, le=80)
+    y: int = Field(ge=0, le=80)
+    tam: int = Field(default=1, ge=1, le=4)
+    pg: int = Field(default=10, ge=0, le=9999)
+    ca: int = Field(default=10, ge=0, le=40)
+    oculto: bool = False
+
+
+class _CambioFicha(BaseModel):
+    x: int | None = Field(default=None, ge=0, le=80)
+    y: int | None = Field(default=None, ge=0, le=80)
+    oculto: bool | None = None
+    nombre: str | None = Field(default=None, max_length=40)
+    pg: int | None = Field(default=None, ge=0, le=9999)
+    ca: int | None = Field(default=None, ge=0, le=40)
+    estados: str | None = Field(default=None, max_length=120)
+
+
+class _Zona(BaseModel):
+    forma: Literal["circulo", "cubo", "cono", "linea"]
+    ox: float = Field(default=0, ge=0, le=80)
+    oy: float = Field(default=0, ge=0, le=80)
+    dx: float = Field(ge=0, le=80)
+    dy: float = Field(ge=0, le=80)
+    pies: int = Field(default=20, ge=5, le=500)
+    ancho: int = Field(default=5, ge=5, le=100)
+    nombre: str = Field(default="", max_length=40)
+    por: str = Field(default="", max_length=32)
+    color: str = Field(default="", max_length=9)
+    fija: bool = False
+
+
+class _Punto(BaseModel):
+    x: float = Field(ge=0, le=80)
+    y: float = Field(ge=0, le=80)
+
+
+class _Accion(BaseModel):
+    accion: str = Field(max_length=120)
+    objetivos: list[str] = Field(default_factory=list, max_length=10)
+    punto: _Punto | None = None
+
+
 def _origen(request: Request) -> str:
     """Quién pide, para los frenos: por el túnel lo dice Cloudflare."""
     return request.headers.get("cf-connecting-ip") or (
@@ -399,6 +473,109 @@ def _rutas_prestadas(app: FastAPI, sala: Sala) -> None:
         return modos()
 
 
+def _rutas_mapa(app: FastAPI, sala: Sala) -> None:  # noqa: C901 (una ruta por cosa)
+    mapa = sala.mapa
+    ok = {"ok": True}
+
+    @app.get("/sala/mapa/imagen")
+    async def imagen() -> Response:
+        datos, tipo = mapa.imagen()
+        return Response(datos, media_type=tipo, headers={"cache-control": "private, max-age=86400"})
+
+    @app.put("/sala/mapa/imagen")
+    async def subir(req: _Imagen, request: Request) -> dict[str, bool]:
+        mapa.subir_imagen(request.state.uid, req.imagen)
+        return ok
+
+    @app.patch("/sala/mapa")
+    async def configurar(req: _Config, request: Request) -> dict[str, bool]:
+        mapa.configurar(request.state.uid, req.model_dump(exclude_none=True))
+        return ok
+
+    @app.put("/sala/mapa/clima")
+    async def clima(req: _Clima, request: Request) -> dict[str, bool]:
+        mapa.clima(request.state.uid, req.tipo, req.vision)
+        return ok
+
+    @app.post("/sala/mapa/paredes")
+    async def pared(req: _Pared, request: Request) -> dict[str, str]:
+        return {"id": mapa.poner_pared(request.state.uid, req.model_dump())}
+
+    @app.delete("/sala/mapa/paredes")
+    async def sin_paredes(request: Request) -> dict[str, bool]:
+        mapa.borrar_paredes(request.state.uid)
+        return ok
+
+    @app.delete("/sala/mapa/paredes/{pid}")
+    async def quitar_pared(pid: str, request: Request) -> dict[str, bool]:
+        mapa.quitar_pared(request.state.uid, pid)
+        return ok
+
+    @app.post("/sala/mapa/puertas/{pid}")
+    async def puerta(pid: str, request: Request) -> dict[str, bool]:
+        mapa.puerta(request.state.uid, pid)
+        return ok
+
+    @app.post("/sala/mapa/fichas")
+    async def ficha(req: _Ficha, request: Request) -> dict[str, str]:
+        return {"id": mapa.poner_ficha(request.state.uid, req.model_dump())}
+
+    @app.patch("/sala/mapa/fichas/{fid}")
+    async def cambiar_ficha(fid: str, req: _CambioFicha, request: Request) -> dict[str, Any]:
+        uid = request.state.uid
+        cambios = req.model_dump(exclude_none=True)
+        x, y = cambios.pop("x", None), cambios.pop("y", None)
+        out: dict[str, Any] = {"ok": True}
+        if cambios:
+            mapa.cambiar_ficha(uid, fid, cambios)
+        if x is not None and y is not None:
+            out |= mapa.mover(uid, fid, x, y)
+        return out
+
+    @app.delete("/sala/mapa/fichas/{fid}")
+    async def quitar_ficha(fid: str, request: Request) -> dict[str, bool]:
+        mapa.quitar_ficha(request.state.uid, fid)
+        return ok
+
+    @app.post("/sala/mapa/fichas/{fid}/correr")
+    async def correr(fid: str, request: Request) -> dict[str, bool]:
+        mapa.correr(request.state.uid, fid)
+        return ok
+
+    @app.get("/sala/mapa/fichas/{fid}/acciones")
+    async def acciones(fid: str, request: Request) -> dict[str, Any]:
+        return {"acciones": await mapa.acciones(request.state.uid, fid)}
+
+    @app.post("/sala/mapa/fichas/{fid}/actuar")
+    async def actuar(fid: str, req: _Accion, request: Request) -> dict[str, Any]:
+        punto = req.punto.model_dump() if req.punto else None
+        return await mapa.actuar(request.state.uid, fid, req.accion, req.objetivos, punto)
+
+    @app.post("/sala/mapa/zonas")
+    async def zona(req: _Zona, request: Request) -> dict[str, str]:
+        return {"id": mapa.marcar(request.state.uid, req.model_dump())}
+
+    @app.delete("/sala/mapa/zonas/{zid}")
+    async def borrar_zona(zid: str, request: Request) -> dict[str, bool]:
+        mapa.borrar_zona(request.state.uid, zid)
+        return ok
+
+    @app.post("/sala/mapa/combate")
+    async def empezar(request: Request) -> dict[str, bool]:
+        mapa.empezar_combate(request.state.uid)
+        return ok
+
+    @app.post("/sala/mapa/combate/turno")
+    async def turno(request: Request) -> dict[str, bool]:
+        mapa.pasar_turno(request.state.uid)
+        return ok
+
+    @app.delete("/sala/mapa/combate")
+    async def terminar(request: Request) -> dict[str, bool]:
+        mapa.terminar_combate(request.state.uid)
+        return ok
+
+
 def _rutas_paginas(app: FastAPI) -> None:
     def archivo(nombre: str) -> FileResponse:
         return FileResponse(WEB_SALA / nombre)
@@ -414,6 +591,9 @@ def _rutas_paginas(app: FastAPI) -> None:
     @app.get("/sala.css")
     async def css() -> FileResponse:
         return archivo("sala.css")
+
+    for nombre in ("mapa.js", "mapa.css"):
+        app.add_api_route(f"/{nombre}", partial(archivo, nombre), methods=["GET"])
 
     @app.get("/estilo.css")
     async def estilo() -> FileResponse:
@@ -454,6 +634,7 @@ def crear_app_sala(sala: Sala, red: Red) -> Portero:
     _rutas_mesa(app, sala, red)
     _rutas_master(app, sala)
     _rutas_personajes(app, sala)
+    _rutas_mapa(app, sala)
     _rutas_prestadas(app, sala)
     _rutas_paginas(app)
     return Portero(app, sala, red)
