@@ -21,6 +21,30 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "tool:art:*"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "equ0mark-of-maki",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {

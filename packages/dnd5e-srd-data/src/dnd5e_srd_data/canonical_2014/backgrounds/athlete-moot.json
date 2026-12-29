@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Acrobacias, Atletismo.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Ecos de victoria: en un pueblo a 100 millas de donde creciste hay un 50 % de encontrar un admirador que te da informaci\u00f3n o refugio.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Acrobacias, Atletismo.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Ecos de victoria: en un pueblo a 100 millas de donde creciste hay un 50 % de encontrar un admirador que te da informaci\u00f3n o refugio.\n\nEquipo: un disco de bronce o una pelota de cuero, un amuleto de la suerte o un trofeo viejo, una muda de ropa de viaje y una bolsa con 10 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Atleta (Athlete)",
@@ -27,10 +27,29 @@
     "ath"
   ],
   "slug": "athlete-moot",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "un disco de bronce o una pelota de cuero",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un amuleto de la suerte o un trofeo viejo",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "travelers-clothes",
+      "name": "una muda de ropa de viaje",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "vehicle:land"
   ],
-  "wealth": ""
+  "wealth": "10"
 }

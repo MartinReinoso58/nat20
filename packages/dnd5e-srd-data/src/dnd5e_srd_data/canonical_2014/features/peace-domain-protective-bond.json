@@ -1,7 +1,7 @@
 {
   "activities": [],
   "advancement": [],
-  "description": "Reacci\u00f3n: un vinculado se teletransporta junto a otro y recibe su da\u00f1o con resistencia.",
+  "description": "Reacci\u00f3n: un vinculado se teletransporta junto a otro y recibe todo su da\u00f1o.",
   "entry_kind": "feature",
   "feature_type": "subclass_feature",
   "foundry_id": "",

@@ -88,5 +88,8 @@
   },
   "size": "medium",
   "slug": "yuan-ti-pureblood-volo",
-  "trait_grants": []
+  "trait_grants": [
+    "di:poison",
+    "ci:poisoned"
+  ]
 }

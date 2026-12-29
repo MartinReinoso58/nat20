@@ -138,7 +138,68 @@
   "class_identifier": "druid",
   "description": "The Circle of the Land is made up of mystics and sages who safeguard ancient knowledge and rites through a vast oral tradition. These druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle's wisest members preside as the chief priests of communities that hold to the Old Faith and serve as advisors to the rulers of those folk. As a member of this circle, your magic is influenced by the land where you were initiated into the circle's mysterious rites.",
   "entry_kind": "subclass",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "circle-of-the-land-forest"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "circle-of-the-land-coast"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "circle-of-the-land-desert"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "circle-of-the-land-underdark"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "circle-of-the-land-mountain"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "circle-of-the-land-swamp"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "circle-of-the-land-arctic"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "circle-of-the-land-grassland"
+        }
+      ],
+      "restriction_subtype": "terreno",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 3,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 2,

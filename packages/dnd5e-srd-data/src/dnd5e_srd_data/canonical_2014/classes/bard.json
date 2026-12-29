@@ -829,6 +829,18 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "superior-inspiration"
+    },
+    {
+      "level": 2,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "magical-inspiration-tce"
+    },
+    {
+      "level": 4,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "bardic-versatility-tce"
     }
   ],
   "hit_die": "d8",

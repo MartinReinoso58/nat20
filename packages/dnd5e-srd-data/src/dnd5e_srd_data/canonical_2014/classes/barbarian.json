@@ -683,6 +683,18 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "primal-champion"
+    },
+    {
+      "level": 3,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "primal-knowledge-tce"
+    },
+    {
+      "level": 7,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "instinctive-pounce-tce"
     }
   ],
   "hit_die": "d12",

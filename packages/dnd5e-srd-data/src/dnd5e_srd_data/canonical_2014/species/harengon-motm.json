@@ -21,14 +21,48 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:prc"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijharengon-motm",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "sm",
+          "med"
+        ]
+      },
+      "hint": "",
+      "id": "tamharengon-motm",
+      "level": 0,
+      "title": "",
+      "type": "Size",
+      "value": {}
     }
   ],
   "creature_type": {
     "custom": "",
     "subtype": "",
-    "value": "fey"
+    "value": "humanoid"
   },
-  "description": "Conejo humanoide fe\u00e9rico. Caracter\u00edsticas: +2 a una y +1 a otra, o +1 a tres distintas, a elecci\u00f3n (regla de Mordenkainen).",
+  "description": "Conejo humanoide de origen fe\u00e9rico. Caracter\u00edsticas: +2 a una y +1 a otra, o +1 a tres distintas, a elecci\u00f3n (regla de Mordenkainen).",
   "entry_kind": "species",
   "feature_choices": [],
   "granted_features": [

@@ -42,6 +42,12 @@
       "level": 0,
       "optional": false,
       "ref_type": "feature",
+      "slug": "infernal-legacy"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
       "slug": "tiefling-feral-scag-variant"
     }
   ],

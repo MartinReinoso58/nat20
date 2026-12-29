@@ -4,10 +4,31 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Perspicacia, Persuasi\u00f3n.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Refugio seguro: los agentes de tu facci\u00f3n te dan apoyo y alojamiento.\n\nSegunda habilidad a elegir entre las de INT, SAB o CAR.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Perspicacia, una a elecci\u00f3n de INT, SAB o CAR.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Refugio seguro: los agentes de tu facci\u00f3n te dan apoyo y alojamiento.\n\nEquipo: una insignia o emblema de tu facci\u00f3n, una copia de un texto importante para ella o de su c\u00f3digo, una muda de ropa com\u00fan y una bolsa con 15 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Faction Agent (Agente de facci\u00f3n)",
+  "proficiency_choices": [
+    {
+      "count": 1,
+      "pool": [
+        "skills:arc",
+        "skills:his",
+        "skills:inv",
+        "skills:nat",
+        "skills:rel",
+        "skills:ani",
+        "skills:ins",
+        "skills:med",
+        "skills:prc",
+        "skills:sur",
+        "skills:dec",
+        "skills:itm",
+        "skills:prf",
+        "skills:per"
+      ]
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",
@@ -23,12 +44,30 @@
     "requires_user_decision": false
   },
   "skill_proficiencies": [
-    "ins",
-    "per"
+    "ins"
   ],
   "slug": "faction-agent",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "una insignia o emblema de tu facci\u00f3n",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "una copia de un texto importante para ella o de su c\u00f3digo",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "common-clothes",
+      "name": "una muda de ropa com\u00fan",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [],
-  "wealth": ""
+  "wealth": "15"
 }

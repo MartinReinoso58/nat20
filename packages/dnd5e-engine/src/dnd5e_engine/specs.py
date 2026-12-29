@@ -165,6 +165,9 @@ class PartyMemberSpec(BaseModel):
     # ``None`` for non-species entities, fixtures, and PCs a host records
     # without a species.
     species_slug: str | None = None
+    # 2014: el tamaño elegido, en las razas que dejan elegirlo
+    # (``DerivedSheet.size``). ``None``: el de la raza.
+    creature_size: str | None = None
     # Build-seam equipment carrier — a reference-slug list of item slugs the PC
     # carries. The build-spec owns equipment selection;
     # ``build_party_member`` threads it through here so a built PC's equipment

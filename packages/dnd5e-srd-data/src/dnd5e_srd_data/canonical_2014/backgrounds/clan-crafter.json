@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Historia, Perspicacia.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Respeto del pueblo de la piedra: los enanos te dan alojamiento y comida.\n\nEl idioma suele ser enano.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Historia, Perspicacia.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Respeto del pueblo de la piedra: los enanos te dan alojamiento y comida.\n\nEl idioma suele ser enano.\n\nEquipo: las herramientas de artesano con las que eres competente, un cincel con la marca de tu clan para firmar tus obras, una muda de ropa de viaje, una gema de 10 piezas de oro y una bolsa con 5 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Clan Crafter (Artesano de clan)",
@@ -27,10 +27,35 @@
     "ins"
   ],
   "slug": "clan-crafter",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "las herramientas de artesano con las que eres competente",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un cincel con la marca de tu clan para firmar tus obras",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "travelers-clothes",
+      "name": "una muda de ropa de viaje",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "una gema de 10 piezas de oro",
+      "type": "text"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "art:*"
   ],
-  "wealth": ""
+  "wealth": "5"
 }

@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Una gema de 100 po se vuelve un hom\u00fanculo que te obedece y act\u00faa con tu acci\u00f3n adicional: ataca a distancia con 1d4 + tu competencia de fuerza y lleva tus conjuros de toque.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "",
+  "name": "Sirviente hom\u00fanculo (Homunculus Servant)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "infusion-homunculus-servant",
+  "source_slug": "artificer",
+  "uses": null
+}

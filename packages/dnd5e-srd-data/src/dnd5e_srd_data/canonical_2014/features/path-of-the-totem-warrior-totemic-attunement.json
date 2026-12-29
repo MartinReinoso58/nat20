@@ -1,7 +1,7 @@
 {
   "activities": [],
   "advancement": [],
-  "description": "Oso: enemigos a 5 pies con desventaja contra otros. \u00c1guila: vuelo en furia. Lobo: derribar como adicional al impactar (Grande o menor).",
+  "description": "Oso: enemigos a 5 pies con desventaja contra otros. \u00c1guila: vuelo en furia. Lobo: derribar como adicional al impactar (Grande o menor). Alce: atravesar a una criatura, FUE o derribada y 1d12 + FUE. Tigre: ataque adicional tras avanzar 20 pies.",
   "entry_kind": "feature",
   "feature_type": "subclass_feature",
   "foundry_id": "",

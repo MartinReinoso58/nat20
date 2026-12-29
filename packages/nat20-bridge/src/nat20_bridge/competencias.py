@@ -2,7 +2,9 @@
 
 El motor no los usa en combate, así que no van en ``selected_choices``: la
 interfaz los guarda aparte. Acá se arma qué da fijo la raza, la clase y el
-trasfondo y qué queda para elegir, con nombres en español.
+trasfondo y qué queda para elegir, con nombres en español. También arma las
+elecciones 2014 de raza y trasfondo que sí van al motor (tamaño, armas,
+habilidades del trasfondo): esas salen sin ``motor: False``.
 """
 
 from __future__ import annotations
@@ -11,6 +13,8 @@ import re
 from collections.abc import Iterable
 from typing import Any
 
+from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG
+from dnd5e_srd_data.listas_conjuros import conjuros_de_especie
 from dnd5e_srd_data.nombres import nombres_es
 
 IDIOMAS_ESTANDAR = {
@@ -88,6 +92,7 @@ OTRAS = {
     "navg": "Herramientas de navegante",
     "pois": "Útiles de envenenador",
     "thief": "Herramientas de ladrón",
+    "vehicle:air": "Vehículos aéreos",
     "vehicle:land": "Vehículos terrestres",
     "vehicle:water": "Vehículos acuáticos",
 }
@@ -185,13 +190,81 @@ _EXTRA_2014 = {
     "kalashtar-eberron": 1,
     "changeling-eberron": 2,
     "tabaxi-volo": 1,
+    "half-elf-aquatic-scag": 1,
+    "half-elf-drow-scag": 1,
+    "half-elf-moon-sun-scag": 1,
+    "half-elf-wood-scag": 1,
+    # Marcas de dragón: solo las que van sobre un humano o un semielfo.
+    "mark-of-detection-eberron": 1,
+    "mark-of-handling-eberron": 1,
+    "mark-of-making-eberron": 1,
+    "mark-of-passage-eberron": 1,
+    "mark-of-sentinel-eberron": 1,
+    "mark-of-storm-eberron": 1,
 }
 
 
 def _idiomas_extra_2014(slug: str) -> int:
-    if slug.endswith("-motm") or slug.startswith("mark-of-"):
+    if slug.endswith("-motm"):
         return 1
     return _EXTRA_2014.get(slug, 0)
+
+
+def _nombre_habilidad(slug: str) -> str:
+    return nombres_es().get("skills", {}).get(slug) or slug.replace("_", " ").capitalize()
+
+
+def opciones_habilidad(pool: Iterable[str]) -> list[dict[str, str]]:
+    codigos = [p.removeprefix("skills:") for p in pool if p.startswith("skills:")]
+    slugs = SKILL_CODE_TO_SLUG.values() if "*" in codigos else [*map(_habilidad_slug, codigos)]
+    opciones = [{"valor": f"skill:{s}", "nombre": _nombre_habilidad(s)} for s in slugs]
+    return sorted(opciones, key=lambda o: o["nombre"])
+
+
+def _habilidad_slug(codigo: str) -> str:
+    return SKILL_CODE_TO_SLUG.get(codigo, codigo)
+
+
+def opciones_arma(pool: Iterable[str]) -> list[dict[str, str]]:
+    """Las armas de un pool (``weapon:mar:longsword``) como tokens del motor."""
+    nombres = nombres_es().get("items", {})
+    slugs = [p.rpartition(":")[2] for p in pool if p.startswith("weapon:")]
+    opciones = [
+        {"valor": f"weapon:{s}", "nombre": nombres.get(s) or _ARMAS_LIBROS.get(s, s)} for s in slugs
+    ]
+    return sorted(opciones, key=lambda o: o["nombre"])
+
+
+_ARMAS_LIBROS = {"double-bladed-scimitar": "Cimitarra doble"}
+_TAMANOS = {"sm": ("small", "Pequeño"), "med": ("medium", "Mediano")}
+
+
+def tamanos_a_eleccion(species: Any) -> list[dict[str, str]]:
+    """Las opciones de tamaño si la raza deja elegir; vacío si es fijo."""
+    for entry in getattr(species, "advancement", ()):
+        if entry.type.value == "Size":
+            codigos = [c for c in ("med", "sm") if c in entry.configuration.get("sizes", ())]
+            if len(codigos) > 1:
+                return [
+                    {"valor": f"size:{_TAMANOS[c][0]}", "nombre": _TAMANOS[c][1]} for c in codigos
+                ]
+    return []
+
+
+def nombres_a_eleccion(ch: dict[str, Any]) -> str:
+    """Una elección de trasfondo en palabras: «una entre Naturaleza o Religión»."""
+    cuantas = "dos" if int(ch.get("count", 1)) == 2 else "una"
+    if ch.get("options"):
+        return "dos, según la casa"
+    nombres = []
+    for p in ch.get("pool", ()):
+        if p.startswith("skills:"):
+            nombres.append(_nombre_habilidad(_habilidad_slug(p.removeprefix("skills:"))))
+        elif p.startswith("languages:"):
+            nombres.append("un idioma")
+        else:
+            nombres.append(nombre_herramienta(p).removesuffix(" (a elección)"))
+    return f"{cuantas} a elección entre {', '.join(nombres[:-1])} o {nombres[-1]}"
 
 
 def _traits(fuente: Any, nivel: int, restricciones: set[str]) -> Iterable[Any]:
@@ -213,8 +286,14 @@ class _Armado:
         self.elecciones: list[dict[str, Any]] = []
 
     def eleccion(
-        self, id_: str, titulo: str, cantidad: int, opciones: list[dict[str, str]]
+        self,
+        id_: str,
+        titulo: str,
+        cantidad: int,
+        opciones: list[dict[str, str]],
+        **extra: Any,
     ) -> None:
+        """Va solo a la hoja (``motor: False``) salvo que ``extra`` diga otra cosa."""
         if cantidad > 0 and opciones:
             self.elecciones.append(
                 {
@@ -223,6 +302,7 @@ class _Armado:
                     "cantidad": cantidad,
                     "opciones": opciones,
                     "motor": False,
+                    **extra,
                 }
             )
 
@@ -233,6 +313,16 @@ class _Armado:
             self.eleccion(
                 f"{id_}:idioma", f"{nombre}: idiomas", n, opciones_idioma(pool, self.edicion)
             )
+        elif any(p.startswith("weapon:") for p in pool):
+            # Una sola elección mezcla armas y herramientas (githyanki): todas
+            # viajan al motor, que de las herramientas solo toma nota.
+            herr = [p for p in pool if p.startswith("tool:")]
+            titulo = f"{nombre}: {'arma o herramienta' if herr else 'armas'}"
+            opciones = opciones_arma(pool) + [
+                {**o, "valor": "tool:" + o["valor"].removeprefix("herr:")}
+                for o in opciones_herramienta(herr)
+            ]
+            self.eleccion(f"{id_}:arma", titulo, n, opciones, motor=True)
         elif pool and all(p.startswith("tool:") for p in pool):
             self.eleccion(f"{id_}:herr", f"{nombre}: herramientas", n, opciones_herramienta(pool))
 
@@ -262,6 +352,17 @@ class _Armado:
             titulo = "Raza: idiomas" if extra > 1 else "Raza: idioma"
             opciones = opciones_idioma(["languages:*"], self.edicion)
             self.eleccion("especie:extra:idioma", titulo, extra, opciones)
+        if self.edicion == "2014":
+            self._especie_2014(species)
+
+    def _especie_2014(self, species: Any) -> None:
+        tamanos = tamanos_a_eleccion(species)
+        self.eleccion("especie:tamano", "Raza: tamaño", 1, tamanos, motor=True)
+        if species.slug == "custom-lineage-tce":
+            vision = {"valor": "darkvision:60", "nombre": "Visión en la oscuridad (60 pies)"}
+            opciones = [vision, *opciones_habilidad(["skills:*"])]
+            titulo = "Raza: rasgo variable"
+            self.eleccion("especie:variable", titulo, 1, opciones, motor=True)
 
     def origen_2024(self) -> None:
         """PHB 2024: todo personaje sabe Común y dos idiomas estándar a elección."""
@@ -282,6 +383,42 @@ class _Armado:
                 continue
             titulo = f"Trasfondo: {nombre_herramienta(clave).lower()}"
             self.eleccion(f"trasfondo:{k}:herr", titulo, 1, opciones_herramienta([clave]))
+        self._elecciones_trasfondo(bg)
+
+    def _elecciones_trasfondo(self, bg: Any) -> None:
+        """2014: lo que el libro deja elegir (``Background.proficiency_choices``)."""
+        k = len(bg.tool_proficiencies or ())
+        for n, ch in enumerate(bg.proficiency_choices):
+            cantidad = int(ch.get("count", 1))
+            pool = ch.get("pool", ())
+            if ch.get("options"):
+                casas = [
+                    {"valor": f"casa:{o['name'].lower()}", "nombre": _casa(o)}
+                    for o in ch["options"]
+                ]
+                self.eleccion("trasfondo:casa", "Trasfondo: casa a la que sirves", 1, casas)
+            elif any(p.startswith("skills:") for p in pool):
+                opciones = opciones_habilidad(pool)
+                titulo = "Trasfondo: habilidades"
+                id_ = f"trasfondo:hab:{n}"
+                self.eleccion(id_, titulo, cantidad, opciones, motor=True, tipo="habilidad")
+            else:
+                idiomas = [p for p in pool if p.startswith("languages:")]
+                opciones = opciones_herramienta(p for p in pool if p not in idiomas)
+                # Entre herramientas, "Enano" o "Gigante" solos no se entienden.
+                opciones += [
+                    {**o, "nombre": f"{o['nombre']} (idioma)"}
+                    for o in opciones_idioma(idiomas, self.edicion)
+                ]
+                titulo = "Trasfondo: herramientas" + (" o idioma" if idiomas else "")
+                self.eleccion(f"trasfondo:{k}:herr", titulo, cantidad, opciones)
+                k += 1
+
+
+def _casa(opcion: dict[str, Any]) -> str:
+    herr = [nombre_herramienta(h).replace(" (a elección)", " a elección") for h in opcion["tools"]]
+    *antes, ultima = [h[0].lower() + h[1:] for h in herr]
+    return f"{opcion['name']}: {', '.join(antes)} y {ultima}"
 
 
 def competencias(
@@ -311,12 +448,16 @@ def competencias(
     # No ofrecer lo que ya se sabe (Común de la raza en un idioma del trasfondo).
     sabidos = set(armado.idiomas) | set(armado.herramientas)
     for e in armado.elecciones:
-        e["opciones"] = [o for o in e["opciones"] if o["nombre"] not in sabidos]
+        e["opciones"] = [
+            o for o in e["opciones"] if o["nombre"].removesuffix(" (idioma)") not in sabidos
+        ]
     armado.elecciones = [e for e in armado.elecciones if e["opciones"]]
     return {
         "idiomas": list(dict.fromkeys(armado.idiomas)),
         "herramientas": list(dict.fromkeys(armado.herramientas)),
         "elecciones": armado.elecciones,
+        # Eberron: lo que la marca suma a la lista de la clase lanzadora.
+        "conjuros_extra": list(conjuros_de_especie(edicion, species_slug)),
     }
 
 
