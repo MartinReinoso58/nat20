@@ -34,8 +34,8 @@ def test_salir_del_creador_sin_tocar_nada_no_deja_basura(pagina, motor):
     abrir(pagina, "#inicio")
     pagina.get_by_role("link", name="+ Nuevo personaje").click()
     esperar_calculo(pagina)
-    pagina.locator("nav [data-nav=inicio]").click()
-    pagina.wait_for_load_state("networkidle")
+    with pagina.expect_response(lambda r: r.request.method == "DELETE"):
+        pagina.locator("nav [data-nav=inicio]").click()
     assert motor.get("/v1/personajes").json()["personajes"] == []
 
 
