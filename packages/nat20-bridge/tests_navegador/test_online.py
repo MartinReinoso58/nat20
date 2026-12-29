@@ -65,7 +65,7 @@ def test_partida_entre_dos(pagina, navegador, motor, crear, partida):
         motor.post("/v1/sala/cerrar")
         # Al cerrar, quien estaba mirando recibe «partida cerrada» (503): es lo esperado.
         expect(pagina.locator("h1").last).to_have_text("La partida está cerrada")
-        pagina.errores[:] = [e for e in pagina.errores if "/sala/" not in e]
+        pagina.errores[:] = [e for e in pagina.errores if not e.startswith("503 ")]
 
 
 def test_con_partida_abierta_no_cambian_las_reglas(pagina, partida):

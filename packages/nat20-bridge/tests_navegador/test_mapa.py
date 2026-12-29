@@ -95,7 +95,7 @@ def mesa(pagina, navegador, motor, partida):  # noqa: F811
     ctx.close()
     motor.post("/v1/sala/cerrar")
     expect(pagina.locator("h1").last).to_have_text("La partida está cerrada")
-    pagina.errores[:] = [e for e in pagina.errores if "/sala/" not in e]
+    pagina.errores[:] = [e for e in pagina.errores if not e.startswith("503 ")]
 
 
 def test_combate_entero_en_la_pantalla(mesa):
@@ -154,7 +154,9 @@ def test_sin_ficha_no_ve_a_los_enemigos(mesa):
     mesa.poner(tipo="monstruo", slug="goblin", x=8, y=2)
     mesa.pedir("POST", "/sala/mapa/paredes", {"tipo": "pared", "x1": 5, "y1": 0, "x2": 5, "y2": 20})
     assert len(mesa.mapa(mesa.ana)["fichas"]) == 1
-    mesa.pedir("DELETE", f"/sala/mapa/fichas/{fid}", quien=mesa.ana)
+    r = mesa.pedir("DELETE", f"/sala/mapa/fichas/{fid}", quien=mesa.ana)
+    assert r["codigo"] == 403  # si pudiera sacarla, se quedaría mirando
+    mesa.pedir("DELETE", f"/sala/mapa/fichas/{fid}")
     assert mesa.mapa(mesa.ana)["fichas"] == []
 
 
@@ -165,6 +167,16 @@ def test_el_registro_no_nombra_a_los_ocultos(mesa):
     mesa.pedir("POST", "/sala/mapa/combate/turno")
     registro = mesa.pedir("GET", "/sala/estado", quien=mesa.ana)["datos"]["registro"]
     assert "Emboscada" not in str(registro)
+
+
+def test_un_area_no_delata_a_los_ocultos(mesa):
+    mesa.poner(tipo="pj", de=mesa.uid, x=2, y=2)
+    mesa.poner(tipo="otro", nombre="Emboscada", x=8, y=2, oculto=True)
+    ficha = mesa.mapa(mesa.ana)["fichas"][0]["id"]
+    bola = {"accion": "conjuro:fireball", "punto": {"x": 8.5, "y": 2.5}}
+    r = mesa.pedir("POST", f"/sala/mapa/fichas/{ficha}/actuar", bola, mesa.ana)
+    assert r["codigo"] == 200, r
+    assert "Emboscada" not in str(r)
 
 
 def test_quien_llega_en_pleno_combate_tiene_turno(mesa):
