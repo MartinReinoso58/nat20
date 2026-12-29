@@ -408,9 +408,15 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
 
 /* Compendio: grupos y familias */
 .comp-grupo { margin: .4rem 0 0; padding: .3rem .5rem; background: #efe5d1; font-size: .85rem; position: sticky; top: 0; }
-.comp-familia > summary { cursor: pointer; padding: .45rem .5rem; border-bottom: 1px solid var(--borde); font-weight: 600; }
+/* Una tarjeta por familia (Elfo, Enano, Guerrero...): al tocarla se abre. */
+.comp-familia { margin: .35rem .25rem; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--papel); overflow: hidden; }
+.comp-familia > summary { cursor: pointer; padding: .6rem .75rem; font-weight: 600; list-style: none; display: flex; align-items: center; gap: .4rem; }
+.comp-familia > summary::-webkit-details-marker { display: none; }
+.comp-familia > summary::before { content: "▸"; color: var(--rojo); transition: transform .15s; }
+.comp-familia[open] > summary::before { transform: rotate(90deg); }
+.comp-familia[open] > summary { border-bottom: 1px solid var(--borde); background: #faf5ec; }
 .comp-familia > summary small { font-weight: 400; color: var(--tinta-suave); }
-.comp-familia .comp-item { padding-left: 1.4rem; }
+.comp-familia .comp-item, .comp-familia .opcion { padding-left: 1.6rem; }
 .texto-ficha p, .rasgo p { white-space: pre-line; }
 
 /* Cargar contenido desde un archivo */

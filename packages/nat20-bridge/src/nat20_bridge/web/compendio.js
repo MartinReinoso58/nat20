@@ -16,20 +16,21 @@ const CATEGORIAS_DOTE = { origin: "De origen", general: "General", fighting_styl
 
 // Cada sección: de dónde sale la lista, qué tipo de ficha pide y sus filtros.
 const SECCIONES = {
-  razas: { titulo: () => S.modos.edicion === "2014" ? "Razas" : "Especies", tipo: "especie", lista: () => S.catalogo.especies, familias: true },
-  clases: { titulo: () => "Clases", tipo: "clase", lista: () => S.catalogo.clases },
+  razas: { titulo: () => S.modos.edicion === "2014" ? "Razas" : "Especies", tipo: "especie", lista: () => S.catalogo.especies, familias: (o) => familiaDe(o), unidad: "variantes" },
+  clases: { titulo: () => "Clases", tipo: "clase", lista: () => S.catalogo.clases, conSubclases: true },
   subclases: {
     titulo: () => "Subclases", tipo: "subclase",
     lista: () => S.catalogo.clases.flatMap((c) => c.subclases.map((s) => ({ ...s, clase: c.slug, detalle: c.nombre }))),
     filtros: () => [["clase", "Clase", S.catalogo.clases.map((c) => [c.slug, c.nombre])]],
-    ordenes: [["clase", "Por clase", (o) => o.detalle]],
+    familias: (o) => o.detalle, unidad: "subclases",
   },
   trasfondos: { titulo: () => "Trasfondos", tipo: "trasfondo", lista: () => S.catalogo.trasfondos },
   dotes: {
     titulo: () => "Dotes", tipo: "dote",
     lista: () => S.catalogo.dotes.map((d) => ({ ...d, detalle: CATEGORIAS_DOTE[d.categoria] || d.categoria })),
     filtros: () => [["categoria", "Tipo", Object.entries(CATEGORIAS_DOTE).filter(([k]) => S.catalogo.dotes.some((d) => d.categoria === k))]],
-    ordenes: [["categoria", "Por tipo", (o) => o.detalle]],
+    // Con 2024, en grupos por tipo; con 2014 (casi todas generales), por libro.
+    familias: (o) => S.modos.edicion === "2024" ? o.detalle : (o.libro ? libroCorto(o.libro) : "Otras"), unidad: "dotes",
   },
   conjuros: {
     titulo: () => "Conjuros", tipo: "conjuro",
@@ -73,6 +74,7 @@ const SECCIONES = {
   reglas: { titulo: () => "Reglas", tipo: "regla", lista: () => K.extra.reglas },
 };
 
+const UNA = { variantes: "variante", subclases: "subclase", dotes: "dote" };
 function rangoVD(cr) { return cr <= 1 ? "a" : cr <= 4 ? "b" : cr <= 10 ? "c" : cr <= 16 ? "d" : "e"; }
 
 async function vistaCompendio(ruta) {
@@ -176,12 +178,25 @@ function pintarListaCompendio(sec, slug) {
     const [, , clave, titulo] = conf;
     hijos = agrupar(lista, clave).flatMap(([k, l]) => [
       el("h4", { class: "comp-grupo", text: `${titulo ? titulo(k, l) : k} (${l.length})` }), ...l.map(item)]);
+  } else if (s.conSubclases) {
+    // Clases: cada una es una tarjeta que se abre y muestra sus subclases.
+    hijos = lista.map((c) => {
+      const subs = (c.subclases || []).filter((x) => !q || normal(x.nombre).includes(nq) || normal(c.nombre).includes(nq))
+        .sort((a, b) => normal(a.nombre).localeCompare(normal(b.nombre), "es"));
+      return el("details", { class: "comp-familia", open: !!q || c.slug === elegido },
+        el("summary", {}, el("span", { text: c.nombre }), el("small", { text: ` · ${c.subclases.length} ${c.subclases.length === 1 ? "subclase" : "subclases"}` })),
+        el("a", { href: `#compendio/clases/${c.slug}`, class: `comp-item${c.slug === elegido ? " activo" : ""}` },
+          el("span", { text: `La clase: ${c.nombre}` }), el("small", { text: "dado de golpe, competencias y rasgos" })),
+        ...subs.map((x) => el("a", { href: `#compendio/subclases/${x.slug}`, class: "comp-item" },
+          el("span", { text: x.nombre }), x.libro ? el("small", { text: libroCorto(x.libro) }) : "")));
+    });
   } else if (s.familias) {
-    // Razas: las de una misma familia (Elfo, Enano...) van juntas y se despliegan.
-    const grupos = agrupar(lista, familiaDe).sort((a, b) => normal(a[0]).localeCompare(normal(b[0]), "es"));
-    hijos = grupos.map(([fam, l]) => l.length === 1 ? item(l[0])
-      : el("details", { class: "comp-familia", open: !!q || l.some((o) => o.slug === elegido) },
-        el("summary", {}, el("span", { text: fam }), el("small", { text: ` · ${l.length} variantes` })), ...l.map(item)));
+    // Las de una misma familia (Elfo, Enano...; las subclases de una clase)
+    // van en una tarjeta que se abre y muestra todas.
+    const grupos = agrupar(lista, s.familias).sort((a, b) => normal(a[0]).localeCompare(normal(b[0]), "es"));
+    hijos = grupos.map(([fam, l]) => l.length === 1 && s.unidad === "variantes" ? item(l[0])
+      : el("details", { class: "comp-familia", open: !!q || grupos.length === 1 || l.some((o) => o.slug === elegido) },
+        el("summary", {}, el("span", { text: fam }), el("small", { text: ` · ${l.length} ${l.length === 1 ? UNA[s.unidad] : s.unidad}` })), ...l.map(item)));
   } else {
     hijos = lista.slice(0, 400).map(item);
     if (lista.length > 400) hijos.push(el("p", { class: "ayuda", text: `Y ${lista.length - 400} más: escribí en el buscador para encontrarlos.` }));

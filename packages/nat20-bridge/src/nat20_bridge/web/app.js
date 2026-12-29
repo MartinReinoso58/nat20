@@ -1060,8 +1060,9 @@ function pintarElecciones() {
             d.elecciones[e.id] = nuevo.filter(Boolean); pintarElecciones(); cambio(true);
           },
         }, el("option", { value: "", text: "— elegí —" }),
-        e.opciones.map((o) => el("option", { value: o.valor, text: o.nombre, selected: elegidos[i] === o.valor,
-          disabled: elegidos[i] !== o.valor && (afuera.has(o.valor) || elegidos.includes(o.valor)) }))));
+        opcionesAgrupadas(e.opciones.map((o) => ({ ...o, dote: doteDeValor(o.valor) })),
+          (o) => el("option", { value: o.valor, text: o.nombre, selected: elegidos[i] === o.valor,
+            disabled: elegidos[i] !== o.valor && (afuera.has(o.valor) || elegidos.includes(o.valor)) }))));
       }
     } else {
       control = chips(e.opciones, elegidos, e.cantidad, afuera, (nuevo) => {
@@ -1091,7 +1092,7 @@ function pintarElecciones() {
     if (x.modo === "dote") {
       fila.append(el("select", { onchange: (ev) => { x.dote = ev.target.value; cambio(true); } },
         el("option", { value: "", text: "— elegí una dote —" }),
-        dotesParaMejora(m).map((f) => el("option", { value: f.slug,
+        opcionesAgrupadas(dotesParaMejora(m).map((f) => ({ ...f, dote: f })), (f) => el("option", { value: f.slug,
           text: f.requisito ? `${f.nombre} (${f.requisito})` : f.nombre, selected: x.dote === f.slug,
           disabled: x.dote !== f.slug && !doteDisponible(f, m) }))));
     }
@@ -1101,6 +1102,24 @@ function pintarElecciones() {
 
   if (!filas.length) filas.push(el("p", { class: "ayuda", text: "No hay nada para elegir con esta combinación." }));
   cont.replaceChildren(...filas);
+}
+
+// Una lista larga de dotes en un desplegable, en grupos: con reglas 2024 por
+// tipo (origen, generales, estilos de combate, dones épicos); con 2014, por
+// libro (el Manual primero). Dentro de cada grupo, en orden alfabético.
+const TIPOS_DOTE = { origin: "Dotes de origen", general: "Dotes generales", fighting_style: "Estilos de combate", epic_boon: "Dones épicos" };
+function doteDeValor(valor) {
+  const slug = String(valor).replace(/^species-feat:|^feat:/, "");
+  return S.catalogo.dotes.find((f) => f.slug === slug) || null;
+}
+function opcionesAgrupadas(lista, opcion) {
+  const sinDotes = lista.every((o) => !o.dote);
+  const alfa = (x, y) => normal(x.nombre).localeCompare(normal(y.nombre), "es");
+  if (sinDotes) return [...lista].sort(alfa).map(opcion);
+  const porTipo = S.modos.edicion === "2024";
+  const clave = (o) => !o.dote ? "~" : porTipo ? Object.keys(TIPOS_DOTE).indexOf(o.dote.categoria) + 10 : ordenLibro(o.dote.libro);
+  const titulo = (o) => !o.dote ? "Otras" : porTipo ? (TIPOS_DOTE[o.dote.categoria] || "Otras") : (o.dote.libro ? libroCorto(o.dote.libro) : "Otras");
+  return agrupar(lista, clave).map(([, os]) => el("optgroup", { label: `${titulo(os[0])} (${os.length})` }, ...os.sort(alfa).map(opcion)));
 }
 
 // Las dotes que tiene sentido ofrecer en una mejora de característica.
