@@ -10,12 +10,16 @@ Los datos viven en ``listas_conjuros.json`` (los genera
   modificador de la característica + nivel o medio nivel, mínimo 1) o
   ``preparados_tabla`` (20 valores, 2024). ``lista`` dice qué lista usa
   una subclase lanzadora.
+* ``subclases`` (solo 2014): subclase -> ``clase``, ``siempre`` (nivel de la
+  clase -> conjuros que tiene sin contarlos en su límite), ``amplia`` (nivel de
+  conjuro -> los que se suman a su lista para elegir) y ``variantes`` (rasgo
+  elegido -> ``siempre``/``amplia``): el terreno del druida, el genio del brujo.
 """
 
 from __future__ import annotations
 
 import json
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from functools import cache
 from importlib.resources import files
 from typing import Any
@@ -225,6 +229,54 @@ def cantidades_conjuros(edicion: str) -> dict[str, dict[str, Any]]:
     return {**_PROPIAS.get(str(edicion), {}).get("cantidades", {}), **datos}
 
 
+def conjuros_subclase(edicion: str, subclase: str) -> dict[str, Any]:
+    """La tabla de conjuros de una subclase, tal como está en los datos (vacía
+    si no tiene: ver arriba qué trae cada clave)."""
+    tabla: dict[str, Any] = _datos().get(str(edicion), {}).get("subclases", {}).get(subclase, {})
+    return tabla
+
+
+def _filas_subclase(
+    tabla: Mapping[str, Any], clave: str, elegidos: Iterable[str], nivel: int
+) -> Iterator[str]:
+    variantes = tabla.get("variantes", {})
+    for origen in (tabla, *(variantes[e] for e in elegidos if e in variantes)):
+        for minimo, slugs in sorted(origen.get(clave, {}).items(), key=lambda f: int(f[0])):
+            if int(minimo) <= nivel:
+                yield from slugs
+
+
+def conjuros_siempre(
+    edicion: str, subclase: str, nivel: int, elegidos: Iterable[str] = ()
+) -> tuple[str, ...]:
+    """Los conjuros que esa subclase da con ``nivel`` niveles en su clase: siempre
+    preparados (o conocidos), sin contar en el límite. ``elegidos`` son los
+    rasgos que eligió el personaje (el terreno del Círculo de la Tierra)."""
+    tabla = conjuros_subclase(edicion, subclase)
+    return tuple(dict.fromkeys(_filas_subclase(tabla, "siempre", tuple(elegidos), nivel)))
+
+
+def lista_ampliada(edicion: str, subclase: str, elegidos: Iterable[str] = ()) -> frozenset[str]:
+    """Los conjuros que esa subclase suma a la lista de su clase. No los da: se
+    eligen entre los conocidos (los patrones del brujo). ``elegidos`` como
+    arriba (el tipo de genio)."""
+    tabla = conjuros_subclase(edicion, subclase)
+    return frozenset(_filas_subclase(tabla, "amplia", tuple(elegidos), 9))
+
+
+def subclases_del_conjuro(edicion: str, slug: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    """Las subclases que dan ``slug`` y las que lo suman a su lista."""
+    dan: set[str] = set()
+    amplian: set[str] = set()
+    for subclase, tabla in _datos().get(str(edicion), {}).get("subclases", {}).items():
+        for origen in (tabla, *tabla.get("variantes", {}).values()):
+            if any(slug in slugs for slugs in origen.get("siempre", {}).values()):
+                dan.add(subclase)
+            if any(slug in slugs for slugs in origen.get("amplia", {}).values()):
+                amplian.add(subclase)
+    return tuple(sorted(dan)), tuple(sorted(amplian))
+
+
 __all__ = [
     "CONJUROS_DE_MARCA_2014",
     "DUPLICADOS_2014",
@@ -233,6 +285,10 @@ __all__ = [
     "configurar_listas_propias",
     "conjuro_principal",
     "conjuros_de_especie",
+    "conjuros_siempre",
+    "conjuros_subclase",
+    "lista_ampliada",
     "listas_conjuros",
     "listas_conjuros_oficiales",
+    "subclases_del_conjuro",
 ]

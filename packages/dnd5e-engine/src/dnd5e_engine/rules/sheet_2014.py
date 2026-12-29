@@ -40,6 +40,7 @@ _WEAPON_PROFICIENCIES: Final[dict[str, tuple[str, ...]]] = {
     "battle-smith-battle-ready": _MARTIAL,
     "college-of-swords-bonus-proficiencies": ("scimitar",),
     "college-of-valor-bonus-proficiencies": _MARTIAL,
+    "death-domain-bonus-proficiency": _MARTIAL,
     "tempest-domain-bonus-proficiencies": _MARTIAL,
     "the-hexblade-hex-warrior": _MARTIAL,
     "twilight-domain-bonus-proficiencies": _MARTIAL,

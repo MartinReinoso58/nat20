@@ -73,7 +73,7 @@ Subclases: College of Creation (Colegio de la Creación), College of Eloquence (
 | 5 | Destroy Undead | ✅ |
 | 10 | Divine Intervention | ⬜ |
 
-Subclases: Arcana Domain (Dominio Arcano), Forge Domain (Dominio de la Forja), Grave Domain (Dominio de la Tumba), Knowledge Domain (Dominio del Conocimiento), Life Domain, Light Domain (Dominio de la Luz), Nature Domain (Dominio de la Naturaleza), Order Domain (Dominio del Orden), Peace Domain (Dominio de la Paz), Tempest Domain (Dominio de la Tempestad), Trickery Domain (Dominio del Engaño), Twilight Domain (Dominio del Crepúsculo), War Domain (Dominio de la Guerra).
+Subclases: Arcana Domain (Dominio Arcano), Death Domain (Dominio de la Muerte), Forge Domain (Dominio de la Forja), Grave Domain (Dominio de la Tumba), Knowledge Domain (Dominio del Conocimiento), Life Domain, Light Domain (Dominio de la Luz), Nature Domain (Dominio de la Naturaleza), Order Domain (Dominio del Orden), Peace Domain (Dominio de la Paz), Tempest Domain (Dominio de la Tempestad), Trickery Domain (Dominio del Engaño), Twilight Domain (Dominio del Crepúsculo), War Domain (Dominio de la Guerra).
 
 ## Druid
 
@@ -150,7 +150,7 @@ Subclases: Way of Mercy (Camino de la Misericordia), Way of Shadow (Camino de la
 | 11 | Improved Divine Smite | ✅ |
 | 14 | Cleansing Touch | ⬜ |
 
-Subclases: Oath of Conquest (Juramento de Conquista), Oath of Devotion, Oath of Glory (Juramento de Gloria), Oath of Redemption (Juramento de Redención), Oath of the Ancients (Juramento de los Antiguos), Oath of the Crown (Juramento de la Corona), Oath of the Watchers (Juramento de los Vigilantes), Oath of Vengeance (Juramento de Venganza).
+Subclases: Oath of Conquest (Juramento de Conquista), Oath of Devotion, Oath of Glory (Juramento de Gloria), Oath of Redemption (Juramento de Redención), Oath of the Ancients (Juramento de los Antiguos), Oath of the Crown (Juramento de la Corona), Oath of the Watchers (Juramento de los Vigilantes), Oath of Vengeance (Juramento de Venganza), Oathbreaker (Rompejuramentos).
 
 ## Ranger
 

@@ -1,0 +1,66 @@
+{
+  "advancement": [],
+  "class_identifier": "cleric",
+  "description": "Cl\u00e9rigo de la muerte y los muertos vivientes; pensado para villanos, requiere permiso del DM.",
+  "entry_kind": "subclass",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "death-domain-bonus-proficiency"
+    },
+    {
+      "level": 1,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "death-domain-reaper"
+    },
+    {
+      "level": 2,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "death-domain-touch-of-death"
+    },
+    {
+      "level": 6,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "death-domain-inescapable-destruction"
+    },
+    {
+      "level": 8,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "death-domain-divine-strike"
+    },
+    {
+      "level": 17,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "death-domain-improved-reaper"
+    }
+  ],
+  "identifier": "death-domain",
+  "name": "Death Domain (Dominio de la Muerte)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "death-domain",
+  "spellcasting": {
+    "ability": "",
+    "progression": "none"
+  }
+}

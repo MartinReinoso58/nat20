@@ -14,7 +14,7 @@ from typing import Any
 
 from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG
 from dnd5e_srd_data.descripciones import nombre_accion_es
-from dnd5e_srd_data.listas_conjuros import clases_del_conjuro
+from dnd5e_srd_data.listas_conjuros import clases_del_conjuro, subclases_del_conjuro
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 from dnd5e_srd_data.traducciones import accion_propia, corregir, etiqueta_es, texto_es
@@ -267,6 +267,18 @@ def _nombre_clase(loader: AssetLoader, slug: str) -> str:
     return cls.name if cls is not None else slug
 
 
+def _subclases_del_conjuro(loader: AssetLoader, edicion: str, slug: str) -> list[list[str]]:
+    """Qué subclases lo dan sin contarlo y cuáles lo suman a su lista."""
+    filas = []
+    dan, amplian = subclases_del_conjuro(edicion, slug)
+    for titulo, slugs in (("Lo dan", dan), ("Lo suman a su lista", amplian)):
+        subs = [(s, loader.get_subclass(s)) for s in slugs]
+        nombres = sorted(nombre("subclasses", s, sub.name) for s, sub in subs if sub is not None)
+        if nombres:
+            filas.append([titulo, ", ".join(nombres)])
+    return filas
+
+
 def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[str, Any] | None:
     sp = loader.get_spell(slug)
     if sp is None:
@@ -294,6 +306,7 @@ def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict
             ["Componentes", comp],
             ["Duración", dur],
             ["Clases", ", ".join(sorted(clases)) or "ninguna lista de clase"],
+            *_subclases_del_conjuro(loader, edicion, slug),
             ["Origen", _origen(sp.provenance, slug)],
         ],
         "descripcion": limpiar(en_espanol(loader, "spells", slug, sp.description), 4000),

@@ -74,6 +74,7 @@ def escribir(subclases: list[Subclase]) -> list[Path]:
     """Valida cada entrada con el esquema y la escribe en ``canonical_2014``."""
     from dnd5e_srd_data.schema.class_ import Subclass
     from dnd5e_srd_data.schema.feature import Feature
+    from tools.contenido_2014.opciones_subclase import elecciones_de
 
     escritos: list[Path] = []
     for sub in subclases:
@@ -119,6 +120,7 @@ def escribir(subclases: list[Subclase]) -> list[Path]:
                     {"ref_type": "feature", "slug": r.slug, "level": r.level, "optional": False}
                     for r in sub.rasgos
                 ],
+                "feature_choices": elecciones_de(sub.slug),
                 "provenance": _provenance(sub.libro),
                 "review": _review(sub.libro),
             }

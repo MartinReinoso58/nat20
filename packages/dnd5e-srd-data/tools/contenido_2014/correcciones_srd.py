@@ -129,6 +129,23 @@ def _forma_animal(texto: str) -> dict[str, Any]:
     }
 
 
+def _conjuros_de_circulo(actual: str) -> str:
+    """Manual del Jugador: el Ártico da Comunión con la naturaleza (no Comunión)
+    y falta el octavo terreno, la Infraoscuridad."""
+    texto = actual.replace("Commune, Cone of Cold", "Commune with Nature, Cone of Cold")
+    texto = texto.replace("mountain, or swamp", "mountain, swamp, or Underdark")
+    if "\n\nUnderdark\n\n" in texto:
+        return texto
+    filas = (
+        ("3rd", "Spider Climb, Web"),
+        ("5th", "Gaseous Form, Stinking Cloud"),
+        ("7th", "Greater Invisibility, Stone Shape"),
+        ("9th", "Cloudkill, Insect Plague"),
+    )
+    tabla = "\n\n".join(f"{nivel}\n\n{conjuros}" for nivel, conjuros in filas)
+    return f"{texto}\n\nUnderdark\n\nDruid Level\n\nCircle Spells\n\n{tabla}"
+
+
 #: (carpeta, slug) -> cambios. Un dict anidado cambia solo esas claves. En una
 #: lista, una clave entera es la posición, un texto es el ``slug`` (o el
 #: ``kind``, en las actividades) del elemento y ``"+"`` agrega los elementos
@@ -152,6 +169,7 @@ CORRECCIONES: dict[tuple[str, str], dict[str, Any]] = {
             }
         },
     },
+    ("features", "circle-spells"): {"description": _conjuros_de_circulo},
     # Manual de Monstruos 2014
     ("monsters", "will-o-wisp"): {"movement": {"walk": 0, "fly": 50, "hover": True}},
     ("monsters", "priest"): {"movement": {"walk": 25}, "skills": {"religion": 4}},
