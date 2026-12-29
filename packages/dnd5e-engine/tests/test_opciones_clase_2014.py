@@ -8,8 +8,7 @@ from typing import Any
 import pytest
 from dnd5e_srd_data.loader import BundledAssetLoader
 
-from dnd5e_engine.build_spec import CharacterBuildSpec, derive_sheet
-from dnd5e_engine.build_spec import AbilityScores
+from dnd5e_engine.build_spec import AbilityScores, CharacterBuildSpec, derive_sheet
 
 L14 = BundledAssetLoader(edition="2014")
 CLASES = tuple(L14.list_slugs("classes"))
