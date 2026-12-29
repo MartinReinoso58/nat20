@@ -930,15 +930,25 @@ function pintarConstruccion() {
   pintarElecciones();
 }
 
+// Una opción con requisito (nivel, pacto, otra invocación, un truco): ¿lo cumple?
+function cumpleRequisito_(o) {
+  if (!o.requisito) return true;
+  const trucoOk = !o.truco || (S.pj.datos.conjuros || []).includes(o.truco);
+  return o.cumple !== false && trucoOk;
+}
+
 function chips(opciones, elegidos, cantidad, usadosAfuera, alCambiar) {
   const box = el("div", { class: "chips" });
   const lleno = elegidos.length >= cantidad;
   for (const o of opciones) {
     const si = elegidos.includes(o.valor);
+    const cumple = cumpleRequisito_(o);
     box.append(el("button", {
-      type: "button", class: `chip${si ? " si" : ""}`, text: o.nombre,
-      disabled: !si && (lleno || usadosAfuera.has(o.valor)),
-      title: usadosAfuera.has(o.valor) ? "Ya la tenés o la elegiste en otra parte" : null,
+      type: "button", class: `chip${si ? " si" : ""}${si && !cumple ? " sin-requisito" : ""}`,
+      text: o.requisito ? `${o.nombre} (pide ${o.requisito})` : o.nombre,
+      disabled: !si && (lleno || usadosAfuera.has(o.valor) || !cumple),
+      title: usadosAfuera.has(o.valor) ? "Ya la tenés o la elegiste en otra parte"
+        : !cumple ? `Todavía no: pide ${o.requisito}.` : null,
       onclick: () => {
         const nuevo = si ? elegidos.filter((v) => v !== o.valor) : [...elegidos, o.valor];
         alCambiar(nuevo);
@@ -1061,15 +1071,21 @@ function pintarElecciones() {
           },
         }, el("option", { value: "", text: "— elegí —" }),
         opcionesAgrupadas(e.opciones.map((o) => ({ ...o, dote: doteDeValor(o.valor) })),
-          (o) => el("option", { value: o.valor, text: o.nombre, selected: elegidos[i] === o.valor,
-            disabled: elegidos[i] !== o.valor && (afuera.has(o.valor) || elegidos.includes(o.valor)) }))));
+          (o) => el("option", { value: o.valor, text: o.requisito ? `${o.nombre} (pide ${o.requisito})` : o.nombre, selected: elegidos[i] === o.valor,
+            disabled: elegidos[i] !== o.valor && (afuera.has(o.valor) || elegidos.includes(o.valor) || !cumpleRequisito_(o)) }))));
       }
     } else {
       control = chips(e.opciones, elegidos, e.cantidad, afuera, (nuevo) => {
         d.elecciones[e.id] = nuevo; pintarElecciones(); cambio(true);
       });
     }
-    filas.push(el("div", { class: "eleccion" }, el("h3", {}, e.titulo, cuenta(elegidos.length, e.cantidad)), control));
+    // Una elección opcional (rasgos de Tasha) nunca queda «pendiente».
+    const marca = e.opcional ? el("span", { class: "cuenta ok", text: elegidos.length ? `${elegidos.length} elegido(s)` : "opcional" }) : cuenta(elegidos.length, e.cantidad);
+    const malos = elegidos.filter((v) => { const o = e.opciones.find((x) => x.valor === v); return o && !cumpleRequisito_(o); });
+    filas.push(el("div", { class: "eleccion" }, el("h3", {}, e.titulo, marca),
+      e.opcional ? el("p", { class: "ayuda", text: "Rasgos del Caldero de Tasha que se suman o reemplazan a otros de la clase, si tu mesa los usa. No hace falta elegir ninguno." }) : "",
+      control,
+      malos.length ? el("p", { class: "aviso-chico", text: `Elegida sin cumplir el requisito: ${malos.map((v) => e.opciones.find((x) => x.valor === v).nombre).join(", ")}.` }) : ""));
   }
 
   mostrarSabidos();
@@ -1102,6 +1118,17 @@ function pintarElecciones() {
 
   if (!filas.length) filas.push(el("p", { class: "ayuda", text: "No hay nada para elegir con esta combinación." }));
   cont.replaceChildren(...filas);
+  // En la hoja (no en el creador, que ya tiene su revisión): avisar si a un
+  // personaje guardado le falta elegir algo, por ejemplo tras una corrección
+  // de reglas que cambió una habilidad fija por una a elegir.
+  const avisoE = document.querySelector(".aviso-elecciones");
+  if (avisoE) {
+    const faltan = E.elecciones.filter((e) => !e.opcional && e.motor !== false
+      && (d.elecciones[e.id] || []).filter((v) => e.opciones.some((o) => o.valor === v)).length < e.cantidad).map((e) => e.titulo);
+    const enCreador = !!document.querySelector(".modo-creador");
+    avisoE.hidden = enCreador || !faltan.length;
+    avisoE.textContent = faltan.length ? `Le falta elegir: ${faltan.slice(0, 4).join("; ")}${faltan.length > 4 ? "…" : ""}. Se elige en la pestaña «Construcción».` : "";
+  }
 }
 
 // Una lista larga de dotes en un desplegable, en grupos: con reglas 2024 por
@@ -1216,10 +1243,11 @@ function pintarCompetencias() {
   const comp = S.elecc.competencias || { idiomas: [], herramientas: [] };
   const idiomas = [...comp.idiomas], herr = [...comp.herramientas];
   for (const e of S.elecc.elecciones) {
-    if (e.motor !== false) continue;
     for (const v of d.elecciones[e.id] || []) {
       const o = e.opciones.find((x) => x.valor === v);
       if (!o) continue;
+      // Las que van al motor solo suman acá si son herramientas (githyanki).
+      if (e.motor !== false) { if (v.startsWith("tool:")) herr.push(o.nombre); continue; }
       (v.startsWith("idioma:") ? idiomas : herr).push(o.nombre);
     }
   }
@@ -1364,9 +1392,18 @@ const LIBRO_CORTO = {
 function libroCorto(l) { return LIBRO_CORTO[l] || l; }
 function ordenLibro(l) { return `${l === "Manual del Jugador" ? 0 : l === "Contenido propio" ? 2 : 1}${l || ""}`; }
 
+// ¿Ese conjuro es de la lista de la clase? También los que suma la subclase
+// (patrón del brujo) y los de la marca de dragón.
+function deSuLista(cc, sp) {
+  const extra = (S.elecc && S.elecc.competencias && S.elecc.competencias.conjuros_extra) || [];
+  return sp.clases.includes(cc.lista) || (cc.ampliada || []).includes(sp.slug) || extra.includes(sp.slug);
+}
+
 function cuentaConjuros(cc, lista) {
   let trucos = 0, otros = 0;
-  for (const s of lista) { if (infoConjuro(s).nivel === 0) trucos++; else otros++; }
+  // Los que da la subclase no cuentan en el límite.
+  const regalo = new Set(cc.de_subclase || []);
+  for (const s of new Set(lista)) { if (regalo.has(s)) continue; if (infoConjuro(s).nivel === 0) trucos++; else otros++; }
   return { trucos, otros };
 }
 
@@ -1395,12 +1432,13 @@ function pintarConjurosClases(desdeArriba) {
     const n = cuentaConjuros(cc, mios);
     const palabra = cc.modo === "conocidos" ? "Conocidos" : "Preparados";
     const lista = el("div", { class: "mis-items" });
-    const ordenados = mios.map(infoConjuro).sort((a, b) => (a.nivel - b.nivel) || a.nombre.localeCompare(b.nombre));
+    const regalo = cc.de_subclase || [];
+    const ordenados = mios.filter((x) => !regalo.includes(x)).map(infoConjuro).sort((a, b) => (a.nivel - b.nivel) || a.nombre.localeCompare(b.nombre));
     if (!ordenados.length) lista.append(el("p", { class: "ayuda", text: "Todavía no elegiste conjuros para esta clase." }));
     for (const [nivel, delNivel] of agrupar(ordenados, (sp) => sp.nivel)) {
      lista.append(el("h3", { class: "grupo", text: nombreNivel(nivel) }));
      for (const sp of delNivel) {
-      const fuera = !sp.clases.includes(cc.lista);
+      const fuera = !deSuLista(cc, sp);
       const alto = sp.nivel > cc.nivel_maximo;
       lista.append(el("div", { class: "mi-item" },
         el("span", {}, sp.nombre, " ", sp.libro ? el("small", { class: "ayuda", text: libroCorto(sp.libro) }) : null,
@@ -1418,7 +1456,11 @@ function pintarConjurosClases(desdeArriba) {
         cc.cantidad ? contador(palabra, n.otros, cc.cantidad) : null,
         el("span", { class: "ayuda", text: `Hasta nivel ${cc.nivel_maximo} · ${CAR_ES[cc.caracteristica] || ""}` })),
       cc.modo === "preparados" ? el("p", { class: "ayuda", text: "Prepara cada día: la cantidad depende de la característica y del nivel." }) : null,
-      lista));
+      lista,
+      regalo.length ? el("div", { class: "mis-items" },
+        el("h3", { class: "grupo", text: `${cc.modo === "conocidos" ? "Los conoce" : "Siempre preparados"} por ${cc.subclase} (no cuentan en el límite)` }),
+        regalo.map(infoConjuro).sort((a, b) => (a.nivel - b.nivel) || a.nombre.localeCompare(b.nombre, "es")).map((sp) => el("div", { class: "mi-item" },
+          el("span", {}, sp.nombre, " ", el("small", { class: "ayuda", text: sp.nivel === 0 ? "truco" : `nivel ${sp.nivel}` }))))) : ""));
   }
   if (!lanzadoras.length) {
     const lanzara = H.conjuros_clase.length;
@@ -1426,7 +1468,8 @@ function pintarConjurosClases(desdeArriba) {
       text: lanzara ? "Esta clase todavía no lanza conjuros en este nivel." : "Este personaje no lanza conjuros por su clase." })));
   }
   if (lanzadoras.length) bloques.push(buscadorConjuros(lanzadoras));
-  const deDotes = Object.entries(H.conjuros_de_dotes || {});
+  const deSubclases = new Set(lanzadoras.flatMap((cc) => cc.de_subclase || []));
+  const deDotes = Object.entries(H.conjuros_de_dotes || {}).filter(([sl]) => !deSubclases.has(sl));
   if (deDotes.length) {
     bloques.push(el("div", { class: "bloque" }, el("h2", { text: "Conjuros de dotes y rasgos" }),
       el("div", { class: "mis-items" }, deDotes.map(([s, car]) => el("div", { class: "mi-item" },
@@ -1451,7 +1494,7 @@ function buscadorConjuros(lanzadoras) {
   const niveles = [];
   for (let i = cc.trucos > 0 ? 0 : 1; i <= cc.nivel_maximo; i++) niveles.push(i);
   if (!niveles.includes(B.nivel)) B.nivel = "";
-  const deLaClase = (s) => !s.repetido && (B.otras || s.clases.includes(cc.lista)) && niveles.includes(s.nivel);
+  const deLaClase = (s) => !s.repetido && !(cc.de_subclase || []).includes(s.slug) && (B.otras || deSuLista(cc, s)) && niveles.includes(s.nivel);
   const libros = [...new Set(S.catalogo.conjuros.filter(deLaClase).map((s) => s.libro).filter(Boolean))]
     .sort((a, b) => ordenLibro(a).localeCompare(ordenLibro(b)));
   if (!libros.includes(B.libro)) B.libro = "";

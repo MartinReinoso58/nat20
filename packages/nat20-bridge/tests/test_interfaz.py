@@ -450,3 +450,31 @@ def test_subclases_2014_con_sus_elecciones_y_conjuros(c2014: TestClient) -> None
     datos = dict(c2014.get("/v1/interfaz/ficha/conjuro/fireball").json()["datos"])
     assert "Dominio de la Luz" in datos["Lo dan"]
     assert "Genio" in datos["Lo suman a su lista"]
+
+
+def _cliente_2014(tmp_path: Path) -> TestClient:
+    from nat20_bridge.app import create_app
+    from nat20_bridge.state import BridgeState
+
+    return TestClient(
+        create_app(BridgeState(homebrew_path=tmp_path / "h.json", default_edition="2014"))
+    )
+
+
+def test_segunda_tanda_de_reglas_en_la_interfaz(tmp_path: Path) -> None:
+    c = _cliente_2014(tmp_path)
+    brujo = {"species_slug": "human", "classes": {"warlock": 5}, "subclass_slug": "the-fiend"}
+    el = c.post("/v1/interfaz/elecciones", json=brujo).json()["elecciones"]
+    ops = next(e for e in el if e["id"] == "clase:warlock:opcionales")
+    assert ops["opcional"] is True and ops["opciones"]
+    inv = next(e for e in el if e["titulo"].endswith("invocaciones sobrenaturales"))
+    paso = next(o for o in inv["opciones"] if o["valor"] == "ascendant-step")
+    assert paso["cumple"] is False and paso["requisito"]
+    cc = c.post("/v1/interfaz/hoja", json={"build": brujo}).json()["conjuros_clase"][0]
+    assert "burning-hands" in cc["ampliada"]
+    vida = {"species_slug": "human", "classes": {"cleric": 3}, "subclass_slug": "life-domain"}
+    cc = c.post("/v1/interfaz/hoja", json={"build": vida}).json()["conjuros_clase"][0]
+    assert "bless" in cc["de_subclase"]
+    liebre = {"species_slug": "harengon-motm", "classes": {"fighter": 5}}
+    liebre["ability_scores"] = {"str": 10, "dex": 14, "con": 10, "int": 10, "wis": 10, "cha": 10}
+    assert c.post("/v1/interfaz/hoja", json={"build": liebre}).json()["iniciativa"] == 5

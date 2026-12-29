@@ -35,10 +35,18 @@ from typing import Any
 from dnd5e_engine import derive_sheet as derivar_hoja
 from dnd5e_engine.build_spec import _half_feat_options
 from dnd5e_engine.rules.character import ability_score_improvement, subclass_gate_level
+from dnd5e_engine.rules.sheet_2014 import species_initiative_bonus
 from dnd5e_engine.rules.skills import SKILL_ABILITIES, SKILL_CODE_TO_SLUG
-from dnd5e_srd_data.listas_conjuros import cantidades_conjuros, conjuro_principal, listas_conjuros
+from dnd5e_srd_data.listas_conjuros import (
+    cantidades_conjuros,
+    conjuro_principal,
+    conjuros_siempre,
+    lista_ampliada,
+    listas_conjuros,
+)
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
+from dnd5e_srd_data.requisitos import requisito
 from dnd5e_srd_data.traducciones import texto_es
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, field_validator
@@ -365,15 +373,25 @@ def _trait_elecciones(
 
 
 def _pool_elecciones(
-    fuente: Any, nivel: int, prefijo: str, nombre_fuente: str, loader: AssetLoader
+    fuente: Any,
+    nivel: int,
+    prefijo: str,
+    nombre_fuente: str,
+    loader: AssetLoader,
+    elegidas: Iterable[str] = (),
 ) -> list[dict[str, Any]]:
     out = []
+    edicion = str(getattr(loader, "edition", "2024"))
+    elegidas = tuple(elegidas)
     for i, choice in enumerate(fuente.feature_choices):
         cantidad = sum(step.count for step in choice.schedule if step.level <= nivel)
         if cantidad <= 0 or not choice.pool:
             continue
         opciones = []
         for opt in choice.pool:
+            # Disciplinas y runas de nivel más alto: todavía no.
+            if int(getattr(opt, "level", 0) or 0) > nivel:
+                continue
             entrada = (
                 loader.get_feat(opt.slug)
                 if opt.ref_type == "feat"
@@ -381,7 +399,16 @@ def _pool_elecciones(
             )
             nombre = entrada.name if entrada is not None else opt.slug
             grupo = "feats" if opt.ref_type == "feat" else "features"
-            opciones.append({"valor": opt.slug, "nombre": _nombre(grupo, opt.slug, nombre)})
+            fila: dict[str, Any] = {"valor": opt.slug, "nombre": _nombre(grupo, opt.slug, nombre)}
+            r = requisito(edicion, opt.slug)
+            if r is not None and r.texto:
+                # El truco (Descarga sobrenatural) lo mira la página, que sabe
+                # qué conjuros conoce; acá se mira el nivel y lo elegido.
+                truco = str(getattr(r, "truco", "") or "")
+                fila["requisito"] = r.texto
+                fila["truco"] = truco
+                fila["cumple"] = r.cumplido(nivel, elegidas, {truco} if truco else set())
+            opciones.append(fila)
         titulo = _titulo_pool(choice.restriction_subtype, nombre_fuente)
         out.append(_eleccion(f"{prefijo}:pool:{i}", titulo, cantidad, opciones))
     return out
@@ -495,15 +522,53 @@ def _elecciones_clases(
         nombre = _nombre("classes", slug, cls.name)
         restr = {"", "primary"} if idx == 0 else {"", "secondary"}
         lista += _trait_elecciones(cls, nivel, restr, f"clase:{slug}", nombre)
-        lista += _pool_elecciones(cls, nivel, f"clase:{slug}", nombre, loader)
+        lista += _pool_elecciones(
+            cls, nivel, f"clase:{slug}", nombre, loader, build.selected_choices
+        )
+        lista += _opcionales_tasha(cls, nivel, f"clase:{slug}", nombre, loader, build)
     for sub in _subclases(loader, build).values():
         if sub.class_identifier not in clases:
             continue
         nivel = clases[sub.class_identifier]
         nombre = _nombre("subclasses", sub.slug, sub.name)
         lista += _trait_elecciones(sub, nivel, {""}, f"subclase:{sub.slug}", nombre)
-        lista += _pool_elecciones(sub, nivel, f"subclase:{sub.slug}", nombre, loader)
+        lista += _pool_elecciones(
+            sub, nivel, f"subclase:{sub.slug}", nombre, loader, build.selected_choices
+        )
     return lista
+
+
+# Variantes del Explorador hábil: solo si se eligió ese rasgo.
+_SOLO_CON = {
+    "deft-explorer-roving-tce": "deft-explorer-tce",
+    "deft-explorer-tireless-tce": "deft-explorer-tce",
+}
+
+
+def _opcionales_tasha(
+    cls: Any, nivel: int, prefijo: str, nombre: str, loader: AssetLoader, build: BuildRequest
+) -> list[dict[str, Any]]:
+    """Los rasgos opcionales del Caldero de Tasha: nadie los recibe hasta que
+    se eligen, y no hace falta elegir ninguno."""
+    elegidas = set(build.selected_choices)
+    ops = []
+    for g in getattr(cls, "granted_features", ()) or ():
+        if not getattr(g, "optional", False) or g.level > nivel:
+            continue
+        previo = _SOLO_CON.get(g.slug)
+        if previo and previo not in elegidas:
+            continue
+        rasgo = loader.get_feature(g.slug)
+        ops.append(
+            {
+                "valor": g.slug,
+                "nombre": _nombre("features", g.slug, rasgo.name if rasgo else g.slug),
+            }
+        )
+    if not ops:
+        return []
+    titulo = f"{nombre}: rasgos opcionales (Tasha)"
+    return [_eleccion(f"{prefijo}:opcionales", titulo, len(ops), ops, opcional=True)]
 
 
 def _subclases(loader: AssetLoader, build: BuildRequest) -> dict[str, Any]:
@@ -842,6 +907,14 @@ def _conjuros_clase(
         if edicion == "2024" and prog == "half":
             maximos = _MAX_NIVEL_2024_HALF
         fila["nivel_maximo"] = maximos[i]
+        # Lo que da la subclase (siempre preparados o conocidos, sin contar en
+        # el límite) y lo que suma a la lista (el patrón del brujo).
+        elegidos = tuple(build.selected_choices)
+        fila["de_subclase"] = (
+            list(conjuros_siempre(edicion, sub.slug, nivel, elegidos)) if sub else []
+        )
+        fila["subclase"] = _nombre("subclasses", sub.slug, sub.name) if sub else ""
+        fila["ampliada"] = sorted(lista_ampliada(edicion, sub.slug, elegidos)) if sub else []
         out.append(fila)
     return out
 
@@ -854,10 +927,13 @@ class HojaRequest(BaseModel):
     ajustes: AjustesPersonaje | None = None
 
 
-def _iniciativa(des: int, pb: int, derivada: Any, edicion: str) -> int:
+def _iniciativa(des: int, pb: int, derivada: Any, edicion: str, especie: str = "") -> int:
     """Iniciativa = prueba de Destreza: Alerta (2014 +5, 2024 + BC) y Aprendiz
-    de todo (medio BC, redondeado hacia abajo) en la que no hay competencia."""
+    de todo (medio BC, redondeado hacia abajo) en la que no hay competencia.
+    En 2014, el liebrén suma su BC (como el combate)."""
     bono = des
+    if edicion == "2014":
+        bono += species_initiative_bonus(especie, pb)
     if "alert" in derivada.feats:
         bono += 5 if edicion == "2014" else pb
     if derivada.jack_of_all_trades:
@@ -929,7 +1005,9 @@ def hoja(state: BridgeState, req: HojaRequest) -> dict[str, Any]:
         "armaduras": [
             a for a in ("light", "medium", "heavy", "shield") if a in derivada.armor_training
         ],
-        "iniciativa": _iniciativa(mods["dex"], pb, derivada, _edicion(state)),
+        "iniciativa": _iniciativa(
+            mods["dex"], pb, derivada, _edicion(state), req.build.species_slug
+        ),
         "ataques": _ataques(member, loader, pb),
         "rasgos": [_nombre_rasgo(loader, s) for s in derivada.features],
         "dotes": [_nombre_dote(loader, s) for s in derivada.feats],
