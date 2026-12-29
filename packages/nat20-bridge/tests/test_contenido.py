@@ -3,6 +3,7 @@
 import base64
 import io
 import json
+import time
 import zipfile
 from pathlib import Path
 from typing import Any
@@ -294,7 +295,11 @@ def test_lo_escrito_adentro_no_se_ejecuta(web: TestClient) -> None:
     assert _propio(web, "hb-trampa")["description"] == malo
 
 
-@pytest.mark.parametrize("cuenta", ["__import__('os').getcwd()", "(" * 5000 + "1" + ")" * 5000])
+@pytest.mark.parametrize(
+    "cuenta",
+    ["__import__('os').getcwd()", "(" * 5000 + "1" + ")" * 5000],
+    ids=["codigo", "parentesis"],
+)
 def test_cuenta_maliciosa_en_los_usos(web: TestClient, cuenta: str) -> None:
     _bien(web, "cargar", EJEMPLO)
     paquete = _paquete(web, slugs=["hb-cartomante"])
@@ -315,6 +320,67 @@ def test_referencia_que_sale_a_otra_carpeta(web: TestClient, slug: str) -> None:
     rev = _bien(web, "revisar", json.dumps(paquete), "x.json")
     fila = next(e for e in rev["entradas"] if e["categoria"] == "species")
     assert "no es válido" in fila["errores"][0]
+
+
+UNA_CLASE = "CLASE: A\nDado de golpe: d8\nSalvaciones: Destreza\n"
+
+
+@pytest.mark.parametrize(
+    ("texto", "dice"),
+    [
+        ("DOTE: A\nNivel mínimo: " + "1" * 5000, "demasiado grande"),
+        (UNA_CLASE + "Conjuros: .", "completo con Carisma"),
+        (UNA_CLASE + "Nivel de subclase: 99", "de 1 a 20"),
+        (UNA_CLASE + "RASGO nivel 99: B\nHola.", "de 1 a 20"),
+    ],
+)
+def test_datos_raros_dan_un_mensaje(web: TestClient, texto: str, dice: str) -> None:
+    assert dice in " ".join(_bien(web, "revisar", texto)["entradas"][0]["errores"])
+
+
+def test_nivel_kilometrico_en_un_rasgo(web: TestClient) -> None:
+    _bien(web, "revisar", UNA_CLASE + "RASGO nivel " + "1" * 5000 + ": B\nHola.")
+
+
+def test_paquetes_raros_dan_un_mensaje(web: TestClient) -> None:
+    largo = '{"formato": "nat20-contenido", "version": ' + "1" * 5000 + "}"
+    assert _pedir(web, "revisar", largo).status_code == 422
+    assert _pedir(web, "revisar", _con(description="Hola \ud800")).status_code == 422
+    for slug in ([1], {"a": 1}):
+        assert _bien(web, "revisar", _con(slug=slug))["entradas"][0]["errores"]
+    errores = _bien(web, "revisar", _con(min_level="x"))["entradas"][0]["errores"]
+    assert "«category»: falta." in errores
+    assert "validation" not in " ".join(errores)
+
+
+W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+
+
+def _muchos_parrafos(n: int) -> bytes:
+    return _docx(f"<w:d {W}>" + "<w:p>" * n + "<w:r><w:t>x</w:t></w:r>" + "</w:p>" * n + "</w:d>")
+
+
+@pytest.mark.parametrize(
+    "datos",
+    [
+        _con(uses={"max": "1" * 100_000 + "x"}),
+        _con(uses={"max": "1" * 150 + "x"}),
+        _con(description="1" * 1_000_000),
+        _con(description="1" + " " * 1_000_000 + "x"),
+        "DOTE: A\n" + " " * 1_000_000 + "x",
+        "DOTE: A\n" + "* " * 500_000 + "x",
+        "DOTE: A\n" + "a " * 500_000 + ": x",
+        "CONJURO: A\nComponentes: " + "(" * 1_000_000,
+        "DOTE: A\n" + "\n" * 500_000 + "b: c\n" * 5_000,
+        _muchos_parrafos(50_000),
+    ],
+    ids=["cuenta", "cuenta-corta", "digitos", "dado", "espacios", "asteriscos", "letras",
+         "parentesis", "vacios", "word"],
+)  # fmt: skip
+def test_un_archivo_raro_no_traba_nat20(web: TestClient, datos: bytes | str) -> None:
+    desde = time.monotonic()
+    assert _pedir(web, "revisar", datos).status_code in (200, 422)
+    assert time.monotonic() - desde < 5
 
 
 # ── listas de conjuros ──────────────────────────────────────────────────────

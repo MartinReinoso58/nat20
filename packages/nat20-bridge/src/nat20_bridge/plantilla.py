@@ -206,10 +206,16 @@ _CATEGORIA = {
 _HIJOS = ("RASGO", "ACCION", "ACCION ADICIONAL", "REACCION", "ACCION LEGENDARIA")
 _TITULO = re.compile(
     r"^[#*\s]*([A-ZÁÉÍÓÚÑ]{4,}(?: [A-ZÁÉÍÓÚÑ]{4,})?)"
-    r"(?:[ ,(]+(?:de )?nivel (\d+)\)?)?[*\s]*:[*\s]*(.*)$",
+    r"(?:[ ,(]+(?:de )?nivel (\d{1,3})\)?)?[*\s]*:[*\s]*(.*)$",
     re.I,
 )
 _CAMPO = re.compile(r"^[-•*\s]*([A-Za-zÁÉÍÓÚÑáéíóúñü ]{2,40}?)[*\s]*:[*\s]*(.*)$")
+
+# Topes para que un archivo raro no trabe la lectura: lo que va antes de los dos
+# puntos es corto, y un dato (no la descripción) también.
+_MAX_CLAVE = 200
+_MAX_DATO = 1000
+_MAX_NOMBRE = 200
 
 _COMUNES = {"descripcion", "reglas"}
 _CAMPOS: dict[str, set[str]] = {
@@ -318,7 +324,7 @@ def _titulo(linea: str) -> tuple[str, int | None, str] | None:
     clave = normal(m.group(1)).upper()
     if clave not in _CATEGORIA and clave not in _HIJOS:
         return None
-    return clave, int(m.group(2)) if m.group(2) else None, m.group(3).strip(" *")
+    return clave, int(m.group(2)) if m.group(2) else None, m.group(3).strip(" *")[:_MAX_NOMBRE]
 
 
 def _campo(bloque: Bloque, linea: str, n: int, avisos: list[str]) -> bool:
@@ -332,7 +338,10 @@ def _campo(bloque: Bloque, linea: str, n: int, avisos: list[str]) -> bool:
             bloque.campos[clave] = ("", n)
             bloque.texto.append(m.group(2).strip())
         else:
-            bloque.campos[clave] = (m.group(2).strip(" *"), n)
+            dato = m.group(2).strip(" *")
+            if len(dato) > _MAX_DATO:
+                avisos.append(f"Renglón {n}: es demasiado largo y se cortó.")
+            bloque.campos[clave] = (dato[:_MAX_DATO], n)
         return True
     if not any(bloque.texto):
         parecido = difflib.get_close_matches(clave, conocidos, n=1, cutoff=0.8)
@@ -351,8 +360,10 @@ def leer_bloques(texto: str) -> tuple[dict[str, str], list[Bloque], list[str]]:
     avisos: list[str] = []
     actual: Bloque | None = None
     for n, cruda in enumerate(texto.splitlines(), 1):
-        linea = cruda.rstrip()
-        titulo = _titulo(linea)
+        linea = " ".join(cruda.split())
+        # Sin dos puntos cerca del principio no hay título ni dato que buscar.
+        con_clave = ":" in linea[:_MAX_CLAVE]
+        titulo = _titulo(linea) if con_clave else None
         if titulo is not None:
             clave, nivel, nombre = titulo
             nuevo = Bloque(clave, nombre, n, nivel)
@@ -364,11 +375,11 @@ def leer_bloques(texto: str) -> tuple[dict[str, str], list[Bloque], list[str]]:
                 avisos.append(f"Renglón {n}: «{linea.strip()}» está suelto y no se usó.")
             actual = nuevo
         elif actual is None:
-            m = _CAMPO.match(linea)
+            m = _CAMPO.match(linea) if con_clave else None
             if m is not None:
                 cabeza.setdefault(normal(m.group(1)), m.group(2).strip())
-        elif not _campo(actual, linea, n, avisos):
-            actual.texto.append(linea.strip())
+        elif not (con_clave and _campo(actual, linea, n, avisos)) and (linea or actual.texto):
+            actual.texto.append(linea)
     return cabeza, bloques, avisos
 
 
@@ -394,6 +405,19 @@ def _entero(texto: str, que: str) -> int:
     if m is None:
         raise PlantillaError(f"{que} tiene que ser un número, y dice «{texto}».")
     return int(m.group())
+
+
+def _con_numeros_normales(texto: str) -> str:
+    if re.search(r"\d{8}", texto):
+        raise PlantillaError("tiene un número demasiado grande.")
+    return texto
+
+
+def _nivel_personaje(texto: str) -> int:
+    n = _entero(texto, "El nivel")
+    if not 1 <= n <= 20:
+        raise PlantillaError("va de 1 a 20.")
+    return n
 
 
 def _si(texto: str | None) -> bool:
@@ -678,7 +702,7 @@ class Lector:
                 )
             return si_falta
         try:
-            return leer(texto)
+            return leer(_con_numeros_normales(texto))
         except PlantillaError as exc:
             campo = next(c for c in claves if b.campos.get(c, ("",))[0])
             self._e.errores.append(
@@ -775,7 +799,7 @@ class Lector:
                     f"«RASGO nivel 3: {hijo.nombre}»."
                 )
                 continue
-            if not 0 <= nivel <= 20:
+            if not (tipo == "species_trait" or 1 <= nivel <= 20):
                 self._e.errores.append(f"Renglón {hijo.renglon}: el nivel va de 1 a 20.")
                 continue
             rasgo = self._rasgo(hijo, slug, tipo, vistos)
@@ -815,7 +839,8 @@ class Lector:
 
         def leer(texto: str) -> dict[str, Any]:
             m = re.match(r"(.+?)(?: lanzador)?(?: con (\w+))?$", normal(texto).strip(" ."))
-            assert m is not None
+            if m is None:
+                raise PlantillaError("se escribe «completo con Carisma».")
             prog = _buscar(_PROGRESIONES, m.group(1), "el tipo de lanzador")
             if prog == "none":
                 return {"ability": "", "progression": "none"}
@@ -892,9 +917,7 @@ class Lector:
         magia = self._lanzador(b)
         if magia["progression"] != "none":
             self._e.extra = self._cuantos_conjuros(b, magia["progression"])
-        nivel_sub = self._leer(
-            b, ("nivel de subclase",), lambda t: _entero(t, "El nivel de subclase"), 3
-        )
+        nivel_sub = self._leer(b, ("nivel de subclase",), _nivel_personaje, 3)
         mejoras = self._leer(b, ("mejoras de caracteristica",), niveles, [4, 8, 12, 16, 19])
         principal = self._leer(b, ("caracteristica principal",), self._caracteristicas, [])
         avance = [

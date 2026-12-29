@@ -80,7 +80,7 @@ def _fila(e: Entrada, rasgos: list[Entrada], store: HomebrewStore) -> dict[str, 
 
 def _resumen(state: BridgeState, rev: Revision) -> dict[str, Any]:
     store = _store(state)
-    duenios = {e.raw.get("slug") for e in rev.entradas if e.duenio is None}
+    duenios = {str(e.raw.get("slug")) for e in rev.entradas if e.duenio is None}
     rasgos: dict[str, list[Entrada]] = {}
     sueltas = []
     for e in rev.entradas:

@@ -28,6 +28,7 @@ from xml.etree import ElementTree as ET  # nosec B405 - ver _texto_docx
 
 from dnd5e_srd_data.ediciones import GETTERS
 from dnd5e_srd_data.loader import AssetLoader, BundledAssetLoader, OverlayAssetLoader
+from pydantic import ValidationError
 
 from nat20_bridge.errores_es import error_es
 from nat20_bridge.homebrew import (
@@ -49,11 +50,11 @@ MAX_BYTES = 5 * 1024 * 1024
 MAX_ENTRADAS = 3000
 _MAX_NUMERO = 1_000_000
 # Dados imposibles (999999999d6) colgarían una tirada.
-_DADOS_ENORMES = re.compile(r"\d{4,}\s*[dD]\s*\d|\d\s*[dD]\s*\d{4,}")
+_DADOS_ENORMES = re.compile(r"\d{4}\s{0,5}[dD]\s{0,5}\d|\d\s{0,5}[dD]\s{0,5}\d{4}")
 # Las cuentas del corpus («max(1,@abilities.cha.mod)») son cortas y no usan más
 # que esto; el motor las lee sin ejecutarlas, pero una kilométrica lo traba.
 _CUENTAS = frozenset({"max", "formula", "bonus", "dice", "size", "count"})
-_USOS = re.compile(r"(?:@[A-Za-z][\w.-]*|max|min|floor|ceil|\d+|[\s+*/(),-])*")
+_USOS = re.compile(r"(?:@[A-Za-z][\w.-]*|max|min|floor|ceil|\d+|[\s+*/(),-])*+")
 _SLUG = re.compile(r"hb-[a-z0-9]+(?:-[a-z0-9]+)*")
 _SLUG_AJENO = re.compile(r"[a-z0-9-]{1,200}")
 _NOMBRES_CATEGORIA = {
@@ -117,18 +118,16 @@ def _texto_docx(datos: bytes) -> str:
         raiz = ET.fromstring(xml)  # nosec B314
     except (zipfile.BadZipFile, KeyError, ET.ParseError, RuntimeError, NotImplementedError) as exc:
         raise PaqueteError("No pude abrir el documento de Word. ¿Está dañado?") from exc
-    renglones = []
-    for parrafo in raiz.iter(f"{_W}p"):
-        partes = []
-        for nodo in parrafo.iter():
-            if nodo.tag == f"{_W}t":
-                partes.append(nodo.text or "")
-            elif nodo.tag == f"{_W}br":
-                partes.append("\n")
-            elif nodo.tag == f"{_W}tab":
-                partes.append(" ")
-        renglones.append("".join(partes))
-    return "\n".join(renglones)
+    # Una sola pasada: hay párrafos adentro de otros (cuadros de texto).
+    partes: list[str] = []
+    for nodo in raiz.iter():
+        if nodo.tag == f"{_W}t":
+            partes.append(nodo.text or "")
+        elif nodo.tag in (f"{_W}p", f"{_W}br"):
+            partes.append("\n")
+        elif nodo.tag == f"{_W}tab":
+            partes.append(" ")
+    return "".join(partes)
 
 
 def _numeros_y_textos(valor: Any, nivel: int = 0) -> Iterator[Any]:
@@ -162,7 +161,7 @@ def _cuenta_rara(raw: Any) -> bool:
         return True
     usos = raw.get("uses")
     maximo = usos.get("max") if isinstance(usos, dict) else None
-    if isinstance(maximo, str) and not _USOS.fullmatch(maximo):
+    if isinstance(maximo, str) and (len(maximo) > 200 or not _USOS.fullmatch(maximo)):
         return True
     return any(_cuenta_rara(v) for v in raw.values())
 
@@ -186,7 +185,9 @@ def _entrada_paquete(cruda: Any, i: int) -> Entrada:
 def _leer_paquete(texto: str, nombre: str) -> Revision:
     try:
         doc = json.loads(texto)
-    except (json.JSONDecodeError, RecursionError) as exc:
+        # «\ud800» suelto entra en un JSON pero no se puede guardar.
+        json.dumps(doc, ensure_ascii=False).encode()
+    except (ValueError, RecursionError) as exc:
         raise PaqueteError("El archivo está cortado o dañado: no se puede leer.") from exc
     if not isinstance(doc, dict) or doc.get("formato") != FORMATO:
         raise PaqueteError(
@@ -240,6 +241,17 @@ def _leer(nombre: str, datos: bytes, loaders: dict[str, AssetLoader], edicion: s
 # ── revisar ─────────────────────────────────────────────────────────────────
 
 
+def _problemas(exc: ValidationError) -> list[str]:
+    """Los rechazos del esquema en castellano, sin el inglés de pydantic."""
+    frases = {"missing": "falta", "extra_forbidden": "no es un campo que exista"}
+    out = []
+    for error in exc.errors(include_url=False, include_context=False, include_input=False):
+        ruta = ".".join(str(x) for x in error["loc"])[:120] or "entrada"
+        out.append(f"«{ruta}»: {frases.get(error['type'], 'tiene un valor que no sirve')}.")
+    out = list(dict.fromkeys(out))
+    return out[:5] + ([f"Y {len(out) - 5} problemas más."] if len(out) > 5 else [])
+
+
 def _validar_esquema(e: Entrada, store: HomebrewStore) -> None:
     slug = e.raw.get("slug")
     if not isinstance(slug, str) or len(slug) > 200 or not _SLUG.fullmatch(slug):
@@ -247,6 +259,9 @@ def _validar_esquema(e: Entrada, store: HomebrewStore) -> None:
         return
     if not str(e.raw.get("name") or "").strip():
         e.errores.append("Le falta el nombre.")
+        return
+    if len(str(e.raw["name"])) > 200:
+        e.errores.append("El nombre es demasiado largo.")
         return
     if _exagerado(e.raw):
         e.errores.append("Tiene números o dados imposibles.")
@@ -258,7 +273,8 @@ def _validar_esquema(e: Entrada, store: HomebrewStore) -> None:
         e.raw = store.validar(e.category, e.raw)
         e.extra = validar_extra(e.extra)
     except HomebrewValidationError as exc:
-        e.errores.append(str(exc))
+        causa = exc.__cause__
+        e.errores += _problemas(causa) if isinstance(causa, ValidationError) else [str(exc)]
 
 
 def _referencias(e: Entrada) -> Iterator[tuple[str, str]]:
