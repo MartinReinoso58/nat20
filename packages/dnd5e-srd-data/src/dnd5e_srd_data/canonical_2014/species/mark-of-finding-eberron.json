@@ -46,7 +46,8 @@
     }
   ],
   "languages": [
-    "common"
+    "common",
+    "goblin"
   ],
   "movement": {
     "burrow": null,
@@ -80,7 +81,5 @@
   },
   "size": "medium",
   "slug": "mark-of-finding-eberron",
-  "trait_grants": [
-    "skills:itm"
-  ]
+  "trait_grants": []
 }

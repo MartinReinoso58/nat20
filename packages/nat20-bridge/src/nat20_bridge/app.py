@@ -16,6 +16,7 @@ from dnd5e_engine import (
     roll_dice_str,
 )
 from dnd5e_srd_data.ediciones import EditedAssetLoader
+from dnd5e_srd_data.listas_conjuros import configurar_listas_propias
 from dnd5e_srd_data.loader import (
     AssetLoader,
     BundledAssetLoader,
@@ -41,6 +42,7 @@ from nat20_bridge.models import (
     slugify,
 )
 from nat20_bridge.routes_combat import build_combat_router
+from nat20_bridge.routes_contenido import build_contenido_router
 from nat20_bridge.routes_content import build_content_router
 from nat20_bridge.routes_propio import build_propio_router
 from nat20_bridge.sala_host import instalar_sala
@@ -196,6 +198,12 @@ def build_loader(
     return OverlayAssetLoader(base=base, overlay=overlay)
 
 
+def _poner_listas_propias(store: HomebrewStore, modos: ModosStore) -> None:
+    for edicion in ("2014", "2024"):
+        propios = store.conjuros_propios(edicion) if modos.modos.homebrew else {}
+        configurar_listas_propias(edicion, **propios)
+
+
 def create_app(state: BridgeState) -> FastAPI:
     app = FastAPI(title="nat20-bridge", version=__version__)
     # The ST extension fetches cross-origin from the SillyTavern page; the
@@ -229,6 +237,7 @@ def create_app(state: BridgeState) -> FastAPI:
         loader = build_loader(store, ediciones, modos_store)
         state.loader = loader
         configure_lib_loader(loader)
+        _poner_listas_propias(store, modos_store)
 
     state.refresh_loader = _refresh_loader
     _refresh_loader()
@@ -287,6 +296,7 @@ def create_app(state: BridgeState) -> FastAPI:
     app.include_router(build_combat_router(state))
     app.include_router(build_content_router(state))
     app.include_router(build_propio_router(state))
+    app.include_router(build_contenido_router(state))
     app.include_router(build_interfaz_router(state))
     app.include_router(build_laboratorio_router(state))
     instalar_sala(app, state)

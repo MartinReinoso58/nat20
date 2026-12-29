@@ -55,6 +55,17 @@ def raza(
     )
 
 
+# Las marcas de dragón son variantes o subrazas del Manual del Jugador: hablan
+# lo mismo que su raza. Hallazgo reemplaza todos los rasgos y trae el suyo.
+IDIOMAS_BASE = {
+    "half-elf": ["common", "elvish"],
+    "elf": ["common", "elvish"],
+    "halfling": ["common", "halfling"],
+    "gnome": ["common", "gnomish"],
+    "dwarf": ["common", "dwarvish"],
+}
+MARCA_IDIOMAS = {"finding": ["common", "goblin"]}
+
 LR1 = uses("1")
 PB = uses("@prof")
 
@@ -436,7 +447,7 @@ RAZAS: list[Raza] = [
             (
                 "innate-spellcasting",
                 "Lanzamiento innato",
-                "Rociada venenosa; animal mensajero (solo serpientes) a voluntad; sugestión desde nivel 3, 1/desc. largo (CAR).",
+                "Rociada venenosa; encantar animal (solo serpientes) a voluntad; sugestión desde nivel 3, 1/desc. largo (CAR).",
             ),
             (
                 "magic-resistance",
@@ -509,7 +520,7 @@ RAZAS: list[Raza] = [
                 "Bugbear (Mordenkainen)",
                 "Goblinoide feérico y sigiloso.",
                 [
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     (
                         "long-limbed",
                         "Extremidades largas",
@@ -543,7 +554,7 @@ RAZAS: list[Raza] = [
                     (
                         "equine-build",
                         "Cuerpo equino",
-                        "Cuenta como una talla más para cargar; trepar cuesta 4 pies por pie.",
+                        "Cuenta como una talla más para cargar; trepar cuesta 5 pies por pie.",
                     ),
                     ("hooves", "Cascos", "Ataque sin armas de 1d6 + FUE contundente."),
                     (
@@ -562,8 +573,8 @@ RAZAS: list[Raza] = [
                 [
                     (
                         "changeling-instincts",
-                        "Instintos de cambiante",
-                        "Competencia en dos de Engaño, Perspicacia, Intimidación y Persuasión.",
+                        "Instintos de replicante",
+                        "Competencia en dos de Engaño, Interpretación, Intimidación, Perspicacia y Persuasión.",
                     ),
                     ("shapechanger", "Cambiaformas", "Acción: cambia de aspecto y voz."),
                 ],
@@ -612,7 +623,7 @@ RAZAS: list[Raza] = [
                     (
                         "psionic-fortitude",
                         "Fortaleza psiónica",
-                        "Ventaja contra encantado y aturdido.",
+                        "Ventaja contra hechizado y aturdido.",
                     ),
                 ],
                 {},
@@ -629,7 +640,7 @@ RAZAS: list[Raza] = [
                         "Acción adicional: teletransporte 30 pies; efecto según estación desde nivel 3; BC usos por desc. largo.",
                     ),
                     ("keen-senses", "Sentidos agudos", "Competencia en Percepción."),
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     ("trance", "Trance", "Descanso largo en 4 horas de trance."),
                 ],
                 {"fey-step": PB},
@@ -720,7 +731,7 @@ RAZAS: list[Raza] = [
                     (
                         "merge-with-stone",
                         "Fundirse con la piedra",
-                        "Látigo de espinas; acción adicional: pasar sin rastro BC veces; desde 5, pasar sin rastro.",
+                        "Custodia de cuchillas (también como acción adicional, BC veces por desc. largo); desde 5, pasar sin rastro.",
                     ),
                 ],
                 {"merge-with-stone": PB},
@@ -735,7 +746,7 @@ RAZAS: list[Raza] = [
                     (
                         "reach-to-the-blaze",
                         "Alcanzar la llama",
-                        "Producir llama; desde 3 manos ardientes, desde 5 llamas espirales.",
+                        "Crear llama; desde 3 manos ardientes, desde 5 hoja de fuego.",
                     ),
                 ],
                 {},
@@ -790,7 +801,7 @@ RAZAS: list[Raza] = [
                     (
                         "mental-discipline",
                         "Disciplina mental",
-                        "Ventaja contra asustado y encantado.",
+                        "Ventaja contra asustado y hechizado.",
                     ),
                     ("psychic-resilience", "Resiliencia psíquica", "Resistencia al daño psíquico."),
                 ],
@@ -802,7 +813,7 @@ RAZAS: list[Raza] = [
                 "Goblin (Mordenkainen)",
                 "Goblinoide feérico y escurridizo.",
                 [
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     (
                         "fury-of-the-small",
                         "Furia de los pequeños",
@@ -867,7 +878,7 @@ RAZAS: list[Raza] = [
                 "Hobgoblin (Mordenkainen)",
                 "Goblinoide feérico y disciplinado.",
                 [
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     (
                         "fey-gift",
                         "Don feérico",
@@ -926,7 +937,7 @@ RAZAS: list[Raza] = [
                 "Lizardfolk (Mordenkainen)",
                 "Reptil práctico.",
                 [
-                    ("bite", "Mordisco", "Ataque sin armas 1d6 + FUE perforante."),
+                    ("bite", "Mordisco", "Ataque sin armas 1d6 + FUE cortante."),
                     ("hold-breath", "Aguantar la respiración", "Hasta 15 minutos."),
                     (
                         "hungry-jaws",
@@ -962,7 +973,7 @@ RAZAS: list[Raza] = [
                     (
                         "labyrinthine-recall",
                         "Memoria laberíntica",
-                        "Siempre sabe el norte; ventaja para orientarse.",
+                        "Siempre sabe el norte; ventaja para orientarse o rastrear.",
                     ),
                 ],
                 {},
@@ -1020,7 +1031,7 @@ RAZAS: list[Raza] = [
                         "Respira aire y agua; resistencia al frío.",
                     ),
                     ("friend-of-the-sea", "Amigo del mar", "Ideas simples a bestias que nadan."),
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     ("keen-senses", "Sentidos agudos", "Competencia en Percepción."),
                     ("trance", "Trance", "Descanso largo en 4 horas."),
                 ],
@@ -1046,7 +1057,7 @@ RAZAS: list[Raza] = [
                         "Resistencia necrótica",
                         "Resistencia al daño necrótico.",
                     ),
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     ("trance", "Trance", "Descanso largo en 4 horas."),
                 ],
                 {"blessing-of-the-raven-queen": PB},
@@ -1126,7 +1137,7 @@ RAZAS: list[Raza] = [
                     (
                         "control-air-and-water",
                         "Control de aire y agua",
-                        "Niebla; desde 3 ráfaga de viento, desde 5 muro de agua; 1/desc. largo cada uno.",
+                        "Nube de oscurecimiento; desde 3 ráfaga de viento, desde 5 caminar sobre las aguas; 1/desc. largo cada uno.",
                     ),
                     (
                         "emissary-of-the-sea",
@@ -1160,7 +1171,7 @@ RAZAS: list[Raza] = [
                     (
                         "serpentine-spellcasting",
                         "Lanzamiento serpentino",
-                        "Rociada venenosa, animal mensajero (serpientes) a voluntad; desde 3 sugestión 1/desc. largo.",
+                        "Rociada venenosa, encantar animal (serpientes) a voluntad; desde 3 sugestión 1/desc. largo.",
                     ),
                 ],
                 {},
@@ -1178,7 +1189,7 @@ RAZAS: list[Raza] = [
             ("change-appearance", "Cambiar apariencia", "Acción: cambia de aspecto y voz."),
             (
                 "changeling-instincts",
-                "Instintos de cambiante",
+                "Instintos de replicante",
                 "Dos de Engaño, Perspicacia, Intimidación y Persuasión.",
             ),
         ],
@@ -1317,7 +1328,8 @@ RAZAS: list[Raza] = [
             asi_tope=1,
             darkvision=vision,
             walk=paso,
-            languages=["common"],
+            languages=MARCA_IDIOMAS.get(marca, IDIOMAS_BASE.get(sub, ["common"])),
+            size="small" if sub in ("halfling", "gnome") else "medium",
             trait_grants=grants,
             creature_subtype=sub,
         )
@@ -1347,7 +1359,7 @@ RAZAS: list[Raza] = [
                 0,
                 60,
                 30,
-                ["skills:itm"],
+                [],
                 "half-orc",
             ),
             (
@@ -1355,7 +1367,7 @@ RAZAS: list[Raza] = [
                 "Mark of Handling Human",
                 "humano",
                 "+1d4 a Trato con animales y Naturaleza.",
-                "Amistad con los animales y hablar con los animales; desde nivel 3 afecta a "
+                "Encantar animal y hablar con los animales; desde nivel 3 afecta a "
                 "monstruosidades de Inteligencia 3 o menos.",
                 (),
                 {"wis": 2},
@@ -1398,7 +1410,7 @@ RAZAS: list[Raza] = [
                 "Mark of Making Human",
                 "humano",
                 "+1d4 a Arcanos y a una herramienta de artesano.",
-                "Truco remendar; arma mágica una vez por descanso largo.",
+                "Truco reparar; arma mágica una vez por descanso largo.",
                 (),
                 {"int": 2},
                 1,
@@ -1505,7 +1517,7 @@ RAZAS: list[Raza] = [
             (
                 "duergar-resilience",
                 "Resiliencia duergar",
-                "Ventaja contra ilusiones, encantado y paralizado.",
+                "Ventaja contra ilusiones, hechizado y paralizado.",
             ),
             (
                 "duergar-magic",

@@ -15,6 +15,8 @@ function tirarDado(caras) {
 
 // "2d6+1d4-1" → [{n:2,caras:6,signo:1}, {n:1,caras:4,signo:1}, {fijo:-1}]
 function leerFormula(texto) {
+  // Dos números separados solo por espacio ("2d6 6") no se pegan: no es una fórmula.
+  if (/\d\s+\d/.test(texto)) return null;
   const limpio = texto.toLowerCase().replace(/\s+/g, "").replace(/^\+/, "");
   if (!limpio || !/^[+-]?(\d*d\d+|\d+)([+-](\d*d\d+|\d+))*$/.test(limpio)) return null;
   const partes = [];
@@ -102,6 +104,6 @@ function pintarDados() {
       el("span", {}, el("b", { text: ultimo.formula }), ultimo.modo !== "normal" ? ` (${ultimo.modo})` : "", el("br"), el("small", { text: ultimo.detalle })))
       : el("p", { class: "ayuda", text: "Tocá un dado para tirarlo." }),
     DADOS.historial.length > 1 ? el("details", { class: "dados-historial" }, el("summary", {}, `Tiradas anteriores (${DADOS.historial.length - 1})`),
-      el("ul", {}, DADOS.historial.slice(1).map((r) => el("li", {}, el("b", { text: String(r.total) }), ` · ${r.formula} · ${r.detalle} `, el("small", { text: r.hora }))))) : null,
+      el("ul", {}, DADOS.historial.slice(1).map((r) => el("li", {}, el("b", { text: String(r.total) }), ` · ${r.formula} · ${r.detalle} `, el("small", { text: r.hora }))))) : "",
   );
 }

@@ -1581,7 +1581,7 @@ _NATURAL_WEAPONS_2014: Final[dict[str, tuple[str, str]]] = {
     "centaur-moot": ("1d4", "bludgeoning"),
     "centaur-motm": ("1d6", "bludgeoning"),
     "leonin-moot": ("1d4", "slashing"),
-    "lizardfolk-motm": ("1d6", "piercing"),
+    "lizardfolk-motm": ("1d6", "slashing"),
     "lizardfolk-volo": ("1d6", "piercing"),
     "minotaur-moot": ("1d6", "piercing"),
     "minotaur-motm": ("1d6", "piercing"),

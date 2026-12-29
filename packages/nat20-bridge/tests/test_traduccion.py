@@ -13,7 +13,14 @@ from fastapi.testclient import TestClient
 from nat20_bridge import narrar_es
 from nat20_bridge.app import create_app
 from nat20_bridge.errores_es import MOTIVOS, error_es
-from nat20_bridge.fichas import EDICION, limpiar, nombre, nombre_libre
+from nat20_bridge.fichas import (
+    EDICION,
+    en_espanol,
+    ficha_especie,
+    limpiar,
+    nombre,
+    nombre_libre,
+)
 from nat20_bridge.state import BridgeState
 
 # Palabras inglesas que no existen en español: dos en el mismo texto ya es
@@ -99,6 +106,21 @@ def test_los_nombres_no_mezclan_idiomas(cliente: tuple[str, TestClient]) -> None
 def test_las_ediciones_del_usuario_se_respetan() -> None:
     assert nombre("backgrounds", "soldier", "Mercenario") == "Mercenario"
     assert limpiar("Una nota mía sobre the dragon.") == "Una nota mía sobre the dragon."
+
+
+def test_las_explicaciones_largas_llegan_enteras() -> None:
+    from dnd5e_srd_data.descripciones import explicaciones_es
+
+    loader = BundledAssetLoader(edition="2014")
+    for slug, texto in explicaciones_es()["2014"]["species"].items():
+        ficha = ficha_especie(loader, slug)
+        assert ficha is not None
+        assert ficha["descripcion"].split() == texto.split()
+
+
+def test_una_raza_editada_no_muestra_la_explicacion() -> None:
+    loader = BundledAssetLoader(edition="2014")
+    assert en_espanol(loader, "species", "goblin-volo", "Mi goblin.") == "Mi goblin."
 
 
 def _tipos_de_evento(tipo: Any) -> typing.Iterator[str]:
