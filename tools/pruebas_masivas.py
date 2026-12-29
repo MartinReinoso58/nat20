@@ -252,6 +252,7 @@ def _max_nivel_conjuro(m: Any) -> int:
 
 def _monstruo_spec(slug: str, n: int, zona: str):
     from dnd5e_engine import EncounterMemberSpec
+    from dnd5e_engine.lib_loader import is_2014
 
     m = _CAT_ACTUAL["loader"].get_monster(slug)
     return EncounterMemberSpec(
@@ -262,6 +263,7 @@ def _monstruo_spec(slug: str, n: int, zona: str):
         hp_current=m.hp,
         hp_max=m.hp,
         ac=m.ac or 10,
+        attack_bonus=None if is_2014() else 0,
         dexterity=m.ability_scores.dex,
         zone_id=zona,
         monster_template_slug=slug,
@@ -697,7 +699,6 @@ _MODOS_CLIENT: dict[str, Any] = {}
 def caso_modos(rng: random.Random, cat: dict[str, Any], i: int) -> None:
     """Una secuencia corta de operaciones de los modos sobre el bridge real,
     revisando que lo oficial nunca se rompa y que los interruptores manden."""
-
 
     try:
         _modos_secuencia(rng, cat, i)

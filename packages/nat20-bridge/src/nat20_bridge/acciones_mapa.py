@@ -13,7 +13,7 @@ from typing import Any
 
 from dnd5e_srd_data.loader import AssetLoader
 
-from nat20_bridge.compendio import nombre_accion
+from nat20_bridge.compendio import nombre_accion, numeros_de_ataque_2014
 from nat20_bridge.fichas import nombre as nombre_es
 from nat20_bridge.mapa import forma_de
 
@@ -242,16 +242,19 @@ def acciones_de_monstruo(slug: str, loader: AssetLoader) -> list[dict[str, Any]]
                 formula, tipo = formula_de(act.damage.parts, 0)
                 if formula and act.damage.include_base:
                     formula = re.sub(r"^(\d+d\d+)", rf"\g<1>{_con_signo(mod)}", formula)
+                # Como el motor: «flat» es la fórmula sola; si no,
+                # característica + competencia + la fórmula.
+                bono = _fija(act.attack.bonus, mods, pb, car) + (0 if act.attack.flat else mod + pb)
+                if getattr(loader, "edition", "2024") == "2014":
+                    bono, partes = numeros_de_ataque_2014(act, mods, pb)
+                    formula = "+".join(partes)
                 out.append(
                     {
                         "id": f"monstruo:{a.slug}",
                         "nombre": nombre,
                         "grupo": "Acciones",
                         "tipo": "ataque",
-                        # Como el motor: «flat» es la fórmula sola; si no,
-                        # característica + competencia + la fórmula.
-                        "bono": _fija(act.attack.bonus, mods, pb, car)
-                        + (0 if act.attack.flat else mod + pb),
+                        "bono": bono,
                         "danio": formula,
                         "tipo_danio": tipo,
                         "alcance": _pies(act.range, 5) or 5,

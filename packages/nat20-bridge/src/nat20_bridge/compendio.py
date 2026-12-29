@@ -19,7 +19,7 @@ from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 from dnd5e_srd_data.traducciones import accion_propia, corregir, etiqueta_es, texto_es
 
-from nat20_bridge.fichas import accion_en_espanol, en_espanol, limpiar, nombre
+from nat20_bridge.fichas import EDICION, accion_en_espanol, en_espanol, limpiar, nombre
 from nat20_bridge.marcas import car_de_habilidad, marca, prueba, salvacion
 
 _ESCUELA = {
@@ -394,6 +394,50 @@ def vd(cr: float) -> str:
     return {0.125: "1/8", 0.25: "1/4", 0.5: "1/2"}.get(cr, f"{cr:g}")
 
 
+def _con_mods(formula: str, mod: int, mods: dict[str, int]) -> str:
+    """La fórmula con ``@mod`` y ``@abilities.<car>.mod`` ya en números y las
+    constantes sumadas: ``"2d4 + @mod -3"`` con +5 es ``"2d4+2"``."""
+    texto = re.sub(r"@abilities\.(\w+)\.mod", lambda m: str(mods.get(m[1], 0)), formula)
+    texto = texto.replace("@mod", str(mod)).replace(" ", "").replace("+-", "-").replace("--", "+")
+    dados, fijo = "", 0
+    for signo, termino in re.findall(r"([+-]?)(\d+d\d+|\d+)", texto):
+        if "d" in termino:
+            dados += (signo or "+" if dados else "") + termino
+        else:
+            fijo += -int(termino) if signo == "-" else int(termino)
+    return f"{dados}{_signo(fijo) if fijo else ''}" if dados else str(fijo)
+
+
+def numeros_de_ataque_2014(act: Any, mods: dict[str, int], pb: int) -> tuple[int, list[str]]:
+    """Bonificador al golpe y dados de cada parte del daño de un ataque del
+    perfil, con la misma cuenta que el motor: Destreza en los ataques a
+    distancia sin característica propia y Fuerza en los demás; un ataque fijo
+    no suma nada más; y el modificador va al primer dado de daño si ninguna
+    parte ya lo trae."""
+    car = _valor(act.attack.ability) or (
+        "dex" if _valor(act.attack.type.value) == "ranged" else "str"
+    )
+    mod = mods.get(car, 0)
+    fijo = int(_con_mods(act.attack.bonus or "0", mod, mods))
+    partes = [
+        p.custom.formula
+        if p.custom.enabled
+        else f"{p.number}d{p.denomination}" + (f"+{p.bonus}" if p.bonus else "")
+        for p in act.damage.parts
+        if p.custom.enabled or (p.number and p.denomination)
+    ]
+    primera = act.damage.parts[0] if act.damage.parts else None
+    if (
+        primera is not None
+        and not primera.custom.enabled
+        and act.damage.include_base
+        and primera.number
+        and not any("@mod" in p for p in partes)
+    ):
+        partes[0] += "+@mod"
+    return fijo + (0 if act.attack.flat else mod + pb), [_con_mods(p, mod, mods) for p in partes]
+
+
 def _ataque(m: Any, act: Any) -> tuple[str, str]:
     """Texto de [[/attack]] y [[/damage]] para un ataque del bloque."""
     atq = getattr(act, "attack", None)
@@ -402,13 +446,23 @@ def _ataque(m: Any, act: Any) -> tuple[str, str]:
     bono = getattr(atq, "bonus", "") or ""
     extra = int(bono) if str(bono).lstrip("+-").isdigit() else 0
     golpe = mod + m.proficiency_bonus + extra
+    danio = _danio(getattr(act, "damage", None), mod)
+    if EDICION.get() == "2014" and getattr(act, "kind", "") == "attack":
+        mods = {c: _mod(getattr(m.ability_scores, c)) for c in _CAR}
+        golpe, dados = numeros_de_ataque_2014(act, mods, m.proficiency_bonus)
+        tipos = [p.types for p in act.damage.parts if p.custom.enabled or p.number]
+        danio = " + ".join(
+            f"{dado} {'/'.join(_dano(_valor(t)) for t in ts)}".strip()
+            for dado, ts in zip(dados, tipos, strict=True)
+        )
+        danio = f"Daño: {danio}" if danio else ""
     tipo = _valor(getattr(getattr(atq, "type", None), "value", "") or "melee")
     alcance = getattr(getattr(act, "range", None), "value", None)
     clase = "cuerpo a cuerpo" if tipo == "melee" else "a distancia"
     texto = f"Ataque {clase}: {_signo(golpe)} al golpe"
     if alcance:
         texto += f", {'alcance' if tipo == 'melee' else 'distancia'} {alcance} pies"
-    return texto, _danio(getattr(act, "damage", None), mod)
+    return texto, danio
 
 
 def _danio(dmg: Any, mod: int = 0) -> str:

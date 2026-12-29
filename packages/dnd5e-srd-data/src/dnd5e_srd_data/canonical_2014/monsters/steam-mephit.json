@@ -340,7 +340,7 @@
   },
   "senses": {
     "blindsight": null,
-    "darkvision": null,
+    "darkvision": 60,
     "passive_perception": 10,
     "tremorsense": null,
     "truesight": null

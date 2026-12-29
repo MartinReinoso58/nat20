@@ -116,7 +116,7 @@
           "applied_effects": [],
           "attack": {
             "ability": "str",
-            "bonus": "",
+            "bonus": "-1",
             "critical": {
               "threshold": null
             },
@@ -241,7 +241,7 @@
           "applied_effects": [],
           "attack": {
             "ability": "",
-            "bonus": "",
+            "bonus": "-1",
             "critical": {
               "threshold": null
             },
@@ -366,7 +366,7 @@
           "applied_effects": [],
           "attack": {
             "ability": "dex",
-            "bonus": "",
+            "bonus": "-1",
             "critical": {
               "threshold": null
             },
@@ -665,7 +665,7 @@
   "senses": {
     "blindsight": 10,
     "darkvision": 60,
-    "passive_perception": 13,
+    "passive_perception": 12,
     "tremorsense": null,
     "truesight": null
   },
@@ -673,7 +673,7 @@
     "acrobatics": null,
     "animal_handling": null,
     "arcana": null,
-    "athletics": 6,
+    "athletics": 5,
     "deception": null,
     "history": null,
     "insight": null,
@@ -681,7 +681,7 @@
     "investigation": null,
     "medicine": null,
     "nature": null,
-    "perception": 3,
+    "perception": 2,
     "performance": null,
     "persuasion": null,
     "religion": null,

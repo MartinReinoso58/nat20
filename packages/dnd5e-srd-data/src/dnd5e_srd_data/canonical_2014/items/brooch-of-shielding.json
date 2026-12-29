@@ -5,7 +5,25 @@
   "description": "Wondrous item, (requires attunement)\n\nWhile wearing this brooch, you have resistance to force damage, and you have immunity to damage from the Magic Missile spell.",
   "item_kind": "magic_item",
   "name": "Brooch of Shielding",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "force"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "nat20brochescudo",
+      "name": "Brooch of Shielding",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-05-30",
     "ingest_version": "foundry-translator-v1",

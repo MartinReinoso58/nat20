@@ -21,8 +21,8 @@
           },
           "applied_effects": [],
           "attack": {
-            "ability": "",
-            "bonus": "",
+            "ability": "dex",
+            "bonus": "1",
             "critical": {
               "threshold": null
             },
@@ -248,8 +248,8 @@
           },
           "applied_effects": [],
           "attack": {
-            "ability": "",
-            "bonus": "",
+            "ability": "str",
+            "bonus": "1",
             "critical": {
               "threshold": null
             },

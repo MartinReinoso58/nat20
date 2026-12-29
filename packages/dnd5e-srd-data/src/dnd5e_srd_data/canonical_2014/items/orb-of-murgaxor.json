@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Objeto inteligente ca\u00f3tico maligno (INT 20, SAB 16, CAR 16). Puede lanzar Sugesti\u00f3n (CD 17) por su cuenta. A los humanoides que tocas mientras lo sostienes los maldice si fallan una salvaci\u00f3n de SAB CD 10, y puede desmayarlos o darles visiones de terror.",
+  "item_kind": "magic_item",
+  "name": "Orbe de Murgaxor (Murgaxor's Orb)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "legendary",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "slug": "orb-of-murgaxor",
+  "uses": null,
+  "weight": 0.0
+}

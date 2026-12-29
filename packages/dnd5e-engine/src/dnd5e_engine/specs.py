@@ -282,7 +282,11 @@ class EncounterMemberSpec(BaseModel):
     hp_current: int
     hp_max: int
     ac: int = 10
-    attack_bonus: int = 0
+    # ``None`` (needs ``monster_template_slug``): every stat-block action rolls
+    # with the template's own numbers — each attack's governing ability plus
+    # its Proficiency Bonus to hit, and that ability's modifier on the damage.
+    # An int is one flat bonus for all of them.
+    attack_bonus: int | None = 0
     damage_dice: str = "1d4"
     damage_type: str = "bludgeoning"
     behavior_profile: str = "AGGRESSIVE"

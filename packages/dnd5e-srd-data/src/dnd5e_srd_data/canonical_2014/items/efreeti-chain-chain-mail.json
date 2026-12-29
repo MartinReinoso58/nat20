@@ -10,7 +10,25 @@
   "magical": true,
   "magical_bonus": 3,
   "name": "Efreeti Chain (Malla de ifrit) (Chain Mail)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.di.value",
+          "mode": 2,
+          "priority": null,
+          "value": "fire"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "966abff94fac93bf",
+      "name": "Efreeti Chain (Malla de ifrit) (Chain Mail)",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",

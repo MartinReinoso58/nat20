@@ -138,7 +138,25 @@
   "magical_bonus": 0,
   "mastery": null,
   "name": "Frost Brand Greatsword",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "fire"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "nat20marcaescarc",
+      "name": "Frost Brand",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
   "properties": [
     "heavy",
     "two_handed"

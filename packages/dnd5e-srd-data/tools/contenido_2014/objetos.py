@@ -53,6 +53,23 @@ def salvaciones(n: int) -> list[dict[str, Any]]:
     return [_cambio("system.bonuses.abilities.save", n)]
 
 
+def _rasgo_de_dano(rasgo: str, tipos: tuple[str, ...]) -> list[dict[str, Any]]:
+    return [
+        {"key": f"system.traits.{rasgo}.value", "mode": 2, "priority": None, "value": t}
+        for t in tipos
+    ]
+
+
+def resistencia(*tipos: str) -> list[dict[str, Any]]:
+    """Resistencia a esos tipos de daño mientras se lleva puesto."""
+    return _rasgo_de_dano("dr", tipos)
+
+
+def inmunidad(*tipos: str) -> list[dict[str, Any]]:
+    """Inmunidad a esos tipos de daño mientras se lleva puesto."""
+    return _rasgo_de_dano("di", tipos)
+
+
 @dataclass
 class Objeto:
     slug: str
@@ -441,10 +458,26 @@ _DMG: list[Objeto] = [
         rareza=L,
         sintonia=True,
         bonus=3,
+        efectos=inmunidad("fire"),
         descripcion=(
             "Cota de malla +3. Inmunidad al fuego, entiendes y hablas ígneo y caminas "
             "sobre roca fundida como si fuera suelo firme."
         ),
+    ),
+    Objeto(
+        "potion-of-invulnerability",
+        "Poción de invulnerabilidad (Potion of Invulnerability)",
+        DMG,
+        R,
+        "Al beberla, durante 1 minuto tienes resistencia a todo el daño.",
+    ),
+    Objeto(
+        "sending-stones",
+        "Piedras mensajeras (Sending Stones)",
+        DMG,
+        U,
+        "Par de piedras. Acción, tocando una: lanzas Recado al portador de la otra. El par "
+        "vuelve a funcionar al amanecer siguiente.",
     ),
     Objeto(
         "tome-of-the-stilled-tongue",
@@ -1287,6 +1320,7 @@ _TCE: list[Objeto] = [
         MR,
         "Resistencia a necrótico; una vez por día, al caer a 0 PG quedas en 1.",
         sintonia=True,
+        efectos=resistencia("necrotic"),
     ),
     Objeto(
         "illuminators-tattoo",
@@ -1338,7 +1372,7 @@ _ERLW: list[Objeto] = [
         MR,
         "Simbionte: +1 a la CA y resistencia a necrótico, psíquico y veneno; tras cada descanso largo le das la mitad de tus dados de golpe o sufres cansancio.",
         sintonia=True,
-        efectos=ca(1),
+        efectos=[*ca(1), *resistencia("necrotic", "psychic", "poison")],
     ),
     Objeto(
         "arcane-propulsion-arm",

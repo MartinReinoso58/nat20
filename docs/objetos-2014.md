@@ -9,9 +9,9 @@ Para equipar uno, poné su identificador (columna de la izquierda) en
 `equipment`; si pide sintonía, también en `attuned_items`. Lo que figura en
 **Se aplica solo** se suma a la hoja o al combate sin hacer nada más.
 
-Total: 1229 objetos.
+Total: 1267 objetos.
 
-## Armas (452)
+## Armas (453)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
@@ -79,6 +79,7 @@ Total: 1229 objetos.
 | `defender-shortsword` | Defender Shortsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
 | `dekella-bident-of-thassa-trident` | Dekella, bidente de Thassa (Dekella, Bident of Thassa) (Trident) | Odiseas míticas de Theros | artefacto | sí | +3 ataque y daño |
 | `devotees-censer` | Devotee's Censer (Incensario del devoto) | Caldero de Tasha para todo | rara | sí | — |
+| `double-bladed-scimitar` | Cimitarra doble (Double-Bladed Scimitar) | Eberron: Surgiendo de la Última Guerra | común |  | — |
 | `dragon-slayer-greatsword` | Dragon Slayer Greatsword | SRD 5.1 | rara |  | +1 ataque y daño |
 | `dragon-slayer-longsword` | Dragon Slayer Longsword | SRD 5.1 | rara |  | +1 ataque y daño |
 | `dragon-slayer-rapier` | Dragon Slayer Rapier | SRD 5.1 | rara |  | +1 ataque y daño |
@@ -209,11 +210,11 @@ Total: 1229 objetos.
 | `flame-tongue-rapier` | Flame Tongue Rapier | SRD 5.1 | rara | sí | — |
 | `flame-tongue-scimitar` | Flame Tongue Scimitar | SRD 5.1 | rara | sí | — |
 | `flame-tongue-shortsword` | Flame Tongue Shortsword | SRD 5.1 | rara | sí | — |
-| `frost-brand-greatsword` | Frost Brand Greatsword | SRD 5.1 | muy rara | sí | — |
-| `frost-brand-longsword` | Frost Brand Longsword | SRD 5.1 | muy rara | sí | — |
-| `frost-brand-rapier` | Frost Brand Rapier | SRD 5.1 | muy rara | sí | — |
-| `frost-brand-scimitar` | Frost Brand Scimitar | SRD 5.1 | muy rara | sí | — |
-| `frost-brand-shortsword` | Frost Brand Shortsword | SRD 5.1 | muy rara | sí | — |
+| `frost-brand-greatsword` | Frost Brand Greatsword | SRD 5.1 | muy rara | sí | resistencia fire |
+| `frost-brand-longsword` | Frost Brand Longsword | SRD 5.1 | muy rara | sí | resistencia fire |
+| `frost-brand-rapier` | Frost Brand Rapier | SRD 5.1 | muy rara | sí | resistencia fire |
+| `frost-brand-scimitar` | Frost Brand Scimitar | SRD 5.1 | muy rara | sí | resistencia fire |
+| `frost-brand-shortsword` | Frost Brand Shortsword | SRD 5.1 | muy rara | sí | resistencia fire |
 | `giant-slayer-battleaxe` | Giant Slayer Battleaxe | SRD 5.1 | rara |  | +1 ataque y daño |
 | `giant-slayer-greataxe` | Giant Slayer Greataxe | SRD 5.1 | rara |  | +1 ataque y daño |
 | `giant-slayer-greatsword` | Giant Slayer Greatsword | SRD 5.1 | rara |  | +1 ataque y daño |
@@ -245,7 +246,7 @@ Total: 1229 objetos.
 | `halberd-1` | Halberd +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `halberd-2` | Halberd +2 | SRD 5.1 | rara |  | +2 ataque y daño |
 | `halberd-3` | Halberd +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
-| `hammer-of-thunderbolts` | Hammer of Thunderbolts | SRD 5.1 | legendaria | sí | +1 ataque y daño, FUE +4 |
+| `hammer-of-thunderbolts` | Hammer of Thunderbolts | SRD 5.1 | legendaria | sí | +1 ataque y daño |
 | `hand-crossbow` | Hand Crossbow | SRD 5.1 | común |  | — |
 | `hand-crossbow-1` | Hand Crossbow +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `hand-crossbow-2` | Hand Crossbow +2 | SRD 5.1 | rara |  | +2 ataque y daño |
@@ -292,11 +293,11 @@ Total: 1229 objetos.
 | `longsword-of-life-stealing` | Longsword of Life Stealing | SRD 5.1 | rara | sí | — |
 | `longsword-of-sharpness` | Longsword of Sharpness | SRD 5.1 | muy rara | sí | — |
 | `longsword-of-wounding` | Longsword of Wounding | SRD 5.1 | rara | sí | — |
-| `luck-blade-greatsword` | Luck Blade Greatsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
-| `luck-blade-longsword` | Luck Blade Longsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
-| `luck-blade-rapier` | Luck Blade Rapier | SRD 5.1 | legendaria | sí | +1 ataque y daño |
-| `luck-blade-scimitar` | Luck Blade Scimitar | SRD 5.1 | legendaria | sí | +1 ataque y daño |
-| `luck-blade-shortsword` | Luck Blade Shortsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
+| `luck-blade-greatsword` | Luck Blade Greatsword | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
+| `luck-blade-longsword` | Luck Blade Longsword | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
+| `luck-blade-rapier` | Luck Blade Rapier | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
+| `luck-blade-scimitar` | Luck Blade Scimitar | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
+| `luck-blade-shortsword` | Luck Blade Shortsword | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
 | `mace` | Mace | SRD 5.1 | común |  | — |
 | `mace-1` | Mace +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `mace-2` | Mace +2 | SRD 5.1 | rara |  | +2 ataque y daño |
@@ -468,7 +469,7 @@ Total: 1229 objetos.
 | `whip-3` | Whip +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
 | `wooden-staff` | Wooden Staff | SRD 5.1 | común |  | — |
 
-## Armaduras y escudos (151)
+## Armaduras y escudos (144)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
@@ -492,7 +493,7 @@ Total: 1229 objetos.
 | `armor-of-gleaming-splint-armor` | Armor of Gleaming (Armadura resplandeciente) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
 | `armor-of-invulnerability` | Armor of Invulnerability | SRD 5.1 | legendaria | sí | — |
 | `armor-of-vulnerability` | Armor of Vulnerability | SRD 5.1 | rara | sí | — |
-| `arrow-catching-shield` | Arrow-Catching Shield | SRD 5.1 | rara |  | — |
+| `arrow-catching-shield` | Arrow-Catching Shield | SRD 5.1 | rara | sí | — |
 | `breastplate` | Breastplate | SRD 5.1 | común |  | — |
 | `breastplate-1` | Breastplate +1 | SRD 5.1 | rara |  | +1 CA |
 | `breastplate-2` | Breastplate +2 | SRD 5.1 | muy rara |  | +2 CA |
@@ -520,11 +521,10 @@ Total: 1229 objetos.
 | `chain-shirt-2` | Chain Shirt +2 | SRD 5.1 | muy rara |  | +2 CA |
 | `chain-shirt-3` | Chain Shirt +3 | SRD 5.1 | legendaria |  | +3 CA |
 | `chain-shirt-armor-of-resistance` | Chain Shirt Armor of Resistance | SRD 5.1 | rara | sí | — |
-| `crystal` | Crystal | SRD 5.1 | común |  | — |
 | `demon-armor` | Demon Armor | SRD 5.1 | muy rara | sí | +1 CA |
 | `dragon-scale-mail` | Dragon Scale Mail | SRD 5.1 | muy rara | sí | +1 CA |
 | `dwarven-plate` | Dwarven Plate | SRD 5.1 | muy rara |  | +2 CA |
-| `efreeti-chain-chain-mail` | Efreeti Chain (Malla de ifrit) (Chain Mail) | Guía del Dungeon Master (2014) | legendaria | sí | +3 CA |
+| `efreeti-chain-chain-mail` | Efreeti Chain (Malla de ifrit) (Chain Mail) | Guía del Dungeon Master (2014) | legendaria | sí | +3 CA, inmunidad fire |
 | `elven-chain` | Elven Chain | SRD 5.1 | rara |  | +1 CA |
 | `glamoured-studded-leather` | Glamoured Studded Leather | SRD 5.1 | rara |  | — |
 | `half-plate-armor` | Half Plate Armor | SRD 5.1 | común |  | — |
@@ -565,7 +565,6 @@ Total: 1229 objetos.
 | `molten-bronze-skin-breastplate` | Piel de bronce fundido (Molten Bronze Skin) (Breastplate) | Odiseas míticas de Theros | rara | sí | resistencia fire |
 | `molten-bronze-skin-half-plate-armor` | Piel de bronce fundido (Molten Bronze Skin) (Half Plate Armor) | Odiseas míticas de Theros | rara | sí | resistencia fire |
 | `molten-bronze-skin-plate-armor` | Piel de bronce fundido (Molten Bronze Skin) (Plate Armor) | Odiseas míticas de Theros | rara | sí | resistencia fire |
-| `orb` | Orb | SRD 5.1 | común |  | — |
 | `padded-armor` | Padded Armor | SRD 5.1 | común |  | — |
 | `padded-armor-1` | Padded Armor +1 | SRD 5.1 | rara |  | +1 CA |
 | `padded-armor-2` | Padded Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
@@ -582,8 +581,7 @@ Total: 1229 objetos.
 | `ring-mail-2` | Ring Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
 | `ring-mail-3` | Ring Mail +3 | SRD 5.1 | legendaria |  | +3 CA |
 | `ring-mail-armor-of-resistance` | Ring Mail Armor of Resistance | SRD 5.1 | rara | sí | — |
-| `rod` | Rod | SRD 5.1 | común |  | — |
-| `sapphire-buckler` | Broquel de zafiro (Sapphire Buckler) | El tesoro de los dragones de Fizban | muy rara | sí | — |
+| `sapphire-buckler` | Broquel de zafiro (Sapphire Buckler) | El tesoro de los dragones de Fizban | muy rara | sí | resistencia psychic, resistencia thunder |
 | `scale-mail` | Scale Mail | SRD 5.1 | común |  | — |
 | `scale-mail-1` | Scale Mail +1 | SRD 5.1 | rara |  | +1 CA |
 | `scale-mail-2` | Scale Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
@@ -614,17 +612,13 @@ Total: 1229 objetos.
 | `splint-armor-2` | Splint Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
 | `splint-armor-3` | Splint Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
 | `splint-armor-of-resistance` | Splint Armor of Resistance | SRD 5.1 | rara | sí | — |
-| `sprig-of-mistletoe` | Sprig of Mistletoe | SRD 5.1 | común |  | — |
 | `studded-leather-armor` | Studded Leather Armor | SRD 5.1 | común |  | — |
 | `studded-leather-armor-1` | Studded Leather Armor +1 | SRD 5.1 | rara |  | +1 CA |
 | `studded-leather-armor-2` | Studded Leather Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
 | `studded-leather-armor-3` | Studded Leather Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
 | `studded-leather-armor-of-resistance` | Studded Leather Armor of Resistance | SRD 5.1 | rara | sí | — |
-| `totem` | Totem | SRD 5.1 | común |  | — |
-| `wand` | Wand | SRD 5.1 | común |  | — |
-| `yew-wand` | Yew Wand | SRD 5.1 | común |  | — |
 
-## Objetos mágicos (474)
+## Objetos mágicos (478)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
@@ -697,7 +691,7 @@ Total: 1229 objetos.
 | `brass-horn-of-valhalla` | Brass Horn of Valhalla | SRD 5.1 | rara |  | — |
 | `brazier-of-commanding-fire-elementals` | Brazier of Commanding Fire Elementals | SRD 5.1 | rara |  | — |
 | `bronze-horn-of-valhalla` | Bronze Horn of Valhalla | SRD 5.1 | muy rara |  | — |
-| `brooch-of-shielding` | Brooch of Shielding | SRD 5.1 | poco común | sí | — |
+| `brooch-of-shielding` | Brooch of Shielding | SRD 5.1 | poco común | sí | resistencia force |
 | `broom-of-flying` | Broom of Flying | SRD 5.1 | poco común |  | — |
 | `candle-of-invocation` | Candle of Invocation | SRD 5.1 | muy rara | sí | — |
 | `candle-of-the-deep` | Candle of the Deep (Vela de las profundidades) | Guía de Xanathar para todo | común |  | — |
@@ -823,7 +817,7 @@ Total: 1229 objetos.
 | `hat-of-disguise` | Hat of Disguise | SRD 5.1 | poco común | sí | — |
 | `hat-of-vermin` | Hat of Vermin (Sombrero de alimañas) | Guía de Xanathar para todo | común |  | — |
 | `hat-of-wizardry` | Hat of Wizardry (Sombrero de magia) | Guía de Xanathar para todo | común | sí | — |
-| `headband-of-intellect` | Headband of Intellect | SRD 5.1 | poco común | sí | — |
+| `headband-of-intellect` | Headband of Intellect | SRD 5.1 | poco común | sí | INT 19 |
 | `heart-weavers-primer` | Heart Weaver's Primer (Manual del tejedor de corazones) | Caldero de Tasha para todo | rara | sí | — |
 | `helm-of-brilliance` | Helm of Brilliance | SRD 5.1 | muy rara | sí | — |
 | `helm-of-comprehending-languages` | Helm of Comprehending Languages | SRD 5.1 | poco común |  | — |
@@ -869,8 +863,8 @@ Total: 1229 objetos.
 | `kyrzins-ooze` | Kyrzin's Ooze (Cieno de Kyrzin) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | — |
 | `lantern-of-revealing` | Lantern of Revealing | SRD 5.1 | poco común |  | — |
 | `libram-of-souls-and-flesh` | Libram of Souls and Flesh (Libram de almas y carne) | Caldero de Tasha para todo | rara | sí | — |
-| `lifewell-tattoo` | Lifewell Tattoo (Tatuaje de reserva de vida) | Caldero de Tasha para todo | muy rara | sí | — |
-| `living-armor` | Living Armor (Armadura viva) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | CA +1 |
+| `lifewell-tattoo` | Lifewell Tattoo (Tatuaje de reserva de vida) | Caldero de Tasha para todo | muy rara | sí | resistencia necrotic |
+| `living-armor` | Living Armor (Armadura viva) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | CA +1, resistencia necrotic, resistencia psychic, resistencia poison |
 | `living-gloves` | Living Gloves (Guantes vivos) | Eberron: Surgiendo de la Última Guerra | poco común | sí | — |
 | `lock-of-trickery` | Lock of Trickery (Candado de trucos) | Guía de Xanathar para todo | común |  | — |
 | `lorehold-primer` | Manual de Sapiéntium (Lorehold Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
@@ -882,6 +876,7 @@ Total: 1229 objetos.
 | `manual-of-golems` | Manual of Golems | SRD 5.1 | muy rara |  | — |
 | `manual-of-quickness-of-action` | Manual of Quickness of Action | SRD 5.1 | muy rara |  | — |
 | `marvelous-pigments` | Marvelous Pigments | SRD 5.1 | muy rara |  | — |
+| `masquerade-charm` | Amuleto de máscara (Masquerade Charm) | Strixhaven: un plan de estudios caótico | común |  | — |
 | `masquerade-tattoo` | Masquerade Tattoo (Tatuaje de mascarada) | Caldero de Tasha para todo | común | sí | — |
 | `medallion-of-thoughts` | Medallion of Thoughts | SRD 5.1 | poco común | sí | — |
 | `mighty-servant-of-leuk-o` | Mighty Servant of Leuk-o (Sirviente poderoso de Leuk-o) | Caldero de Tasha para todo | artefacto | sí | — |
@@ -896,13 +891,14 @@ Total: 1229 objetos.
 | `oil-of-slipperiness` | Oil of Slipperiness | SRD 5.1 | poco común |  | — |
 | `orb-of-direction` | Orb of Direction (Orbe de dirección) | Guía de Xanathar para todo | común |  | — |
 | `orb-of-dragonkind` | Orb of Dragonkind | SRD 5.1 | artefacto | sí | — |
+| `orb-of-murgaxor` | Orbe de Murgaxor (Murgaxor's Orb) | Strixhaven: un plan de estudios caótico | legendaria | sí | — |
 | `orb-of-shielding` | Orb of Shielding (Orbe de escudo) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `orb-of-time` | Orb of Time (Orbe del tiempo) | Guía de Xanathar para todo | común |  | — |
 | `outer-essence-shard` | Outer Essence Shard (Cristal de esencia exterior) | Caldero de Tasha para todo | rara | sí | — |
 | `pearl-of-power` | Pearl of Power | SRD 5.1 | poco común | sí | — |
 | `perfume-of-bewitching` | Perfume of Bewitching (Perfume de embrujo) | Guía de Xanathar para todo | común |  | — |
 | `periapt-of-health` | Periapt of Health | SRD 5.1 | poco común |  | — |
-| `periapt-of-proof-against-poison` | Periapt of Proof against Poison | SRD 5.1 | rara |  | — |
+| `periapt-of-proof-against-poison` | Periapt of Proof against Poison | SRD 5.1 | rara |  | inmunidad poison, inmunidad al estado poisoned |
 | `periapt-of-wound-closure` | Periapt of Wound Closure | SRD 5.1 | poco común | sí | — |
 | `philter-of-love` | Philter of Love | SRD 5.1 | poco común |  | — |
 | `pipe-of-smoke-monsters` | Pipe of Smoke Monsters (Pipa de monstruos de humo) | Guía de Xanathar para todo | común |  | — |
@@ -936,6 +932,7 @@ Total: 1229 objetos.
 | `potion-of-heroism` | Potion of Heroism | SRD 5.1 | rara |  | — |
 | `potion-of-hill-giant-strength` | Potion of Hill Giant Strength | SRD 5.1 | poco común |  | — |
 | `potion-of-invisibility` | Potion of Invisibility | SRD 5.1 | muy rara |  | — |
+| `potion-of-invulnerability` | Poción de invulnerabilidad (Potion of Invulnerability) | Guía del Dungeon Master (2014) | rara |  | — |
 | `potion-of-lightning-resistance` | Potion of Lightning Resistance | SRD 5.1 | poco común |  | — |
 | `potion-of-longevity` | Potion of Longevity (Poción de longevidad) | Guía del Dungeon Master (2014) | muy rara |  | — |
 | `potion-of-mind-reading` | Potion of Mind Reading | SRD 5.1 | rara |  | — |
@@ -971,7 +968,7 @@ Total: 1229 objetos.
 | `ring-of-earth-elemental-command` | Ring of Earth Elemental Command | SRD 5.1 | legendaria | sí | — |
 | `ring-of-evasion` | Ring of Evasion | SRD 5.1 | rara | sí | — |
 | `ring-of-feather-falling` | Ring of Feather Falling | SRD 5.1 | rara | sí | — |
-| `ring-of-fire-elemental-command` | Ring of Fire Elemental Command | SRD 5.1 | legendaria | sí | — |
+| `ring-of-fire-elemental-command` | Ring of Fire Elemental Command | SRD 5.1 | legendaria | sí | resistencia fire |
 | `ring-of-fire-resistance` | Ring of Fire Resistance | SRD 5.1 | rara | sí | resistencia fire |
 | `ring-of-force-resistance` | Ring of Force Resistance | SRD 5.1 | rara | sí | resistencia force |
 | `ring-of-free-action` | Ring of Free Action | SRD 5.1 | rara | sí | — |
@@ -999,7 +996,7 @@ Total: 1229 objetos.
 | `ring-of-x-ray-vision` | Ring of X-ray Vision | SRD 5.1 | rara | sí | — |
 | `robe-of-eyes` | Robe of Eyes | SRD 5.1 | rara | sí | — |
 | `robe-of-scintillating-colors` | Robe of Scintillating Colors | SRD 5.1 | muy rara | sí | — |
-| `robe-of-stars` | Robe of Stars | SRD 5.1 | muy rara | sí | — |
+| `robe-of-stars` | Robe of Stars | SRD 5.1 | muy rara | sí | salvaciones +1 |
 | `robe-of-the-archmagi` | Robe of the Archmagi | SRD 5.1 | legendaria | sí | ataque de conjuro +2, CD de conjuros +2 |
 | `robe-of-useful-items` | Robe of Useful Items | SRD 5.1 | poco común |  | — |
 | `rod-of-absorption` | Rod of Absorption | SRD 5.1 | muy rara | sí | — |
@@ -1024,6 +1021,7 @@ Total: 1229 objetos.
 | `scarab-of-protection` | Scarab of Protection | SRD 5.1 | legendaria | sí | — |
 | `scribes-pen` | Scribe's Pen (Pluma de escriba) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `scroll-of-protection` | Scroll of Protection (Pergamino de protección) | Guía del Dungeon Master (2014) | rara |  | — |
+| `sending-stones` | Piedras mensajeras (Sending Stones) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `shadowfell-brand-tattoo` | Shadowfell Brand Tattoo (Tatuaje de marca del Shadowfell) | Caldero de Tasha para todo | rara | sí | — |
 | `shadowfell-shard` | Shadowfell Shard (Cristal del Shadowfell) | Caldero de Tasha para todo | rara | sí | — |
 | `shiftweave` | Shiftweave (Hilo cambiante) | Eberron: Surgiendo de la Última Guerra | común |  | — |
@@ -1103,7 +1101,7 @@ Total: 1229 objetos.
 | `wings-of-flying` | Wings of Flying | SRD 5.1 | rara | sí | — |
 | `witherbloom-primer` | Manual de Flosmarcitus (Witherbloom Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
 
-## Equipo, herramientas y otros (152)
+## Equipo, herramientas y otros (192)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
@@ -1116,6 +1114,18 @@ Total: 1229 objetos.
 | `bag-of-sand` | Bag of Sand | SRD 5.1 | común |  | — |
 | `bagpipes` | Bagpipes | SRD 5.1 | común |  | — |
 | `ball-bearings` | Ball Bearings | SRD 5.1 | común |  | — |
+| `barding-breastplate` | Barda de coraza (Breastplate Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-chain-mail` | Barda de cota de malla (Chain Mail Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-chain-shirt` | Barda de camisa de malla (Chain Shirt Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-half-plate-armor` | Barda de media armadura (Half Plate Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-hide-armor` | Barda de pieles (Hide Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-leather-armor` | Barda de cuero (Leather Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-padded-armor` | Barda acolchada (Padded Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-plate-armor` | Barda de placas (Plate Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-ring-mail` | Barda de cota guarnecida (Ring Mail Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-scale-mail` | Barda de cota de escamas (Scale Mail Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-splint-armor` | Barda de bandas (Splint Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-studded-leather-armor` | Barda de cuero tachonado (Studded Leather Barding) | Manual del Jugador (2014) | común |  | — |
 | `barrel` | Barrel | SRD 5.1 | común |  | — |
 | `basic-poison` | Basic Poison | SRD 5.1 | común |  | — |
 | `basket` | Basket | SRD 5.1 | común |  | — |
@@ -1134,12 +1144,16 @@ Total: 1229 objetos.
 | `burglars-pack` | Burglar's Pack | SRD 5.1 | común |  | — |
 | `calligraphers-supplies` | Calligrapher's Supplies | SRD 5.1 | común |  | — |
 | `caltrops` | Caltrops | SRD 5.1 | común |  | — |
+| `camel` | Camello (Camel) | Manual del Jugador (2014) | común |  | — |
 | `candle` | Candle | SRD 5.1 | común |  | — |
 | `carpenters-tools` | Carpenter's Tools | SRD 5.1 | común |  | — |
+| `carriage` | Carruaje (Carriage) | Manual del Jugador (2014) | común |  | — |
+| `cart` | Carreta (Cart) | Manual del Jugador (2014) | común |  | — |
 | `cartographers-tools` | Cartographer's Tools | SRD 5.1 | común |  | — |
 | `censer` | Censer | SRD 5.1 | común |  | — |
 | `chain-10-feet` | Chain (10 feet) | SRD 5.1 | común |  | — |
 | `chalk` | Chalk | SRD 5.1 | común |  | — |
+| `chariot` | Carro de guerra (Chariot) | Manual del Jugador (2014) | común |  | — |
 | `chess-set` | Chess Set | SRD 5.1 | común |  | — |
 | `chest` | Chest | SRD 5.1 | común |  | — |
 | `climbers-kit` | Climber's Kit | SRD 5.1 | común |  | — |
@@ -1151,12 +1165,16 @@ Total: 1229 objetos.
 | `crossbow-bolt` | Crossbow Bolt | SRD 5.1 | común |  | — |
 | `crossbow-bolt-case` | Crossbow Bolt Case | SRD 5.1 | común |  | — |
 | `crowbar` | Crowbar | SRD 5.1 | común |  | — |
+| `crystal` | Crystal | SRD 5.1 | común |  | — |
 | `dice-set` | Dice Set | SRD 5.1 | común |  | — |
 | `diplomats-pack` | Diplomat's Pack | SRD 5.1 | común |  | — |
 | `disguise-kit` | Disguise Kit | SRD 5.1 | común |  | — |
+| `donkey-or-mule` | Burro o mula (Donkey or Mule) | Manual del Jugador (2014) | común |  | — |
+| `draft-horse` | Caballo de tiro (Draft Horse) | Manual del Jugador (2014) | común |  | — |
 | `drum` | Drum | SRD 5.1 | común |  | — |
 | `dulcimer` | Dulcimer | SRD 5.1 | común |  | — |
 | `dungeoneers-pack` | Dungeoneer's Pack | SRD 5.1 | común |  | — |
+| `elephant` | Elefante (Elephant) | Manual del Jugador (2014) | común |  | — |
 | `emblem` | Emblem | SRD 5.1 | común |  | — |
 | `entertainers-pack` | Entertainer's Pack | SRD 5.1 | común |  | — |
 | `exotic-saddle` | Exotic Saddle | SRD 5.1 | común |  | — |
@@ -1167,6 +1185,7 @@ Total: 1229 objetos.
 | `flask` | Flask | SRD 5.1 | común |  | — |
 | `flute` | Flute | SRD 5.1 | común |  | — |
 | `forgery-kit` | Forgery Kit | SRD 5.1 | común |  | — |
+| `galley` | Galera (Galley) | Manual del Jugador (2014) | común |  | — |
 | `glass-bottle` | Glass Bottle | SRD 5.1 | común |  | — |
 | `glassblowers-tools` | Glassblower's Tools | SRD 5.1 | común |  | — |
 | `grappling-hook` | Grappling Hook | SRD 5.1 | común |  | — |
@@ -1184,10 +1203,12 @@ Total: 1229 objetos.
 | `iron-spike` | Iron Spike | SRD 5.1 | común |  | — |
 | `jewelers-tools` | Jeweler's Tools | SRD 5.1 | común |  | — |
 | `jug` | Jug | SRD 5.1 | común |  | — |
+| `keelboat` | Barcaza (Keelboat) | Manual del Jugador (2014) | común |  | — |
 | `ladder-10-foot` | Ladder (10-foot) | SRD 5.1 | común |  | — |
 | `lamp` | Lamp | SRD 5.1 | común |  | — |
 | `leatherworkers-tools` | Leatherworker's Tools | SRD 5.1 | común |  | — |
 | `lock` | Lock | SRD 5.1 | común |  | — |
+| `longship` | Drakkar (Longship) | Manual del Jugador (2014) | común |  | — |
 | `lute` | Lute | SRD 5.1 | común |  | — |
 | `lyre` | Lyre | SRD 5.1 | común |  | — |
 | `magnifying-glass` | Magnifying Glass | SRD 5.1 | común |  | — |
@@ -1195,12 +1216,14 @@ Total: 1229 objetos.
 | `map-case` | Map Case | SRD 5.1 | común |  | — |
 | `map-or-scroll-case` | Map or Scroll Case | SRD 5.1 | común |  | — |
 | `masons-tools` | Mason's Tools | SRD 5.1 | común |  | — |
+| `mastiff` | Mastín (Mastiff) | Manual del Jugador (2014) | común |  | — |
 | `merchants-scale` | Merchant's Scale | SRD 5.1 | común |  | — |
 | `mess-kit` | Mess Kit | SRD 5.1 | común |  | — |
 | `military-saddle` | Military Saddle | SRD 5.1 | común |  | — |
 | `miners-pick` | Miner's Pick | SRD 5.1 | común |  | — |
 | `navigators-tools` | Navigator's Tools | SRD 5.1 | común |  | — |
 | `oil-flask` | Oil Flask | SRD 5.1 | común |  | — |
+| `orb` | Orb | SRD 5.1 | común |  | — |
 | `pack-saddle` | Pack Saddle | SRD 5.1 | común |  | — |
 | `painters-supplies` | Painter's Supplies | SRD 5.1 | común |  | — |
 | `pan-flute` | Pan Flute | SRD 5.1 | común |  | — |
@@ -1212,6 +1235,7 @@ Total: 1229 objetos.
 | `playing-cards-set` | Playing Cards Set | SRD 5.1 | común |  | — |
 | `poisoners-kit` | Poisoner's Kit | SRD 5.1 | común |  | — |
 | `pole` | Pole | SRD 5.1 | común |  | — |
+| `pony` | Poni (Pony) | Manual del Jugador (2014) | común |  | — |
 | `portable-ram` | Portable Ram | SRD 5.1 | común |  | — |
 | `potters-tools` | Potter's Tools | SRD 5.1 | común |  | — |
 | `pouch` | Pouch | SRD 5.1 | común |  | — |
@@ -1221,10 +1245,14 @@ Total: 1229 objetos.
 | `quiver` | Quiver | SRD 5.1 | común |  | — |
 | `rations` | Rations | SRD 5.1 | común |  | — |
 | `reliquary` | Reliquary | SRD 5.1 | común |  | — |
+| `riding-horse` | Caballo de monta (Riding Horse) | Manual del Jugador (2014) | común |  | — |
 | `riding-saddle` | Riding Saddle | SRD 5.1 | común |  | — |
 | `robes` | Robes | SRD 5.1 | común |  | — |
+| `rod` | Rod | SRD 5.1 | común |  | — |
+| `rowboat` | Bote de remos (Rowboat) | Manual del Jugador (2014) | común |  | — |
 | `sack` | Sack | SRD 5.1 | común |  | — |
 | `saddlebags` | Saddlebags | SRD 5.1 | común |  | — |
+| `sailing-ship` | Velero (Sailing Ship) | Manual del Jugador (2014) | común |  | — |
 | `scholars-pack` | Scholar's Pack | SRD 5.1 | común |  | — |
 | `scroll-case` | Scroll Case | SRD 5.1 | común |  | — |
 | `sealing-wax` | Sealing Wax | SRD 5.1 | común |  | — |
@@ -1233,21 +1261,26 @@ Total: 1229 objetos.
 | `signal-whistle` | Signal Whistle | SRD 5.1 | común |  | — |
 | `signet-ring` | Signet Ring | SRD 5.1 | común |  | — |
 | `silk-rope-50-ft` | Silk Rope (50 ft.) | SRD 5.1 | común |  | — |
+| `sled` | Trineo (Sled) | Manual del Jugador (2014) | común |  | — |
 | `sledgehammer` | Sledgehammer | SRD 5.1 | común |  | — |
 | `sling-bullet` | Sling Bullet | SRD 5.1 | común |  | — |
 | `small-knife` | Small Knife | SRD 5.1 | común |  | — |
 | `smiths-tools` | Smith's Tools | SRD 5.1 | común |  | — |
 | `soap` | Soap | SRD 5.1 | común |  | — |
 | `spellbook` | Spellbook | SRD 5.1 | común |  | — |
+| `sprig-of-mistletoe` | Sprig of Mistletoe | SRD 5.1 | común |  | — |
 | `spyglass` | Spyglass | SRD 5.1 | común |  | — |
+| `stabling` | Estabulado por un día (Stabling) | Manual del Jugador (2014) | común |  | — |
 | `steel-mirror` | Steel Mirror | SRD 5.1 | común |  | — |
 | `stick-of-incense` | Stick of Incense | SRD 5.1 | común |  | — |
 | `string-10-ft` | String, 10 ft. | SRD 5.1 | común |  | — |
 | `tankard` | Tankard | SRD 5.1 | común |  | — |
 | `thieves-tools` | Thieves' Tools | SRD 5.1 | común |  | — |
+| `three-dragon-ante-set` | Apuesta de los tres dragones (Three-Dragon Ante Set) | Manual del Jugador (2014) | común |  | — |
 | `tinderbox` | Tinderbox | SRD 5.1 | común |  | — |
 | `tinkers-tools` | Tinker's Tools | SRD 5.1 | común |  | — |
 | `torch` | Torch | SRD 5.1 | común |  | — |
+| `totem` | Totem | SRD 5.1 | común |  | — |
 | `travelers-clothes` | Traveler's Clothes | SRD 5.1 | común |  | — |
 | `trinket` | Trinket | SRD 5.1 | común |  | — |
 | `truth-serum` | Truth Serum | SRD 5.1 | común |  | — |
@@ -1255,7 +1288,12 @@ Total: 1229 objetos.
 | `vestments` | Vestments | SRD 5.1 | común |  | — |
 | `vial` | Vial | SRD 5.1 | común |  | — |
 | `viol` | Viol | SRD 5.1 | común |  | — |
+| `wagon` | Carro (Wagon) | Manual del Jugador (2014) | común |  | — |
+| `wand` | Wand | SRD 5.1 | común |  | — |
+| `warhorse` | Caballo de guerra (Warhorse) | Manual del Jugador (2014) | común |  | — |
+| `warship` | Navío de guerra (Warship) | Manual del Jugador (2014) | común |  | — |
 | `waterskin` | Waterskin | SRD 5.1 | común |  | — |
 | `weavers-tools` | Weaver's Tools | SRD 5.1 | común |  | — |
 | `whetstone` | Whetstone | SRD 5.1 | común |  | — |
 | `woodcarvers-tools` | Woodcarver's Tools | SRD 5.1 | común |  | — |
+| `yew-wand` | Yew Wand | SRD 5.1 | común |  | — |
