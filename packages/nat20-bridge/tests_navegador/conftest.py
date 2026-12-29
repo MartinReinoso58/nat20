@@ -43,11 +43,18 @@ def servidor(datos: Path) -> Iterator[str]:
         s.bind(("127.0.0.1", 0))
         puerto = s.getsockname()[1]
     registro = (datos / "motor.log").open("w")
+    # Cada proceso de pruebas abre la partida en puertos propios: si los comparten, la
+    # pantalla de una partida cerrada termina hablando con la partida de otra prueba.
+    desde = 20000 + 200 * int(os.environ.get("PYTEST_XDIST_WORKER", "gw0")[2:])
+    arranque = (
+        "from nat20_bridge import cli, sala_host; "
+        f"sala_host.PUERTOS = range({desde}, {desde + 200}); cli.main()"
+    )
     proc = subprocess.Popen(
         [
             sys.executable,
             "-c",
-            "from nat20_bridge.cli import main; main()",
+            arranque,
             "--port",
             str(puerto),
             "--data-dir",
