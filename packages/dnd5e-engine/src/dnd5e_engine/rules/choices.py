@@ -21,6 +21,12 @@ them against the dataset. One token per choice:
   (Athlete, Resilient…) when it lets you choose the ability;
 * ``dr:<damage type>`` — a damage resistance picked from a species trait
   choice (the Dragonborn's Draconic Ancestry);
+* ``size:small`` / ``size:medium`` — 2014: the size of a race that lets the
+  player choose it;
+* ``weapon:<slug>`` / ``tool:<key>`` — 2014: a weapon or tool proficiency the
+  race lets the player choose (Hobgoblin, Githyanki). The tool is recorded, not
+  used by the engine;
+* ``darkvision:60`` — 2014 Custom Lineage: Darkvision as its Variable Trait;
 * ``<slug>`` — a pick from a class, subclass or species feature-choice pool.
 
 Abilities are long names or 3-letter codes.
@@ -41,6 +47,8 @@ from dnd5e_engine.types.combat import SpellcastingAbility
 _ABILITY_NAMES: Final[frozenset[str]] = frozenset(ABILITY_NAME_BY_CODE.values())
 _INCREASE: Final = re.compile(r"^([a-z]+)\+(\d+)$")
 _SLUG: Final = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+_TOOL: Final = re.compile(r"^[a-z]+(?::[a-z]+)?$")
+CreatureSizeChoice = Literal["small", "medium"]
 _ABILITY_CODES: Final[dict[str, str]] = {name: code for code, name in ABILITY_NAME_BY_CODE.items()}
 
 # SRD 5.2 Magic Initiate: "two cantrips of your choice from the Cleric, Druid,
@@ -104,6 +112,39 @@ class ParsedChoices:
     # 2014: dones que da el DM o la ambientación (``gift:<dote>``), sin
     # gastar una mejora de característica (Fizban, Theros).
     gifts: tuple[str, ...] = ()
+    # 2014: tamaño, armas, herramientas y visión en la oscuridad que la raza
+    # deja elegir.
+    size: CreatureSizeChoice | None = None
+    weapons: tuple[str, ...] = ()
+    tools: tuple[str, ...] = ()
+    darkvision: int | None = None
+
+    @property
+    def race_picks(self) -> bool:
+        return bool(self.size or self.weapons or self.tools or self.darkvision)
+
+
+@dataclass
+class _RacePicks:
+    """Lo que juntan los tokens ``size:``, ``weapon:``, ``tool:`` y
+    ``darkvision:`` mientras se leen."""
+
+    size: CreatureSizeChoice | None = None
+    weapons: list[str] = field(default_factory=list)
+    tools: list[str] = field(default_factory=list)
+    darkvision: int | None = None
+
+    def add(self, kind: str, rest: str, token: str) -> None:
+        if kind == "size" and self.size is None and rest in ("small", "medium"):
+            self.size = cast(CreatureSizeChoice, rest)
+        elif kind == "darkvision" and self.darkvision is None and rest == "60":
+            self.darkvision = 60
+        elif kind == "weapon" and _SLUG.match(rest):
+            self.weapons.append(rest)
+        elif kind == "tool" and _TOOL.match(rest):
+            self.tools.append(rest)
+        else:
+            raise ValueError(f"selected_choices token {token!r}: not a valid {kind} choice")
 
 
 def _skill(raw: str, token: str) -> Skill:
@@ -236,6 +277,7 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
     species: dict[AbilityName, int] | None = None
     species_feat: str | None = None
     feat_abilities: dict[str, AbilityName] = {}
+    race = _RacePicks()
     for token in tokens:
         kind, sep, rest = token.partition(":")
         if not sep:
@@ -281,6 +323,8 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
             strixhaven.append(_strixhaven_initiate(token))
         elif kind in ("gift", "dr"):
             _slug_token(kind, rest, token, gifts if kind == "gift" else traits)
+        elif kind in ("size", "weapon", "tool", "darkvision"):
+            race.add(kind, rest, token)
         else:
             raise ValueError(f"selected_choices token {token!r}: unknown kind {kind!r}")
     # SRD 5.2 Magic Initiate, Repeatable: "you must choose a different spell
@@ -314,11 +358,16 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
         feat_abilities,
         strixhaven_initiate=tuple(strixhaven),
         gifts=tuple(gifts),
+        size=race.size,
+        weapons=tuple(race.weapons),
+        tools=tuple(race.tools),
+        darkvision=race.darkvision,
     )
 
 
 __all__ = [
     "AsiPick",
+    "CreatureSizeChoice",
     "FeatPick",
     "MagicInitiateList",
     "MagicInitiatePick",

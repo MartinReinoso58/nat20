@@ -188,13 +188,16 @@ def interpret_passive_stats(
     mode_changes: list[tuple[str, str, int]] = []
 
     # Species trait_grants: dr:<t> -> resistance, di:<t> -> immunity,
-    # anything else (ci:, languages:, ...) -> skipped (deferred / out of scope).
+    # ci:<t> -> condition immunity (yuan-ti 2014), anything else
+    # (languages:, ...) -> skipped (deferred / out of scope).
     for token in trait_grants:
         prefix, _, rest = token.partition(":")
         if prefix == "dr" and rest:
             resistances.append(rest)
         elif prefix == "di" and rest:
             immunities.append(rest)
+        elif prefix == "ci" and rest:
+            condition_immunities.append(rest)
         else:
             skipped.append(token)
 
