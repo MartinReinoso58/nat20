@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Acci\u00f3n: arranc\u00e1s una escama (hasta 3 por d\u00eda): cur\u00e1s 10d4 PG; se vuelve un escudo +1 con inmunidad radiante 1 hora; o un martillo ligero de 2d4 radiante (+2d4 a dragones crom\u00e1ticos) 1 hora.",
+  "description": "Acci\u00f3n: arranc\u00e1s una escama (hasta 3 por d\u00eda): cur\u00e1s 10d4 PG a vos o a quien toques; se vuelve un escudo +1 con inmunidad radiante 1 hora; o un martillo ligero de 2d4 radiante (+2d4 a dragones crom\u00e1ticos) 1 hora.",
   "item_kind": "magic_item",
   "name": "Bufanda de platino (Platinum Scarf)",
   "passive_effects": [],

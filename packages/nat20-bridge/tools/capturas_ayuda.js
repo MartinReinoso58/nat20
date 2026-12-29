@@ -70,6 +70,44 @@ async function preparar(p, tema, pid) {
     return espera();
   }
   if (tema === "laboratorio") return ir("#lab");
+  if (tema === "archivo") return ir("#propio");
+}
+
+// El mapa vive en la partida: abre una sin internet, con un mago, goblins,
+// paredes y clima, y devuelve la página ya adentro como máster.
+async function prepararMapa(b) {
+  const api = async (metodo, ruta, cuerpo) => {
+    const r = await fetch(new URL(ruta, BASE), { method: metodo, headers: { "content-type": "application/json", origin: BASE.replace(/\/$/, "") },
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined });
+    return r.json();
+  };
+  await api("PUT", "/v1/sala/anfitrion", { nombre: "Martin" });
+  const res = await api("POST", "/v1/sala/campanas", { nombre: "Ayuda: la cripta", edicion: "2014" });
+  const cid = res.campanas[res.campanas.length - 1].id;
+  await api("POST", "/v1/sala/abrir", { campana: cid, internet: false });
+  const { url } = await api("POST", "/v1/sala/entrar");
+  const p = await b.newPage({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 1 });
+  await p.goto(url);
+  await p.waitForSelector("#mapa .mapa-lienzo");
+  const sala = (metodo, ruta, cuerpo) => p.evaluate(async ([m, r, c]) => {
+    const x = await fetch(r, { method: m, headers: { "content-type": "application/json" }, body: c ? JSON.stringify(c) : undefined });
+    return x.json();
+  }, [metodo, ruta, cuerpo]);
+  // Los personajes de quien hostea se guardan en su Nat20, no en la partida.
+  const pj = await api("POST", "/v1/personajes", { nombre: "Lia Brasaviva", edicion: "2014", resumen: "", datos: { build: {
+    species_slug: "human", classes: { wizard: 5 }, ability_scores: { str: 8, dex: 14, con: 14, int: 15, wis: 12, cha: 10 }, equipment: ["dagger"] },
+    conjuros: ["fire-bolt", "fireball", "burning-hands", "magic-missile"] } });
+  await sala("PUT", "/sala/mesa", { pid: pj.id });
+  const yo = (await sala("GET", "/sala/estado")).yo;
+  await sala("PATCH", "/sala/mapa", { cols: 24, filas: 16 });
+  const lia = await sala("POST", "/sala/mapa/fichas", { tipo: "pj", de: yo, x: 3, y: 7 });
+  for (const [x, y] of [[13, 6], [14, 8], [19, 3]]) await sala("POST", "/sala/mapa/fichas", { tipo: "monstruo", slug: "goblin", x, y });
+  for (const w of [[0, 4, 9, 4, "pared"], [9, 4, 9, 6, "pared"], [9, 8, 9, 12, "pared"], [9, 6, 9, 8, "puerta"], [17, 0, 17, 10, "invisible"], [0, 12, 9, 12, "pared"]]) {
+    await sala("POST", "/sala/mapa/paredes", { x1: w[0], y1: w[1], x2: w[2], y2: w[3], tipo: w[4] });
+  }
+  await sala("PUT", "/sala/mapa/clima", { tipo: "lluvia" });
+  await p.waitForTimeout(1500);
+  return { p, lia: lia.id, cid, pj: pj.id };
 }
 
 (async () => {
@@ -77,9 +115,29 @@ async function preparar(p, tema, pid) {
   const p = await b.newPage({ viewport: { width: 1280, height: 820 }, deviceScaleFactor: 1 });
   await p.goto(BASE); await p.waitForLoadState("networkidle");
   const pid = await crearDemo(p);
+  let mapa = null;
   for (const tema of AYUDA.temas) {
     for (const [i, paso] of tema.pasos.entries()) {
       if (!paso.imagen) continue;
+      if (tema.id === "mapa") {
+        if (!mapa) mapa = await prepararMapa(b);
+        const mp = mapa.p;
+        const boton = (t) => mp.click(`.mapa-herramientas button:has-text("${t}")`);
+        if (i === 0 || i === 1 || i === 4) await boton("Mover");
+        if (i === 2) {
+          await boton("Mover");
+          await mp.evaluate((id) => elegir(id), mapa.lia);
+          await mp.waitForSelector("#mapa-lado .boton-accion");
+        }
+        if (i === 3) await boton("Paredes");
+        await mp.waitForTimeout(600);
+        await mp.locator(paso.marca).first().scrollIntoViewIfNeeded();
+        await marcar(mp, paso.marca);
+        await mp.screenshot({ path: path.join(CARPETA, paso.imagen) });
+        await mp.evaluate(() => document.querySelectorAll(".marca-ayuda").forEach((n) => n.remove()));
+        console.log("ok", paso.imagen);
+        continue;
+      }
       await preparar(p, tema.id, pid);
       if (tema.id === "crear" && i > 0) {
         await p.click("a.boton.grande"); await p.waitForSelector(".pasos"); await p.waitForTimeout(600);
@@ -92,5 +150,10 @@ async function preparar(p, tema, pid) {
     }
   }
   await p.evaluate((id) => fetch(`/v1/personajes/${id}`, { method: "DELETE" }), pid);
+  if (mapa) {
+    await fetch(new URL("/v1/sala/cerrar", BASE), { method: "POST", headers: { origin: BASE.replace(/\/$/, "") } });
+    await fetch(new URL(`/v1/sala/campanas/${mapa.cid}`, BASE), { method: "DELETE", headers: { origin: BASE.replace(/\/$/, "") } });
+    await fetch(new URL(`/v1/personajes/${mapa.pj}`, BASE), { method: "DELETE", headers: { origin: BASE.replace(/\/$/, "") } });
+  }
   await b.close();
 })();
