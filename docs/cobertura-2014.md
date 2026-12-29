@@ -2,7 +2,7 @@
 
 Generado por `packages/dnd5e-engine/scripts/cobertura_2014.py`.
 
-Rasgos de clase: 📄 76, ✅ 34, ⬜ 20.
+Rasgos de clase: 📄 105, ✅ 34, ⬜ 20.
 
 ✅ el motor lo resuelve · 🟡 algunas opciones · ⬜ el motor lo rechaza (`unsupported_activity`) · 📄 rasgo sin acción propia (pasivo o solo descrito; puede no tener efecto en el motor)
 
@@ -42,6 +42,8 @@ Subclases: Alchemist (Alquimista), Armorer (Armero), Artillerist (Artillero), Ba
 | 15 | Persistent Rage | 📄 |
 | 18 | Indomitable Might | ⬜ |
 | 20 | Primal Champion | 📄 |
+| 3 | Conocimiento primigenio (Primal Knowledge) | 📄 |
+| 7 | Salto instintivo (Instinctive Pounce) | 📄 |
 
 Subclases: Path of the Ancestral Guardian (Senda del Guardián Ancestral), Path of the Battlerager (Senda del Furibundo), Path of the Beast (Senda de la Bestia), Path of the Berserker, Path of the Storm Herald (Senda del Heraldo de la Tormenta), Path of the Totem Warrior (Senda del Guerrero Totémico), Path of the Zealot (Senda del Fanático), Path of Wild Magic (Senda de la Magia Salvaje).
 
@@ -59,6 +61,8 @@ Subclases: Path of the Ancestral Guardian (Senda del Guardián Ancestral), Path 
 | 6 | Countercharm | ⬜ |
 | 10 | Magical Secrets | 📄 |
 | 20 | Superior Inspiration | ⬜ |
+| 2 | Inspiración mágica (Magical Inspiration) | 📄 |
+| 4 | Versatilidad bárdica (Bardic Versatility) | 📄 |
 
 Subclases: College of Creation (Colegio de la Creación), College of Eloquence (Colegio de la Elocuencia), College of Glamour (Colegio del Glamour), College of Lore, College of Swords (Colegio de las Espadas), College of Valor (Colegio del Valor), College of Whispers (Colegio de los Susurros).
 
@@ -72,6 +76,9 @@ Subclases: College of Creation (Colegio de la Creación), College of Eloquence (
 | 2 | Channel Divinity: Turn Undead | ✅ |
 | 5 | Destroy Undead | ✅ |
 | 10 | Divine Intervention | ⬜ |
+| 2 | Aprovechar el poder divino (Harness Divine Power) | 📄 |
+| 4 | Versatilidad de trucos (Cantrip Versatility) | 📄 |
+| 8 | Golpes benditos (Blessed Strikes) | 📄 |
 
 Subclases: Arcana Domain (Dominio Arcano), Death Domain (Dominio de la Muerte), Forge Domain (Dominio de la Forja), Grave Domain (Dominio de la Tumba), Knowledge Domain (Dominio del Conocimiento), Life Domain, Light Domain (Dominio de la Luz), Nature Domain (Dominio de la Naturaleza), Order Domain (Dominio del Orden), Peace Domain (Dominio de la Paz), Tempest Domain (Dominio de la Tempestad), Trickery Domain (Dominio del Engaño), Twilight Domain (Dominio del Crepúsculo), War Domain (Dominio de la Guerra).
 
@@ -86,6 +93,8 @@ Subclases: Arcana Domain (Dominio Arcano), Death Domain (Dominio de la Muerte), 
 | 18 | Timeless Body | 📄 |
 | 18 | Beast Spells | 📄 |
 | 20 | Archdruid | 📄 |
+| 2 | Compañero salvaje (Wild Companion) | 📄 |
+| 4 | Versatilidad de trucos (Cantrip Versatility) | 📄 |
 
 Subclases: Circle of Dreams (Círculo de los Sueños), Circle of Spores (Círculo de las Esporas), Circle of Stars (Círculo de las Estrellas), Circle of the Land, Circle of the Moon (Círculo de la Luna), Circle of the Shepherd (Círculo del Pastor), Circle of Wildfire (Círculo del Fuego Salvaje).
 
@@ -101,6 +110,7 @@ Subclases: Circle of Dreams (Círculo de los Sueños), Circle of Spores (Círcul
 | 9 | Indomitable | ✅ |
 | 11 | Extra Attack (2) | ✅ |
 | 20 | Extra Attack (3) | ✅ |
+| 4 | Versatilidad marcial (Martial Versatility) | 📄 |
 
 Subclases: Arcane Archer (Arquero Arcano), Battle Master (Maestro de Batalla), Cavalier (Caballero), Champion, Eldritch Knight (Caballero Arcano), Psi Warrior (Guerrero Psiónico), Purple Dragon Knight / Banneret (Caballero del Dragón Púrpura), Rune Knight (Caballero Rúnico), Samurai.
 
@@ -129,6 +139,10 @@ Subclases: Arcane Archer (Arquero Arcano), Battle Master (Maestro de Batalla), C
 | 15 | Timeless Body | 📄 |
 | 18 | Empty Body | ⬜ |
 | 20 | Perfect Self | 📄 |
+| 2 | Arma predilecta (Dedicated Weapon) | 📄 |
+| 3 | Ataque potenciado por ki (Ki-Fueled Attack) | 📄 |
+| 4 | Curación acelerada (Quickened Healing) | 📄 |
+| 5 | Puntería concentrada (Focused Aim) | 📄 |
 
 Subclases: Way of Mercy (Camino de la Misericordia), Way of Shadow (Camino de la Sombra), Camino del Dragón Ascendente (Way of the Ascendant Dragon), Way of the Astral Self (Camino del Yo Astral), Way of the Drunken Master (Camino del Maestro Borracho), Way of the Four Elements (Camino de los Cuatro Elementos), Way of the Kensei (Camino del Kensei), Way of the Long Death (Camino de la Larga Muerte), Way of the Open Hand, Way of the Sun Soul (Camino del Alma del Sol).
 
@@ -149,6 +163,8 @@ Subclases: Way of Mercy (Camino de la Misericordia), Way of Shadow (Camino de la
 | 10 | Aura of Courage | 📄 |
 | 11 | Improved Divine Smite | ✅ |
 | 14 | Cleansing Touch | ⬜ |
+| 3 | Aprovechar el poder divino (Harness Divine Power) | 📄 |
+| 4 | Versatilidad marcial (Martial Versatility) | 📄 |
 
 Subclases: Oath of Conquest (Juramento de Conquista), Oath of Devotion, Oath of Glory (Juramento de Gloria), Oath of Redemption (Juramento de Redención), Oath of the Ancients (Juramento de los Antiguos), Oath of the Crown (Juramento de la Corona), Oath of the Watchers (Juramento de los Vigilantes), Oath of Vengeance (Juramento de Venganza), Oathbreaker (Rompejuramentos).
 
@@ -168,6 +184,14 @@ Subclases: Oath of Conquest (Juramento de Conquista), Oath of Devotion, Oath of 
 | 14 | Vanish | ⬜ |
 | 18 | Feral Senses | 📄 |
 | 20 | Foe Slayer | ⬜ |
+| 1 | Explorador diestro (Deft Explorer) | 📄 |
+| 6 | Explorador diestro: errante (Roving) | 📄 |
+| 10 | Explorador diestro: infatigable (Tireless) | 📄 |
+| 1 | Adversario predilecto (Favored Foe) | 📄 |
+| 2 | Canalizador de explorador (Spellcasting Focus) | 📄 |
+| 3 | Consciencia primordial (Primal Awareness) | 📄 |
+| 4 | Versatilidad marcial (Martial Versatility) | 📄 |
+| 10 | Velo de la naturaleza (Nature's Veil) | 📄 |
 
 Subclases: Beast Master (Señor de las Bestias), Dracoguardián (Drakewarden), Fey Wanderer (Errante Feérico), Gloom Stalker (Acechador en la Penumbra), Horizon Walker (Caminante del Horizonte), Hunter, Monster Slayer (Cazador de Monstruos), Swarmkeeper (Guardián del Enjambre).
 
@@ -187,6 +211,7 @@ Subclases: Beast Master (Señor de las Bestias), Dracoguardián (Drakewarden), F
 | 15 | Slippery Mind | 📄 |
 | 18 | Elusive | 📄 |
 | 20 | Stroke of Luck | ⬜ |
+| 3 | Puntería firme (Steady Aim) | 📄 |
 
 Subclases: Arcane Trickster (Bribón Arcano), Assassin (Asesino), Inquisitive (Inquisitivo), Mastermind (Mente Maestra), Phantom (Fantasma), Scout (Explorador), Soulknife (Hoja Anímica), Swashbuckler (Espadachín), Thief.
 
@@ -199,6 +224,8 @@ Subclases: Arcane Trickster (Bribón Arcano), Assassin (Asesino), Inquisitive (I
 | 2 | Font of Magic | ✅ |
 | 3 | Metamagic | 📄 |
 | 20 | Sorcerous Restoration | ⬜ |
+| 4 | Versatilidad hechicera (Sorcerous Versatility) | 📄 |
+| 5 | Guía mágica (Magical Guidance) | 📄 |
 
 Subclases: Aberrant Mind (Mente Aberrante), Clockwork Soul (Alma Mecánica), Divine Soul (Alma Divina), Draconic Bloodline, Shadow Magic (Magia Sombría), Storm Sorcery (Hechicería de la Tormenta), Wild Magic (Magia Salvaje).
 
@@ -212,6 +239,7 @@ Subclases: Aberrant Mind (Mente Aberrante), Clockwork Soul (Alma Mecánica), Div
 | 3 | Pact Boon | 📄 |
 | 11 | Mystic Arcanum | 📄 |
 | 20 | Eldritch Master | ⬜ |
+| 4 | Versatilidad sobrenatural (Eldritch Versatility) | 📄 |
 
 Subclases: The Archfey (El Archihada), The Celestial (El Celestial), The Fathomless (El Abisal), The Fiend, The Genie (El Genio), The Great Old One (El Primigenio), The Hexblade (El Hexblade), The Undying (El Inmortal).
 
@@ -224,6 +252,7 @@ Subclases: The Archfey (El Archihada), The Celestial (El Celestial), The Fathoml
 | 2 | Arcane Tradition | 📄 |
 | 18 | Spell Mastery | 📄 |
 | 20 | Signature Spells | 📄 |
+| 3 | Fórmulas de trucos (Cantrip Formulas) | 📄 |
 
 Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escribas), School of Abjuration (Escuela de Abjuración), School of Conjuration (Escuela de Conjuración), School of Divination (Escuela de Adivinación), School of Enchantment (Escuela de Encantamiento), School of Evocation, School of Illusion (Escuela de Ilusión), School of Necromancy (Escuela de Nigromancia), School of Transmutation (Escuela de Transmutación), War Magic (Magia de Guerra).
 
