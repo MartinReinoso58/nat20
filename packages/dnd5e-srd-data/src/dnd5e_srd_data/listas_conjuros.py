@@ -20,6 +20,11 @@ from functools import cache
 from importlib.resources import files
 from typing import Any
 
+#: Conjuros 2014 cargados dos veces: slug repetido -> el que se ofrece. El
+#: repetido se conserva (hay personajes guardados que lo usan) y hace lo mismo,
+#: pero no está en ninguna lista de clase.
+DUPLICADOS_2014: dict[str, str] = {"shining-smite": "branding-smite"}
+
 #: Lo que suma el contenido propio (modo homebrew), por edición: listas de
 #: conjuros y cantidades de clases propias. Lo pone ``configurar_listas_propias``.
 _PROPIAS: dict[str, dict[str, dict[str, Any]]] = {}
@@ -67,6 +72,11 @@ def clases_del_conjuro(edicion: str, slug: str) -> tuple[str, ...]:
     return tuple(sorted(c for c, s in listas_conjuros(edicion).items() if slug in s))
 
 
+def conjuro_principal(edicion: str, slug: str) -> str:
+    """El slug con el que se ofrece ese conjuro (el mismo si no está repetido)."""
+    return DUPLICADOS_2014.get(slug, slug) if str(edicion) == "2014" else slug
+
+
 def cantidades_conjuros(edicion: str) -> dict[str, dict[str, Any]]:
     """Clase o subclase lanzadora -> tabla de trucos y conjuros (ver arriba)."""
     datos: dict[str, dict[str, Any]] = _datos().get(str(edicion), {}).get("cantidades", {})
@@ -74,9 +84,11 @@ def cantidades_conjuros(edicion: str) -> dict[str, dict[str, Any]]:
 
 
 __all__ = [
+    "DUPLICADOS_2014",
     "cantidades_conjuros",
     "clases_del_conjuro",
     "configurar_listas_propias",
+    "conjuro_principal",
     "listas_conjuros",
     "listas_conjuros_oficiales",
 ]

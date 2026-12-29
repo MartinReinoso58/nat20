@@ -45,6 +45,23 @@
             "number": 2,
             "scaling": {
               "formula": "",
+              "mode": "",
+              "number": null
+            },
+            "types": [
+              "fire"
+            ]
+          },
+          {
+            "bonus": "",
+            "custom": {
+              "enabled": false,
+              "formula": ""
+            },
+            "denomination": 6,
+            "number": 1,
+            "scaling": {
+              "formula": "",
               "mode": "whole",
               "number": 1
             },

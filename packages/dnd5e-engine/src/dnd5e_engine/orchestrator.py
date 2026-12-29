@@ -121,7 +121,7 @@ from dnd5e_engine.activities.conjuration import (
     uses_summon_roll_data,
     wild_shape_tier,
 )
-from dnd5e_engine.activities.context import ActivityResolutionContext
+from dnd5e_engine.activities.context import ActivityResolutionContext, PendingSmite
 from dnd5e_engine.activities.d20 import AdvantageSources, roll_d20_test
 from dnd5e_engine.activities.dice import roll_damage_part, roll_expr
 from dnd5e_engine.activities.effects import is_condition_immune
@@ -4300,7 +4300,9 @@ def _effective_speed(c: Combatant, live: _LiveCombat | None = None) -> int:
     ):
         speed //= 2
     if live is not None and any(
-        eff.flags.get("surprised_2014") or eff.flags.get("speed_zero_2014")
+        eff.flags.get("surprised_2014")
+        or eff.flags.get("speed_zero_2014")
+        or (eff.origin or "").startswith("cast:feign-death:")
         for eff in live.active_effects.get(c.entity_id, ())
     ):
         # PHB 2014: el sorprendido no se mueve en su primer turno; Centinela
@@ -8277,6 +8279,7 @@ def _register_default_turn_hooks(live: _LiveCombat) -> None:
         "turn_start", _hook_expire_reaction_effects, key="engine:reaction-effect-expiry"
     )
     live.lifecycle.register("turn_start", _hook_burning_2014, key="engine:burning-2014")
+    live.lifecycle.register("turn_end", _hook_smite_escape_2014, key="engine:smite-escape-2014")
 
 
 def _tick_durations_at_turn_end(live: _LiveCombat, actor_id: str) -> None:
@@ -9699,6 +9702,7 @@ def _roll_simple_save(
     ability: Ability,
     dc: int,
     *,
+    advantage: tuple[AdvantageSource, ...] = (),
     disadvantage: bool = False,
 ) -> SaveRolled:
     """Una salvación con las reglas comunes (condiciones que fallan o dan
@@ -9714,7 +9718,9 @@ def _roll_simple_save(
             if disadvantage or upper in save_proj.get("passive_save_dis", [])
             else ()
         )
-        roll = roll_d20_test(live.rng, modifier, AdvantageSources(disadvantage=dis))
+        roll = roll_d20_test(
+            live.rng, modifier, AdvantageSources(advantage=advantage, disadvantage=dis)
+        )
         total = roll.total + _roll_save_bonus_2014(live, target)
         ok = total >= dc
         mode, natural, mod, sources = roll.mode, roll.kept, roll.modifier, list(roll.sources)
@@ -16107,23 +16113,29 @@ def _mark_damage_2014(
     return out
 
 
-# PHB 2014 castigos: conjuro -> (dados base, dados por nivel extra, tipo,
-# solo cuerpo a cuerpo, salvación y estado del objetivo o None).
-_SMITES_2014: Final[dict[str, tuple[int, int, int, str, bool, tuple[str, str] | None]]] = {
-    "searing-smite": (1, 6, 1, "fire", False, None),
-    "thunderous-smite": (2, 6, 0, "thunder", False, ("str", "prone")),
-    "wrathful-smite": (1, 6, 0, "psychic", False, ("wis", "frightened")),
-    "branding-smite": (2, 6, 1, "radiant", False, None),
-    "blinding-smite": (3, 8, 0, "radiant", True, ("con", "blinded")),
-    "staggering-smite": (4, 6, 0, "psychic", True, None),
-    "banishing-smite": (5, 10, 0, "force", False, None),
+# PHB 2014 castigos: conjuro -> (dados base, caras, dados por nivel extra,
+# tipo, con qué ataques vale, salvación y estado del objetivo o None).
+_SmiteReach = Literal["any", "melee", "ranged"]
+_SMITES_2014: Final[dict[str, tuple[int, int, int, str, _SmiteReach, tuple[str, str] | None]]] = {
+    "searing-smite": (1, 6, 1, "fire", "melee", None),
+    "thunderous-smite": (2, 6, 0, "thunder", "melee", ("str", "prone")),
+    "wrathful-smite": (1, 6, 0, "psychic", "melee", ("wis", "frightened")),
+    "branding-smite": (2, 6, 1, "radiant", "any", None),
+    # El mismo conjuro con el slug del SRD (personajes guardados).
+    "shining-smite": (2, 6, 1, "radiant", "any", None),
+    "blinding-smite": (3, 8, 0, "radiant", "melee", ("con", "blinded")),
+    "staggering-smite": (4, 6, 0, "psychic", "melee", None),
+    "banishing-smite": (5, 10, 0, "force", "any", None),
     # Conjuros de los libros que también cargan el próximo golpe con arma.
-    # Golpe atrapador: el daño por turno del apresado se suma de una vez.
-    "ensnaring-strike": (1, 6, 1, "piercing", False, ("str", "restrained")),
-    "hail-of-thorns": (1, 10, 1, "piercing", False, None),
-    "zephyr-strike": (1, 8, 0, "force", False, None),
-    "lightning-arrow": (4, 8, 1, "lightning", False, None),
+    "ensnaring-strike": (1, 6, 1, "piercing", "any", ("str", "restrained")),
+    "hail-of-thorns": (1, 10, 1, "piercing", "ranged", None),
+    "zephyr-strike": (1, 8, 0, "force", "any", None),
+    "lightning-arrow": (4, 8, 1, "lightning", "ranged", None),
 }
+# Los que no suman sus dados al golpe: Lluvia de espinas pide una salvación
+# para sufrirlos y Golpe atrapador los hace en cada turno del apresado.
+_SMITES_WITHOUT_DICE_2014: Final = frozenset({"hail-of-thorns", "ensnaring-strike"})
+_HAIL_OF_THORNS_MAX_DICE: Final = 6
 _SMITE_EFFECT_PREFIX: Final = "effect:smite:"
 
 
@@ -16138,6 +16150,8 @@ def _arm_smite_2014(live: _LiveCombat, actor_id: str, intent: PlayerIntent) -> N
     number, faces, per_level, damage_type, _, _ = _SMITES_2014[intent.spell_id]
     slot = intent.slot_level or spell.level
     number += per_level * max(0, slot - spell.level)
+    if intent.spell_id == "hail-of-thorns":
+        number = min(number, _HAIL_OF_THORNS_MAX_DICE)
     effect = ActiveEffect(
         id=f"{_SMITE_EFFECT_PREFIX}{intent.spell_id}",
         name=spell.name,
@@ -16162,13 +16176,17 @@ def _smite_effect(live: _LiveCombat, entity_id: str) -> ActiveEffect | None:
     )
 
 
-def _pending_smite_2014(live: _LiveCombat, attacker: Combatant) -> tuple[str, str, bool] | None:
+def _pending_smite_2014(live: _LiveCombat, attacker: Combatant) -> PendingSmite | None:
     effect = _smite_effect(live, attacker.entity_id) if is_2014() else None
     if effect is None:
         return None
     slug = effect.id.removeprefix(_SMITE_EFFECT_PREFIX)
-    melee_only = _SMITES_2014[slug][4]
-    return str(effect.flags["smite_2014"]), str(effect.flags["smite_type"]), melee_only
+    return PendingSmite(
+        dice="" if slug in _SMITES_WITHOUT_DICE_2014 else str(effect.flags["smite_2014"]),
+        damage_type=str(effect.flags["smite_type"]),
+        reach=_SMITES_2014[slug][4],
+        replaces_weapon=slug == "lightning-arrow",
+    )
 
 
 # PHB 2014 Golpe divino (clérigo 8, 2d8 en 14): dominio -> tipo de daño
@@ -16560,8 +16578,67 @@ _SMITE_EXTRAS_2014: Final = frozenset({"searing-smite", "staggering-smite", "ban
 _BANISHING_HP_2014: Final = 50
 
 
-def _smite_dc_2014(caster: Combatant) -> int:
-    return _class_save_dc(caster, "cha")
+def _smite_dc_2014(caster: Combatant, slug: str) -> int:
+    """La CD usa la característica con la que lanza el conjuro: Carisma el
+    paladín, Sabiduría el explorador."""
+    return _class_save_dc(caster, _spellcasting_ability_for(caster, slug) or "cha")
+
+
+def _is_large_2014(live: _LiveCombat, c: Combatant) -> bool:
+    slug = live.monster_slug_by_entity.get(c.entity_id)
+    monster = get_lib_loader().get_monster(slug) if slug else None
+    return monster is not None and monster.creature_size in ("large", "huge", "gargantuan")
+
+
+def _burst_save_2014(
+    live: _LiveCombat,
+    caster: Combatant,
+    center: Combatant,
+    *,
+    dc: int,
+    feet: int,
+    damage: tuple[str, str],
+    half_on_save: bool,
+    include_center: bool,
+) -> None:
+    """Un estallido alrededor de ``center``: cada criatura a ``feet`` pies
+    (también las aliadas) salva Destreza contra ``damage`` (dados y tipo), que
+    se tira una sola vez."""
+    dice, damage_type = damage
+    amount = roll_expr(dice, live.rng)
+    for creature in list(live.initiative):
+        is_center = creature.entity_id == center.entity_id
+        if is_center:
+            if not include_center:
+                continue
+        elif not _within_ft(live, center.entity_id, creature.entity_id, feet):
+            continue
+        if live.tracked_hp.get(creature.entity_id, creature.hp_current) <= 0:
+            continue
+        saved = _roll_simple_save(live, creature, "dex", dc).succeeded
+        taken = amount if not saved else amount // 2 if half_on_save else 0
+        if taken:
+            _emit_channel_damage(live, caster, creature, taken, damage_type)
+
+
+def _ice_knife_burst_2014(live: _LiveCombat, caster: Combatant, intent: PlayerIntent) -> None:
+    """XGE Cuchillo de hielo: acierte o no, estalla. El objetivo y las
+    criaturas a 5 pies salvan Destreza o reciben 2d6 de frío (+1d6 por nivel
+    del espacio sobre 1)."""
+    if not is_2014() or intent.intent_type != "cast_spell" or intent.spell_id != "ice-knife":
+        return
+    dice = 2 + max(0, (intent.slot_level or 1) - 1)
+    for target in _intent_targets(live, intent):
+        _burst_save_2014(
+            live,
+            caster,
+            target,
+            dc=_smite_dc_2014(caster, "ice-knife"),
+            feet=5,
+            damage=(f"{dice}d6", "cold"),
+            half_on_save=False,
+            include_center=True,
+        )
 
 
 def _smite_extra_2014(live: _LiveCombat, caster: Combatant, target: Combatant, slug: str) -> None:
@@ -16577,9 +16654,9 @@ def _smite_extra_2014(live: _LiveCombat, caster: Combatant, target: Combatant, s
     changes: list[ActiveEffectChange] = []
     duration = ActiveEffectDuration(seconds=60)
     if slug == "searing-smite":
-        flags["burning_2014"] = _smite_dc_2014(caster)
+        flags["burning_2014"] = _smite_dc_2014(caster, slug)
     elif slug == "staggering-smite":
-        if _roll_simple_save(live, target, "wis", _smite_dc_2014(caster)).succeeded:
+        if _roll_simple_save(live, target, "wis", _smite_dc_2014(caster, slug)).succeeded:
             return
         _update_combatant(live, target.entity_id, reaction_available=False)
         flags = {"until_end_of_next_turn_of": target.entity_id}
@@ -16615,7 +16692,8 @@ def _smite_extra_2014(live: _LiveCombat, caster: Combatant, target: Combatant, s
 
 def _hook_burning_2014(live: _LiveCombat, actor_id: str | None) -> None:
     """``turn_start``: Golpe abrasador. El que arde hace una salvación de CON;
-    si falla recibe 1d6 de fuego, si salva el fuego se apaga."""
+    si falla recibe 1d6 de fuego, si salva el fuego se apaga. Golpe atrapador:
+    las espinas dañan al apresado, sin salvación."""
     if actor_id is None or not is_2014():
         return
     actor = _find_combatant(live, actor_id)
@@ -16623,6 +16701,9 @@ def _hook_burning_2014(live: _LiveCombat, actor_id: str | None) -> None:
         return
     for effect in list(live.active_effects.get(actor_id, ())):
         dc = effect.flags.get("burning_2014")
+        if thorns := effect.flags.get("thorns_2014"):
+            caster = _find_combatant(live, (effect.origin or "").split(":", 2)[-1]) or actor
+            _emit_channel_damage(live, caster, actor, roll_expr(str(thorns), live.rng), "piercing")
         if not isinstance(dc, int):
             continue
         if _roll_simple_save(live, actor, "con", dc).succeeded:
@@ -16641,11 +16722,62 @@ def _hook_burning_2014(live: _LiveCombat, actor_id: str | None) -> None:
         _emit_channel_damage(live, caster, actor, roll_expr("1d6", live.rng), "fire")
 
 
+def _acted_this_turn(live: _LiveCombat, actor_id: str) -> bool:
+    """¿Atacó o lanzó un conjuro en el turno que termina?"""
+    for event in reversed(live.event_log):
+        if isinstance(event, TurnStarted):
+            return False
+        if isinstance(event, AttackRolled) and event.attacker_id == actor_id:
+            if not event.is_opportunity_attack:
+                return True
+        elif isinstance(event, SpellCast) and event.actor_id == actor_id:
+            return True
+    return False
+
+
+def _hook_smite_escape_2014(live: _LiveCombat, actor_id: str | None) -> None:
+    """``turn_end``: Golpe iracundo (Sabiduría) y Golpe atrapador (Fuerza) no
+    dan una salvación gratis: el objetivo gasta su acción en una prueba de
+    característica contra la CD del conjuro. El motor la hace al terminar el
+    turno si la criatura no usó su acción para atacar ni lanzar conjuros."""
+    actor = _find_combatant(live, actor_id) if actor_id and is_2014() else None
+    if actor_id is None or actor is None or conditions_block_actions(_condition_names(actor)):
+        return
+    for effect in list(live.active_effects.get(actor_id, ())):
+        escape = effect.flags.get("escape_2014")
+        if not escape or _acted_this_turn(live, actor_id):
+            continue
+        ability, dc = cast(Ability, escape[0]), int(escape[1])
+        modifier = ability_modifier_of(actor, ability) + d20_test_penalty(actor.conditions)
+        roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, actor))
+        succeeded = roll.total >= dc
+        _emit(
+            live,
+            CheckRolled(
+                actor_id=actor_id,
+                ability=ability,
+                skill=None,
+                dc=dc,
+                roll_total=roll.total,
+                succeeded=succeeded,
+                advantage=roll.mode,
+                natural=roll.kept,
+                modifier=roll.modifier,
+                sources=list(roll.sources),
+            ),
+        )
+        if succeeded:
+            caster_id = (effect.origin or "").split(":", 2)[-1]
+            _drop_concentration(live, caster_id, reason="duration")
+        return  # una sola acción por turno
+
+
 def _consume_smite_2014(
     live: _LiveCombat, attacker: Combatant, actx: ActivityResolutionContext | None
 ) -> None:
     """Cierra el castigo que se usó en este golpe y aplica su efecto sobre el
-    objetivo (Golpe atronador: salvación de FUE o derribado)."""
+    objetivo (Golpe atronador: salvación de FUE o derribado). Lluvia de
+    espinas y Flecha de relámpago estallan alrededor, muera o no el objetivo."""
     effect = _smite_effect(live, attacker.entity_id)
     if actx is None or not actx.smite_hit or effect is None:
         return
@@ -16661,38 +16793,38 @@ def _consume_smite_2014(
     slug = effect.id.removeprefix(_SMITE_EFFECT_PREFIX)
     rider = _SMITES_2014[slug][5]
     target = _find_combatant(live, actx.smite_hit[0])
-    if target is None or target.hp_current <= 0:
+    if target is None:
         return
     caster = _find_combatant(live, attacker.entity_id) or attacker
+    if slug in ("hail-of-thorns", "lightning-arrow"):
+        dice = str(effect.flags["smite_2014"])
+        hail = slug == "hail-of-thorns"
+        if not hail:  # 4d8 al objetivo, 2d8 a su alrededor
+            dice = f"{int(dice.split('d')[0]) - 2}d8"
+        _burst_save_2014(
+            live,
+            caster,
+            target,
+            dc=_smite_dc_2014(caster, slug),
+            feet=5 if hail else 10,
+            damage=(dice, str(effect.flags["smite_type"])),
+            half_on_save=True,
+            include_center=hail,
+        )
+        return
+    if target.hp_current <= 0:
+        return
     if slug in _SMITE_EXTRAS_2014:
         _smite_extra_2014(live, caster, target, slug)
         return
     if rider is None:
         return
     ability, condition = rider
-    dc = (
-        8
-        + proficiency_bonus(max(1, caster.character_level or 1))
-        + ability_modifier(caster.charisma)
+    dc = _smite_dc_2014(caster, slug)
+    ventaja: tuple[AdvantageSource, ...] = (
+        ("trait",) if slug == "ensnaring-strike" and _is_large_2014(live, target) else ()
     )
-    roll = roll_d20_test(
-        live.rng, save_modifier(target, cast(Ability, ability)).total, AdvantageSources()
-    )
-    _emit(
-        live,
-        SaveRolled(
-            target_id=target.entity_id,
-            ability=cast(Ability, ability),
-            dc=dc,
-            roll_total=roll.total,
-            succeeded=roll.total >= dc,
-            advantage=roll.mode,
-            natural=roll.kept,
-            modifier=roll.modifier,
-            sources=list(roll.sources),
-        ),
-    )
-    if roll.total >= dc:
+    if _roll_simple_save(live, target, cast(Ability, ability), dc, advantage=ventaja).succeeded:
         return
     if condition == "prone":
         # Golpe atronador: además lo empuja 10 pies.
@@ -16701,22 +16833,28 @@ def _consume_smite_2014(
             push_combatant(live, target.entity_id, origin_cell=origin_cell, distance_ft=10)
         _emit_condition_applied(live, target, "prone")
         return
-    # Golpe iracundo (asustado) y cegador (cegado): mientras dure la
-    # concentración; repite la salvación al final de cada turno suyo.
-    slug = effect.id.removeprefix(_SMITE_EFFECT_PREFIX)
+    # Golpe iracundo (asustado), cegador (cegado) y atrapador (apresado):
+    # mientras dure la concentración. El cegado repite la salvación al final
+    # de cada turno suyo; los otros gastan su acción (``_hook_smite_escape_2014``).
     origin = f"cast:{slug}:{attacker.entity_id}"
     rider_id = f"effect:smite-rider:{slug}"
     identity = (target.entity_id, rider_id, origin)
     live.concentration_chain.setdefault(attacker.entity_id, []).append(identity)
-    live.repeat_save_on_turn_end.setdefault(identity, []).append(
-        {
-            "ability": ability,
-            "dc": dc,
-            "effect_name": effect.name,
-            "condition": condition,
-            "caster_id": attacker.entity_id,
-        }
-    )
+    flags: dict[str, Any] = {"concentration": True}
+    if slug == "blinding-smite":
+        live.repeat_save_on_turn_end.setdefault(identity, []).append(
+            {
+                "ability": ability,
+                "dc": dc,
+                "effect_name": effect.name,
+                "condition": condition,
+                "caster_id": attacker.entity_id,
+            }
+        )
+    else:
+        flags["escape_2014"] = (ability, dc)
+    if slug == "ensnaring-strike":
+        flags["thorns_2014"] = effect.flags["smite_2014"]
     _emit(
         live,
         EffectApplied(
@@ -16727,7 +16865,7 @@ def _consume_smite_2014(
                 target_id=target.entity_id,
                 duration=ActiveEffectDuration(seconds=60),
                 statuses={condition},
-                flags={"concentration": True},
+                flags=flags,
             )
         ),
     )
@@ -17438,6 +17576,7 @@ async def submit_player_intent(
     )
     _sync_legendary_resistance(live, pre_event_count)
     _consume_smite_2014(live, current, actx)
+    _ice_knife_burst_2014(live, current, intent)
     if actx is not None:
         _record_divine_strike_2014(live, current, actx)
         _resolve_maneuver_2014(live, current, actx)
@@ -17773,6 +17912,7 @@ def _resolve_opportunity_attack(live: _LiveCombat, reactor: Combatant, mover: Co
     _record_savage_attacker_spent(live, reactor, actx)
     _fold_resolution_outcome(live, reactor, spell=None, actx=actx, pre_event_count=pre_event_count)
     _sync_legendary_resistance(live, pre_event_count)
+    _consume_smite_2014(live, reactor, actx)
     _sentinel_stop_2014(live, reactor, mover, pre_event_count)
 
 

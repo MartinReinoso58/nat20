@@ -135,9 +135,9 @@
   "level": 2,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 200,
     "supply": 0,
-    "value": ""
+    "value": "una pluma, un mech\u00f3n de pelo y una cola de pez dentro de una bellota dorada de al menos 200 po"
   },
   "name": "Summon Beast (Invocar bestia)",
   "passive_effects": [],

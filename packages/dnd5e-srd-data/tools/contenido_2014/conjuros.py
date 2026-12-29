@@ -23,6 +23,7 @@ from typing import Any
 
 from tools.contenido_2014.base import CANONICAL_2014, ROOT, _provenance, _review
 from tools.contenido_2014.espiritus import POR_CONJURO
+from tools.contenido_2014.materiales import MATERIALES
 
 PHB = "Manual del Jugador (2014)"
 XGE = "Guía de Xanathar para todo"
@@ -44,12 +45,14 @@ _ESCUELAS = {
 
 @dataclass
 class A:
-    """Ataque de conjuro: ``m`` cuerpo a cuerpo o ``r`` a distancia."""
+    """Ataque de conjuro: ``m`` cuerpo a cuerpo o ``r`` a distancia. ``extra``
+    suma dados de otro tamaño, cada uno con los que crece por nivel."""
 
     tipo: str
     dados: str
     dano: str
     por_nivel: int = 0
+    extra: list[tuple[str, str, int]] = field(default_factory=list)
 
 
 @dataclass
@@ -64,6 +67,10 @@ class S:
     por_nivel: int = 0
     estado: str | None = None
     extra: list[tuple[str, str]] = field(default_factory=list)
+    #: Dado que reemplaza al normal si al objetivo ya le faltan PG.
+    dado_herido: int | None = None
+    #: Lo que suma cada nivel del espacio si es otro dado (3d8 y +1d6).
+    dado_por_nivel: str = ""
 
 
 @dataclass
@@ -121,6 +128,8 @@ def _lanzamiento(c: str) -> tuple[dict[str, Any], str]:
 def _alcance(a: int | str) -> dict[str, Any]:
     if isinstance(a, int):
         return {"special": None, "units": "ft", "value": a}
+    if a.endswith("mi"):  # millas
+        return {"special": None, "units": "mi", "value": int(a[:-2])}
     return {
         "special": None,
         "units": {"sight": "spec", "unlimited": "any"}.get(a, a),
@@ -156,13 +165,20 @@ def _actividad(c: Conjuro, activacion: str) -> tuple[dict[str, Any], list[dict[s
     if isinstance(m, A):
         act = copy.deepcopy(_ATAQUE)
         act["attack"]["type"]["value"] = "melee" if m.tipo == "m" else "ranged"
-        act["damage"]["parts"] = [_parte(m.dados, m.dano, c.nivel, m.por_nivel)]
+        act["damage"]["parts"] = [
+            _parte(m.dados, m.dano, c.nivel, m.por_nivel),
+            *(_parte(d, t, c.nivel, n) for d, t, n in m.extra),
+        ]
     elif isinstance(m, S):
         act = copy.deepcopy(_SALVACION)
         act["save"]["ability"] = [m.car]
         partes = [_parte(m.dados, m.dano, c.nivel, m.por_nivel)] if m.dados else []
         partes += [_parte(d, t, c.nivel, m.por_nivel) for d, t in m.extra]
+        if m.dado_por_nivel:
+            partes[0]["scaling"] = {"formula": m.dado_por_nivel, "mode": "whole", "number": None}
         act["damage"] = {"on_save": m.al_salvar, "parts": partes}
+        if m.dado_herido:
+            act["flags"] = {"nat20": {"dado_herido": m.dado_herido}}
         plantilla = act["target"]["template"]
         if m.area:
             plantilla.update({"type": m.area[0], "size": str(m.area[1]), "units": "ft"})
@@ -217,6 +233,15 @@ def _actividad(c: Conjuro, activacion: str) -> tuple[dict[str, Any], list[dict[s
     return act, efectos
 
 
+def _materiales(c: Conjuro) -> dict[str, Any]:
+    if ("M" in c.componentes) != (c.slug in MATERIALES):
+        raise ValueError(f"{c.slug}: el componente M y materiales.py no coinciden")
+    m = MATERIALES.get(c.slug)
+    if m is None:
+        return {"consumed": False, "cost": 0, "supply": 0, "value": ""}
+    return {"consumed": m.se_consume, "cost": m.po, "supply": 0, "value": m.texto}
+
+
 def _documento(c: Conjuro) -> dict[str, Any]:
     doc = copy.deepcopy(_BASE)
     tiempo, activacion = _lanzamiento(c.lanzamiento)
@@ -237,7 +262,7 @@ def _documento(c: Conjuro) -> dict[str, Any]:
             "activities": [act],
             "passive_effects": efectos,
             "foundry_uuid": "",
-            "materials": {"consumed": False, "cost": 0, "supply": 0, "value": ""},
+            "materials": _materiales(c),
             "provenance": _provenance(c.libro),
             "review": _review(c.libro),
         }
@@ -360,6 +385,48 @@ _INVOCAR = json.loads(
         encoding="utf-8"
     )
 )["activities"][0]
+
+
+_TIPOS_DE_DANO = [
+    "acid",
+    "bludgeoning",
+    "cold",
+    "fire",
+    "force",
+    "lightning",
+    "necrotic",
+    "piercing",
+    "poison",
+    "radiant",
+    "slashing",
+    "thunder",
+]
+
+
+def _fingir_muerte(doc: dict[str, Any]) -> dict[str, Any]:
+    """El tocado queda cegado e incapacitado y resiste todo menos lo psíquico
+    (la velocidad 0 la pone el motor)."""
+    if doc["slug"] != "feign-death":
+        return doc
+    eid = _id("feign-death-estado")
+    doc["activities"][0]["effects"] = [
+        {"id": eid, "level": {"max": None, "min": None}, "on_save": None, "riders": None}
+    ]
+    doc["passive_effects"] = [
+        {
+            "changes": [
+                {"key": _DR, "mode": 2, "priority": None, "value": t} for t in _TIPOS_DE_DANO
+            ],
+            "description": doc["description"],
+            "disabled": True,
+            "duration": {"seconds": 3600},
+            "id": eid,
+            "name": doc["name"],
+            "statuses": ["blinded", "incapacitated"],
+            "transfer": False,
+        }
+    ]
+    return doc
 
 
 def _hoja_del_desastre(doc: dict[str, Any]) -> dict[str, Any]:
@@ -772,6 +839,19 @@ _PHB: list[Conjuro] = [
         conc=True,
     ),
     C(
+        "feign-death",
+        "Feign Death (Fingir muerte)",
+        _P,
+        3,
+        "necro",
+        "a",
+        "touch",
+        "VSM",
+        "1h",
+        "Una criatura voluntaria parece muerta: cegada, incapacitada, velocidad 0 y resistencia a todo el daño menos al psíquico; venenos y enfermedades quedan en pausa.",
+        ritual=True,
+    ),
+    C(
         "lightning-arrow",
         "Lightning Arrow (Flecha relampagueante)",
         _P,
@@ -914,6 +994,19 @@ _PHB: list[Conjuro] = [
         "Enlace telepático con una criatura conocida en el mismo plano.",
     ),
     C(
+        "arcane-gate",
+        "Arcane Gate (Puerta arcana)",
+        _P,
+        6,
+        "conj",
+        "a",
+        500,
+        "VS",
+        "10m",
+        "Abres dos portales enlazados de 10 pies de diámetro, uno a 10 pies o menos de ti y otro a 500 pies o menos: lo que entra en uno sale por el otro.",
+        conc=True,
+    ),
+    C(
         "tsunami",
         "Tsunami (Tsunami)",
         _P,
@@ -921,7 +1014,7 @@ _PHB: list[Conjuro] = [
         "conj",
         "1m",
         "sight",
-        "V",
+        "VS",
         "6r",
         "Muro de agua que avanza: salvación de Fuerza, 6d10 contundente (mitad si salva), menguando cada turno.",
         conc=True,
@@ -1082,7 +1175,7 @@ _XGE: list[Conjuro] = [
         "VS",
         "i",
         "Salvación de Sabiduría o 1d8 necrótico (1d12 si ya estaba herido).",
-        S("wis", "1d8", "necrotic", "none"),
+        S("wis", "1d8", "necrotic", "none", dado_herido=12),
     ),
     C(
         "word-of-radiance",
@@ -1173,7 +1266,7 @@ _XGE: list[Conjuro] = [
         "VS",
         "i",
         "Ataque de conjuro a distancia: 2d8 + 1d6 de un tipo al azar; si los d8 coinciden, salta a otro objetivo.",
-        A("r", "2d8", "fire", 1),
+        A("r", "2d8", "fire", extra=[("1d6", "fire", 1)]),
     ),
     C(
         "earth-tremor",
@@ -1316,8 +1409,8 @@ _XGE: list[Conjuro] = [
         60,
         "S",
         "1h",
-        "Salvación de Sabiduría: 3d8 psíquico (mitad si salva) y sabes dónde está. +1d8 por nivel.",
-        S("wis", "3d8", "psychic", "half", None, 1),
+        "Salvación de Sabiduría: 3d8 psíquico (mitad si salva) y sabes dónde está. +1d6 por nivel.",
+        S("wis", "3d8", "psychic", "half", dado_por_nivel="1d6"),
         conc=True,
     ),
     C(
@@ -1575,8 +1668,8 @@ _XGE: list[Conjuro] = [
         "10m",
         30,
         "VS",
-        "u",
-        "Invocas un corcel poderoso (grifo, pegaso, dientes de sable…).",
+        "i",
+        "Invocas un corcel poderoso (grifo, pegaso, peryton, tigre dientes de sable…).",
     ),
     C(
         "guardian-of-nature",
@@ -1640,7 +1733,7 @@ _XGE: list[Conjuro] = [
         "conj",
         "a",
         60,
-        "VS",
+        "VSM",
         "1h",
         "Invocas un demonio que obedece mientras no salve Carisma.",
         conc=True,
@@ -1843,6 +1936,20 @@ _XGE: list[Conjuro] = [
         "Conviertes roca en barro o barro en roca.",
     ),
     C(
+        "maelstrom",
+        "Maelstrom (Vorágine)",
+        _X,
+        5,
+        "evo",
+        "a",
+        120,
+        "VSM",
+        "1m",
+        "Remolino de 30 pies de radio y terreno difícil: quien empieza ahí su turno salva Fuerza o recibe 6d6 contundente y es arrastrado 10 pies hacia el centro.",
+        S("str", "6d6", "bludgeoning", "none", ("cylinder", 30)),
+        conc=True,
+    ),
+    C(
         "wall-of-light",
         "Wall of Light (Muro de luz)",
         _X,
@@ -1853,7 +1960,7 @@ _XGE: list[Conjuro] = [
         "VSM",
         "10m",
         "Muro de luz: salvación de Constitución, 4d8 radiante y cegado; mitad si salva.",
-        S("con", "4d8", "radiant", "half", ("line", 60), estado="blinded"),
+        S("con", "4d8", "radiant", "half", ("line", 60), 1, estado="blinded"),
         conc=True,
     ),
     C(
@@ -2090,7 +2197,7 @@ _XGE: list[Conjuro] = [
         _X,
         8,
         "ill",
-        "b",
+        "a",
         120,
         "S",
         "1m",
@@ -2118,10 +2225,10 @@ _XGE: list[Conjuro] = [
         8,
         "conj",
         "1m",
-        1,
+        "1mi",
         "VSM",
-        "7d",
-        "Levantas una fortaleza de piedra con sirvientes.",
+        "i",
+        "Levantas una fortaleza de piedra con sirvientes, que se deshace a los siete días.",
     ),
     C(
         "invulnerability",
@@ -2329,7 +2436,7 @@ _TCE: list[Conjuro] = [
         "Summon Undead (Invocar muerto viviente)",
         _T,
         3,
-        "conj",
+        "necro",
         "a",
         90,
         "VSM",
@@ -2461,7 +2568,7 @@ def escribir_conjuros(conjuros: list[Conjuro]) -> list[Path]:
             if (previo.get("provenance") or {}).get("source") != "homebrew":
                 raise ValueError(f"{c.slug} pisaría un conjuro del SRD")
         spell = Spell.model_validate(
-            _hoja_del_desastre(_invocacion(_mejora(_marca(_documento(c)))))
+            _fingir_muerte(_hoja_del_desastre(_invocacion(_mejora(_marca(_documento(c))))))
         )
         path.write_text(
             json.dumps(spell.model_dump(mode="json"), indent=2, sort_keys=True),

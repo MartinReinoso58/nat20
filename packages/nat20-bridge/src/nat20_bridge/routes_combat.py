@@ -36,7 +36,6 @@ from dnd5e_engine import (
 )
 from dnd5e_engine.activities.conjuration import uses_summon_roll_data
 from dnd5e_engine.events import CombatantJoined
-from dnd5e_engine.lib_loader import is_2014
 from dnd5e_engine.orchestrator import IntentRejectedError
 from dnd5e_engine.specs import Side
 from fastapi import APIRouter, HTTPException

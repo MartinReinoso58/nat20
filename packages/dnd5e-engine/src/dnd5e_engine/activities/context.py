@@ -3,7 +3,7 @@ from __future__ import annotations
 import random
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, Literal
 
 from dnd5e_engine.events import CombatEvent
 from dnd5e_engine.types.combat import Combatant
@@ -20,6 +20,19 @@ if TYPE_CHECKING:
         TransformRequest,
     )
     from dnd5e_engine.types.effects import ActiveEffect
+
+
+@dataclass(frozen=True)
+class PendingSmite:
+    """PHB 2014: el conjuro que cargó el próximo golpe con arma. ``dice``
+    vacío = no suma dados al golpe (solo tiene un efecto aparte); ``reach``
+    dice con qué ataques vale; ``replaces_weapon`` = los dados reemplazan el
+    daño del arma y un fallo hace la mitad (Flecha de relámpago)."""
+
+    dice: str
+    damage_type: str
+    reach: Literal["any", "melee", "ranged"] = "any"
+    replaces_weapon: bool = False
 
 
 @dataclass(frozen=True)
@@ -282,9 +295,9 @@ class ActivityResolutionContext:
     # Maleficio): objetivo -> [(dados, tipo o None = el del arma, solo armas)].
     mark_damage: dict[str, list[tuple[str, str | None, bool]]] = field(default_factory=dict)
     # PHB 2014 castigos (Golpe abrasador, atronador…): el daño que el próximo
-    # golpe con arma del atacante suma (dados, tipo, solo cuerpo a cuerpo); al
-    # usarse, ``smite_hit`` recibe el objetivo y el orquestador cierra el efecto.
-    pending_smite: tuple[str, str, bool] | None = None
+    # golpe con arma del atacante suma (``PendingSmite``); al usarse,
+    # ``smite_hit`` recibe el objetivo y el orquestador cierra el efecto.
+    pending_smite: PendingSmite | None = None
     # PHB 2014 Maestro de armas de asta: el golpe adicional con el otro
     # extremo del arma hace 1d4 contundente.
     polearm_butt: bool = False

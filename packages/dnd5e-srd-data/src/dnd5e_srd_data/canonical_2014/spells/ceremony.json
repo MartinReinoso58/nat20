@@ -103,10 +103,10 @@
   "foundry_uuid": "",
   "level": 1,
   "materials": {
-    "consumed": false,
-    "cost": 0,
+    "consumed": true,
+    "cost": 25,
     "supply": 0,
-    "value": ""
+    "value": "plata en polvo por valor de 25 po, que se gasta"
   },
   "name": "Ceremony (Ceremonia)",
   "passive_effects": [],

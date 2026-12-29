@@ -319,5 +319,6 @@ def test_hooks_registered_by_the_engine_are_present_and_ordered():
             "engine:concentration-expiry",
             "engine:vex-expiry",
             "engine:rage-extension",
+            "engine:smite-escape-2014",
         ],
     }

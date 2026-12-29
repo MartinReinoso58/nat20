@@ -102,10 +102,10 @@
   "foundry_uuid": "",
   "level": 1,
   "materials": {
-    "consumed": false,
+    "consumed": true,
     "cost": 0,
     "supply": 0,
-    "value": ""
+    "value": "25 pies de cuerda, que se gasta"
   },
   "name": "Snare (Trampa)",
   "passive_effects": [],

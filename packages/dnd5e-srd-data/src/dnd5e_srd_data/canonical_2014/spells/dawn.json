@@ -130,9 +130,9 @@
   "level": 5,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 100,
     "supply": 0,
-    "value": ""
+    "value": "un colgante con forma de sol radiante de al menos 100 po"
   },
   "name": "Dawn (Amanecer)",
   "passive_effects": [],

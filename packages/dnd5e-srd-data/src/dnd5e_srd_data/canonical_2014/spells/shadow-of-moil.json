@@ -114,9 +114,9 @@
   "level": 4,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 150,
     "supply": 0,
-    "value": ""
+    "value": "el ojo de un muerto viviente dentro de una gema de al menos 150 po"
   },
   "name": "Shadow of Moil (Sombra de Moil)",
   "passive_effects": [
