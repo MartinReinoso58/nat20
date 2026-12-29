@@ -29,8 +29,10 @@ async function vistaImprimir(id) {
   try {
     S.elecc = await api("POST", "/v1/interfaz/elecciones", buildParaMotor());
     S.hoja = await api("POST", "/v1/interfaz/hoja", {
-      name: p.nombre, build: buildParaMotor(), spells_known: p.datos.conjuros,
-      hp_current: p.datos.hp_current, ajustes: ajustesParaMotor(),
+      name: p.nombre || "Sin nombre", build: buildParaMotor(),
+      spells_known: (p.datos.conjuros || []).filter((x) => typeof x === "string"),
+      hp_current: Number.isFinite(p.datos.hp_current) ? Math.max(0, Math.round(p.datos.hp_current)) : null,
+      ajustes: ajustesParaMotor(),
     });
   } catch (e) {
     if (S.pj === p) S.pj = null;
