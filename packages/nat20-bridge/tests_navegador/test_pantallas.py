@@ -428,3 +428,19 @@ def test_todos_los_monstruos_de_la_lista_pueden_pelear(motor, crear, edicion):
         else:
             motor.post(f"/v1/laboratorio/combate/{r.json()['combate']}/terminar")
     assert not mal, mal
+
+
+def test_conjuros_de_la_subclase_van_aparte(pagina, crear):
+    pid = crear(classes={"cleric": 1}, subclass_slug="life-domain")
+    abrir(pagina, f"#pj/{pid}")
+    pestana(pagina, "conjuros")
+    grupo = panel(pagina, "conjuros").locator(".mis-items", has_text="no cuentan en el límite")
+    expect(grupo).to_contain_text("Bendición")
+    expect(grupo).to_contain_text("Curar heridas")
+
+
+def test_la_hoja_avisa_si_falta_elegir(pagina, crear):
+    """Un personaje viejo con un trasfondo que ahora pide elegir una habilidad."""
+    abrir(pagina, f"#pj/{crear(background_slug='cloistered-scholar')}")
+    expect(pagina.locator(".aviso-elecciones")).to_contain_text("Trasfondo: habilidades")
+    expect(pagina.locator(".aviso-armadura").first).to_be_hidden()
