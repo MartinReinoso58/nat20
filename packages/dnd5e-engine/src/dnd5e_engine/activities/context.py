@@ -294,6 +294,11 @@ class ActivityResolutionContext:
     # vez por turno, ``divine_strike_hit`` avisa al orquestador) y bono al
     # daño de conjuros (cantidad y tipos que lo reciben, o None = cualquiera).
     weapon_crit_threshold: int | None = None
+    # El mismo umbral para un ataque sin arma (conjuro): solo la Maldición del
+    # filo maléfico (XGE) lo baja.
+    any_attack_crit_threshold: int | None = None
+    # Los objetivos que recibieron el Ataque furtivo en esta resolución.
+    sneak_attack_hit: list[str] = field(default_factory=list)
     divine_strike: tuple[str, str | None, bool] | None = None
     divine_strike_hit: list[str] = field(default_factory=list)
     spell_damage_bonus: tuple[int, frozenset[str] | None] | None = None

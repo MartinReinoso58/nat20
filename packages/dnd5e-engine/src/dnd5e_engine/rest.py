@@ -36,6 +36,7 @@ from dataclasses import dataclass
 from typing import Literal, Protocol
 
 from dnd5e_engine.activities.dice import roll_expr
+from dnd5e_engine.lib_loader import is_2014
 
 # SRD 5.2 rest periods a limited-use resource recharges on. Typed (closed set)
 # per the engine's typed-semantics rule.
@@ -151,8 +152,10 @@ def resolve_short_rest(
     # Validate BEFORE any rng draw: a rejected call must never mutate rng state
     # (determinism — seeded reproducibility is a hard engine promise).
     restored_pact = _restored_pool(pact_slots, pact_slot_max, name="pact_slots")
+    # PHB 2014: cada dado cura 0 como mínimo (2024: 1).
+    floor = 0 if is_2014() else 1
     rolls = tuple(
-        max(1, rng.randint(1, pool.hit_die_size) + con_modifier) for _ in range(dice_to_spend)
+        max(floor, rng.randint(1, pool.hit_die_size) + con_modifier) for _ in range(dice_to_spend)
     )
     healed = sum(rolls)
     dice_remaining = pool.dice_remaining - dice_to_spend
@@ -196,8 +199,19 @@ def resolve_long_rest(
     Exhaustion untouched. HP-maximum / ability-score restoration still has no
     producer anywhere in the engine to restore.
     """
-    from dnd5e_engine.lib_loader import is_2014
-
+    if is_2014() and hp_current <= 0:
+        # PHB 2014: sin al menos 1 PG al empezar, el descanso no da nada.
+        return RestOutcome(
+            healed=0,
+            dice_spent=0,
+            dice_remaining=pool.dice_remaining,
+            rolls=(),
+            hp_current=hp_current,
+            pool=pool,
+            spell_slots=None if spell_slots is None else dict(spell_slots),
+            pact_slots=None if pact_slots is None else dict(pact_slots),
+            exhaustion_level=exhaustion_level,
+        )
     dice_back = pool.dice_total
     if is_2014():
         # PHB 2014 descanso largo: recuperás dados de golpe gastados hasta la

@@ -285,9 +285,8 @@ SUBCLASES = [
                 "Flurry of Healing and Harm (Ráfaga de sanación y daño)",
                 11,
                 "Cada golpe de Ráfaga puede reemplazarse por Mano sanadora sin ki. Mano dañina "
-                "con un golpe de Ráfaga no gasta ki, una vez por turno; usos sin ki = SAB por "
-                "descanso largo.",
-                uses=uses("max(1,@abilities.wis.mod)"),
+                "con un golpe de Ráfaga no gasta ki y sigue siendo una vez por turno. Sin "
+                "límite de usos.",
             ),
             Rasgo(
                 "hand-of-ultimate-mercy",

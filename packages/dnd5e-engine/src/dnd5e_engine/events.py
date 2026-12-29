@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, PrivateAttr
 
 from dnd5e_engine.types.effects import ActiveEffect
 
@@ -362,6 +362,11 @@ class DamageApplied(BaseModel):
     # Only a melee attack's damage carries it; the fold leaves a creature it
     # would have dropped at 1 Hit Point, Unconscious, instead of dead.
     knock_out: bool = False
+    # PHB 2014: un golpe con varios tipos de daño es UN solo daño. True cuando
+    # aún falta otra parte del mismo golpe; el combate suma las partes y
+    # resuelve concentración, caída a 0 y muerte una sola vez, con la última.
+    # Privado: no aparece en el evento que recibe la interfaz.
+    _more_parts: bool = PrivateAttr(default=False)
 
 
 class HealingApplied(BaseModel):

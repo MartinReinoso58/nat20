@@ -52,6 +52,7 @@ from dnd5e_engine.activities.dice import roll_expr
 from dnd5e_engine.activities.effects import apply_activity_effects
 from dnd5e_engine.activities.formula import resolve_roll_data
 from dnd5e_engine.events import Ability, AdvantageSource, CheckRolled
+from dnd5e_engine.lib_loader import is_2014
 from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG
 
 if TYPE_CHECKING:
@@ -117,7 +118,7 @@ def resolve_check(activity: CheckActivity, ctx: ActivityResolutionContext) -> No
     actor = ctx.targets[0] if ctx.targets else ctx.caster
 
     modifier = _check_modifier(ctx, actor, skill=skill, ability=ability)
-    roll = _roll_d20(ctx, actor, modifier)
+    roll = _roll_d20(ctx, actor, modifier, ability)
     total = roll.total
     succeeded = (total >= dc) if dc is not None else None
 
@@ -218,7 +219,9 @@ def _resolve_skill_ability(activity: CheckActivity) -> tuple[str | None, Ability
 # ── roll + modifier ───────────────────────────────────────────────────────────
 
 
-def _roll_d20(ctx: ActivityResolutionContext, actor: Combatant, modifier: int) -> D20Result:
+def _roll_d20(
+    ctx: ActivityResolutionContext, actor: Combatant, modifier: int, ability: str
+) -> D20Result:
     """The check's D20 Test, honoring ``variables["force_check_d20"]``.
 
     Delegates to the shared ``activities/d20.py::roll_d20_test`` primitive (F2c),
@@ -240,6 +243,9 @@ def _roll_d20(ctx: ActivityResolutionContext, actor: Combatant, modifier: int) -
     dis: tuple[AdvantageSource, ...] = ()
     if ctx.check_modifiers.get(actor.entity_id, {}).get("disadvantage"):
         dis = ("condition:attacker",)
+    elif is_2014() and actor.untrained_armor and ability in ("str", "dex"):
+        # PHB 2014: armadura o escudo sin competencia.
+        dis = ("trait",)
     return roll_d20_test(
         ctx.rng, modifier, AdvantageSources(disadvantage=dis), forced_natural=forced_natural
     )

@@ -82,6 +82,7 @@ from dnd5e_engine.rules.conditions import (
     conditions_auto_crit_within_5ft,
     conditions_grant_advantage_on_attack,
 )
+from dnd5e_engine.rules.defenses import weapon_material
 from dnd5e_engine.spatial import cover_bonus
 
 if TYPE_CHECKING:
@@ -152,13 +153,30 @@ _DAMAGE_TYPES: Final = frozenset(
 )
 
 
+# Marca de un efecto 2014 que da ventaja solo en el próximo ataque cuerpo a
+# cuerpo (Paso de sombra); el combate lo gasta después de la tirada.
+NEXT_MELEE_ADVANTAGE_2014: Final = "next_melee_advantage_2014"
+
+# Marca de un bono de daño que exige atacar con Fuerza (``2[strength]``).
+STRENGTH_ONLY: Final = "strength"
+
+
 def _fold_bonus(
-    by_type: dict[str, int], first_type: str, expr: str, ctx: ActivityResolutionContext
+    by_type: dict[str, int],
+    first_type: str,
+    expr: str,
+    ctx: ActivityResolutionContext,
+    *,
+    governing_ability: str | None = None,
 ) -> None:
     """Suma un bono de daño pasivo al golpe. Un término con tipo
     (``1d4[radiant]`` de Favor divino) va con su tipo; el resto, al primer
-    tipo del arma."""
-    for label, amount in roll_typed_expr(expr, ctx.rng):
+    tipo del arma. PHB 2014: un crítico duplica también estos dados, y el
+    término marcado ``STRENGTH_ONLY`` (Furia) solo vale atacando con Fuerza."""
+    crit = is_2014() and bool(ctx.variables.get(_IN_CRIT))
+    for label, amount in roll_typed_expr(expr, ctx.rng, crit=crit):
+        if label == STRENGTH_ONLY and governing_ability != "str":
+            continue
         by_type[label if label in _DAMAGE_TYPES else first_type] += amount
 
 
@@ -261,9 +279,16 @@ def resolve_attack(
     # changes (both present cancel to normal). These both feed the d20 mode below (F2b) and gate the
     # SRD §Sneak Attack trigger.
     attacker_has_advantage, attacker_has_disadvantage = attacker_advantage_flags(ctx)
+    next_melee_advantage = any(
+        eff.flags.get(NEXT_MELEE_ADVANTAGE_2014) and eff.target_id == ctx.caster.entity_id
+        for eff in ctx.active_effects
+    )
     # SRD 5.2 Heavy — ability-score-invariant per attack (see docstring);
     # computed once, outside the per-target loop, like the flag half above.
-    heavy_disadvantage = _weapon_heavy_disadvantage(weapon, ctx.caster)
+    heavy_disadvantage = _weapon_heavy_disadvantage(weapon, ctx.caster) or (
+        # PHB 2014: armadura sin competencia, en ataques con Fuerza o Destreza.
+        is_2014() and ctx.caster.untrained_armor and governing_ability in ("str", "dex")
+    )
 
     # SRD 5.2 §Weapon Mastery — Cleave: "You can make this
     # extra attack only once per turn." ``ctx.cleave_available`` already
@@ -280,9 +305,11 @@ def resolve_attack(
             weapon,
             distance_ft=distance_ft,
             target_conditions=ctx.target_conditions.get(target.entity_id, []),
-            attacker_has_advantage=attacker_has_advantage,
+            attacker_has_advantage=attacker_has_advantage
+            or (next_melee_advantage and is_melee_attack(activity, weapon, distance_ft)),
             attacker_has_disadvantage=attacker_has_disadvantage,
             heavy_disadvantage=heavy_disadvantage,
+            ranged_without_weapon=weapon is None and activity.attack.type.value == "ranged",
         )
         roll = roll_d20_test(ctx.rng, attack_bonus, sources, forced_natural=_forced_d20(ctx, index))
         mode: AdvantageMode = roll.mode
@@ -399,8 +426,16 @@ def resolve_attack(
                 weapon,
                 governing_ability,
                 is_crit=is_crit,
-                attacker_has_advantage=attacker_has_advantage or target_vex_advantage,
-                attacker_has_disadvantage=attacker_has_disadvantage,
+                # PHB 2014 Ataque furtivo: cuenta la ventaja o desventaja con la
+                # que de verdad se tiró (estados, visión, distancia...).
+                attacker_has_advantage=(
+                    mode == "advantage"
+                    if is_2014()
+                    else attacker_has_advantage or target_vex_advantage
+                ),
+                attacker_has_disadvantage=(
+                    mode == "disadvantage" if is_2014() else attacker_has_disadvantage
+                ),
             )
             apply_mastery_on_hit(weapon, ctx, target, governing_ability, damage_dealt=damage_dealt)
             apply_activity_effects(
@@ -565,6 +600,7 @@ def _attack_roll_sources(
     attacker_has_advantage: bool,
     attacker_has_disadvantage: bool,
     heavy_disadvantage: bool,
+    ranged_without_weapon: bool = False,
 ) -> tuple[AdvantageSources, bool]:
     """Collect every advantage / disadvantage source for ONE attack roll by
     ``ctx.caster`` against ``target`` — the per-target half of
@@ -659,7 +695,12 @@ def _attack_roll_sources(
     # swing, even with a hostile adjacent, is never penalized).
     if (
         ctx.attacker_ranged_in_melee
-        and _attack_is_effectively_ranged(weapon, distance_ft)
+        and (
+            _attack_is_effectively_ranged(weapon, distance_ft)
+            # PHB 2014: todo ataque a distancia, también de conjuro o de un
+            # monstruo (que no trae arma).
+            or (is_2014() and ranged_without_weapon)
+        )
         and not (is_2014() and _CROSSBOW_EXPERT in ctx.caster.feats)
     ):
         dis_sources.append("ranged_in_melee")
@@ -667,6 +708,15 @@ def _attack_roll_sources(
     # reuses ``"trait"``. Ability-invariant
     # per attack, computed once above.
     if heavy_disadvantage:
+        dis_sources.append("trait")
+    # PHB 2014 Lanza de caballería: desventaja contra un objetivo a 5 pies.
+    if (
+        is_2014()
+        and weapon is not None
+        and "lance" in weapon.slug.split("-")
+        and distance_ft is not None
+        and distance_ft <= 5
+    ):
         dis_sources.append("trait")
     # SRD 5.2 §Actions in Combat — Help, Assist an Attack Roll: "giving
     # Advantage to the next attack roll by one of your allies against
@@ -1007,6 +1057,9 @@ def _weapon_heavy_disadvantage(weapon: Weapon | None, caster: Combatant) -> bool
     """
     if weapon is None or WeaponProperty.HEAVY not in weapon.properties:
         return False
+    if is_2014():
+        # PHB 2014: depende del tamaño, no hay puntuación mínima.
+        return caster.creature_size in ("tiny", "small")
     governing_score = (
         caster.dexterity if weapon.weapon_category in _RANGED_CATEGORIES else caster.strength
     )
@@ -1111,7 +1164,10 @@ def _forced_d20(ctx: ActivityResolutionContext, target_index: int) -> int | None
 def _weapon_crit_threshold(ctx: ActivityResolutionContext, weapon: Weapon | None) -> int | None:
     """PHB 2014 Crítico mejorado/superior (Campeón): crítico con 19 (18 en
     nivel 15) en los ataques con arma."""
-    return ctx.weapon_crit_threshold if weapon is not None else None
+    if weapon is None:
+        # XGE Maldición del filo maléfico: 19-20 en cualquier tirada de ataque.
+        return ctx.any_attack_crit_threshold
+    return ctx.weapon_crit_threshold
 
 
 def _resolve_hit_outcome(
@@ -1346,7 +1402,13 @@ def _apply_on_hit_damage(
 
         if activity.damage.include_base and weapon is not None:
             first_type = _roll_base_weapon_damage(
-                weapon, ctx, by_type, governing_ability, is_crit=is_crit, die_floor=die_floor
+                weapon,
+                ctx,
+                by_type,
+                governing_ability,
+                is_crit=is_crit,
+                die_floor=die_floor,
+                distance_ft=ctx.target_distance_ft.get(target.entity_id),
             )
 
         for part in _stat_block_damage_parts(activity, ctx, weapon):
@@ -1378,10 +1440,20 @@ def _apply_on_hit_damage(
         # (a weapon present that is not a ranged category) — never ranged or
         # spell. Rolled through ``ctx.rng`` so a dice-valued bonus lands in the
         # same seed stream (numeric bonuses are seed-inert).
-        if first_type is not None and _is_melee_weapon(weapon):
+        # PHB 2014: un arma arrojada es un ataque a distancia y no lo recibe.
+        thrown_2014 = is_2014() and _attack_is_effectively_ranged(
+            weapon, ctx.target_distance_ft.get(target.entity_id)
+        )
+        if first_type is not None and _is_melee_weapon(weapon) and not thrown_2014:
             melee_bonus_expr = ctx.passive_melee_damage_bonus.get(ctx.caster.entity_id)
             if melee_bonus_expr:
-                _fold_bonus(by_type, first_type, melee_bonus_expr, ctx)
+                _fold_bonus(
+                    by_type,
+                    first_type,
+                    melee_bonus_expr,
+                    ctx,
+                    governing_ability=governing_ability,
+                )
 
         # / Foundry ``system.bonuses.rwak.damage`` — a ranged weapon
         # attack damage bonus, the ranged analog of the melee-only bonus just
@@ -1461,6 +1533,7 @@ def _apply_on_hit_damage(
             sneak_dice = sneak_attack_dice(ctx)
             if sneak_dice:
                 by_type[first_type] += roll_expr(sneak_dice, ctx.rng, crit=is_crit)
+                ctx.sneak_attack_hit.append(target.entity_id)
 
         _fold_marks(ctx, target, weapon, by_type, first_type, is_crit=is_crit)
         by_type = _defensive_reaction(ctx, activity, weapon, target, by_type)
@@ -1470,7 +1543,8 @@ def _apply_on_hit_damage(
             target,
             dict(by_type),
             ctx,
-            magical=(weapon is not None and weapon.magical) or ctx.base_spell_level is not None,
+            magical=_attack_is_magical(ctx, weapon),
+            material=weapon_material(weapon),
             source_id=_damage_source_id(activity, weapon, source_id_override),
             is_crit=is_crit,
             knock_out=_pulls_blow(activity, ctx, weapon, target),
@@ -1482,6 +1556,32 @@ def _apply_on_hit_damage(
             else:
                 ctx.variables[_IN_CRIT] = previous
     return total_dealt
+
+
+def _attack_is_magical(ctx: ActivityResolutionContext, weapon: Weapon | None) -> bool:
+    """¿Supera este ataque las defensas "contra ataques no mágicos"? Un arma
+    mágica o un conjuro, siempre. PHB 2014, además: un arma encantada por un
+    conjuro o rasgo, los golpes sin armas del monje de nivel 6 (Golpes
+    potenciados por ki) y los ataques del druida de la Luna de nivel 6 en su
+    forma de bestia (Golpe primigenio)."""
+    if ctx.base_spell_level is not None or (weapon is not None and weapon.magical):
+        return True
+    if not is_2014():
+        return False
+    who = ctx.caster
+    levels = who.classes or ({who.class_slug: who.character_level} if who.class_slug else {})
+    if weapon is not None and weapon.slug == _UNARMED_STRIKE:
+        return levels.get("monk", 0) >= _MAGICAL_STRIKES_LEVEL
+    if weapon is None:
+        return (
+            who.entity_type == "Character"
+            and "circle-of-the-moon" in who.subclass_slugs
+            and levels.get("druid", 0) >= _MAGICAL_STRIKES_LEVEL
+        )
+    return ctx.weapon_enchantment_to_hit > 0
+
+
+_MAGICAL_STRIKES_LEVEL: Final = 6
 
 
 def _stat_block_damage_parts(
@@ -1594,8 +1694,6 @@ _NATURAL_WEAPONS_2014: Final[dict[str, tuple[str, str]]] = {
 
 
 def _natural_weapon_2014(species: str | None) -> tuple[str, str] | None:
-    from dnd5e_engine.lib_loader import is_2014
-
     if species is None or not is_2014():
         return None
     return _NATURAL_WEAPONS_2014.get(species)
@@ -1614,12 +1712,16 @@ def _martial_arts_parts(parts: list[DamagePart], die: int | str | None) -> list[
     return [parts[0].model_copy(update={"dice": martial_die}), *parts[1:]]
 
 
-def _savage_attacker_applies(ctx: ActivityResolutionContext, weapon: Weapon) -> bool:
+def _savage_attacker_applies(
+    ctx: ActivityResolutionContext, weapon: Weapon, distance_ft: int | None = None
+) -> bool:
     """SRD 5.2 Savage Attacker: "Once per turn when you hit a target with a
     weapon, you can roll the weapon's damage dice twice and use either roll
     against the target." The attacker has the feat and has not used it this
     turn (``ctx.savage_attacker_spent``), and the hit is a weapon's — an
-    Unarmed Strike is not a weapon."""
+    Unarmed Strike is not a weapon. PHB 2014: only a melee weapon attack."""
+    if is_2014() and _attack_is_effectively_ranged(weapon, distance_ft):
+        return False
     return (
         _SAVAGE_ATTACKER in ctx.caster.feats
         and weapon.slug != _UNARMED_STRIKE
@@ -1646,6 +1748,7 @@ def _roll_base_weapon_damage(
     *,
     is_crit: bool,
     die_floor: int | None = None,
+    distance_ft: int | None = None,
 ) -> str | None:
     """Roll the weapon's base ``damage_parts`` into ``by_type``; return first type.
 
@@ -1708,7 +1811,9 @@ def _roll_base_weapon_damage(
         parts = _martial_arts_parts(parts, "d6" if ctx.caster.shield_equipped else "d8")
 
     rolls = _roll_weapon_dice(parts, ctx, is_crit=is_crit, die_floor=die_floor)
-    if _savage_attacker_applies(ctx, weapon) and any("d" in part.dice for part in parts):
+    if _savage_attacker_applies(ctx, weapon, distance_ft) and any(
+        "d" in part.dice for part in parts
+    ):
         ctx.savage_attacker_spent[ctx.caster.entity_id] = True
         again = _roll_weapon_dice(parts, ctx, is_crit=is_crit, die_floor=die_floor)
         if sum(again) > sum(rolls):

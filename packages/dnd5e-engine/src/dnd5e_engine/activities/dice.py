@@ -225,11 +225,13 @@ def _eval_node(node: d20.ast.Node, rng: random.Random, die_floor: int | None = N
     raise ValueError(f"Unsupported node in dice expression: {type(node).__name__}")
 
 
-def roll_typed_expr(expr: str, rng: random.Random) -> list[tuple[str | None, int]]:
+def roll_typed_expr(
+    expr: str, rng: random.Random, *, crit: bool = False
+) -> list[tuple[str | None, int]]:
     """Tira ``expr`` y separa los términos con tipo de daño (``+1d8[Radiant]``,
     el formato de Foundry para un bono como Favor divino o Golpe divino
     mejorado): devuelve ``(tipo o None, total)`` por término, en orden, con
-    las mismas tiradas que ``roll_expr``."""
+    las mismas tiradas que ``roll_expr`` (``crit`` duplica los dados)."""
     out: list[tuple[str | None, int]] = []
 
     def walk(node: d20.ast.Node, sign: int) -> None:
@@ -246,7 +248,8 @@ def roll_typed_expr(expr: str, rng: random.Random) -> list[tuple[str | None, int
         else:
             out.append((None, sign * _eval_node(node, rng)))
 
-    walk(_parse(expr).roll, 1)
+    ast = _parse(expr)
+    walk((_double_dice(ast) if crit else ast).roll, 1)
     return out
 
 

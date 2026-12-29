@@ -24,6 +24,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from dnd5e_engine.activities.d20 import AdvantageSources, D20Result, roll_d20_test
+from dnd5e_engine.activities.save_primitive import roll_save_bonus
 from dnd5e_engine.events import (
     CombatEvent,
     Death,
@@ -31,7 +32,12 @@ from dnd5e_engine.events import (
     DeathSaveStarted,
     Stabilized,
 )
-from dnd5e_engine.rules.conditions import d20_test_penalty
+from dnd5e_engine.lib_loader import is_2014
+from dnd5e_engine.rules.conditions import (
+    active_condition_names,
+    d20_test_penalty,
+    project_passive_save_modifiers,
+)
 from dnd5e_engine.types.combat import Combatant
 from dnd5e_engine.types.conditions import ActiveCondition
 
@@ -127,6 +133,11 @@ class DeathSaveState:
             return "stabilized"
         return "ongoing"
 
+    def end_stability(self) -> None:
+        """PHB 2014: el daño quita la estabilidad y la cuenta empieza de cero."""
+        if self.is_stable:
+            self.reset()
+
 
 # Outcome literal returned alongside events/state for the caller to drive
 # turn skip / combat-end / consciousness restore.
@@ -151,7 +162,9 @@ class DeathSaveResult:
     outcome: DeathSaveOutcome
 
 
-def _roll_d20(rng: random.Random, modifier: int = 0) -> D20Result:
+def _roll_d20(
+    rng: random.Random, modifier: int = 0, sources: AdvantageSources | None = None
+) -> D20Result:
     """The death save's D20 Test through the shared primitive (F2c).
 
     SRD §Dying — a death saving throw draws one d20 with no advantage source
@@ -161,10 +174,24 @@ def _roll_d20(rng: random.Random, modifier: int = 0) -> D20Result:
     Exhaustion penalty (a death save is a saving throw, hence a D20 Test); a
     flat modifier never adds a draw, so an unexhausted PC's stream is unmoved.
     """
-    return roll_d20_test(rng, modifier, AdvantageSources())
+    return roll_d20_test(rng, modifier, sources or AdvantageSources())
 
 
-def roll_death_save(combatant: Combatant, rng: random.Random) -> DeathSaveResult:
+def exhaustion_save_sources(combatant: Combatant) -> AdvantageSources:
+    """PHB 2014 agotamiento 3: desventaja en toda salvación, también en la
+    salvación contra muerte. Nada en 2024 (allí es un penalizador)."""
+    if not is_2014():
+        return AdvantageSources()
+    listed = project_passive_save_modifiers(active_condition_names(combatant.conditions))
+    # "CON" solo aparece por el agotamiento: ningún otro estado la penaliza.
+    if "CON" in listed["passive_save_dis"]:
+        return AdvantageSources(disadvantage=("condition:target",))
+    return AdvantageSources()
+
+
+def roll_death_save(
+    combatant: Combatant, rng: random.Random, *, bonus_expr: str | None = None
+) -> DeathSaveResult:
     """Roll a single death save for ``combatant`` and return the resulting
     events + updated combatant state.
 
@@ -172,6 +199,10 @@ def roll_death_save(combatant: Combatant, rng: random.Random) -> DeathSaveResult
     - ``combatant`` is a Character at 0 HP and not yet stable / not yet dead.
       This helper does not re-check; producing a roll for a non-dying PC is a
       caller bug.
+
+    PHB 2014: es una tirada de salvación, así que el agotamiento 3 le da
+    desventaja y suma ``bonus_expr`` (los dados de Bendición y similares, que
+    solo pasa el combate en modo 2014).
     """
     prior_state = (
         DeathSaveState.from_dict(combatant.death_saves)
@@ -184,10 +215,13 @@ def roll_death_save(combatant: Combatant, rng: random.Random) -> DeathSaveResult
 
     # The Exhaustion penalty reduces the TOTAL; the nat-1 / nat-20 special
     # outcomes still read the KEPT die (SRD 5.2 Exhaustion + §Dying).
-    roll = _roll_d20(rng, d20_test_penalty(combatant.conditions))
+    roll = _roll_d20(
+        rng, d20_test_penalty(combatant.conditions), exhaustion_save_sources(combatant)
+    )
     natural = roll.kept
+    total = roll.total + (roll_save_bonus(bonus_expr, rng) if bonus_expr else 0)
     is_critical = natural in (1, 20)
-    success = natural == 20 or (natural != 1 and roll.total >= 10)
+    success = natural == 20 or (natural != 1 and total >= 10)
 
     # Mutate the state machine (in-place on a fresh copy via from_dict above).
     outcome = prior_state.apply_save(success, is_critical)
@@ -209,12 +243,16 @@ def roll_death_save(combatant: Combatant, rng: random.Random) -> DeathSaveResult
     events.append(
         DeathSaveRolled(
             target_id=combatant.entity_id,
-            roll_total=roll.total,
+            roll_total=total,
             outcome=roll_outcome,
             running_successes=prior_state.successes,
             running_failures=prior_state.failures,
         )
     )
+
+    if outcome == "stabilized" and is_2014():
+        # PHB 2014: los contadores vuelven a cero al estabilizarse.
+        prior_state.successes = prior_state.failures = 0
 
     # Build the updated combatant.
     updates: dict[str, object] = {}
