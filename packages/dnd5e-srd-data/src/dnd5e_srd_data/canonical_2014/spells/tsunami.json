@@ -89,6 +89,7 @@
     "value": 1
   },
   "components": [
+    "S",
     "V"
   ],
   "concentration": true,

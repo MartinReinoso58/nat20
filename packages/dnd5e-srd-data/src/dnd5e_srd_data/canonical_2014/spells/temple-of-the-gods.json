@@ -104,9 +104,9 @@
   "level": 7,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 5,
     "supply": 0,
-    "value": ""
+    "value": "un s\u00edmbolo sagrado de al menos 5 po"
   },
   "name": "Temple of the Gods (Templo de los dioses)",
   "passive_effects": [],

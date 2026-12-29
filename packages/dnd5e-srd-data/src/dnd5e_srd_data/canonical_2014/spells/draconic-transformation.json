@@ -130,9 +130,9 @@
   "level": 7,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 500,
     "supply": 0,
-    "value": ""
+    "value": "una estatuilla de drag\u00f3n de al menos 500 po"
   },
   "name": "Transformaci\u00f3n drac\u00f3nica (Draconic Transformation)",
   "passive_effects": [],

@@ -50,7 +50,11 @@
         "value": null
       },
       "effects": [],
-      "flags": {},
+      "flags": {
+        "nat20": {
+          "dado_herido": 12
+        }
+      },
       "id": "dnd5eactivity000",
       "img": "",
       "kind": "save",

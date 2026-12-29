@@ -104,9 +104,9 @@
   "level": 6,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 100,
     "supply": 0,
-    "value": ""
+    "value": "una jaula de plata diminuta de 100 po"
   },
   "name": "Soul Cage (Jaula de almas)",
   "passive_effects": [],

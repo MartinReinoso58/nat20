@@ -104,9 +104,9 @@
   "level": 6,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 500,
     "supply": 0,
-    "value": ""
+    "value": "una escama de drag\u00f3n ba\u00f1ada en platino de al menos 500 po"
   },
   "name": "Escudo de platino de Fizban (Fizban's Platinum Shield)",
   "passive_effects": [],

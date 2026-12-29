@@ -135,9 +135,9 @@
   "level": 4,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 400,
     "supply": 0,
-    "value": ""
+    "value": "un cofrecito labrado de piedra y metal de al menos 400 po"
   },
   "name": "Summon Construct (Invocar constructo)",
   "passive_effects": [],

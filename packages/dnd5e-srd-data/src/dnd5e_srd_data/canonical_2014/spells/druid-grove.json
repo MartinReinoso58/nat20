@@ -103,10 +103,10 @@
   "foundry_uuid": "",
   "level": 6,
   "materials": {
-    "consumed": false,
+    "consumed": true,
     "cost": 0,
     "supply": 0,
-    "value": ""
+    "value": "mu\u00e9rdago cortado con una hoz de oro a la luz de la luna llena, que se gasta"
   },
   "name": "Druid Grove (Bosquecillo dru\u00eddico)",
   "passive_effects": [],

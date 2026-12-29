@@ -13,6 +13,10 @@ Ejecutar desde ``packages/dnd5e-srd-data``::
 
     git clone --depth 1 https://github.com/5e-bits/5e-database.git /tmp/5e-database
     uv run python -m tools.listas_conjuros /tmp/5e-database
+
+Para sumar o sacar un conjuro de las tablas de acá sin bajar 5e-database::
+
+    uv run python -m tools.listas_conjuros --ajustar
 """
 
 from __future__ import annotations
@@ -63,6 +67,7 @@ FUERA_DEL_SRD_2014: dict[str, list[str]] = {
         "mass-polymorph",
         "power-word-heal",
         "psychic-scream",
+        "feign-death",
     ],
     "cleric": [
         "toll-the-dead",
@@ -79,6 +84,7 @@ FUERA_DEL_SRD_2014: dict[str, list[str]] = {
         "summon-celestial",
         "temple-of-the-gods",
         "power-word-heal",
+        "feign-death",
     ],
     "druid": [
         "control-flames",
@@ -130,6 +136,8 @@ FUERA_DEL_SRD_2014: dict[str, list[str]] = {
         "whirlwind",
         "befuddlement",
         "tsunami",
+        "feign-death",
+        "maelstrom",
     ],
     "paladin": [
         "ceremony",
@@ -137,7 +145,6 @@ FUERA_DEL_SRD_2014: dict[str, list[str]] = {
         "searing-smite",
         "thunderous-smite",
         "wrathful-smite",
-        "shining-smite",
         "aura-of-vitality",
         "blinding-smite",
         "crusaders-mantle",
@@ -262,6 +269,7 @@ FUERA_DEL_SRD_2014: dict[str, list[str]] = {
         "blade-of-disaster",
         "mass-polymorph",
         "psychic-scream",
+        "arcane-gate",
     ],
     "warlock": [
         "blade-ward",
@@ -324,6 +332,7 @@ FUERA_DEL_SRD_2014: dict[str, list[str]] = {
         "maddening-darkness",
         "blade-of-disaster",
         "psychic-scream",
+        "arcane-gate",
     ],
     "wizard": [
         "blade-ward",
@@ -440,6 +449,8 @@ FUERA_DEL_SRD_2014: dict[str, list[str]] = {
         "invulnerability",
         "mass-polymorph",
         "psychic-scream",
+        "arcane-gate",
+        "feign-death",
     ],
 }
 
@@ -461,7 +472,7 @@ AMPLIADA_TASHA_2014: dict[str, list[str]] = {
         "antipathy-sympathy",
         "prismatic-wall",
     ],
-    "cleric": ["sunbeam"],
+    "cleric": ["sunbeam", "sunburst"],
     "druid": [
         "protection-from-evil-and-good",
         "augury",
@@ -500,8 +511,30 @@ AMPLIADA_TASHA_2014: dict[str, list[str]] = {
         "freezing-sphere",
         "demiplane",
     ],
-    "warlock": ["mislead", "planar-binding", "scrying", "teleportation-circle"],
-    "wizard": [],
+    "warlock": [
+        "mislead",
+        "planar-binding",
+        "scrying",
+        "teleportation-circle",
+        "gate",
+        "weird",
+    ],
+    "wizard": ["augury", "enhance-ability", "speak-with-dead", "divination"],
+}
+
+# Lo que 5e-database trae distinto de las listas del Manual del Jugador 2014.
+AGREGAR_SRD_2014: dict[str, list[str]] = {
+    "bard": ["faerie-fire"],
+    "cleric": ["divination"],
+    "druid": ["meld-into-stone"],
+    # El Castigo marcador del SRD (shining-smite) y el del Manual son el mismo
+    # conjuro: en la lista queda uno (ver ``DUPLICADOS_2014``).
+    "paladin": ["branding-smite"],
+}
+QUITAR_SRD_2014: dict[str, list[str]] = {
+    "cleric": ["arcane-eye"],
+    "druid": ["create-food-and-water"],
+    "paladin": ["shining-smite"],
 }
 
 # Caldero de Tasha: la lista completa del artífice.
@@ -659,15 +692,38 @@ def _listas_srd(db: Path, edicion: str, alias: dict[str, str]) -> dict[str, set[
     return listas
 
 
+def _completar_2014(listas: dict[str, set[str]]) -> dict[str, set[str]]:
+    """Suma a las listas del SRD lo de los libros y corrige sus errores."""
+    for clase, malos in QUITAR_SRD_2014.items():
+        listas.setdefault(clase, set()).difference_update(malos)
+    for tabla in (FUERA_DEL_SRD_2014, AMPLIADA_TASHA_2014, AGREGAR_SRD_2014):
+        for clase, extra in tabla.items():
+            listas.setdefault(clase, set()).update(extra)
+    listas["artificer"] = set(ARTIFICE_2014)
+    return listas
+
+
+def ajustar() -> None:
+    """Aplica las tablas de este archivo al JSON ya generado (no necesita
+    5e-database). No saca lo que se borre de las tablas de los libros: para
+    eso está ``QUITAR_SRD_2014`` o generar de nuevo."""
+    datos = json.loads(SALIDA.read_text(encoding="utf-8"))
+    listas = {c: set(s) for c, s in datos["2014"]["listas"].items()}
+    datos["2014"]["listas"] = {c: sorted(s) for c, s in _completar_2014(listas).items()}
+    _escribir(datos)
+
+
+def _escribir(datos: dict[str, object]) -> None:
+    SALIDA.write_text(
+        json.dumps(datos, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    print(f"escrito {SALIDA}")
+
+
 def generar(db: Path) -> dict[str, object]:
     salida: dict[str, object] = {}
     # ---- 2014
-    listas = _listas_srd(db, "2014", _ALIAS_2014)
-    for clase, extra in FUERA_DEL_SRD_2014.items():
-        listas.setdefault(clase, set()).update(extra)
-    for clase, extra in AMPLIADA_TASHA_2014.items():
-        listas.setdefault(clase, set()).update(extra)
-    listas["artificer"] = set(ARTIFICE_2014)
+    listas = _completar_2014(_listas_srd(db, "2014", _ALIAS_2014))
     niveles = _niveles(db, "2014")
     cantidades: dict[str, dict[str, object]] = {}
     for clase, tabla in niveles.items():
@@ -715,12 +771,10 @@ def generar(db: Path) -> dict[str, object]:
 
 
 def main() -> None:
-    db = Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/5e-database")
-    datos = generar(db)
-    SALIDA.write_text(
-        json.dumps(datos, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8"
-    )
-    print(f"escrito {SALIDA}")
+    if "--ajustar" in sys.argv:
+        ajustar()
+        return
+    _escribir(generar(Path(sys.argv[1] if len(sys.argv) > 1 else "/tmp/5e-database")))
 
 
 if __name__ == "__main__":

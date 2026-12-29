@@ -43,6 +43,15 @@ CORRECCIONES: dict[tuple[str, str], dict[str, Any]] = {
     ("spells", "scorching-ray"): {
         "activities": {0: {"target": {"affects": {"count": "1 + @item.level"}}}}
     },
+    # Duraciones que el corpus dejó sin número.
+    ("spells", "magic-circle"): {"duration": {"value": 1}},
+    ("spells", "animal-messenger"): {"duration": {"value": 24}},
+    # Castigo marcador del SRD (con el nombre de 2024): acción adicional que
+    # prepara el próximo golpe. El daño lo suma el motor al golpear, igual que
+    # con ``branding-smite``; la actividad no puede dañar al lanzador.
+    ("spells", "shining-smite"): {
+        "activities": {0: {"activation": {"type": "bonus"}, "damage": {"parts": []}}}
+    },
 }
 
 

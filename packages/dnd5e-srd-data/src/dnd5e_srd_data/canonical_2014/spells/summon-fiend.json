@@ -135,9 +135,9 @@
   "level": 6,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 600,
     "supply": 0,
-    "value": ""
+    "value": "sangre humanoide dentro de un vial de rub\u00ed de al menos 600 po"
   },
   "name": "Summon Fiend (Invocar infernal)",
   "passive_effects": [],
