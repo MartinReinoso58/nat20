@@ -23,17 +23,15 @@ def _limpiar() -> Iterator[None]:
     set_lib_loader_for_tests(None)
 
 
-@pytest.mark.parametrize(
-    ("loader", "slug", "bono"), [(L14, "ogre", None), (L24, "goblin-warrior", 0)]
-)
-def test_bonificador_segun_la_edicion(
-    tmp_path: Path, loader: BundledAssetLoader, slug: str, bono: int | None
+@pytest.mark.parametrize(("loader", "slug"), [(L14, "ogre"), (L24, "goblin-warrior")])
+def test_los_monstruos_usan_su_perfil(
+    tmp_path: Path, loader: BundledAssetLoader, slug: str
 ) -> None:
     set_lib_loader_for_tests(loader)
     state = BridgeState(homebrew_path=tmp_path / "homebrew.json")
     state.loader = loader
     specs, _ = _build_encounter_specs(state, [slug])
-    assert specs[0].attack_bonus == bono
+    assert specs[0].attack_bonus is None
 
 
 @pytest.mark.parametrize(

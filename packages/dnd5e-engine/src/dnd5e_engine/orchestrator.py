@@ -3276,6 +3276,12 @@ def _resolve_monster_cast(
     cover_origin: str | None = None
     slot_level = activity.spell.level if activity.spell.level is not None else spell.level
     spellcasting_ability = activity.spell.ability or current.spellcasting_ability
+    if not spellcasting_ability and current.attack_bonus is None:
+        # The stat block casts but its data names no ability (2024 Mummy Lord's
+        # Dread Command): its best mental score, never the flat DC 8.
+        spellcasting_ability = max(
+            ("int", "wis", "cha"), key=lambda a: ability_modifier_of(current, cast("Ability", a))
+        )
 
     if is_2014() and _counterspell_2014(live, current.entity_id, slot_level):
         _emit(

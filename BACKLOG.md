@@ -266,8 +266,8 @@ counts are pinned by `packages/dnd5e-engine/tests/test_capability_matrix.py`.
   1d6 + 2. Only a transformed creature gets its stat block's real numbers
   (`StatBlockMagnitudes`); giving them to every template monster re-pins
   every template-monster fixture. A host opts in with
-  `attack_bonus=None`, which reads the stat block; the bridge does so in its
-  2014 mode, and in 2024 it still passes +0.
+  `attack_bonus=None`, which reads the stat block; the bridge does so in
+  both editions.
   (`packages/dnd5e-engine/src/dnd5e_engine/activities/build_context.py::_attack_bonus_override`,
   `packages/nat20-bridge/src/nat20_bridge/routes_combat.py::_build_encounter_specs`)
 
