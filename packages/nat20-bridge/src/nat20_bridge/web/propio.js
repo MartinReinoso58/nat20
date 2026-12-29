@@ -9,7 +9,7 @@ const CATEGORIAS = {
   subclasses: { nombre: "Subclase", seccion: "subclases", lista: () => S.catalogo.clases.flatMap((c) => c.subclases) },
   backgrounds: { nombre: "Trasfondo", seccion: "trasfondos", lista: () => S.catalogo.trasfondos },
   feats: { nombre: "Dote", seccion: "dotes", lista: () => S.catalogo.dotes },
-  spells: { nombre: "Conjuro", seccion: "conjuros", lista: () => S.catalogo.conjuros },
+  spells: { nombre: "Conjuro", seccion: "conjuros", lista: () => S.catalogo.conjuros.filter((c) => !c.repetido) },
   items: { nombre: "Objeto", seccion: "objetos", lista: () => S.catalogo.objetos },
   monsters: { nombre: "Monstruo", seccion: "monstruos", lista: () => (K.extra ? K.extra.monstruos : []) },
   conditions: { nombre: "Estado", seccion: "estados", lista: () => (K.extra ? K.extra.estados : []), soloEdicion: true },

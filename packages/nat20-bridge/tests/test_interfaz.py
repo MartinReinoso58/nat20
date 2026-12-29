@@ -324,3 +324,26 @@ def test_consulta_maniobras_opciones_y_reglas(c2014: TestClient) -> None:
     agot = c2014.get("/v1/interfaz/ficha/regla/agotamiento").json()
     assert "velocidad a la mitad" in agot["secciones"][0]["filas"][0]["descripcion"]
     assert c2014.get("/v1/interfaz/ficha/regla/nada").status_code == 404
+
+
+def test_castigo_marcador_repetido_queda_marcado(tmp_path: Path) -> None:
+    from nat20_bridge.app import create_app
+    from nat20_bridge.state import BridgeState
+
+    c = TestClient(
+        create_app(BridgeState(homebrew_path=tmp_path / "h.json", default_edition="2014"))
+    )
+    conj = {f["slug"]: f for f in c.get("/v1/interfaz/catalogo").json()["conjuros"]}
+    assert conj["shining-smite"]["repetido"] is True
+    assert conj["branding-smite"]["repetido"] is False
+
+
+def test_armadura_sin_competencia_en_la_hoja(tmp_path: Path) -> None:
+    from nat20_bridge.app import create_app
+    from nat20_bridge.state import BridgeState
+
+    c = TestClient(
+        create_app(BridgeState(homebrew_path=tmp_path / "h.json", default_edition="2014"))
+    )
+    build = {"species_slug": "human", "classes": {"wizard": 1}, "equipment": ["plate-armor"]}
+    assert c.post("/v1/interfaz/hoja", json={"build": build}).json()["member"]["untrained_armor"]

@@ -1039,6 +1039,10 @@ class _Laboratorio:
                 encounter=encuentro,
                 grid_scene=escena,
                 rng_seed=semilla,
+                # A la vista, el turno lo cierra el jugador con «Terminar
+                # turno»: atacar no lo termina, y quedan el movimiento y la
+                # acción adicional.
+                manual_turn_end=True,
             )
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=error_es(exc)) from exc
