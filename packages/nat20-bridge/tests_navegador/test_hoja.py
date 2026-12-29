@@ -88,7 +88,7 @@ def test_subir_de_nivel(pagina, crear, motor):
     pagina.locator(".boton-subir").click()
     pagina.locator(".tarjeta-opcion", has_text="Guerrero 2").click()
     paso(pagina, "Listo")
-    pagina.get_by_role("button", name="Ver la hoja completa").click()
+    pagina.get_by_role("button", name="Terminar y guardar").click()
     expect(pagina.locator(".pestanas")).to_be_visible()
     esperar_calculo(pagina)
     assert motor.get(f"/v1/personajes/{pid}").json()["datos"]["build"]["classes"] == {"fighter": 2}

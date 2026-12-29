@@ -31,6 +31,7 @@ def test_armar_un_personaje_entero(pagina, motor):
     esperar_calculo(pagina)
     pagina.locator("[data-panel=creador] input[type=text]").fill("Tordek")
     paso(pagina, "Raza")
+    pagina.locator("summary", has_text="Enano ·").click()
     _elegir(pagina, "Enano de las colinas")
     paso(pagina, "Clase")
     _elegir(pagina, "Guerrero")
