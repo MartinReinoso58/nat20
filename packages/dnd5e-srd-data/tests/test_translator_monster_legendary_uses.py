@@ -24,7 +24,7 @@ def _translate(path: Path) -> Monster:
 
 
 def test_translator_reads_legres_and_legact_max(tmp_path: Path) -> None:
-    doc = yaml.safe_load((FIXTURE / "monsters" / "mage-lite.yml").read_text())
+    doc = yaml.safe_load((FIXTURE / "monsters" / "mage-lite.yml").read_text(encoding="utf-8"))
     doc["system"]["resources"] = {
         "legact": {"max": 3, "spent": 0},
         "legres": {"max": 4, "spent": 0},
@@ -38,7 +38,7 @@ def test_translator_reads_legres_and_legact_max(tmp_path: Path) -> None:
 
 def test_translator_maps_zero_or_absent_pools_to_none(tmp_path: Path) -> None:
     assert _translate(FIXTURE / "monsters" / "goblin.yml").legendary_resistance_uses is None
-    doc = yaml.safe_load((FIXTURE / "monsters" / "mage-lite.yml").read_text())
+    doc = yaml.safe_load((FIXTURE / "monsters" / "mage-lite.yml").read_text(encoding="utf-8"))
     doc["system"]["resources"] = {"legact": {"max": 0}, "legres": {"max": 0}}
     path = tmp_path / "mage-lite.yml"
     path.write_text(yaml.safe_dump(doc))

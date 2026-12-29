@@ -78,7 +78,9 @@ def test_referenced_repo_docs_exist() -> None:
     referenced: set[str] = set()
     for path in PY_FILES:
         referenced.update(
-            re.findall(r"(?:docs/[A-Za-z0-9_./-]+\.md|BACKLOG\.md)", path.read_text())
+            re.findall(
+                r"(?:docs/[A-Za-z0-9_./-]+\.md|BACKLOG\.md)", path.read_text(encoding="utf-8")
+            )
         )
     missing = sorted(ref for ref in referenced if not (REPO_ROOT / ref).is_file())
     assert not missing, f"source references documentation that does not exist: {missing}"

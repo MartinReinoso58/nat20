@@ -66,7 +66,7 @@ HERO = "char:hero"
 FOE = "mon:foe"
 LEVELS = range(1, 21)
 CANONICAL = Path(__file__).resolve().parents[2] / "dnd5e-srd-data/src/dnd5e_srd_data/canonical"
-BACKLOG = (Path(__file__).resolve().parents[3] / "BACKLOG.md").read_text()
+BACKLOG = (Path(__file__).resolve().parents[3] / "BACKLOG.md").read_text(encoding="utf-8")
 # Every modifier differs, so a value read from the wrong ability shows:
 # STR -1, DEX +1, CON +2, INT +0, WIS +3, CHA +1 (CHA 12 gives +1 too, so 13).
 SCORES = AbilityScores(

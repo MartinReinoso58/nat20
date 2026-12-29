@@ -45,7 +45,9 @@ def test_translator_fills_the_unarmed_strike_base_damage() -> None:
 
 @needs_raw
 def test_the_rules_glossary_grounds_the_correction() -> None:
-    glossary = (PACKS / "content24" / "appendices" / "rules-glossary.yml").read_text()
+    glossary = (PACKS / "content24" / "appendices" / "rules-glossary.yml").read_text(
+        encoding="utf-8"
+    )
     text = re.sub(r"\s+", " ", glossary)
     assert "Bludgeoning damage equal to 1 plus your Strength modifier" in text
 
