@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 
 import pytest
@@ -73,3 +74,26 @@ def test_con_partida_abierta_no_cambian_las_reglas(pagina, partida):
     pagina.locator("header [data-edicion='2024']").click()
     expect(pagina.locator("#aviso")).to_be_visible()
     expect(pagina.locator("header [data-edicion='2014']")).to_have_class("activo")
+
+
+def test_primera_campana_llega_hasta_el_link(pagina, motor):
+    """Desde cero, con un solo botón. Así empieza quien nunca abrió una partida."""
+    motor.put("/v1/sala/anfitrion", json={"nombre": "Martin"}).raise_for_status()
+    # Acá no hay internet: se abre igual, pero sin salir a buscar el link.
+    pagina.route(
+        "**/v1/sala/abrir",
+        lambda r: r.continue_(
+            post_data=json.dumps({**r.request.post_data_json, "internet": False})
+        ),
+    )
+    pagina.goto("/anfitrion.html")
+    try:
+        pagina.get_by_label("Nombre de la campaña").fill("Desde cero")
+        pagina.get_by_role("button", name="Crear y abrir partida").click()
+        expect(pagina.get_by_text("Tu link va a aparecer acá")).to_be_visible()
+        expect(pagina.get_by_role("button", name="Entrar a la partida")).to_be_visible()
+    finally:
+        motor.post("/v1/sala/cerrar")
+        for c in motor.get("/v1/sala").json()["campanas"]:
+            if c["nombre"] == "Desde cero":
+                motor.delete(f"/v1/sala/campanas/{c['id']}")

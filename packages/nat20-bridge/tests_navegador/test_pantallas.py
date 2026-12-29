@@ -90,7 +90,10 @@ def test_compendio_secciones_y_fichas(pagina, motor, edicion):
     for i in range(pagina.locator(".comp-secciones a").count()):
         pagina.locator(".comp-secciones a").nth(i).click()
         pagina.wait_for_load_state("networkidle")
-        pagina.locator(".comp-item").first.click()
+        familia = pagina.locator(".comp-familia:not([open]) summary")
+        if familia.count():
+            familia.first.click()
+        pagina.locator(".comp-item:visible").first.click()
         expect(pagina.locator(".comp-ficha h3")).to_be_visible()
 
 
@@ -306,3 +309,44 @@ def test_ayuda(pagina):
             pagina.wait_for_function(
                 "k => document.querySelectorAll('.ayuda-paso img')[k].naturalWidth > 0", arg=k
             )
+
+
+@pytest.mark.parametrize(
+    "ajustes", [{"hp_max": 0, "ac": 0, "base_speed": 0}, {"ac": 45}, {"hp_max": 0}]
+)
+def test_ajustes_a_mano_raros_no_traban_hoja_ni_laboratorio(pagina, crear, ajustes):
+    """Pasó de verdad: con un 0 a mano, ni la hoja ni los combates andaban."""
+    pid = crear("Torrick", datos={"ajustes": ajustes}, classes={"fighter": 3})
+    abrir(pagina, f"#pj/{pid}")
+    abrir(pagina, "#lab")
+    pagina.locator(".lab-grupo input[type=checkbox], input[type=checkbox]").first.check()
+    pagina.get_by_placeholder("Buscar monstruo…").fill("goblin")
+    pagina.locator(".lab-enemigos .resultado button").first.click()
+    pagina.locator(".lab-veces").fill("5")
+    pagina.get_by_role("button", name="Simular", exact=True).click()
+    expect(pagina.get_by_text("Resultado de 5 combates")).to_be_visible(timeout=30000)
+    pagina.get_by_role("button", name="Combate a la vista").click()
+    expect(pagina.get_by_role("button", name="Terminar combate")).to_be_visible()
+
+
+@pytest.mark.parametrize(
+    "malo",
+    [
+        {"species_slug": None},
+        {"species_slug": "hb-borrada"},
+        {"equipment": ["plate-armor", "chain-mail"]},
+    ],
+)
+def test_laboratorio_dice_que_personaje_falla(motor, crear, malo):
+    crear("Torrick", **malo)
+    pj = motor.get("/v1/personajes").json()["personajes"][0]
+    datos = motor.get(f"/v1/personajes/{pj['id']}").json()["datos"]
+    pedido = {
+        "personajes": [{"nombre": "Torrick", "datos": datos}],
+        "monstruos": [{"slug": "goblin", "cantidad": 1}],
+        "veces": 2,
+    }
+    r = motor.post("/v1/laboratorio/simular", json=pedido)
+    assert r.status_code == 422, r.text
+    assert "Torrick" in r.json()["detail"]
+    assert "unknown" not in r.text and "more than one" not in r.text

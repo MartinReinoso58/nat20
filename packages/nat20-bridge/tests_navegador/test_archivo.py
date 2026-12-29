@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import json
+import re
 from pathlib import Path
 
 import httpx
@@ -78,7 +79,7 @@ def test_lo_cargado_sale_en_su_seccion(pagina, motor, tipo, nombre):
     assert _pedir(motor, "cargar", EJEMPLO).status_code == 200
     abrir(pagina, f"#compendio/{tipo}")
     pagina.locator("#vista input[type=search]").first.fill(nombre)
-    pagina.locator("#vista").get_by_text(nombre, exact=True).first.click()
+    pagina.locator("#vista .comp-item").filter(has_text=nombre).first.click()
     expect(pagina.locator("#vista .ficha").first).to_contain_text(nombre)
 
 
@@ -245,6 +246,6 @@ def test_personaje_nuevo_con_clase_cargada(pagina, motor, crear):
     pagina.goto(f"/#crear/{pid}")
     esperar_calculo(pagina)
     paso(pagina, "Clase")
-    pagina.get_by_role("option", name="Cartomante", exact=True).click()
+    pagina.get_by_role("option", name=re.compile("^Cartomante")).click()
     esperar_calculo(pagina)
     expect(pagina.locator(".error-motor")).to_be_hidden()

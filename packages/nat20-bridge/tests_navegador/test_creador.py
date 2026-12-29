@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 from ayudas import (
     abrir,
     buscar_equipo,
@@ -21,7 +23,9 @@ def _matriz(pag):
 
 
 def _elegir(pag, texto):
-    pag.locator(".selector-ficha").first.get_by_role("option", name=texto, exact=True).click()
+    pag.locator(".selector-ficha").first.get_by_role(
+        "option", name=re.compile(f"^{re.escape(texto)}")
+    ).first.click()
 
 
 def test_armar_un_personaje_entero(pagina, motor):
