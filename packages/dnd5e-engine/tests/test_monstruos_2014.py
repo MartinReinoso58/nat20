@@ -26,8 +26,9 @@ def _e2014() -> Iterator[None]:
 
 def test_lista_2014() -> None:
     slugs = set(L14.list_slugs("monsters"))
-    # SRD 5.1 + los 9 espíritus del Caldero de Tasha + el espíritu dracónico (Fizban).
-    assert len(slugs) == 324 + 9 + 1
+    # SRD 5.1 + los 9 espíritus del Caldero de Tasha + el espíritu dracónico (Fizban)
+    # + las criaturas del Manual de Monstruos que el SRD no trae.
+    assert len(slugs) == 324 + 9 + 1 + 111
     # Monstruos con nombre 2014 que en 2024 cambiaron o no están.
     assert {"goblin", "orc", "hobgoblin", "kobold", "androsphinx"} <= slugs
     assert "goblin-warrior" not in slugs

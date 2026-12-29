@@ -1,0 +1,484 @@
+{
+  "ability_scores": {
+    "cha": 14,
+    "con": 24,
+    "dex": 12,
+    "int": 12,
+    "str": 23,
+    "wis": 13
+  },
+  "ac": 18,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "utility",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "self",
+            "value": null
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "Makes two [[/item Maul]] attacks or two [[/item Fist]] attacks.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Multiattack",
+      "recharge": null,
+      "slug": "multiattack",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 4,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "bludgeoning"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]]. Si el objetivo es una criatura Enorme o m\u00e1s peque\u00f1a, debe superar una salvaci\u00f3n de Fuerza CD 18 o quedar\u00e1 derribada.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Maul",
+      "recharge": null,
+      "slug": "maul",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 8,
+                "number": 2,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "bludgeoning"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Fist",
+      "recharge": null,
+      "slug": "fist",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Neutral Evil",
+  "condition_immunities": [
+    "petrified"
+  ],
+  "cr": 11.0,
+  "creature_size": "large",
+  "creature_type": "elemental",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Genio de la tierra, codicioso y vanidoso, que comercia con gemas y con esclavos. Atraviesa la roca como si nadara.",
+  "hp": 187,
+  "hp_dice": "15d10 + 105",
+  "lair_actions": [],
+  "languages": [
+    "terrano"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": 30,
+    "climb": null,
+    "fly": 30,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Dao",
+  "proficiency_bonus": 4,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": 6,
+    "con": null,
+    "dex": null,
+    "int": 5,
+    "str": null,
+    "wis": 5
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 120,
+    "passive_perception": 11,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "dao",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Excava por tierra y piedra que no sean m\u00e1gicas ni est\u00e9n trabajadas sin alterar el material que atraviesa.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Earth Glide",
+      "recharge": null,
+      "slug": "earth-glide",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Al morir se deshace en polvo de cristal y solo queda el equipo que llevaba.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Elemental Demise",
+      "recharge": null,
+      "slug": "elemental-demise",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Lanza con Carisma (CD 14, +6 al golpe con conjuros) sin componentes materiales. A voluntad: detectar el bien y el mal, detectar magia y moldear la piedra. Tres veces al d\u00eda cada uno: don de lenguas, mover la tierra y pasamuros. Una vez al d\u00eda cada uno: asesino fantasmal, conjurar elemental (solo de tierra), desplazamiento entre planos, forma gaseosa, invisibilidad y muro de piedra.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Innate Spellcasting",
+      "recharge": null,
+      "slug": "innate-spellcasting",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las salvaciones de Fuerza y Destreza contra los efectos que lo derribar\u00edan.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Sure-Footed",
+      "recharge": null,
+      "slug": "sure-footed",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

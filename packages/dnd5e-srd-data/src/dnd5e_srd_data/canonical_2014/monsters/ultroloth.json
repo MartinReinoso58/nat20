@@ -1,0 +1,384 @@
+{
+  "ability_scores": {
+    "cha": 19,
+    "con": 18,
+    "dex": 16,
+    "int": 18,
+    "str": 16,
+    "wis": 15
+  },
+  "ac": 19,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "utility",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "self",
+            "value": null
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "Makes three [[/item Longsword]] attacks. Tambi\u00e9n puede usar su Mirada hipn\u00f3tica.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Multiattack",
+      "recharge": null,
+      "slug": "multiattack",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 8,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "slashing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]]. Si la usa a dos manos cuerpo a cuerpo, el primer da\u00f1o es 8 (1d10 + 3) de da\u00f1o cortante.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Longsword",
+      "recharge": null,
+      "slug": "longsword",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Elige a una criatura a 30 pies o menos que vea y que pueda verlo. Debe superar una salvaci\u00f3n de Sabidur\u00eda CD 17 o quedar\u00e1 hechizada y aturdida hasta el final del pr\u00f3ximo turno del ultroloth. Quien la supera o se libra es inmune durante 24 horas.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Hypnotic Gaze",
+      "recharge": null,
+      "slug": "hypnotic-gaze",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Se teletransporta, con el equipo que lleve, a un espacio libre que vea a 60 pies o menos.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Teleport",
+      "recharge": null,
+      "slug": "teleport",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Neutral Evil",
+  "condition_immunities": [
+    "charmed",
+    "frightened",
+    "poisoned"
+  ],
+  "cr": 13.0,
+  "creature_size": "medium",
+  "creature_type": "fiend",
+  "damage_immunities": [
+    "acid",
+    "poison"
+  ],
+  "damage_resistances": [
+    "bludgeoning",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing",
+    "slashing"
+  ],
+  "damage_vulnerabilities": [],
+  "description": "General de los yugoloths, de piel gris y rostro liso con dos ojos ovalados que brillan. Dirige ej\u00e9rcitos sin tomar partido.",
+  "hp": 153,
+  "hp_dice": "18d8 + 72",
+  "lair_actions": [],
+  "languages": [
+    "abisal",
+    "infernal",
+    "telepat\u00eda 120 pies"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 60,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Ultroloth",
+  "proficiency_bonus": 5,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": 17,
+    "tremorsense": null,
+    "truesight": 120
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": 9,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 7,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": 8,
+    "survival": null
+  },
+  "slug": "ultroloth",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Lanza con Carisma (CD 17) sin componentes materiales. A voluntad: alterar el propio aspecto, clarividencia, detectar magia, detectar pensamientos, disipar magia, invisibilidad (solo \u00e9l mismo), oscuridad y sugesti\u00f3n. Tres veces al d\u00eda cada uno: muro de fuego, puerta dimensional y terror. Una vez al d\u00eda cada uno: sugesti\u00f3n en masa y tormenta de fuego.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Innate Spellcasting",
+      "recharge": null,
+      "slug": "innate-spellcasting",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las salvaciones contra conjuros y otros efectos m\u00e1gicos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "magic_resistance",
+      "name": "Magic Resistance",
+      "recharge": null,
+      "slug": "magic-resistance",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Sus ataques con arma cuentan como m\u00e1gicos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Magic Weapons",
+      "recharge": null,
+      "slug": "magic-weapons",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

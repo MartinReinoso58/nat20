@@ -233,8 +233,8 @@ def accion_en_espanol(loader: AssetLoader, monstruo: str, accion: Any) -> str:
     edicion = str(getattr(loader, "edition", "2024"))
     es = accion_es(edicion, monstruo, accion.name)
     original = _original(edicion, "monsters", monstruo)
-    if not es or original is None:
-        return texto
+    if not es or original is None or original.provenance.source == "homebrew":
+        return texto  # lo cargado de los libros ya viene en español
     generica = "|" not in _clave_accion(edicion, monstruo, accion.name)
     if generica and (accion.name.lower() == "multiattack" or not _mismos_numeros(es, texto)):
         # 2014: la traducción es un rasgo genérico por nombre; solo sirve si

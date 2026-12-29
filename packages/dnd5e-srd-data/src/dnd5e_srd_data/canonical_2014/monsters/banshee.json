@@ -1,0 +1,286 @@
+{
+  "ability_scores": {
+    "cha": 17,
+    "con": 10,
+    "dex": 14,
+    "int": 12,
+    "str": 1,
+    "wis": 11
+  },
+  "ac": 12,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "dex",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "spell",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 3,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "necrotic"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Corrupting Touch",
+      "recharge": null,
+      "slug": "corrupting-touch",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Cada criatura que no sea muerto viviente, est\u00e9 a 60 pies o menos y pueda verla debe superar una salvaci\u00f3n de Sabidur\u00eda CD 13 o quedar\u00e1 asustada durante 1 minuto. Repite la salvaci\u00f3n al final de cada uno de sus turnos, con desventaja si tiene a la banshee a la vista. Quien la supera o deja de estar asustado es inmune a esta visi\u00f3n durante 24 horas.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Horrifying Visage",
+      "recharge": null,
+      "slug": "horrifying-visage",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Solo puede usarlo si no le da la luz del sol, y no afecta a muertos vivientes ni a aut\u00f3matas. Cada criatura a 30 pies o menos que la oiga debe hacer una salvaci\u00f3n de Constituci\u00f3n CD 13. Quien falla baja a 0 puntos de golpe. Quien la supera recibe 10 (3d6) de da\u00f1o ps\u00edquico.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Wail",
+      "recharge": null,
+      "slug": "wail",
+      "uses_per_day": 1
+    }
+  ],
+  "alignment": "Chaotic Evil",
+  "condition_immunities": [
+    "charmed",
+    "exhaustion",
+    "frightened",
+    "grappled",
+    "paralyzed",
+    "petrified",
+    "poisoned",
+    "prone",
+    "restrained"
+  ],
+  "cr": 4.0,
+  "creature_size": "medium",
+  "creature_type": "undead",
+  "damage_immunities": [
+    "cold",
+    "necrotic",
+    "poison"
+  ],
+  "damage_resistances": [
+    "acid",
+    "bludgeoning",
+    "fire",
+    "lightning",
+    "piercing",
+    "slashing",
+    "thunder"
+  ],
+  "damage_vulnerabilities": [],
+  "description": "Esp\u00edritu lloroso de una elfa que us\u00f3 su belleza para el mal. Est\u00e1 atada al lugar donde muri\u00f3 y odia todo lo que sigue vivo.",
+  "hp": 58,
+  "hp_dice": "13d8",
+  "lair_actions": [],
+  "languages": [
+    "com\u00fan",
+    "elfo"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 40,
+    "hover": true,
+    "swim": null,
+    "walk": 0
+  },
+  "name": "Banshee",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": 5,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": 2
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": 10,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "banshee",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Percibe por magia si hay criaturas vivas en 5 millas a la redonda y en qu\u00e9 direcci\u00f3n est\u00e1n, aunque no el punto exacto. No nota a muertos vivientes ni a aut\u00f3matas.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Detect Life",
+      "recharge": null,
+      "slug": "detect-life",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Atraviesa criaturas y objetos como si fueran terreno dif\u00edcil. Si termina el turno dentro de un objeto recibe 5 (1d10) de da\u00f1o de fuerza.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "incorporeal_movement",
+      "name": "Incorporeal Movement",
+      "recharge": null,
+      "slug": "incorporeal-movement",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

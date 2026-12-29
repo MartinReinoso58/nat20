@@ -1,0 +1,386 @@
+{
+  "ability_scores": {
+    "cha": 18,
+    "con": 12,
+    "dex": 14,
+    "int": 13,
+    "str": 10,
+    "wis": 17
+  },
+  "ac": 16,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "utility",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "self",
+            "value": null
+          },
+          "roll": {
+            "formula": "",
+            "name": "",
+            "prompt": false,
+            "visible": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "Makes two [[/item Scourge]] attacks.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Multiattack",
+      "recharge": null,
+      "slug": "multiattack",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "dex",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "piercing"
+                ]
+              },
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 5,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "poison"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Scourge",
+      "recharge": null,
+      "slug": "scourge",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Intenta traer a una yochlol con un 30 % de probabilidad. Si no lo consigue, sufre 5 (1d10) de da\u00f1o ps\u00edquico. Si lo consigue, la yochlol aparece a 60 pies o menos, act\u00faa como aliada, no puede invocar a otros demonios y se queda 10 minutos, hasta que la sacerdotisa muera o hasta que la despida con una acci\u00f3n.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Summon Demon",
+      "recharge": null,
+      "slug": "summon-demon",
+      "uses_per_day": 1
+    }
+  ],
+  "alignment": "Neutral Evil",
+  "condition_immunities": [],
+  "cr": 8.0,
+  "creature_size": "medium",
+  "creature_type": "humanoid",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Cl\u00e9riga de la Reina Ara\u00f1a que manda en su casa drow y castiga cualquier debilidad en nombre de la diosa.",
+  "hp": 71,
+  "hp_dice": "13d8 + 13",
+  "lair_actions": [],
+  "languages": [
+    "elfo",
+    "infracom\u00fan"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Drow Priestess of Lolth",
+  "proficiency_bonus": 3,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": 7,
+    "con": 4,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": 6
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 120,
+    "passive_perception": 16,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": 6,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 6,
+    "performance": null,
+    "persuasion": null,
+    "religion": 4,
+    "sleight_of_hand": null,
+    "stealth": 5,
+    "survival": null
+  },
+  "slug": "drow-priestess-of-lolth",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las salvaciones para no quedar hechizado, y la magia no puede dormirlo.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Fey Ancestry",
+      "recharge": null,
+      "slug": "fey-ancestry",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Lanza con Carisma (CD 15) sin componentes materiales. A voluntad: luces danzantes. Una vez al d\u00eda cada uno: fuego fe\u00e9rico, levitar (solo ella misma) y oscuridad.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Innate Spellcasting",
+      "recharge": null,
+      "slug": "innate-spellcasting",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Es una lanzadora de nivel 10 que usa Sabidur\u00eda (CD 14, +6 al golpe con conjuros). Conjuros de cl\u00e9rigo preparados. Trucos: gu\u00eda, piedad con los moribundos, resistencia, rociada venenosa y taumaturgia. Nivel 1 (4 espacios): curar heridas, detectar venenos y enfermedades, encantar animal y rayo nauseabundo. Nivel 2 (3 espacios): protecci\u00f3n contra veneno, restablecimiento menor y telara\u00f1a. Nivel 3 (3 espacios): conjurar animales (2 ara\u00f1as gigantes) y disipar magia. Nivel 4 (3 espacios): adivinaci\u00f3n y libertad de movimiento. Nivel 5 (2 espacios): curar heridas en masa y plaga de insectos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Spellcasting",
+      "recharge": null,
+      "slug": "spellcasting",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Bajo la luz del sol tiene desventaja en las tiradas de ataque y en las pruebas de Sabidur\u00eda (Percepci\u00f3n) que dependan de la vista.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "sunlight_sensitivity",
+      "name": "Sunlight Sensitivity",
+      "recharge": null,
+      "slug": "sunlight-sensitivity",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

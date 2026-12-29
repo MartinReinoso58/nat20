@@ -1,0 +1,492 @@
+{
+  "ability_scores": {
+    "cha": 19,
+    "con": 14,
+    "dex": 14,
+    "int": 19,
+    "str": 10,
+    "wis": 15
+  },
+  "ac": 19,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "on_save": "none",
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 8,
+                "number": 10,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "save",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "120"
+          },
+          "save": {
+            "ability": [
+              "dex"
+            ],
+            "dc": {
+              "calculation": "",
+              "formula": "17"
+            },
+            "ignore_cover": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "special": "",
+              "type": "creature"
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "Una criatura que vea a 120 pies o menos hace una salvaci\u00f3n de Destreza CD 17: recibe 45 (10d8) de da\u00f1o de fuerza si la falla, y nada si la supera. Dispara tres rayos al azar, sin repetir, contra uno, dos o tres objetivos que vea a 120 pies o menos. Todas las salvaciones tienen CD 17. En el combate autom\u00e1tico se resuelve el rayo desintegrador como t\u00e9rmino medio, y los dem\u00e1s se aplican a mano.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Eye Rays",
+      "recharge": null,
+      "slug": "eye-rays",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Tira 1d10. 1, cautivador: Sabidur\u00eda o hechizado 1 hora o hasta que lo da\u00f1e. 2, paralizador: Constituci\u00f3n o paralizado 1 minuto. 3, aterrador: Sabidur\u00eda o asustado 1 minuto. 4, ralentizador: Destreza o velocidad a la mitad, sin reacciones y con acci\u00f3n o acci\u00f3n adicional, pero no ambas, durante 1 minuto. 5, debilitador: Constituci\u00f3n, 36 (8d8) de da\u00f1o necr\u00f3tico o la mitad. 6, telequin\u00e9tico: Fuerza o lo mueve hasta 30 pies y lo deja apresado hasta su pr\u00f3ximo turno. Tambi\u00e9n mueve objetos de hasta 300 libras. 7, somn\u00edfero: Sabidur\u00eda o inconsciente 1 minuto. No afecta a aut\u00f3matas ni a muertos vivientes. 8, petrificador: Destreza o apresado, y petrificado si vuelve a fallar al final de su pr\u00f3ximo turno. 9, desintegrador: Destreza o 45 (10d8) de da\u00f1o de fuerza, y polvo si llega a 0. 10, mortal: Destreza o 55 (10d10) de da\u00f1o necr\u00f3tico, y muere si llega a 0. Los efectos de 1 minuto permiten repetir la salvaci\u00f3n al final de cada turno, salvo el somn\u00edfero, que termina con da\u00f1o o si alguien lo despierta.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Eye Rays: Effects",
+      "recharge": null,
+      "slug": "eye-rays-effects",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 4,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "piercing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Bite",
+      "recharge": null,
+      "slug": "bite",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Lawful Evil",
+  "condition_immunities": [
+    "charmed",
+    "exhaustion",
+    "paralyzed",
+    "petrified",
+    "poisoned",
+    "prone"
+  ],
+  "cr": 14.0,
+  "creature_size": "large",
+  "creature_type": "undead",
+  "damage_immunities": [
+    "poison"
+  ],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Contemplador que so\u00f1\u00f3 con vencer a la muerte y despert\u00f3 convertido en un cr\u00e1neo flotante. Su ojo central impide curarse y levanta zombis.",
+  "hp": 187,
+  "hp_dice": "25d10 + 50",
+  "lair_actions": [],
+  "languages": [
+    "habla de las profundidades",
+    "infracom\u00fan"
+  ],
+  "legendary_action_uses": 3,
+  "legendary_actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "on_save": "none",
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 8,
+                "number": 10,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "force"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "save",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "120"
+          },
+          "save": {
+            "ability": [
+              "dex"
+            ],
+            "dc": {
+              "calculation": "",
+              "formula": "17"
+            },
+            "ignore_cover": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "special": "",
+              "type": "creature"
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "Una criatura que vea a 120 pies o menos hace una salvaci\u00f3n de Destreza CD 17: recibe 45 (10d8) de da\u00f1o de fuerza si la falla, y nada si la supera. Usa un rayo ocular al azar. En el combate autom\u00e1tico se resuelve el rayo desintegrador.",
+      "kind": "legendary",
+      "legendary_cost": 1,
+      "mechanic": null,
+      "name": "Eye Ray",
+      "recharge": null,
+      "slug": "eye-ray",
+      "uses_per_day": null
+    }
+  ],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 20,
+    "hover": true,
+    "swim": null,
+    "walk": 0
+  },
+  "name": "Death Tyrant",
+  "proficiency_bonus": 5,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": 9,
+    "con": 7,
+    "dex": null,
+    "int": 9,
+    "str": 5,
+    "wis": 7
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 120,
+    "passive_perception": 22,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 12,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "death-tyrant",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Su ojo central emite un cono invisible de 150 pies. Al empezar cada uno de sus turnos decide hacia d\u00f3nde apunta y si est\u00e1 activo. Dentro del cono nadie recupera puntos de golpe, y el humanoide que muera all\u00ed se levanta al final de su pr\u00f3ximo turno como zombi a sus \u00f3rdenes, conservando su puesto en la iniciativa, si el cuerpo no fue destruido.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Negative Energy Cone",
+      "recharge": null,
+      "slug": "negative-energy-cone",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}
