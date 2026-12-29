@@ -527,7 +527,7 @@ def ficha_trasfondo(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
                 en_espanol(
                     loader, "feats", bg.starting_feat_slug, feat.description if feat else ""
                 ),
-                600,
+                4000,
             ),
         }
     return {
