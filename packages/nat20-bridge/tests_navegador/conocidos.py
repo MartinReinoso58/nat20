@@ -11,5 +11,4 @@ CONOCIDOS: dict[str, str] = {
     "test_laboratorio_pega_como_dice_el_manual": _LAB,
     "test_todos_los_monstruos_llevan_su_bonificador": _LAB,
     "test_las_salvaciones_piden_la_cd_de_la_ficha": "44: la CD de los monstruos da siempre 8",
-    "test_mapa_pide_la_cd_de_la_ficha[2024]": "47: monstruo de óxido, antenas: CD 10 y es 11",
 }
