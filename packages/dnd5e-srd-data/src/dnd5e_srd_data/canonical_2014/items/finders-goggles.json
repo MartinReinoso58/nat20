@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a creature with the Mark of Finding",
   "cost_gp": null,
-  "description": "Ventaja en Perspicacia y Supervivencia para rastrear; lanza encontrar objeto.",
+  "description": "+1d4 a Perspicacia; una vez por d\u00eda identificas a quien toc\u00f3 un objeto y lanzas localizar criatura. Requiere la Marca del Hallazgo.",
   "item_kind": "magic_item",
   "name": "Finder's Goggles (Gafas de hallador)",
   "passive_effects": [],

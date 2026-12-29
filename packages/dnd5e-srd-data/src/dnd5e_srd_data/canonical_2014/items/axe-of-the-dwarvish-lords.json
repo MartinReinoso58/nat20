@@ -104,7 +104,7 @@
       "dice": "1d8"
     }
   ],
-  "description": "Hacha de batalla +3 artefacto: un cr\u00edtico decapita a ciertos objetivos, visi\u00f3n en la oscuridad 60 pies, ventaja con herreros y canteros y conjuros de tierra.",
+  "description": "Hacha de batalla +3 artefacto. Re\u00fane un cintur\u00f3n enano, un martillo arrojadizo enano y una espada afilada; lanza conjurar elemental y teletransporte.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 3,

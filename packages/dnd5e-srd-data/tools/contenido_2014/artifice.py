@@ -129,7 +129,7 @@ SUBCLASES: list[Subclase] = [
                 15,
                 "chemical-mastery",
                 "Maestría química",
-                "Resistencia al ácido y al veneno, inmune a envenenado; sanar y forma gaseosa sin espacio 1/desc. largo.",
+                "Resistencia al ácido y al veneno, inmune a envenenado; restablecimiento mayor y curar sin espacio, cada uno 1/desc. largo.",
             ),
         ],
         {"restorative-reagents": INT, "chemical-mastery": LR1},

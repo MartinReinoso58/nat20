@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a bard",
   "cost_gp": null,
-  "description": "Foco: +2 a la CD de tus conjuros de bardo. Lanza Risa horrible de Tasha (1/d\u00eda).",
+  "description": "Foco: +2 a la CD de tus conjuros de bardo. Lanza baile irresistible de Otto (1/d\u00eda).",
   "item_kind": "magic_item",
   "name": "Reveler's Concertina (Concertina del juerguista)",
   "passive_effects": [
@@ -34,7 +34,7 @@
       "5.1"
     ]
   },
-  "rarity": "uncommon",
+  "rarity": "rare",
   "requires_attunement": true,
   "review": {
     "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",

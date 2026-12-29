@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a druid or warlock",
   "cost_gp": null,
-  "description": "Foco de druida y brujo: detecta criaturas y lanza protecci\u00f3n contra el bien y el mal.",
+  "description": "Foco de druida y brujo. 3 cargas: detecta tipos de criatura a 60 pies o lanza protecci\u00f3n contra el bien y el mal.",
   "item_kind": "magic_item",
   "name": "Bell Branch (Rama sonaja)",
   "passive_effects": [],

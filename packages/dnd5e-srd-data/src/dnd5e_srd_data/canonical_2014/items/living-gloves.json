@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Simbionte: competencia con una herramienta y ventaja con Juego de manos o similar.",
+  "description": "Simbionte: doble competencia con Juego de manos, herramientas de ladr\u00f3n, unas herramientas de artesano o un instrumento.",
   "item_kind": "magic_item",
   "name": "Living Gloves (Guantes vivos)",
   "passive_effects": [],

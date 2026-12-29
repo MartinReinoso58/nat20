@@ -104,7 +104,7 @@
       "dice": "1d6"
     }
   ],
-  "description": "Maza +3 que hace 2d12 necr\u00f3tico extra y mata a no orcos que fallen una salvaci\u00f3n de Constituci\u00f3n CD 17. +3 a la CA y conjuros de muerte.",
+  "description": "Maza +3 con 2d12 necr\u00f3tico extra y +3 a la CA. Sintonizarse exige Constituci\u00f3n CD 17: si fallas mueres y te levantas como zombi.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 3,

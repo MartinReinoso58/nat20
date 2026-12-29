@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Cambia de forma y lanza disfrazarse una vez por d\u00eda.",
+  "description": "Cambias el dibujo del tatuaje y lanzas disfrazarse una vez por d\u00eda (CD 13).",
   "item_kind": "magic_item",
   "name": "Masquerade Tattoo (Tatuaje de mascarada)",
   "passive_effects": [],

@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a wizard",
   "cost_gp": null,
-  "description": "Libro de conjuros de abjuraci\u00f3n; con Custodia arcana ganas PG temporales.",
+  "description": "Libro de conjuros de abjuraci\u00f3n; 3 cargas: al lanzar abjuraci\u00f3n das 2d10 PG temporales a 30 pies.",
   "item_kind": "magic_item",
   "name": "Protective Verses (Versos protectores)",
   "passive_effects": [],

@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Como acci\u00f3n, agarra a una criatura a 15 pies y le hace 3d6 de fuerza.",
+  "description": "Como acci\u00f3n, una criatura a 15 pies supera Fuerza CD 14 o recibe 3d6 de fuerza y queda agarrada.",
   "item_kind": "magic_item",
   "name": "Coiling Grasp Tattoo (Tatuaje de agarre enrollado)",
   "passive_effects": [],

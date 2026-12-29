@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a sorcerer",
   "cost_gp": null,
-  "description": "Foco: al usar Metamagia curas o da\u00f1as a una criatura seg\u00fan el plano.",
+  "description": "Foco: al usar Metamagia obtienes el efecto de su plano (quitar un estado, dar desventaja, PG temporales o da\u00f1o necr\u00f3tico).",
   "item_kind": "magic_item",
   "name": "Outer Essence Shard (Cristal de esencia exterior)",
   "passive_effects": [],
