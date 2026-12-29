@@ -154,7 +154,7 @@ def test_archivo_viejo_de_homebrew_sigue_andando(tmp_path: Path) -> None:
     # Formato anterior: sin activo ni edicion.
     import json
 
-    data = json.loads((tmp_path / "homebrew.json").read_text())
+    data = json.loads((tmp_path / "homebrew.json").read_text(encoding="utf-8"))
     data["hb-vieja"] = {"category": "items", "raw": data["hb-vieja"]["raw"]}
     (tmp_path / "homebrew.json").write_text(json.dumps(data))
     reloaded = HomebrewStore(tmp_path / "homebrew.json")

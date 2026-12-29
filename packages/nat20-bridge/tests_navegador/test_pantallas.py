@@ -389,7 +389,7 @@ def test_atacar_no_cierra_el_turno(motor, crear):
 @pytest.mark.parametrize(("clase", "avisa"), [("wizard", True), ("fighter", False)])
 def test_aviso_de_armadura_sin_competencia(pagina, crear, clase, avisa):
     abrir(pagina, f"#pj/{crear(classes={clase: 1}, equipment=['plate-armor'])}")
-    aviso = pagina.locator(".aviso-armadura")
+    aviso = pagina.locator(".aviso-armadura:not(.aviso-elecciones)")
     if avisa:
         expect(aviso).to_contain_text("sin competencia")
     else:
@@ -443,4 +443,29 @@ def test_la_hoja_avisa_si_falta_elegir(pagina, crear):
     """Un personaje viejo con un trasfondo que ahora pide elegir una habilidad."""
     abrir(pagina, f"#pj/{crear(background_slug='cloistered-scholar')}")
     expect(pagina.locator(".aviso-elecciones")).to_contain_text("Trasfondo: habilidades")
-    expect(pagina.locator(".aviso-armadura").first).to_be_hidden()
+    expect(pagina.locator(".aviso-armadura:not(.aviso-elecciones)")).to_be_hidden()
+
+
+def test_si_cae_todo_el_grupo_es_derrota(motor, crear):
+    """Ocho ogros contra un mago de nivel 1, en 2014 y en 2024."""
+    for edicion in ("2014", "2024"):
+        motor.put("/v1/modos", json={"edicion": edicion})
+        pid = crear("Pobre", edicion=edicion, classes={"wizard": 1})
+        datos = motor.get(f"/v1/personajes/{pid}").json()["datos"]
+        pedido = {
+            "personajes": [{"nombre": "Pobre", "datos": datos}],
+            "monstruos": [{"slug": "ogre", "cantidad": 8}],
+        }
+        r = motor.post("/v1/laboratorio/simular", json=pedido | {"veces": 10}).json()
+        assert r["victorias"] == 0, r
+        assert r["derrotas"] == 100, f"{edicion}: {r['derrotas']}, sin terminar {r['sin_terminar']}"
+        r = motor.post("/v1/laboratorio/combate", json=pedido).json()
+        vista = r["vista"]
+        for _ in range(300):
+            if vista["terminado"]:
+                break
+            vista = motor.post(f"/v1/laboratorio/combate/{r['combate']}/auto", json={}).json()[
+                "vista"
+            ]
+        assert vista["terminado"]
+        assert not vista["ganaron"]

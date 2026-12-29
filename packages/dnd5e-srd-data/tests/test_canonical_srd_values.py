@@ -166,7 +166,9 @@ def test_ingest_date_matches_pins():
     from pathlib import Path
 
     pins_path = Path(__file__).resolve().parent.parent / "raw_sources" / "PINS.json"
-    pinned = date.fromisoformat(json.loads(pins_path.read_text())["foundry"]["pinned_date"])
+    pinned = date.fromisoformat(
+        json.loads(pins_path.read_text(encoding="utf-8"))["foundry"]["pinned_date"]
+    )
 
     loader = BundledAssetLoader()
     for slug in ("goblin-warrior", "aboleth", "commoner"):

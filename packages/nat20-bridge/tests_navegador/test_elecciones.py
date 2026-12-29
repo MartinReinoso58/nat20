@@ -72,5 +72,7 @@ def test_las_elecciones_se_pueden_completar(motor, edicion):
         if r.status_code != 200:
             faltan.append(r.text[:150])
         if faltan:
-            mal[f"{clase} {nivel} {sub} {build['species_slug']} {build['background_slug']}"] = faltan
+            mal[f"{clase} {nivel} {sub} {build['species_slug']} {build['background_slug']}"] = (
+                faltan
+            )
     assert not mal, f"{len(mal)}: {list(mal.items())[:8]}"

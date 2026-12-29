@@ -71,7 +71,9 @@ def servidor(datos: Path) -> Iterator[str]:
         else:
             pytest.fail("Nat20 no arrancó a tiempo")
         if proc.poll() is not None:
-            pytest.fail("Nat20 no arrancó:\n" + (datos / "motor.log").read_text()[-3000:])
+            pytest.fail(
+                "Nat20 no arrancó:\n" + (datos / "motor.log").read_text(encoding="utf-8")[-3000:]
+            )
         yield url
     finally:
         proc.terminate()

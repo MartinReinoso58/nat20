@@ -28,7 +28,7 @@ from dnd5e_engine import (
 )
 
 _STORED: dict[str, Any] = json.loads(
-    (Path(__file__).parent / "fixtures" / "payloads_0_7_0.json").read_text()
+    (Path(__file__).parent / "fixtures" / "payloads_0_7_0.json").read_text(encoding="utf-8")
 )
 _EVENT: TypeAdapter[CombatEvent] = TypeAdapter(CombatEvent)
 
