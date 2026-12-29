@@ -69,7 +69,7 @@ function irAPaso(i) {
       C.modo === "subir" ? el("button", { type: "button", class: "boton sec", text: "Cancelar la subida", onclick: cancelarSubida }) : null,
       C.paso < pasos.length - 1
         ? el("button", { type: "button", class: "boton", text: "Siguiente →", disabled: paso.id === "subir-clase" && !C.subida.clase, onclick: () => irAPaso(C.paso + 1) })
-        : el("button", { type: "button", class: "boton", text: "Ver la hoja completa", onclick: terminarCreador })));
+        : el("button", { type: "button", class: "boton", text: C.modo === "subir" ? "Terminar y guardar" : "Ver la hoja completa", onclick: terminarCreador })));
   window.scrollTo({ top: 0 });
 }
 

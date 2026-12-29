@@ -415,6 +415,7 @@ function pintarHoja() {
 }
 
 function cambio(inmediato) {
+  if (!S.pj) return;
   clearTimeout(S.timer);
   S.timer = setTimeout(() => recalcular(), inmediato ? 0 : 350);
 }
@@ -716,6 +717,17 @@ async function salirDelPersonaje() {
   const n = S.nav;
   const pj = S.pj;
   const destino = location.hash;
+  // Salir de una subida de nivel: si ya llegó a «Listo», se guarda; si no, se avisa que no quedó.
+  if (subiendoNivel() && !destino.startsWith(`#subir/${pj.id}`)) {
+    const pasos = typeof pasosSubir === "function" ? pasosSubir() : [];
+    if (pasos.length && C.paso === pasos.length - 1) {
+      C.subida.terminada = true;
+      await guardarAhora(true);
+      aviso(`Subida de nivel guardada: ${pj.nombre}.`);
+    } else {
+      aviso("La subida de nivel quedó sin terminar, así que no se guardó.");
+    }
+  }
   // Un personaje nuevo que no se tocó no queda guardado vacío.
   if (pj && pj.datos.sin_tocar && !S.timerGuardar && !destino.endsWith(`/${pj.id}`)) {
     try { await api("DELETE", `/v1/personajes/${pj.id}`); } catch { /* ya no estaba */ }
@@ -732,6 +744,7 @@ window.addEventListener("beforeunload", (e) => {
 // ------------------------------------------------------------------ pestaña Construcción
 
 function pintarConstruccion() {
+  if (!S.pj) return;  // se está yendo a otra pantalla
   const p = panel("construccion");
   const d = S.pj.datos;
   const b = d.build;
@@ -1243,7 +1256,9 @@ function nombreNivel(n) { return n === 0 ? "Trucos" : `Nivel ${n}`; }
 function agrupar(lista, clave) {
   const m = new Map();
   for (const o of lista) { const k = clave(o); if (!m.has(k)) m.set(k, []); m.get(k).push(o); }
-  return [...m].sort((a, b) => (a[0] > b[0]) - (a[0] < b[0]));
+  // Números por valor; textos en orden alfabético español (sin tener en cuenta tildes).
+  return [...m].sort((a, b) => (typeof a[0] === "number" && typeof b[0] === "number")
+    ? a[0] - b[0] : normal(String(a[0])).localeCompare(normal(String(b[0])), "es"));
 }
 
 // Botones para elegir uno (clase, nivel...): [valor, texto].
@@ -1272,6 +1287,7 @@ function cuentaConjuros(cc, lista) {
 }
 
 function pintarConjuros() {
+  if (!S.pj) return;  // se está yendo a otra pantalla
   const p = panel("conjuros");
   S.busq = S.busq || { q: "", clase: "", nivel: "", libro: "", otras: false };
   p.replaceChildren(
@@ -1416,6 +1432,7 @@ function subtipoObjeto(o) {
 function nombreSubtipo(g, v) { return ((SUBTIPOS_EQUIPO[g] || []).find(([k]) => k === v) || [v, v || "Otros"])[1]; }
 
 function pintarEquipo() {
+  if (!S.pj) return;  // se está yendo a otra pantalla
   const p = panel("equipo");
   const b = S.pj.datos.build;
   b.equipment = b.equipment || [];
@@ -1526,6 +1543,7 @@ function tipoObjeto(o) {
 // ------------------------------------------------------------------ notas
 
 function pintarNotas() {
+  if (!S.pj) return;  // se está yendo a otra pantalla
   const p = panel("notas");
   const d = S.pj.datos;
   p.replaceChildren(el("div", { class: "bloque" },

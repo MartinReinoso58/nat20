@@ -15,6 +15,8 @@ function tirarDado(caras) {
 
 // "2d6+1d4-1" → [{n:2,caras:6,signo:1}, {n:1,caras:4,signo:1}, {fijo:-1}]
 function leerFormula(texto) {
+  // Dos números separados solo por espacio ("2d6 6") no se pegan: no es una fórmula.
+  if (/\d\s+\d/.test(texto)) return null;
   const limpio = texto.toLowerCase().replace(/\s+/g, "").replace(/^\+/, "");
   if (!limpio || !/^[+-]?(\d*d\d+|\d+)([+-](\d*d\d+|\d+))*$/.test(limpio)) return null;
   const partes = [];

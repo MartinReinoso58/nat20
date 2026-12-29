@@ -435,3 +435,12 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .archivo-elegir label { display: block; break-inside: avoid; padding: .15rem 0; }
 @media (max-width: 700px) { .archivo-elegir { columns: 1; } }
 .propio .bloque { overflow-x: auto; }
+
+/* Pantallas angostas (celular): nada se sale de los costados. */
+.comp-grilla > * { min-width: 0; }
+.comp-filtros .campo { min-width: 0; }
+.comp-filtros select, .comp-buscar { max-width: 100%; min-width: 0; }
+@media (max-width: 520px) {
+  .pie-creador { flex-wrap: wrap; gap: .5rem; }
+  .acciones-pie { flex-wrap: wrap; }
+}
