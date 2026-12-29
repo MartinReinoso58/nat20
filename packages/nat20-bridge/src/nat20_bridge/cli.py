@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import socket
@@ -38,9 +39,13 @@ def _cerrar_si_es_viejo(url: str, data_dir: Path) -> bool:
     """Si en el puerto hay un Nat20 de otra versión (quedó abierto de antes de
     actualizar), lo cierra para arrancar el nuevo. True si quedó libre."""
     try:
-        with urllib.request.urlopen(url + "v1/health", timeout=3) as r:
+        # Con una simulación pesada en marcha puede tardar en contestar.
+        with urllib.request.urlopen(url + "v1/health", timeout=20) as r:
             otra = json.loads(r.read()).get("huella")
     except (OSError, ValueError):
+        sys.stderr.write(
+            "Hay un Nat20 abierto que no contesta: cerrá su ventana negra y abrí de nuevo.\n"
+        )
         return False
     if otra == huella():
         return False
@@ -50,7 +55,7 @@ def _cerrar_si_es_viejo(url: str, data_dir: Path) -> bool:
         pedido = urllib.request.Request(
             url + "v1/apagar", method="POST", headers={"x-nat20-clave": clave}
         )
-        urllib.request.urlopen(pedido, timeout=3).close()
+        urllib.request.urlopen(pedido, timeout=20).close()
     except OSError:
         sys.stderr.write("No pude cerrarlo: cerrá la ventana negra de Nat20 y abrilo de nuevo.\n")
         return False
@@ -127,4 +132,9 @@ def _servir(app: object, host: str, port: int) -> None:  # pragma: no cover
     ventana negra queda mostrando «Algo salió mal»)."""
     servidor = uvicorn.Server(uvicorn.Config(app, host=host, port=port, access_log=False))  # type: ignore[arg-type]
     app_mod.SERVIDOR = servidor
-    servidor.run()
+    # Como uvicorn.run: Ctrl+C cierra limpio, y si no llegó a arrancar
+    # (puerto ocupado) sale con error.
+    with contextlib.suppress(KeyboardInterrupt):
+        servidor.run()
+    if not servidor.started:
+        sys.exit(3)
