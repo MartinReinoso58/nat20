@@ -13,12 +13,12 @@ pytestmark = pytest.mark.skipif(
 def test_canonical_features_populated():
     feats = list((CANON / "features").glob("*.json"))
     assert len(feats) >= 250
-    rage = json.loads((CANON / "features" / "rage.json").read_text())
+    rage = json.loads((CANON / "features" / "rage.json").read_text(encoding="utf-8"))
     assert rage["feature_type"] == "class_feature"
 
 
 def test_barbarian_class_has_resolved_granted_features():
-    barb = json.loads((CANON / "classes" / "barbarian.json").read_text())
+    barb = json.loads((CANON / "classes" / "barbarian.json").read_text(encoding="utf-8"))
     refs = barb["granted_features"]
     slugs = {g["slug"] for g in refs}
     assert "rage" in slugs
@@ -28,20 +28,20 @@ def test_barbarian_class_has_resolved_granted_features():
 
 
 def test_dwarf_species_has_resolved_features_and_trait_grants():
-    dwarf = json.loads((CANON / "species" / "dwarf.json").read_text())
+    dwarf = json.loads((CANON / "species" / "dwarf.json").read_text(encoding="utf-8"))
     assert "dwarven-resilience" in {g["slug"] for g in dwarf["granted_features"]}
     assert "dr:poison" in dwarf["trait_grants"]
 
 
 def test_species_itemchoice_pool_surfaced_as_feature_choices():
-    goliath = json.loads((CANON / "species" / "goliath.json").read_text())
+    goliath = json.loads((CANON / "species" / "goliath.json").read_text(encoding="utf-8"))
     assert goliath["feature_choices"], "Goliath Giant Ancestry ItemChoice not surfaced"
     pool_slugs = {ref["slug"] for ch in goliath["feature_choices"] for ref in ch["pool"]}
     assert pool_slugs
 
 
 def test_fighter_fighting_style_choice_carries_per_level_schedule():
-    fighter = json.loads((CANON / "classes" / "fighter.json").read_text())
+    fighter = json.loads((CANON / "classes" / "fighter.json").read_text(encoding="utf-8"))
     style = next(
         ch for ch in fighter["feature_choices"] if ch["restriction_subtype"] == "fightingStyle"
     )

@@ -551,8 +551,10 @@
     "enthrall",
     "etherealness",
     "eyebite",
+    "faerie-fire",
     "fear",
     "feather-fall",
+    "feign-death",
     "find-the-path",
     "forcecage",
     "foresight",
@@ -662,7 +664,6 @@
     "aid",
     "animate-dead",
     "antimagic-field",
-    "arcane-eye",
     "astral-projection",
     "augury",
     "aura-of-life",
@@ -698,10 +699,12 @@
     "detect-poison-and-disease",
     "dispel-evil-and-good",
     "dispel-magic",
+    "divination",
     "divine-word",
     "earthquake",
     "enhance-ability",
     "etherealness",
+    "feign-death",
     "find-the-path",
     "find-traps",
     "fire-storm",
@@ -767,6 +770,7 @@
     "stone-shape",
     "summon-celestial",
     "sunbeam",
+    "sunburst",
     "symbol",
     "temple-of-the-gods",
     "thaumaturgy",
@@ -814,7 +818,6 @@
     "control-weather",
     "control-winds",
     "create-bonfire",
-    "create-food-and-water",
     "create-or-destroy-water",
     "cure-wounds",
     "darkvision",
@@ -838,6 +841,7 @@
     "entangle",
     "erupting-earth",
     "faerie-fire",
+    "feign-death",
     "find-the-path",
     "find-traps",
     "fire-shield",
@@ -881,8 +885,10 @@
     "locate-creature",
     "locate-object",
     "longstrider",
+    "maelstrom",
     "magic-stone",
     "mass-cure-wounds",
+    "meld-into-stone",
     "mending",
     "mirage-arcane",
     "mold-earth",
@@ -996,7 +1002,6 @@
     "revivify",
     "searing-smite",
     "shield-of-faith",
-    "shining-smite",
     "spirit-shroud",
     "staggering-smite",
     "summon-celestial",
@@ -1084,6 +1089,7 @@
     "aganazzars-scorcher",
     "alter-self",
     "animate-objects",
+    "arcane-gate",
     "arcane-hand",
     "ashardalons-stride",
     "banishment",
@@ -1295,6 +1301,7 @@
     "wither-and-bloom"
    ],
    "warlock": [
+    "arcane-gate",
     "armor-of-agathys",
     "arms-of-hadar",
     "astral-projection",
@@ -1346,6 +1353,7 @@
     "friends",
     "frostbite",
     "gaseous-form",
+    "gate",
     "glibness",
     "green-flame-blade",
     "hallucinatory-terrain",
@@ -1423,6 +1431,7 @@
     "unseen-servant",
     "vampiric-touch",
     "wall-of-light",
+    "weird",
     "witch-bolt"
    ],
    "wizard": [
@@ -1438,12 +1447,14 @@
     "antimagic-field",
     "antipathy-sympathy",
     "arcane-eye",
+    "arcane-gate",
     "arcane-hand",
     "arcane-lock",
     "arcane-sword",
     "arcanists-magic-aura",
     "ashardalons-stride",
     "astral-projection",
+    "augury",
     "banishment",
     "befuddlement",
     "bestow-curse",
@@ -1503,6 +1514,7 @@
     "disguise-self",
     "disintegrate",
     "dispel-magic",
+    "divination",
     "dominate-monster",
     "dominate-person",
     "draconic-transformation",
@@ -1515,6 +1527,7 @@
     "elemental-bane",
     "enemies-abound",
     "enervation",
+    "enhance-ability",
     "enlarge-reduce",
     "erupting-earth",
     "etherealness",
@@ -1526,6 +1539,7 @@
     "far-step",
     "fear",
     "feather-fall",
+    "feign-death",
     "find-familiar",
     "finger-of-death",
     "fire-bolt",
@@ -1682,6 +1696,7 @@
     "snare",
     "snillocs-snowball-swarm",
     "soul-cage",
+    "speak-with-dead",
     "spider-climb",
     "spirit-shroud",
     "steel-wind-strike",
@@ -1748,6 +1763,1346 @@
     "witch-bolt",
     "wither-and-bloom"
    ]
+  },
+  "subclases": {
+   "aberrant-mind": {
+    "clase": "sorcerer",
+    "siempre": {
+     "1": [
+      "mind-sliver",
+      "arms-of-hadar",
+      "dissonant-whispers"
+     ],
+     "3": [
+      "calm-emotions",
+      "detect-thoughts"
+     ],
+     "5": [
+      "hunger-of-hadar",
+      "sending"
+     ],
+     "7": [
+      "black-tentacles",
+      "summon-aberration"
+     ],
+     "9": [
+      "telepathic-bond",
+      "telekinesis"
+     ]
+    }
+   },
+   "alchemist": {
+    "clase": "artificer",
+    "siempre": {
+     "13": [
+      "blight",
+      "death-ward"
+     ],
+     "17": [
+      "cloudkill",
+      "raise-dead"
+     ],
+     "3": [
+      "healing-word",
+      "ray-of-sickness"
+     ],
+     "5": [
+      "flaming-sphere",
+      "acid-arrow"
+     ],
+     "9": [
+      "gaseous-form",
+      "mass-healing-word"
+     ]
+    }
+   },
+   "arcana-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "detect-magic",
+      "magic-missile"
+     ],
+     "3": [
+      "magic-weapon",
+      "arcanists-magic-aura"
+     ],
+     "5": [
+      "dispel-magic",
+      "magic-circle"
+     ],
+     "7": [
+      "arcane-eye",
+      "secret-chest"
+     ],
+     "9": [
+      "planar-binding",
+      "teleportation-circle"
+     ]
+    }
+   },
+   "armorer": {
+    "clase": "artificer",
+    "siempre": {
+     "13": [
+      "fire-shield",
+      "greater-invisibility"
+     ],
+     "17": [
+      "passwall",
+      "wall-of-force"
+     ],
+     "3": [
+      "magic-missile",
+      "thunderwave"
+     ],
+     "5": [
+      "mirror-image",
+      "shatter"
+     ],
+     "9": [
+      "hypnotic-pattern",
+      "lightning-bolt"
+     ]
+    }
+   },
+   "artillerist": {
+    "clase": "artificer",
+    "siempre": {
+     "13": [
+      "ice-storm",
+      "wall-of-fire"
+     ],
+     "17": [
+      "cone-of-cold",
+      "wall-of-force"
+     ],
+     "3": [
+      "shield",
+      "thunderwave"
+     ],
+     "5": [
+      "scorching-ray",
+      "shatter"
+     ],
+     "9": [
+      "fireball",
+      "wind-wall"
+     ]
+    }
+   },
+   "battle-smith": {
+    "clase": "artificer",
+    "siempre": {
+     "13": [
+      "aura-of-purity",
+      "fire-shield"
+     ],
+     "17": [
+      "banishing-smite",
+      "mass-cure-wounds"
+     ],
+     "3": [
+      "heroism",
+      "shield"
+     ],
+     "5": [
+      "branding-smite",
+      "warding-bond"
+     ],
+     "9": [
+      "aura-of-vitality",
+      "conjure-barrage"
+     ]
+    }
+   },
+   "circle-of-spores": {
+    "clase": "druid",
+    "siempre": {
+     "2": [
+      "chill-touch"
+     ],
+     "3": [
+      "blindness-deafness",
+      "gentle-repose"
+     ],
+     "5": [
+      "animate-dead",
+      "gaseous-form"
+     ],
+     "7": [
+      "blight",
+      "confusion"
+     ],
+     "9": [
+      "cloudkill",
+      "contagion"
+     ]
+    }
+   },
+   "circle-of-the-land": {
+    "clase": "druid",
+    "variantes": {
+     "circle-of-the-land-arctic": {
+      "siempre": {
+       "3": [
+        "hold-person",
+        "spike-growth"
+       ],
+       "5": [
+        "sleet-storm",
+        "slow"
+       ],
+       "7": [
+        "freedom-of-movement",
+        "ice-storm"
+       ],
+       "9": [
+        "commune-with-nature",
+        "cone-of-cold"
+       ]
+      }
+     },
+     "circle-of-the-land-coast": {
+      "siempre": {
+       "3": [
+        "mirror-image",
+        "misty-step"
+       ],
+       "5": [
+        "water-breathing",
+        "water-walk"
+       ],
+       "7": [
+        "control-water",
+        "freedom-of-movement"
+       ],
+       "9": [
+        "conjure-elemental",
+        "scrying"
+       ]
+      }
+     },
+     "circle-of-the-land-desert": {
+      "siempre": {
+       "3": [
+        "blur",
+        "silence"
+       ],
+       "5": [
+        "create-food-and-water",
+        "protection-from-energy"
+       ],
+       "7": [
+        "blight",
+        "hallucinatory-terrain"
+       ],
+       "9": [
+        "insect-plague",
+        "wall-of-stone"
+       ]
+      }
+     },
+     "circle-of-the-land-forest": {
+      "siempre": {
+       "3": [
+        "barkskin",
+        "spider-climb"
+       ],
+       "5": [
+        "call-lightning",
+        "plant-growth"
+       ],
+       "7": [
+        "divination",
+        "freedom-of-movement"
+       ],
+       "9": [
+        "commune-with-nature",
+        "tree-stride"
+       ]
+      }
+     },
+     "circle-of-the-land-grassland": {
+      "siempre": {
+       "3": [
+        "invisibility",
+        "pass-without-trace"
+       ],
+       "5": [
+        "daylight",
+        "haste"
+       ],
+       "7": [
+        "divination",
+        "freedom-of-movement"
+       ],
+       "9": [
+        "dream",
+        "insect-plague"
+       ]
+      }
+     },
+     "circle-of-the-land-mountain": {
+      "siempre": {
+       "3": [
+        "spider-climb",
+        "spike-growth"
+       ],
+       "5": [
+        "lightning-bolt",
+        "meld-into-stone"
+       ],
+       "7": [
+        "stone-shape",
+        "stoneskin"
+       ],
+       "9": [
+        "passwall",
+        "wall-of-stone"
+       ]
+      }
+     },
+     "circle-of-the-land-swamp": {
+      "siempre": {
+       "3": [
+        "acid-arrow",
+        "darkness"
+       ],
+       "5": [
+        "water-walk",
+        "stinking-cloud"
+       ],
+       "7": [
+        "freedom-of-movement",
+        "locate-creature"
+       ],
+       "9": [
+        "insect-plague",
+        "scrying"
+       ]
+      }
+     },
+     "circle-of-the-land-underdark": {
+      "siempre": {
+       "3": [
+        "spider-climb",
+        "web"
+       ],
+       "5": [
+        "gaseous-form",
+        "stinking-cloud"
+       ],
+       "7": [
+        "greater-invisibility",
+        "stone-shape"
+       ],
+       "9": [
+        "cloudkill",
+        "insect-plague"
+       ]
+      }
+     }
+    }
+   },
+   "circle-of-wildfire": {
+    "clase": "druid",
+    "siempre": {
+     "2": [
+      "burning-hands",
+      "cure-wounds"
+     ],
+     "3": [
+      "flaming-sphere",
+      "scorching-ray"
+     ],
+     "5": [
+      "plant-growth",
+      "revivify"
+     ],
+     "7": [
+      "aura-of-life",
+      "fire-shield"
+     ],
+     "9": [
+      "flame-strike",
+      "mass-cure-wounds"
+     ]
+    }
+   },
+   "clockwork-soul": {
+    "clase": "sorcerer",
+    "siempre": {
+     "1": [
+      "alarm",
+      "protection-from-evil-and-good"
+     ],
+     "3": [
+      "aid",
+      "lesser-restoration"
+     ],
+     "5": [
+      "dispel-magic",
+      "protection-from-energy"
+     ],
+     "7": [
+      "freedom-of-movement",
+      "summon-construct"
+     ],
+     "9": [
+      "greater-restoration",
+      "wall-of-force"
+     ]
+    }
+   },
+   "death-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "false-life",
+      "ray-of-sickness"
+     ],
+     "3": [
+      "blindness-deafness",
+      "ray-of-enfeeblement"
+     ],
+     "5": [
+      "animate-dead",
+      "vampiric-touch"
+     ],
+     "7": [
+      "blight",
+      "death-ward"
+     ],
+     "9": [
+      "antilife-shell",
+      "cloudkill"
+     ]
+    }
+   },
+   "drakewarden": {
+    "clase": "ranger",
+    "siempre": {
+     "3": [
+      "thaumaturgy"
+     ]
+    }
+   },
+   "fey-wanderer": {
+    "clase": "ranger",
+    "siempre": {
+     "13": [
+      "dimension-door"
+     ],
+     "17": [
+      "mislead"
+     ],
+     "3": [
+      "charm-person"
+     ],
+     "5": [
+      "misty-step"
+     ],
+     "9": [
+      "dispel-magic"
+     ]
+    }
+   },
+   "forge-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "identify",
+      "searing-smite"
+     ],
+     "3": [
+      "heat-metal",
+      "magic-weapon"
+     ],
+     "5": [
+      "elemental-weapon",
+      "protection-from-energy"
+     ],
+     "7": [
+      "fabricate",
+      "wall-of-fire"
+     ],
+     "9": [
+      "animate-objects",
+      "creation"
+     ]
+    }
+   },
+   "gloom-stalker": {
+    "clase": "ranger",
+    "siempre": {
+     "13": [
+      "greater-invisibility"
+     ],
+     "17": [
+      "seeming"
+     ],
+     "3": [
+      "disguise-self"
+     ],
+     "5": [
+      "rope-trick"
+     ],
+     "9": [
+      "fear"
+     ]
+    }
+   },
+   "grave-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "spare-the-dying",
+      "bane",
+      "false-life"
+     ],
+     "3": [
+      "gentle-repose",
+      "ray-of-enfeeblement"
+     ],
+     "5": [
+      "revivify",
+      "vampiric-touch"
+     ],
+     "7": [
+      "blight",
+      "death-ward"
+     ],
+     "9": [
+      "antilife-shell",
+      "raise-dead"
+     ]
+    }
+   },
+   "horizon-walker": {
+    "clase": "ranger",
+    "siempre": {
+     "13": [
+      "banishment"
+     ],
+     "17": [
+      "teleportation-circle"
+     ],
+     "3": [
+      "protection-from-evil-and-good"
+     ],
+     "5": [
+      "misty-step"
+     ],
+     "9": [
+      "haste"
+     ]
+    }
+   },
+   "knowledge-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "command",
+      "identify"
+     ],
+     "3": [
+      "augury",
+      "suggestion"
+     ],
+     "5": [
+      "nondetection",
+      "speak-with-dead"
+     ],
+     "7": [
+      "arcane-eye",
+      "confusion"
+     ],
+     "9": [
+      "legend-lore",
+      "scrying"
+     ]
+    }
+   },
+   "life-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "bless",
+      "cure-wounds"
+     ],
+     "3": [
+      "lesser-restoration",
+      "spiritual-weapon"
+     ],
+     "5": [
+      "beacon-of-hope",
+      "revivify"
+     ],
+     "7": [
+      "death-ward",
+      "guardian-of-faith"
+     ],
+     "9": [
+      "mass-cure-wounds",
+      "raise-dead"
+     ]
+    }
+   },
+   "light-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "light",
+      "burning-hands",
+      "faerie-fire"
+     ],
+     "3": [
+      "flaming-sphere",
+      "scorching-ray"
+     ],
+     "5": [
+      "daylight",
+      "fireball"
+     ],
+     "7": [
+      "guardian-of-faith",
+      "wall-of-fire"
+     ],
+     "9": [
+      "flame-strike",
+      "scrying"
+     ]
+    }
+   },
+   "monster-slayer": {
+    "clase": "ranger",
+    "siempre": {
+     "13": [
+      "banishment"
+     ],
+     "17": [
+      "hold-monster"
+     ],
+     "3": [
+      "protection-from-evil-and-good"
+     ],
+     "5": [
+      "zone-of-truth"
+     ],
+     "9": [
+      "magic-circle"
+     ]
+    }
+   },
+   "nature-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "animal-friendship",
+      "speak-with-animals"
+     ],
+     "3": [
+      "barkskin",
+      "spike-growth"
+     ],
+     "5": [
+      "plant-growth",
+      "wind-wall"
+     ],
+     "7": [
+      "dominate-beast",
+      "grasping-vine"
+     ],
+     "9": [
+      "insect-plague",
+      "tree-stride"
+     ]
+    }
+   },
+   "oath-of-conquest": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "dominate-beast",
+      "stoneskin"
+     ],
+     "17": [
+      "cloudkill",
+      "dominate-person"
+     ],
+     "3": [
+      "armor-of-agathys",
+      "command"
+     ],
+     "5": [
+      "hold-person",
+      "spiritual-weapon"
+     ],
+     "9": [
+      "bestow-curse",
+      "fear"
+     ]
+    }
+   },
+   "oath-of-devotion": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "freedom-of-movement",
+      "guardian-of-faith"
+     ],
+     "17": [
+      "commune",
+      "flame-strike"
+     ],
+     "3": [
+      "protection-from-evil-and-good",
+      "sanctuary"
+     ],
+     "5": [
+      "lesser-restoration",
+      "zone-of-truth"
+     ],
+     "9": [
+      "beacon-of-hope",
+      "dispel-magic"
+     ]
+    }
+   },
+   "oath-of-glory": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "compulsion",
+      "freedom-of-movement"
+     ],
+     "17": [
+      "commune",
+      "flame-strike"
+     ],
+     "3": [
+      "guiding-bolt",
+      "heroism"
+     ],
+     "5": [
+      "enhance-ability",
+      "magic-weapon"
+     ],
+     "9": [
+      "haste",
+      "protection-from-energy"
+     ]
+    }
+   },
+   "oath-of-redemption": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "resilient-sphere",
+      "stoneskin"
+     ],
+     "17": [
+      "hold-monster",
+      "wall-of-force"
+     ],
+     "3": [
+      "sanctuary",
+      "sleep"
+     ],
+     "5": [
+      "calm-emotions",
+      "hold-person"
+     ],
+     "9": [
+      "counterspell",
+      "hypnotic-pattern"
+     ]
+    }
+   },
+   "oath-of-the-ancients": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "ice-storm",
+      "stoneskin"
+     ],
+     "17": [
+      "commune-with-nature",
+      "tree-stride"
+     ],
+     "3": [
+      "ensnaring-strike",
+      "speak-with-animals"
+     ],
+     "5": [
+      "misty-step",
+      "moonbeam"
+     ],
+     "9": [
+      "plant-growth",
+      "protection-from-energy"
+     ]
+    }
+   },
+   "oath-of-the-crown": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "banishment",
+      "guardian-of-faith"
+     ],
+     "17": [
+      "circle-of-power",
+      "geas"
+     ],
+     "3": [
+      "command",
+      "compelled-duel"
+     ],
+     "5": [
+      "warding-bond",
+      "zone-of-truth"
+     ],
+     "9": [
+      "aura-of-vitality",
+      "spirit-guardians"
+     ]
+    }
+   },
+   "oath-of-the-watchers": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "aura-of-purity",
+      "banishment"
+     ],
+     "17": [
+      "hold-monster",
+      "scrying"
+     ],
+     "3": [
+      "alarm",
+      "detect-magic"
+     ],
+     "5": [
+      "moonbeam",
+      "see-invisibility"
+     ],
+     "9": [
+      "counterspell",
+      "nondetection"
+     ]
+    }
+   },
+   "oath-of-vengeance": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "banishment",
+      "dimension-door"
+     ],
+     "17": [
+      "hold-monster",
+      "scrying"
+     ],
+     "3": [
+      "bane",
+      "hunters-mark"
+     ],
+     "5": [
+      "hold-person",
+      "misty-step"
+     ],
+     "9": [
+      "haste",
+      "protection-from-energy"
+     ]
+    }
+   },
+   "oathbreaker": {
+    "clase": "paladin",
+    "siempre": {
+     "13": [
+      "blight",
+      "confusion"
+     ],
+     "17": [
+      "contagion",
+      "dominate-person"
+     ],
+     "3": [
+      "hellish-rebuke",
+      "inflict-wounds"
+     ],
+     "5": [
+      "crown-of-madness",
+      "darkness"
+     ],
+     "9": [
+      "animate-dead",
+      "bestow-curse"
+     ]
+    }
+   },
+   "order-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "command",
+      "heroism"
+     ],
+     "3": [
+      "hold-person",
+      "zone-of-truth"
+     ],
+     "5": [
+      "mass-healing-word",
+      "slow"
+     ],
+     "7": [
+      "compulsion",
+      "locate-creature"
+     ],
+     "9": [
+      "commune",
+      "dominate-person"
+     ]
+    }
+   },
+   "peace-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "heroism",
+      "sanctuary"
+     ],
+     "3": [
+      "aid",
+      "warding-bond"
+     ],
+     "5": [
+      "beacon-of-hope",
+      "sending"
+     ],
+     "7": [
+      "aura-of-purity",
+      "resilient-sphere"
+     ],
+     "9": [
+      "greater-restoration",
+      "telepathic-bond"
+     ]
+    }
+   },
+   "swarmkeeper": {
+    "clase": "ranger",
+    "siempre": {
+     "13": [
+      "arcane-eye"
+     ],
+     "17": [
+      "insect-plague"
+     ],
+     "3": [
+      "mage-hand",
+      "faerie-fire"
+     ],
+     "5": [
+      "web"
+     ],
+     "9": [
+      "gaseous-form"
+     ]
+    }
+   },
+   "tempest-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "fog-cloud",
+      "thunderwave"
+     ],
+     "3": [
+      "gust-of-wind",
+      "shatter"
+     ],
+     "5": [
+      "call-lightning",
+      "sleet-storm"
+     ],
+     "7": [
+      "control-water",
+      "ice-storm"
+     ],
+     "9": [
+      "destructive-wave",
+      "insect-plague"
+     ]
+    }
+   },
+   "the-archfey": {
+    "amplia": {
+     "1": [
+      "faerie-fire",
+      "sleep"
+     ],
+     "2": [
+      "calm-emotions",
+      "phantasmal-force"
+     ],
+     "3": [
+      "blink",
+      "plant-growth"
+     ],
+     "4": [
+      "dominate-beast",
+      "greater-invisibility"
+     ],
+     "5": [
+      "dominate-person",
+      "seeming"
+     ]
+    },
+    "clase": "warlock"
+   },
+   "the-celestial": {
+    "amplia": {
+     "1": [
+      "cure-wounds",
+      "guiding-bolt"
+     ],
+     "2": [
+      "flaming-sphere",
+      "lesser-restoration"
+     ],
+     "3": [
+      "daylight",
+      "revivify"
+     ],
+     "4": [
+      "guardian-of-faith",
+      "wall-of-fire"
+     ],
+     "5": [
+      "flame-strike",
+      "greater-restoration"
+     ]
+    },
+    "clase": "warlock",
+    "siempre": {
+     "1": [
+      "light",
+      "sacred-flame"
+     ]
+    }
+   },
+   "the-fathomless": {
+    "amplia": {
+     "1": [
+      "create-or-destroy-water",
+      "thunderwave"
+     ],
+     "2": [
+      "gust-of-wind",
+      "silence"
+     ],
+     "3": [
+      "lightning-bolt",
+      "sleet-storm"
+     ],
+     "4": [
+      "control-water",
+      "summon-elemental"
+     ],
+     "5": [
+      "arcane-hand",
+      "cone-of-cold"
+     ]
+    },
+    "clase": "warlock"
+   },
+   "the-fiend": {
+    "amplia": {
+     "1": [
+      "burning-hands",
+      "command"
+     ],
+     "2": [
+      "blindness-deafness",
+      "scorching-ray"
+     ],
+     "3": [
+      "fireball",
+      "stinking-cloud"
+     ],
+     "4": [
+      "fire-shield",
+      "wall-of-fire"
+     ],
+     "5": [
+      "flame-strike",
+      "hallow"
+     ]
+    },
+    "clase": "warlock"
+   },
+   "the-genie": {
+    "amplia": {
+     "1": [
+      "detect-evil-and-good"
+     ],
+     "2": [
+      "phantasmal-force"
+     ],
+     "3": [
+      "create-food-and-water"
+     ],
+     "4": [
+      "phantasmal-killer"
+     ],
+     "5": [
+      "creation"
+     ],
+     "9": [
+      "wish"
+     ]
+    },
+    "clase": "warlock",
+    "variantes": {
+     "the-genie-dao": {
+      "amplia": {
+       "1": [
+        "sanctuary"
+       ],
+       "2": [
+        "spike-growth"
+       ],
+       "3": [
+        "meld-into-stone"
+       ],
+       "4": [
+        "stone-shape"
+       ],
+       "5": [
+        "wall-of-stone"
+       ]
+      }
+     },
+     "the-genie-djinni": {
+      "amplia": {
+       "1": [
+        "thunderwave"
+       ],
+       "2": [
+        "gust-of-wind"
+       ],
+       "3": [
+        "wind-wall"
+       ],
+       "4": [
+        "greater-invisibility"
+       ],
+       "5": [
+        "seeming"
+       ]
+      }
+     },
+     "the-genie-efreeti": {
+      "amplia": {
+       "1": [
+        "burning-hands"
+       ],
+       "2": [
+        "scorching-ray"
+       ],
+       "3": [
+        "fireball"
+       ],
+       "4": [
+        "fire-shield"
+       ],
+       "5": [
+        "flame-strike"
+       ]
+      }
+     },
+     "the-genie-marid": {
+      "amplia": {
+       "1": [
+        "fog-cloud"
+       ],
+       "2": [
+        "blur"
+       ],
+       "3": [
+        "sleet-storm"
+       ],
+       "4": [
+        "control-water"
+       ],
+       "5": [
+        "cone-of-cold"
+       ]
+      }
+     }
+    }
+   },
+   "the-great-old-one": {
+    "amplia": {
+     "1": [
+      "dissonant-whispers",
+      "hideous-laughter"
+     ],
+     "2": [
+      "detect-thoughts",
+      "phantasmal-force"
+     ],
+     "3": [
+      "clairvoyance",
+      "sending"
+     ],
+     "4": [
+      "black-tentacles",
+      "dominate-beast"
+     ],
+     "5": [
+      "dominate-person",
+      "telekinesis"
+     ]
+    },
+    "clase": "warlock"
+   },
+   "the-hexblade": {
+    "amplia": {
+     "1": [
+      "shield",
+      "wrathful-smite"
+     ],
+     "2": [
+      "blur",
+      "branding-smite"
+     ],
+     "3": [
+      "blink",
+      "elemental-weapon"
+     ],
+     "4": [
+      "phantasmal-killer",
+      "staggering-smite"
+     ],
+     "5": [
+      "banishing-smite",
+      "cone-of-cold"
+     ]
+    },
+    "clase": "warlock"
+   },
+   "the-undying": {
+    "amplia": {
+     "1": [
+      "false-life",
+      "ray-of-sickness"
+     ],
+     "2": [
+      "blindness-deafness",
+      "silence"
+     ],
+     "3": [
+      "feign-death",
+      "speak-with-dead"
+     ],
+     "4": [
+      "aura-of-life",
+      "death-ward"
+     ],
+     "5": [
+      "contagion",
+      "legend-lore"
+     ]
+    },
+    "clase": "warlock",
+    "siempre": {
+     "1": [
+      "spare-the-dying"
+     ]
+    }
+   },
+   "trickery-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "charm-person",
+      "disguise-self"
+     ],
+     "3": [
+      "mirror-image",
+      "pass-without-trace"
+     ],
+     "5": [
+      "blink",
+      "dispel-magic"
+     ],
+     "7": [
+      "dimension-door",
+      "polymorph"
+     ],
+     "9": [
+      "dominate-person",
+      "modify-memory"
+     ]
+    }
+   },
+   "twilight-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "faerie-fire",
+      "sleep"
+     ],
+     "3": [
+      "moonbeam",
+      "see-invisibility"
+     ],
+     "5": [
+      "aura-of-vitality",
+      "tiny-hut"
+     ],
+     "7": [
+      "aura-of-life",
+      "greater-invisibility"
+     ],
+     "9": [
+      "circle-of-power",
+      "mislead"
+     ]
+    }
+   },
+   "war-domain": {
+    "clase": "cleric",
+    "siempre": {
+     "1": [
+      "divine-favor",
+      "shield-of-faith"
+     ],
+     "3": [
+      "magic-weapon",
+      "spiritual-weapon"
+     ],
+     "5": [
+      "crusaders-mantle",
+      "spirit-guardians"
+     ],
+     "7": [
+      "freedom-of-movement",
+      "stoneskin"
+     ],
+     "9": [
+      "flame-strike",
+      "hold-monster"
+     ]
+    }
+   }
   }
  },
  "2024": {

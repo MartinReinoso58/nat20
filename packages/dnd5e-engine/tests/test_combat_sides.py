@@ -261,8 +261,8 @@ def _assert_reproduces(log: list[BaseModel], stored: list[dict[str, object]]) ->
 
 
 def test_specs_without_a_side_reproduce_the_stored_event_log() -> None:
-    stored = json.loads((Path(__file__).parent / "fixtures" / "payloads_0_7_0.json").read_text())[
-        "event_log"
-    ]
+    stored = json.loads(
+        (Path(__file__).parent / "fixtures" / "payloads_0_7_0.json").read_text(encoding="utf-8")
+    )["event_log"]
     _assert_reproduces(_fixture_fight({}), stored)
     _assert_reproduces(_fixture_fight({"side": "encounter"}), stored)

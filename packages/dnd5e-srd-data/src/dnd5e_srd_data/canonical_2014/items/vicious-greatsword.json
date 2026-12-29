@@ -31,7 +31,7 @@
       },
       "damage": {
         "critical": {
-          "bonus": "2d6"
+          "bonus": "7"
         },
         "include_base": true,
         "parts": []
@@ -104,7 +104,7 @@
       "dice": "2d6"
     }
   ],
-  "description": "A mighty two-handed blade is over four feet long an almost five inches wide. This weapon requires extensive martial training but those proficient in its use are formidable warriors.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 2d6 damage of the weapon's type.",
+  "description": "A mighty two-handed blade is over four feet long an almost five inches wide. This weapon requires extensive martial training but those proficient in its use are formidable warriors.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 7 damage of the weapon's type.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 0,

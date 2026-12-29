@@ -21,6 +21,50 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "tool:music:*"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "equ0satyr-moot",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:prf",
+          "skills:per"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijsatyr-moot",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {

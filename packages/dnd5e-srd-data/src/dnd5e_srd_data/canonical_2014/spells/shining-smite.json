@@ -5,7 +5,7 @@
         "condition": "",
         "override": false,
         "reaction_conditions": [],
-        "type": "action",
+        "type": "bonus",
         "value": null
       },
       "applied_effects": [],
@@ -22,25 +22,7 @@
           "allow": false,
           "bonus": ""
         },
-        "parts": [
-          {
-            "bonus": "",
-            "custom": {
-              "enabled": false,
-              "formula": ""
-            },
-            "denomination": 6,
-            "number": 2,
-            "scaling": {
-              "formula": "",
-              "mode": "whole",
-              "number": 1
-            },
-            "types": [
-              "radiant"
-            ]
-          }
-        ]
+        "parts": []
       },
       "description": {
         "chat_flavor": ""

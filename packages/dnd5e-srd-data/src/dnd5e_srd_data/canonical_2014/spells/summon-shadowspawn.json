@@ -135,9 +135,9 @@
   "level": 3,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 300,
     "supply": 0,
-    "value": ""
+    "value": "l\u00e1grimas dentro de una gema de al menos 300 po"
   },
   "name": "Summon Shadowspawn (Invocar engendro de las sombras)",
   "passive_effects": [],

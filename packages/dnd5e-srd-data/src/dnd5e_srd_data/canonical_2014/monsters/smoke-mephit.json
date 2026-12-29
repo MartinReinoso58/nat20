@@ -1,0 +1,258 @@
+{
+  "ability_scores": {
+    "cha": 11,
+    "con": 12,
+    "dex": 14,
+    "int": 10,
+    "str": 6,
+    "wis": 10
+  },
+  "ac": 12,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "dex",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 4,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "slashing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Claws",
+      "recharge": null,
+      "slug": "claws",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Sopla ceniza ardiente en un cono de 15 pies. Cada criatura en la zona debe superar una salvaci\u00f3n de Destreza CD 10 o quedar\u00e1 cegada hasta el final del pr\u00f3ximo turno del mephit.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Cinder Breath",
+      "recharge": "6",
+      "slug": "cinder-breath",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Neutral Evil",
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "cr": 0.25,
+  "creature_size": "small",
+  "creature_type": "elemental",
+  "damage_immunities": [
+    "fire",
+    "poison"
+  ],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Duendecillo elemental de aire y fuego, perezoso y burl\u00f3n, que siempre deja una estela de humo.",
+  "hp": 22,
+  "hp_dice": "5d6 + 5",
+  "lair_actions": [],
+  "languages": [
+    "aurano",
+    "\u00edgneo"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 30,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Smoke Mephit",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": 12,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 2,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": 4,
+    "survival": null
+  },
+  "slug": "smoke-mephit",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Al morir deja una nube de humo de 5 pies de radio que oscurece mucho la zona. Dura 1 minuto o hasta que la disperse el viento.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Death Burst",
+      "recharge": null,
+      "slug": "death-burst",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Una vez al d\u00eda lanza luces danzantes sin componentes materiales. Usa Carisma.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Innate Spellcasting",
+      "recharge": null,
+      "slug": "innate-spellcasting",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

@@ -31,7 +31,7 @@
       },
       "damage": {
         "critical": {
-          "bonus": "2d6"
+          "bonus": "7"
         },
         "include_base": true,
         "parts": []
@@ -104,7 +104,7 @@
       "dice": "1d8"
     }
   ],
-  "description": "A stout crescent blade mounted on a thick shaft wrapped in a sturdy grip. This axe is large enough to be wielded with two hands and is adorned with spikes upon the back-side of the blade and the top of the shaft.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 2d6 damage of the weapon's type.",
+  "description": "A stout crescent blade mounted on a thick shaft wrapped in a sturdy grip. This axe is large enough to be wielded with two hands and is adorned with spikes upon the back-side of the blade and the top of the shaft.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 7 damage of the weapon's type.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 0,

@@ -14,12 +14,12 @@ from typing import Any
 
 from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG
 from dnd5e_srd_data.descripciones import nombre_accion_es
-from dnd5e_srd_data.listas_conjuros import clases_del_conjuro
+from dnd5e_srd_data.listas_conjuros import clases_del_conjuro, subclases_del_conjuro
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 from dnd5e_srd_data.traducciones import accion_propia, corregir, etiqueta_es, texto_es
 
-from nat20_bridge.fichas import accion_en_espanol, en_espanol, limpiar, nombre
+from nat20_bridge.fichas import EDICION, accion_en_espanol, en_espanol, limpiar, nombre
 from nat20_bridge.marcas import car_de_habilidad, marca, prueba, salvacion
 
 _ESCUELA = {
@@ -267,6 +267,18 @@ def _nombre_clase(loader: AssetLoader, slug: str) -> str:
     return cls.name if cls is not None else slug
 
 
+def _subclases_del_conjuro(loader: AssetLoader, edicion: str, slug: str) -> list[list[str]]:
+    """Qué subclases lo dan sin contarlo y cuáles lo suman a su lista."""
+    filas = []
+    dan, amplian = subclases_del_conjuro(edicion, slug)
+    for titulo, slugs in (("Lo dan", dan), ("Lo suman a su lista", amplian)):
+        subs = [(s, loader.get_subclass(s)) for s in slugs]
+        nombres = sorted(nombre("subclasses", s, sub.name) for s, sub in subs if sub is not None)
+        if nombres:
+            filas.append([titulo, ", ".join(nombres)])
+    return filas
+
+
 def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[str, Any] | None:
     sp = loader.get_spell(slug)
     if sp is None:
@@ -294,6 +306,7 @@ def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict
             ["Componentes", comp],
             ["Duración", dur],
             ["Clases", ", ".join(sorted(clases)) or "ninguna lista de clase"],
+            *_subclases_del_conjuro(loader, edicion, slug),
             ["Origen", _origen(sp.provenance, slug)],
         ],
         "descripcion": limpiar(en_espanol(loader, "spells", slug, sp.description), 4000),
@@ -394,6 +407,50 @@ def vd(cr: float) -> str:
     return {0.125: "1/8", 0.25: "1/4", 0.5: "1/2"}.get(cr, f"{cr:g}")
 
 
+def _con_mods(formula: str, mod: int, mods: dict[str, int]) -> str:
+    """La fórmula con ``@mod`` y ``@abilities.<car>.mod`` ya en números y las
+    constantes sumadas: ``"2d4 + @mod -3"`` con +5 es ``"2d4+2"``."""
+    texto = re.sub(r"@abilities\.(\w+)\.mod", lambda m: str(mods.get(m[1], 0)), formula)
+    texto = texto.replace("@mod", str(mod)).replace(" ", "").replace("+-", "-").replace("--", "+")
+    dados, fijo = "", 0
+    for signo, termino in re.findall(r"([+-]?)(\d+d\d+|\d+)", texto):
+        if "d" in termino:
+            dados += (signo or "+" if dados else "") + termino
+        else:
+            fijo += -int(termino) if signo == "-" else int(termino)
+    return f"{dados}{_signo(fijo) if fijo else ''}" if dados else str(fijo)
+
+
+def numeros_de_ataque_2014(act: Any, mods: dict[str, int], pb: int) -> tuple[int, list[str]]:
+    """Bonificador al golpe y dados de cada parte del daño de un ataque del
+    perfil, con la misma cuenta que el motor: Destreza en los ataques a
+    distancia sin característica propia y Fuerza en los demás; un ataque fijo
+    no suma nada más; y el modificador va al primer dado de daño si ninguna
+    parte ya lo trae."""
+    car = _valor(act.attack.ability) or (
+        "dex" if _valor(act.attack.type.value) == "ranged" else "str"
+    )
+    mod = mods.get(car, 0)
+    fijo = int(_con_mods(act.attack.bonus or "0", mod, mods))
+    partes = [
+        p.custom.formula
+        if p.custom.enabled
+        else f"{p.number}d{p.denomination}" + (f"+{p.bonus}" if p.bonus else "")
+        for p in act.damage.parts
+        if p.custom.enabled or (p.number and p.denomination)
+    ]
+    primera = act.damage.parts[0] if act.damage.parts else None
+    if (
+        primera is not None
+        and not primera.custom.enabled
+        and act.damage.include_base
+        and primera.number
+        and not any("@mod" in p for p in partes)
+    ):
+        partes[0] += "+@mod"
+    return fijo + (0 if act.attack.flat else mod + pb), [_con_mods(p, mod, mods) for p in partes]
+
+
 def _ataque(m: Any, act: Any) -> tuple[str, str]:
     """Texto de [[/attack]] y [[/damage]] para un ataque del bloque."""
     atq = getattr(act, "attack", None)
@@ -402,13 +459,23 @@ def _ataque(m: Any, act: Any) -> tuple[str, str]:
     bono = getattr(atq, "bonus", "") or ""
     extra = int(bono) if str(bono).lstrip("+-").isdigit() else 0
     golpe = mod + m.proficiency_bonus + extra
+    danio = _danio(getattr(act, "damage", None), mod)
+    if EDICION.get() == "2014" and getattr(act, "kind", "") == "attack":
+        mods = {c: _mod(getattr(m.ability_scores, c)) for c in _CAR}
+        golpe, dados = numeros_de_ataque_2014(act, mods, m.proficiency_bonus)
+        tipos = [p.types for p in act.damage.parts if p.custom.enabled or p.number]
+        danio = " + ".join(
+            f"{dado} {'/'.join(_dano(_valor(t)) for t in ts)}".strip()
+            for dado, ts in zip(dados, tipos, strict=True)
+        )
+        danio = f"Daño: {danio}" if danio else ""
     tipo = _valor(getattr(getattr(atq, "type", None), "value", "") or "melee")
     alcance = getattr(getattr(act, "range", None), "value", None)
     clase = "cuerpo a cuerpo" if tipo == "melee" else "a distancia"
     texto = f"Ataque {clase}: {_signo(golpe)} al golpe"
     if alcance:
         texto += f", {'alcance' if tipo == 'melee' else 'distancia'} {alcance} pies"
-    return texto, _danio(getattr(act, "damage", None), mod)
+    return texto, danio
 
 
 def _danio(dmg: Any, mod: int = 0) -> str:
@@ -577,6 +644,9 @@ def _consulta(m: Any, accion: Any, ruta: str, resto: str) -> str:  # noqa: C901
 
 def nombre_accion(edicion: str, monstruo: str, original: str) -> str:
     """El nombre de una acción o rasgo en español (o el original)."""
+    suyo = accion_propia(original, monstruo)
+    if suyo:
+        return suyo
     es = nombre_accion_es(edicion, monstruo, original)
     return corregir(es) if es else accion_propia(original) or original
 

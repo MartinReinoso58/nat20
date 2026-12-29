@@ -104,9 +104,9 @@
   "level": 2,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 25,
     "supply": 0,
-    "value": ""
+    "value": "un libro de al menos 25 po"
   },
   "name": "Conocimiento prestado (Borrowed Knowledge)",
   "passive_effects": [],

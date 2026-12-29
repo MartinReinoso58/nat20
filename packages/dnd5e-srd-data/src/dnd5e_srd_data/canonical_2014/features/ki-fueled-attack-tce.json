@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Si gastas ki como parte de tu acci\u00f3n, haces un ataque sin armas o con un arma de monje como acci\u00f3n adicional.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "",
+  "name": "Ataque potenciado por ki (Ki-Fueled Attack)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "ki-fueled-attack-tce",
+  "source_slug": "monk",
+  "uses": null
+}

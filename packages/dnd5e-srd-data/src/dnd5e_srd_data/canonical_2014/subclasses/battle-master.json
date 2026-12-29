@@ -3,7 +3,173 @@
   "class_identifier": "fighter",
   "description": "Guerrero t\u00e1ctico.",
   "entry_kind": "subclass",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-sweeping-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-maneuvering-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-disarming-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-menacing-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-precision-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-goading-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-pushing-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-rally"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-riposte"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-trip-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-lunging-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-feinting-attack"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-commanders-strike"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-distracting-strike"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-parry"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-evasive-footwork"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-brace"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-bait-and-switch"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-ambush"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-tactical-assessment"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-grappling-strike"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-quick-toss"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maneuver-commanding-presence"
+        }
+      ],
+      "restriction_subtype": "maneuver",
+      "schedule": [
+        {
+          "count": 3,
+          "level": 3,
+          "replacement": false
+        },
+        {
+          "count": 2,
+          "level": 7,
+          "replacement": true
+        },
+        {
+          "count": 2,
+          "level": 10,
+          "replacement": true
+        },
+        {
+          "count": 2,
+          "level": 15,
+          "replacement": true
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 3,

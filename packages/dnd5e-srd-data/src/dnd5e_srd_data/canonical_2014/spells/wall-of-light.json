@@ -30,8 +30,8 @@
             "number": 4,
             "scaling": {
               "formula": "",
-              "mode": "",
-              "number": null
+              "mode": "whole",
+              "number": 1
             },
             "types": [
               "radiant"
@@ -142,7 +142,7 @@
     "consumed": false,
     "cost": 0,
     "supply": 0,
-    "value": ""
+    "value": "un espejo de mano"
   },
   "name": "Wall of Light (Muro de luz)",
   "passive_effects": [

@@ -20,7 +20,7 @@ from tools.contenido_2014.base import Rasgo, Raza, escribir_razas
 from tools.contenido_2014.conjuros import C, S, escribir_conjuros
 from tools.contenido_2014.dotes import escribir_dotes
 from tools.contenido_2014.objetos import C as COMUN
-from tools.contenido_2014.objetos import Objeto, U, escribir_objetos
+from tools.contenido_2014.objetos import L, Objeto, U, escribir_objetos
 from tools.contenido_2014.trasfondos import Trasfondo, escribir_trasfondos
 
 SCC = "Strixhaven: un plan de estudios caótico"
@@ -151,9 +151,8 @@ TRASFONDOS: list[Trasfondo] = [
         "Prismari",
         "Prismari",
         ["acr", "prf"],
-        tools=["music:*"],
         idiomas_a_eleccion=1,
-        notas="Herramienta: un instrumento musical o herramientas de artesano.",
+        elecciones=[(1, ["tool:music:*", "tool:art:*"])],
     ),
     _trasfondo(
         "quandrix", "Quándrix", "Quandrix", ["arc", "nat"], tools=["art:*"], idiomas_a_eleccion=1
@@ -284,6 +283,24 @@ OBJETOS: list[Objeto] = [
         SCC,
         COMUN,
         "Da café caliente sin fin; con un 1 en un d20 al beber, deja de dar café 1 hora.",
+    ),
+    Objeto(
+        "orb-of-murgaxor",
+        "Orbe de Murgaxor (Murgaxor's Orb)",
+        SCC,
+        L,
+        "Objeto inteligente caótico maligno (INT 20, SAB 16, CAR 16). Puede lanzar Sugestión "
+        "(CD 17) por su cuenta. A los humanoides que tocas mientras lo sostienes los maldice si "
+        "fallan una salvación de SAB CD 10, y puede desmayarlos o darles visiones de terror.",
+        sintonia=True,
+    ),
+    Objeto(
+        "masquerade-charm",
+        "Amuleto de máscara (Masquerade Charm)",
+        SCC,
+        COMUN,
+        "Acción: lanzas Disfrazarse (CD 13 para descubrirlo) durante 1 hora o 6 horas, a tu "
+        "elección. Vuelve a funcionar al siguiente atardecer.",
     ),
     *(
         Objeto(

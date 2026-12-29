@@ -31,7 +31,7 @@
       },
       "damage": {
         "critical": {
-          "bonus": "2d6"
+          "bonus": "7"
         },
         "include_base": true,
         "parts": []
@@ -104,7 +104,7 @@
       "dice": "1d8"
     }
   ],
-  "description": "A singular or set of chain-linked spiked balls lashed to a stout wooden shaft. The flail deals devastating damage when whirled in a deadly arc.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 2d6 damage of the weapon's type.",
+  "description": "A singular or set of chain-linked spiked balls lashed to a stout wooden shaft. The flail deals devastating damage when whirled in a deadly arc.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 7 damage of the weapon's type.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 0,

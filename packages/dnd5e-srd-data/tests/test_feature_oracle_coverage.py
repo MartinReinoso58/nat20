@@ -5,7 +5,7 @@ ORACLE = Path("tests/oracle/activity_oracle.json")
 
 
 def test_oracle_covers_feature_activities():
-    data = json.loads(ORACLE.read_text())
+    data = json.loads(ORACLE.read_text(encoding="utf-8"))
     keys = set(data)
     assert any(k.startswith("classes24/barbarian/class-features/rage#") for k in keys), (
         "Rage activity missing from oracle"
@@ -14,5 +14,5 @@ def test_oracle_covers_feature_activities():
 
 
 def test_oracle_keys_are_path_based():
-    data = json.loads(ORACLE.read_text())
+    data = json.loads(ORACLE.read_text(encoding="utf-8"))
     assert all("/" in k.split("#", 1)[0] for k in data), "oracle keys must be path-based"

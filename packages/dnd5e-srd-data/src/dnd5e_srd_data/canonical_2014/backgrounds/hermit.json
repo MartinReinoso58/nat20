@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Medicina, Religi\u00f3n.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Descubrimiento: en tu retiro descubriste un secreto importante.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Medicina, Religi\u00f3n.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Descubrimiento: en tu retiro descubriste un secreto importante.\n\nEquipo: un estuche para pergaminos con tus notas u oraciones, una manta de invierno, una muda de ropa com\u00fan, unos \u00fatiles de herborista y una bolsa con 5 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Hermit (Ermita\u00f1o)",
@@ -27,10 +27,35 @@
     "rel"
   ],
   "slug": "hermit",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "map-or-scroll-case",
+      "name": "un estuche para pergaminos con tus notas u oraciones",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "blanket",
+      "name": "una manta de invierno",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "common-clothes",
+      "name": "una muda de ropa com\u00fan",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "herbalism-kit",
+      "name": "unos \u00fatiles de herborista",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "herb"
   ],
-  "wealth": ""
+  "wealth": "5"
 }

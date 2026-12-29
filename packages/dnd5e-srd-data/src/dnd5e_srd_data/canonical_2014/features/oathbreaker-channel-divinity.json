@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Controlar muertos vivientes (acci\u00f3n, uno a 30 pies, salvaci\u00f3n de SAB o te obedece 24 horas) o Aspecto aterrador (acci\u00f3n, a 30 pies, salvaci\u00f3n de SAB o asustados 1 minuto).",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Channel Divinity (Canalizar divinidad)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Dungeon Master (2014)",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",
+    "requires_user_decision": false
+  },
+  "slug": "oathbreaker-channel-divinity",
+  "source_slug": "oathbreaker",
+  "uses": null
+}

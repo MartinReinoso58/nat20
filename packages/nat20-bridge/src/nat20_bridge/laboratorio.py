@@ -27,6 +27,7 @@ from dnd5e_engine import (
     start_combat,
     submit_player_intent,
 )
+from dnd5e_engine.activities.conjuration import uses_summon_roll_data
 from dnd5e_engine.events import CombatantJoined
 from dnd5e_engine.orchestrator import IntentRejectedError
 from dnd5e_engine.rules.character import subclass_gate_level
@@ -275,15 +276,18 @@ def _specs(state: BridgeState, req: CombateLab) -> tuple[list[Any], list[Any], d
                 ) from exc
         raise HTTPException(status_code=422, detail=_que_falla(exc)) from exc
     enemigos = _slugs(req.monstruos)
-    foes, nombres_foes = _build_encounter_specs(state, enemigos)
-    aliados, nombres_aliados = _build_encounter_specs(
-        state,
-        _slugs(req.aliados),
-        side="party",
-        first_number=len(enemigos) + 1,
-        column=0,
-        first_row=len(party),
-    )
+    try:
+        foes, nombres_foes = _build_encounter_specs(state, enemigos)
+        aliados, nombres_aliados = _build_encounter_specs(
+            state,
+            _slugs(req.aliados),
+            side="party",
+            first_number=len(enemigos) + 1,
+            column=0,
+            first_row=len(party),
+        )
+    except HTTPException as exc:
+        raise HTTPException(status_code=exc.status_code, detail=error_es(exc.detail)) from exc
     nombres = {**nombres_party, **nombres_foes, **nombres_aliados}
     # Nombres de monstruos en español cuando los hay.
     for spec in [*foes, *aliados]:
@@ -797,11 +801,18 @@ async def _una_pelea(
         live = get_live(handle)
         ronda_final = live.round_number
         pg = {e: live.tracked_hp.get(e, 0) for e in miembros}
+        # Todo el grupo caído (aunque nadie haya muerto) es una derrota; todos
+        # los enemigos fuera, una victoria. El motor solo lo marca si mueren.
+        decidido = (
+            "defeat_tpk"
+            if not _vivos(live, set(miembros))
+            else ("victory" if not _vivos(live, set(live.encounter_ids)) else "")
+        )
     finally:
         usos = _USOS.pop(handle.handle_id, Counter())
         final = await end_combat(handle)
     return {
-        "resultado": final.outcome.ended_reason,
+        "resultado": decidido or final.outcome.ended_reason,
         "rondas": min(ronda_final, rondas),
         "danio": dict(danio),
         "golpes": dict(golpes),
@@ -1039,6 +1050,10 @@ class _Laboratorio:
                 encounter=encuentro,
                 grid_scene=escena,
                 rng_seed=semilla,
+                # A la vista, el turno lo cierra el jugador con «Terminar
+                # turno»: atacar no lo termina, y quedan el movimiento y la
+                # acción adicional.
+                manual_turn_end=True,
             )
         except ValueError as exc:
             raise HTTPException(status_code=422, detail=error_es(exc)) from exc
@@ -1114,7 +1129,8 @@ class _Laboratorio:
         filas = []
         for slug in loader.list_slugs("monsters"):
             m = loader.get_monster(slug)
-            if m is None:
+            # Las criaturas invocadas solo entran con su conjuro: sola no pelea.
+            if m is None or uses_summon_roll_data(m):
                 continue
             filas.append(
                 {

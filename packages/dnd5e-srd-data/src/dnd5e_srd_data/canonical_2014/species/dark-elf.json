@@ -21,6 +21,28 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:prc",
+          "weapon:mar:rapier",
+          "weapon:sim:shortsword",
+          "weapon:mar:handcrossbow"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijdark-elf",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {

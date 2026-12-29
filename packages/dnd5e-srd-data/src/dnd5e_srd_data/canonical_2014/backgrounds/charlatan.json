@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Enga\u00f1o, Juego de manos.\n\nRasgo: Identidad falsa: ten\u00e9s una segunda identidad con documentos y contactos.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Enga\u00f1o, Juego de manos.\n\nRasgo: Identidad falsa: ten\u00e9s una segunda identidad con documentos y contactos.\n\nEquipo: una muda de ropa de calidad, unos \u00fatiles para disfrazarse, lo necesario para tu estafa favorita y una bolsa con 15 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Charlatan (Charlat\u00e1n)",
@@ -27,11 +27,30 @@
     "slt"
   ],
   "slug": "charlatan",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "fine-clothes",
+      "name": "una muda de ropa de calidad",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "disguise-kit",
+      "name": "unos \u00fatiles para disfrazarse",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "lo necesario para tu estafa favorita",
+      "type": "text"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "disg",
     "forg"
   ],
-  "wealth": ""
+  "wealth": "15"
 }

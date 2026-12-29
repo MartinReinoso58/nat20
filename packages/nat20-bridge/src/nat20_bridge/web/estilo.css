@@ -450,3 +450,7 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
   .pie-creador { flex-wrap: wrap; gap: .5rem; }
   .acciones-pie { flex-wrap: wrap; }
 }
+
+/* Armadura sin competencia */
+.aviso-armadura { margin: .5rem 0; padding: .5rem .75rem; border: 1px solid #d9a441; background: #fff6e0; border-radius: var(--radio); color: #6b4a00; font-size: .92rem; }
+.aviso-chico { color: #8a5a00; font-weight: 600; }

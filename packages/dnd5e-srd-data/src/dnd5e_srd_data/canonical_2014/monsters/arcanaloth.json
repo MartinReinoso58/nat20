@@ -1,0 +1,396 @@
+{
+  "ability_scores": {
+    "cha": 17,
+    "con": 14,
+    "dex": 12,
+    "int": 20,
+    "str": 17,
+    "wis": 16
+  },
+  "ac": 17,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 4,
+                "number": 2,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "slashing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        },
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "on_save": "half",
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 3,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "poison"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity100",
+          "img": "",
+          "kind": "save",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "",
+              "formula": "14"
+            },
+            "ignore_cover": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "special": "",
+              "type": "creature"
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]]. El objetivo hace una salvaci\u00f3n de Constituci\u00f3n CD 14. Si falla recibe 10 (3d6) de da\u00f1o de veneno, y la mitad si la supera.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Claws",
+      "recharge": null,
+      "slug": "claws",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Se teletransporta, con el equipo que lleve, a un espacio libre que vea a 60 pies o menos.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Teleport",
+      "recharge": null,
+      "slug": "teleport",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Neutral Evil",
+  "condition_immunities": [
+    "charmed",
+    "poisoned"
+  ],
+  "cr": 12.0,
+  "creature_size": "medium",
+  "creature_type": "fiend",
+  "damage_immunities": [
+    "acid",
+    "poison"
+  ],
+  "damage_resistances": [
+    "bludgeoning",
+    "cold",
+    "fire",
+    "lightning",
+    "piercing",
+    "slashing"
+  ],
+  "damage_vulnerabilities": [],
+  "description": "Yugoloth con cabeza de chacal que redacta contratos, guarda secretos y negocia los servicios de los suyos.",
+  "hp": 104,
+  "hp_dice": "16d8 + 32",
+  "lair_actions": [],
+  "languages": [
+    "todos",
+    "telepat\u00eda 120 pies"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 30,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Arcanaloth",
+  "proficiency_bonus": 4,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": 7,
+    "con": null,
+    "dex": 5,
+    "int": 9,
+    "str": null,
+    "wis": 7
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": 17,
+    "tremorsense": null,
+    "truesight": 120
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": 13,
+    "athletics": null,
+    "deception": 9,
+    "history": null,
+    "insight": 9,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 7,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "arcanaloth",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Lanza con Carisma (CD 15) sin componentes materiales. A voluntad: alterar el propio aspecto, calentar metal, invisibilidad (solo \u00e9l mismo) y proyectil m\u00e1gico.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Innate Spellcasting",
+      "recharge": null,
+      "slug": "innate-spellcasting",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las salvaciones contra conjuros y otros efectos m\u00e1gicos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "magic_resistance",
+      "name": "Magic Resistance",
+      "recharge": null,
+      "slug": "magic-resistance",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Sus ataques con arma cuentan como m\u00e1gicos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Magic Weapons",
+      "recharge": null,
+      "slug": "magic-weapons",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Es un lanzador de nivel 16 que usa Inteligencia (CD 17, +9 al golpe con conjuros). Conjuros de mago preparados. Trucos: descarga de fuego, ilusi\u00f3n menor, mano de mago y prestidigitaci\u00f3n. Nivel 1 (4 espacios): detectar magia, disco flotante de Tenser, escudo e identificar. Nivel 2 (3 espacios): detectar pensamientos, fuerza fantasmal, imagen m\u00faltiple y sugesti\u00f3n. Nivel 3 (3 espacios): bola de fuego, contrahechizo y terror. Nivel 4 (3 espacios): destierro y puerta dimensional. Nivel 5 (2 espacios): contactar con otro plano e inmovilizar monstruo. Nivel 6 (1 espacio): rel\u00e1mpago en cadena. Nivel 7 (1 espacio): dedo de la muerte. Nivel 8 (1 espacio): mente en blanco.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Spellcasting",
+      "recharge": null,
+      "slug": "spellcasting",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

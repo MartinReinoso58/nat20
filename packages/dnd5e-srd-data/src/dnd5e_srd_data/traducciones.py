@@ -48,9 +48,11 @@ def nombre_propio(edicion: str, grupo: str, slug: str) -> str | None:
     return valor
 
 
-def accion_propia(nombre: str) -> str | None:
-    """El nombre en español de una acción de monstruo que el SRD no trae."""
-    valor: str | None = _tabla()["acciones"].get(_norm(nombre))
+def accion_propia(nombre: str, monstruo: str = "") -> str | None:
+    """El nombre en español de una acción de monstruo que el SRD no trae. Con
+    ``monstruo`` solo mira el que es propio de esa criatura (``slug|nombre``)."""
+    clave = f"{monstruo}|{_norm(nombre)}" if monstruo else _norm(nombre)
+    valor: str | None = _tabla()["acciones"].get(clave)
     return valor
 
 

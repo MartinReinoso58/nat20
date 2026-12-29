@@ -1,7 +1,7 @@
 {
   "activities": [],
   "category": "general",
-  "description": "+1 CON. Un truco y un conjuro de nivel 1 de hechicero; al lanzar este \u00faltimo pod\u00e9s gastar un dado de golpe para reponerlo con efectos secundarios.",
+  "description": "+1 CON. Un truco y un conjuro de nivel 1 de hechicero; al lanzar este \u00faltimo pod\u00e9s gastar y tirar un dado de golpe: par, PG temporales; impar, ese da\u00f1o de fuerza a una criatura al azar a 30 pies (o a vos).",
   "entry_kind": "feat",
   "name": "Aberrant Dragonmark (Marca de drag\u00f3n aberrante)",
   "prerequisites": [

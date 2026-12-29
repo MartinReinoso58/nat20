@@ -31,7 +31,7 @@
       },
       "damage": {
         "critical": {
-          "bonus": "2d6"
+          "bonus": "7"
         },
         "include_base": true,
         "parts": []
@@ -98,8 +98,13 @@
   ],
   "attunement_constraint": null,
   "cost_gp": 4000.0,
-  "damage_parts": [],
-  "description": "A heavy bludgeoning weapon mounted to the end of a metal club. The head features spikes and blades designed to puncture armor and shatter the bones below.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 2d6 damage of the weapon's type.",
+  "damage_parts": [
+    {
+      "damage_type": "bludgeoning",
+      "dice": "1d6"
+    }
+  ],
+  "description": "A heavy bludgeoning weapon mounted to the end of a metal club. The head features spikes and blades designed to puncture armor and shatter the bones below.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 7 damage of the weapon's type.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 0,

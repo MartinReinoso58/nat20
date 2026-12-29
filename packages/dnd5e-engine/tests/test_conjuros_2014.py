@@ -19,7 +19,9 @@ L14 = BundledAssetLoader(edition="2014")
 L24 = BundledAssetLoader()
 CORPUS_2014 = Path(dnd5e_srd_data.__file__).parent / "canonical_2014" / "spells"
 CONJUROS_2014 = sorted(
-    p.stem for p in CORPUS_2014.glob("*.json") if '"source": "homebrew"' not in p.read_text()
+    p.stem
+    for p in CORPUS_2014.glob("*.json")
+    if '"source": "homebrew"' not in p.read_text(encoding="utf-8")
 )
 
 
@@ -124,6 +126,7 @@ def test_cada_conjuro_2014_se_lanza_sin_romper(edicion_2014: None, slug: str) ->
 def test_dardos_y_rayos_segun_el_espacio(spell: str, slot: int, cantidad: int) -> None:
     """PHB 2014: tres dardos (+1 por nivel sobre 1) y tres rayos (+1 por nivel sobre 2)."""
     from dnd5e_engine.events import CastFailed, DamageApplied
+    from dnd5e_engine.spatial import cell_id
     from tests.c20_support import act, events, foe, pc, start
 
     handle, live = start(
@@ -138,7 +141,8 @@ def test_dardos_y_rayos_segun_el_espacio(spell: str, slot: int, cantidad: int) -
             )
         ],
         seed=2,
-        encounter=[foe(hp_current=300, hp_max=300)],
+        # Lejos: un rayo contra alguien a 5 pies tendría desventaja.
+        encounter=[foe(hp_current=300, hp_max=300, zone_id=cell_id(6, 0))],
     )
     act(
         handle,

@@ -62,7 +62,7 @@ def canonical_dir() -> Path:
 def spell_stats(canonical_dir: Path) -> dict[str, int]:
     total = inert = inert_concentration = 0
     for path in sorted((canonical_dir / "spells").glob("*.json")):
-        spell = json.loads(path.read_text())
+        spell = json.loads(path.read_text(encoding="utf-8"))
         total += 1
         if not _spell_resolves(spell):
             inert += 1
@@ -79,7 +79,7 @@ def spell_stats(canonical_dir: Path) -> dict[str, int]:
 @pytest.fixture(scope="module")
 def matrix_text() -> str:
     assert CAPABILITIES_MD.is_file(), f"missing {CAPABILITIES_MD}"
-    return CAPABILITIES_MD.read_text()
+    return CAPABILITIES_MD.read_text(encoding="utf-8")
 
 
 def test_published_spell_counts_match_the_corpus(
@@ -112,7 +112,7 @@ def test_named_inert_concentration_spells_really_are_inert(canonical_dir: Path) 
         "globe-of-invulnerability",
         "expeditious-retreat",
     ):
-        spell = json.loads((canonical_dir / "spells" / f"{slug}.json").read_text())
+        spell = json.loads((canonical_dir / "spells" / f"{slug}.json").read_text(encoding="utf-8"))
         assert spell.get("concentration"), f"{slug} is no longer a concentration spell"
         assert not _spell_resolves(spell), (
             f"{slug} now resolves — remove it from the inert list in capabilities.md"
@@ -125,7 +125,7 @@ def test_published_legendary_action_count_matches_the_corpus(
     with_legendary = sum(
         1
         for path in (canonical_dir / "monsters").glob("*.json")
-        if json.loads(path.read_text()).get("legendary_actions")
+        if json.loads(path.read_text(encoding="utf-8")).get("legendary_actions")
     )
     match = re.search(r"(\d+) monsters carry them in the data", matrix_text)
     assert match, "capabilities.md no longer publishes the legendary-action count"
@@ -140,12 +140,12 @@ def test_legendary_actions_and_traits_are_consumed() -> None:
     import dnd5e_engine.activities.monster_actions as monster_actions_module
     import dnd5e_engine.orchestrator as orchestrator_module
 
-    orchestrator_source = Path(orchestrator_module.__file__).read_text()
+    orchestrator_source = Path(orchestrator_module.__file__).read_text(encoding="utf-8")
     assert "legendary_actions_remaining" in orchestrator_source, (
         "legendary actions are no longer tracked by the engine — "
         "update docs/capabilities.md and BACKLOG.md, then update this test"
     )
-    monster_actions_source = Path(monster_actions_module.__file__).read_text()
+    monster_actions_source = Path(monster_actions_module.__file__).read_text(encoding="utf-8")
     assert "rank_monster_actions" in monster_actions_source, (
         "recharge/limited-use ranking is no longer in monster_actions.py — "
         "update docs/capabilities.md and BACKLOG.md, then update this test"
@@ -166,7 +166,7 @@ def _src(rel: str) -> str:
     """Source text of an engine module, by path relative to the package root."""
     import dnd5e_engine
 
-    return (Path(dnd5e_engine.__file__).parent / rel).read_text()
+    return (Path(dnd5e_engine.__file__).parent / rel).read_text(encoding="utf-8")
 
 
 def _event_class_body(name: str) -> str:
@@ -182,7 +182,7 @@ def _canonical_spell(slug: str) -> dict[str, Any]:
     import dnd5e_srd_data
 
     path = Path(dnd5e_srd_data.__file__).parent / "canonical" / "spells" / f"{slug}.json"
-    return dict(json.loads(path.read_text()))
+    return dict(json.loads(path.read_text(encoding="utf-8")))
 
 
 #: row substring → (probe over the shipped source, substring the row must carry
@@ -233,7 +233,7 @@ _PROBES: dict[str, tuple[Any, str]] = {
     # C27: Poisoned / Frightened reach the two checks the engine rolls outside
     # an activity — Hide's Stealth and escaping a grapple.
     "rolls the check at Disadvantage (C27)": (
-        lambda: _src("orchestrator.py").count("_condition_check_sources(live, current)") == 2,
+        lambda: _src("orchestrator.py").count("_condition_check_sources(live, current, ") == 2,
         "rolls the check at Disadvantage (C27)",
     ),
     # C16b (Hide Task 4): a dark cell satisfies "Heavily Obscured" via the

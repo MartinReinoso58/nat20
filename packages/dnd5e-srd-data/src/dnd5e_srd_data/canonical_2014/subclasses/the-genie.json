@@ -3,7 +3,44 @@
   "class_identifier": "warlock",
   "description": "Pacto con un genio noble.",
   "entry_kind": "subclass",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "the-genie-dao"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "the-genie-djinni"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "the-genie-efreeti"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "the-genie-marid"
+        }
+      ],
+      "restriction_subtype": "tipo de genio",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 1,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 1,

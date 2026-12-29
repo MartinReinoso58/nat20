@@ -70,15 +70,13 @@ RAZAS: list[Raza] = [
             (
                 "survivor",
                 "Superviviente",
-                "Competencia en una de: Trato con animales, Medicina, Naturaleza o "
-                "Supervivencia (se deja Supervivencia).",
+                "Competencia en una de: Trato con animales, Medicina, Naturaleza o Supervivencia.",
             ),
         ],
         walk=40,
         asi={"str": 2, "wis": 1},
         languages=["common", "sylvan"],
         creature_type="fey",
-        trait_grants=["skills:sur"],
     ),
     _raza(
         "leonin-moot",
@@ -89,8 +87,7 @@ RAZAS: list[Raza] = [
             (
                 "hunters-instincts",
                 "Instinto de cazador",
-                "Competencia en una de: Atletismo, Intimidación, Percepción o Supervivencia "
-                "(se deja Percepción).",
+                "Competencia en una de: Atletismo, Intimidación, Percepción o Supervivencia.",
             ),
             (
                 "daunting-roar",
@@ -128,12 +125,11 @@ RAZAS: list[Raza] = [
             (
                 "imposing-presence",
                 "Presencia imponente",
-                "Competencia en Intimidación o Persuasión (se deja Intimidación).",
+                "Competencia en Intimidación o Persuasión, a elección.",
             ),
         ],
         asi={"str": 2, "con": 1},
         languages=["common", "minotaur"],
-        trait_grants=["skills:itm"],
     ),
     _raza(
         "satyr-moot",
@@ -162,6 +158,25 @@ RAZAS: list[Raza] = [
         languages=["common", "sylvan"],
         creature_type="fey",
         trait_grants=["skills:prf", "skills:per"],
+    ),
+    # Mismos rasgos que el de Volo, que ya están cargados.
+    _raza(
+        "triton-moot",
+        "Tritón (Triton, Theros)",
+        "Pueblo anfibio del mar de las Sirenas, devoto de Thassa.",
+        [],
+        rasgos_existentes=[
+            "triton-volo-amphibious",
+            "triton-volo-control-air-and-water",
+            "triton-volo-emissary-of-the-sea",
+            "triton-volo-guardians-of-the-depths",
+        ],
+        darkvision=60,
+        asi={"str": 1, "con": 1, "cha": 1},
+        languages=["common", "primordial"],
+        trait_grants=["dr:cold"],
+        extra_movement={"swim": 30},
+        creature_subtype="triton",
     ),
 ]
 

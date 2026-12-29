@@ -34,7 +34,7 @@ const SECCIONES = {
   },
   conjuros: {
     titulo: () => "Conjuros", tipo: "conjuro",
-    lista: () => S.catalogo.conjuros.map((c) => ({ ...c, detalle: `${c.nivel ? `Nv ${c.nivel}` : "Truco"} · ${ESCUELAS[c.escuela] || c.escuela}${c.concentracion ? " · C" : ""}${c.ritual ? " · R" : ""}` })),
+    lista: () => S.catalogo.conjuros.filter((c) => !c.repetido).map((c) => ({ ...c, detalle: `${c.nivel ? `Nv ${c.nivel}` : "Truco"} · ${ESCUELAS[c.escuela] || c.escuela}${c.concentracion ? " · C" : ""}${c.ritual ? " · R" : ""}` })),
     filtros: () => [
       ["nivel", "Nivel", [["0", "Trucos"], ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [String(n), `Nivel ${n}`])]],
       ["clases", "Clase", S.catalogo.clases.filter((c) => c.lanzador).map((c) => [c.slug, c.nombre])],

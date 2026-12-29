@@ -32,6 +32,8 @@ from nat20_bridge.competencias import (
     idiomas_a_eleccion_en_texto,
     nombre_herramienta,
     nombre_idioma,
+    nombres_a_eleccion,
+    tamanos_a_eleccion,
 )
 from nat20_bridge.marcas import marca, sin_repetir
 
@@ -231,8 +233,8 @@ def accion_en_espanol(loader: AssetLoader, monstruo: str, accion: Any) -> str:
     edicion = str(getattr(loader, "edition", "2024"))
     es = accion_es(edicion, monstruo, accion.name)
     original = _original(edicion, "monsters", monstruo)
-    if not es or original is None:
-        return texto
+    if not es or original is None or original.provenance.source == "homebrew":
+        return texto  # lo cargado de los libros ya viene en español
     generica = "|" not in _clave_accion(edicion, monstruo, accion.name)
     if generica and (accion.name.lower() == "multiattack" or not _mismos_numeros(es, texto)):
         # 2014: la traducción es un rasgo genérico por nombre; solo sirve si
@@ -353,8 +355,10 @@ def _traits(doc: Any) -> tuple[list[str], list[tuple[int, list[str]]]]:
         if entry.class_restriction not in ("", "primary"):
             continue
         grants += list(entry.configuration.get("grants", ()))
+        maestria = entry.configuration.get("mode") == "mastery"
         for ch in entry.configuration.get("choices", ()):
-            choices.append((int(ch.get("count", 1)), list(ch.get("pool", ()))))
+            pool = ["mastery"] if maestria else list(ch.get("pool", ()))
+            choices.append((int(ch.get("count", 1)), pool))
     return grants, choices
 
 
@@ -396,7 +400,12 @@ def _competencias(grants: list[str]) -> dict[str, list[str]]:
 def _elecciones(choices: list[tuple[int, list[str]]]) -> list[str]:
     textos = []
     for n, pool in choices:
-        if any(p.startswith("skills:") for p in pool):
+        if pool == ["mastery"]:
+            textos.append(f"maestría con {n} armas a elección")
+        elif any(p.startswith("weapon:") for p in pool):
+            cosa = "arma o herramienta" if "tool:*" in pool else "armas marciales"
+            textos.append(f"{n} {cosa} a elección")
+        elif any(p.startswith("skills:") for p in pool):
             if "skills:*" in pool:
                 textos.append(f"{n} habilidad{'es' if n > 1 else ''} a elección")
             else:
@@ -409,6 +418,13 @@ def _elecciones(choices: list[tuple[int, list[str]]]) -> list[str]:
         elif any(p.startswith("dr:") for p in pool):
             textos.append("una resistencia a elección")
     return textos
+
+
+def _tamano(loader: AssetLoader, sp: Any) -> str:
+    opciones = tamanos_a_eleccion(sp) if getattr(loader, "edition", "2024") == "2014" else []
+    if opciones:
+        return f"{' o '.join(o['nombre'] for o in opciones)}, a elección"
+    return _TAMANO.get(str(getattr(sp.size, "value", sp.size)), str(sp.size))
 
 
 def ficha_especie(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
@@ -434,7 +450,7 @@ def ficha_especie(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "slug": slug,
         "nombre": _nombre("species", slug, sp.name),
         "descripcion": limpiar(en_espanol(loader, "species", slug, sp.description), 4000),
-        "tamano": _TAMANO.get(str(getattr(sp.size, "value", sp.size)), str(sp.size)),
+        "tamano": _tamano(loader, sp),
         "velocidad": sp.movement.walk,
         "movimiento": movimiento,
         "vision_oscuridad": sp.senses.darkvision,
@@ -452,8 +468,15 @@ def ficha_especie(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
 
 
 def _rasgos_por_nivel(loader: AssetLoader, doc: Any) -> list[dict[str, Any]]:
-    filas = [_rasgo(loader, g.slug, g.level) for g in doc.granted_features]
-    out = [r for r in filas if r]
+    out = []
+    for g in doc.granted_features:
+        fila = _rasgo(loader, g.slug, g.level)
+        if fila is None:
+            continue
+        if g.optional:  # Tasha: solo los tiene quien los elige.
+            fila["nombre"] += " · opcional"
+            fila["opcional"] = True
+        out.append(fila)
     out.sort(key=lambda r: r["nivel"])
     return out
 
@@ -511,6 +534,10 @@ def ficha_subclase(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
     }
 
 
+def _de_habilidad(eleccion: dict[str, Any]) -> bool:
+    return any(p.startswith("skills:") for p in eleccion.get("pool", ()))
+
+
 def ficha_trasfondo(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
     bg = loader.get_background(slug)
     if bg is None:
@@ -540,8 +567,10 @@ def ficha_trasfondo(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
         "slug": slug,
         "nombre": _nombre("backgrounds", slug, bg.name),
         "descripcion": limpiar(en_espanol(loader, "backgrounds", slug, bg.description), 4000),
-        "habilidades": [_habilidad(c) for c in bg.skill_proficiencies],
-        "herramientas": [nombre_herramienta(t) for t in bg.tool_proficiencies or ()],
+        "habilidades": [_habilidad(c) for c in bg.skill_proficiencies]
+        + [nombres_a_eleccion(ch) for ch in bg.proficiency_choices if _de_habilidad(ch)],
+        "herramientas": [nombre_herramienta(t) for t in bg.tool_proficiencies or ()]
+        + [nombres_a_eleccion(ch) for ch in bg.proficiency_choices if not _de_habilidad(ch)],
         "idiomas": [nombre_idioma(x) for x in bg.languages or ()],
         "idiomas_a_eleccion": idiomas_a_eleccion_en_texto(bg.description),
         "mejora": mejora,

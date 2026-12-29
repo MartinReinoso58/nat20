@@ -104,9 +104,9 @@
   "level": 6,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 500,
     "supply": 0,
-    "value": ""
+    "value": "un objeto grabado con un s\u00edmbolo de los Planos Exteriores de al menos 500 po"
   },
   "name": "Tasha's Otherworldly Guise (Aspecto sobrenatural de Tasha)",
   "passive_effects": [],

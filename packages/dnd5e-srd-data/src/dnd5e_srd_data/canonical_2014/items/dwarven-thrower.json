@@ -338,6 +338,7 @@
   "name": "Dwarven Thrower",
   "passive_effects": [],
   "properties": [
+    "thrown",
     "versatile"
   ],
   "provenance": {

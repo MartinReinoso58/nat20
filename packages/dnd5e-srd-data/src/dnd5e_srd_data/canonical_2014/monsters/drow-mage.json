@@ -1,0 +1,292 @@
+{
+  "ability_scores": {
+    "cha": 12,
+    "con": 10,
+    "dex": 14,
+    "int": 17,
+    "str": 9,
+    "wis": 13
+  },
+  "ac": 12,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "bludgeoning"
+                ]
+              },
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "poison"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]]. Si la usa a dos manos cuerpo a cuerpo, el primer da\u00f1o es 3 (1d8 - 1) de da\u00f1o contundente.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Quarterstaff",
+      "recharge": null,
+      "slug": "quarterstaff",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Invoca a un quasit, o intenta traer a un demonio de las sombras con un 50 % de probabilidad. El demonio aparece a 60 pies o menos, act\u00faa como aliado, no puede invocar a otros y se queda 10 minutos, hasta que el mago muera o hasta que lo despida con una acci\u00f3n.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Summon Demon",
+      "recharge": null,
+      "slug": "summon-demon",
+      "uses_per_day": 1
+    }
+  ],
+  "alignment": "Neutral Evil",
+  "condition_immunities": [],
+  "cr": 7.0,
+  "creature_size": "medium",
+  "creature_type": "humanoid",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Lanzador arcano de la sociedad drow, arrogante y muy peligroso, que recurre a demonios cuando le hace falta ayuda.",
+  "hp": 45,
+  "hp_dice": "10d8",
+  "lair_actions": [],
+  "languages": [
+    "elfo",
+    "infracom\u00fan"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Drow Mage",
+  "proficiency_bonus": 3,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 120,
+    "passive_perception": 14,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": 6,
+    "athletics": null,
+    "deception": 5,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 4,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": 5,
+    "survival": null
+  },
+  "slug": "drow-mage",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las salvaciones para no quedar hechizado, y la magia no puede dormirlo.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Fey Ancestry",
+      "recharge": null,
+      "slug": "fey-ancestry",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Lanza con Carisma (CD 12) sin componentes materiales. A voluntad: luces danzantes. Una vez al d\u00eda cada uno: fuego fe\u00e9rico, levitar (solo \u00e9l mismo) y oscuridad.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Innate Spellcasting",
+      "recharge": null,
+      "slug": "innate-spellcasting",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Es un lanzador de nivel 10 que usa Inteligencia (CD 14, +6 al golpe con conjuros). Conjuros de mago preparados. Trucos: ilusi\u00f3n menor, mano de mago, rayo de escarcha y rociada venenosa. Nivel 1 (4 espacios): armadura de mago, escudo, proyectil m\u00e1gico y rayo de hechicer\u00eda. Nivel 2 (3 espacios): alterar el propio aspecto, paso brumoso y telara\u00f1a. Nivel 3 (3 espacios): rel\u00e1mpago y volar. Nivel 4 (3 espacios): invisibilidad mejorada y tent\u00e1culos negros de Evard. Nivel 5 (2 espacios): nube aniquiladora.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Spellcasting",
+      "recharge": null,
+      "slug": "spellcasting",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Bajo la luz del sol tiene desventaja en las tiradas de ataque y en las pruebas de Sabidur\u00eda (Percepci\u00f3n) que dependan de la vista.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "sunlight_sensitivity",
+      "name": "Sunlight Sensitivity",
+      "recharge": null,
+      "slug": "sunlight-sensitivity",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

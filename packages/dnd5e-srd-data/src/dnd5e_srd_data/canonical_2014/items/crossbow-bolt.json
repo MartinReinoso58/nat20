@@ -1,7 +1,7 @@
 {
   "activities": [],
   "attunement_constraint": null,
-  "cost_gp": 0.02,
+  "cost_gp": 0.05,
   "description": "This ammunition is used for all varieties of crossbow and is typically a short metal shaft with a narrow piercing tip.",
   "item_kind": "item",
   "name": "Crossbow Bolt",

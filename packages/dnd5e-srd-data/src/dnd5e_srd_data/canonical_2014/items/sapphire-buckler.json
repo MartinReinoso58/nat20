@@ -10,7 +10,31 @@
   "magical": true,
   "magical_bonus": 0,
   "name": "Broquel de zafiro (Sapphire Buckler)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "psychic"
+        },
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "thunder"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "3770406341c7b800",
+      "name": "Broquel de zafiro (Sapphire Buckler)",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",

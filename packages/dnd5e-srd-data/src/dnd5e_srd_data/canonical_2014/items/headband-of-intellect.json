@@ -5,7 +5,25 @@
   "description": "Wondrous item, (requires attunement)\n\nYour Intelligence score is 19 while you wear this headband. It has no effect on you if your Intelligence is already 19 or higher.",
   "item_kind": "magic_item",
   "name": "Headband of Intellect",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.abilities.int.value",
+          "mode": 4,
+          "priority": null,
+          "value": "19"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "nat20diademaintl",
+      "name": "Headband of Intellect",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-05-30",
     "ingest_version": "foundry-translator-v1",

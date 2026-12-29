@@ -44,6 +44,8 @@ from dnd5e_engine.events import AdvantageMode, AdvantageSource
 from dnd5e_engine.spatial import cover_bonus
 
 if TYPE_CHECKING:
+    import random
+
     from dnd5e_engine.types.combat import Combatant
 
     from .context import ActivityResolutionContext
@@ -277,7 +279,13 @@ _MAGIC_RESISTANT_SPECIES_2014: Final = frozenset(
     {"satyr-moot", "satyr-motm", "yuan-ti-motm", "yuan-ti-pureblood-volo"}
 )
 _GNOME_CUNNING_SPECIES_2014: Final = frozenset(
-    {"rock-gnome", "forest-gnome", "deep-gnome-motm", "svirfneblin-scag"}
+    {
+        "rock-gnome",
+        "forest-gnome",
+        "deep-gnome-motm",
+        "svirfneblin-scag",
+        "mark-of-scribing-eberron",
+    }
 )
 
 
@@ -361,8 +369,12 @@ def _passive_save_bonus(ctx: ActivityResolutionContext, target: Combatant) -> in
     bonus dice land in the same seed stream as the save d20. Absent / empty → +0.
     """
     expr = ctx.passive_save_bonus.get(target.entity_id)
-    if not expr:
-        return 0
+    return roll_save_bonus(expr, ctx.rng) if expr else 0
+
+
+def roll_save_bonus(expr: str, rng: random.Random) -> int:
+    """Roll a signed save-bonus dice expression against ``rng``. Shared with
+    the saves the orchestrator rolls outside an activity."""
     try:
         ast = d20.parse(expr)
     except d20.RollError as exc:
@@ -371,38 +383,38 @@ def _passive_save_bonus(ctx: ActivityResolutionContext, target: Combatant) -> in
             "orchestrator hydration must emit a d20-parseable signed expression "
             "(e.g. '-1d4' for Bane, '+1d4' for Bless)."
         ) from exc
-    return _eval_node(ast.roll, ctx)
+    return _eval_node(ast.roll, rng)
 
 
-def _eval_node(node: d20.ast.Node, ctx: ActivityResolutionContext) -> int:
-    """Evaluate a parsed ``d20`` AST against ``ctx.rng`` (deterministic seed).
+def _eval_node(node: d20.ast.Node, rng: random.Random) -> int:
+    """Evaluate a parsed ``d20`` AST against ``rng`` (deterministic seed).
 
     ``d20.roll`` uses the global RNG;
-    walking the AST and drawing each die face via ``ctx.rng`` keeps the bonus in
+    walking the AST and drawing each die face via ``rng`` keeps the bonus in
     the seeded stream. Supports the literal / dice / unary / binary / parenthetical
     node set the signed bonus expressions exercise.
     """
     if isinstance(node, d20.ast.Literal):
         return int(node.value)
     if isinstance(node, d20.ast.Dice):
-        return sum(ctx.rng.randint(1, int(node.size)) for _ in range(int(node.num)))
+        return sum(rng.randint(1, int(node.size)) for _ in range(int(node.num)))
     if isinstance(node, d20.ast.UnOp):
-        inner = _eval_node(node.value, ctx)
+        inner = _eval_node(node.value, rng)
         if node.op == "+":
             return inner
         if node.op == "-":
             return -inner
         raise ValueError(f"Unsupported unary op in passive_save_bonus: {node.op!r}")
     if isinstance(node, d20.ast.BinOp):
-        left = _eval_node(node.left, ctx)
-        right = _eval_node(node.right, ctx)
+        left = _eval_node(node.left, rng)
+        right = _eval_node(node.right, rng)
         if node.op == "+":
             return left + right
         if node.op == "-":
             return left - right
         raise ValueError(f"Unsupported binary op in passive_save_bonus: {node.op!r}")
     if isinstance(node, d20.ast.Parenthetical):
-        return _eval_node(node.value, ctx)
+        return _eval_node(node.value, rng)
     raise ValueError(f"Unsupported node in passive_save_bonus: {type(node).__name__}")
 
 

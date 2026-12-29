@@ -50,8 +50,8 @@ def test_un_trasfondo_2014_no_acepta_subir_caracteristicas() -> None:
 
 
 def test_dotes_2014() -> None:
-    # 73 + Strixhaven (6) + Fizban (3 dotes y 8 dones) + Theros (9 dones).
-    assert len(L14.list_slugs("feats")) == 73 + 6 + 3 + 8 + 9
+    # 73 + Hoja revivida y Magia svirfneblin + Strixhaven (6) + Fizban (3 dotes y 8 dones) + Theros (9 dones).
+    assert len(L14.list_slugs("feats")) == 73 + 2 + 6 + 3 + 8 + 9
     assert L14.get_feat("great-weapon-master") is not None
     assert L14.get_feat("boon-of-fate") is None  # dote épica de 2024
 

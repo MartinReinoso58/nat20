@@ -40,7 +40,7 @@ SUBCLASES = [
                 7,
                 "exceptional-training",
                 "Entrenamiento excepcional",
-                "Adicional: tu bestia hace Correr, Destrabarse, Esquivar o Ayudar; sus ataques cuentan como mágicos.",
+                "Adicional: tu bestia hace Correr, Destrabarse o Ayudar; sus ataques cuentan como mágicos.",
             ),
             (
                 11,

@@ -1,0 +1,127 @@
+{
+  "ability_scores": {
+    "cha": 15,
+    "con": 8,
+    "dex": 20,
+    "int": 10,
+    "str": 2,
+    "wis": 14
+  },
+  "ac": 15,
+  "actions": [
+    {
+      "activities": [],
+      "description": "Se vuelve invisible, junto con lo que lleve, mientras mantenga la concentraci\u00f3n.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Superior Invisibility",
+      "recharge": null,
+      "slug": "superior-invisibility",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Neutral Good",
+  "condition_immunities": [],
+  "cr": 0.25,
+  "creature_size": "tiny",
+  "creature_type": "fey",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Hada diminuta con alas de lib\u00e9lula, t\u00edmida y curiosa, que se hace invisible para mirar a los extra\u00f1os sin que la vean.",
+  "hp": 1,
+  "hp_dice": "1d4 - 1",
+  "lair_actions": [],
+  "languages": [
+    "silvano"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 30,
+    "hover": false,
+    "swim": null,
+    "walk": 10
+  },
+  "name": "Pixie",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": 14,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 4,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": 7,
+    "survival": null
+  },
+  "slug": "pixie",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las salvaciones contra conjuros y otros efectos m\u00e1gicos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "magic_resistance",
+      "name": "Magic Resistance",
+      "recharge": null,
+      "slug": "magic-resistance",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Lanza con Carisma (CD 12) y solo necesita su polvo de pixie como componente. A voluntad: saber dru\u00eddico. Una vez al d\u00eda cada uno: confusi\u00f3n, detectar el bien y el mal, detectar pensamientos, disipar magia, dormir, enmara\u00f1ar, fuerza fantasmal, luces danzantes, polimorfar y volar.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Innate Spellcasting",
+      "recharge": null,
+      "slug": "innate-spellcasting",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Arcanos, Historia.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Investigador: sab\u00e9s d\u00f3nde o de qui\u00e9n conseguir un dato que no conoc\u00e9s.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Arcanos, Historia.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Investigador: sab\u00e9s d\u00f3nde o de qui\u00e9n conseguir un dato que no conoc\u00e9s.\n\nEquipo: una botella de tinta negra, una pluma, un cuchillo peque\u00f1o, la carta de un colega muerto con una pregunta que a\u00fan no sabes responder, una muda de ropa com\u00fan y una bolsa con 10 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Sage (Sabio)",
@@ -27,8 +27,39 @@
     "his"
   ],
   "slug": "sage",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "ink-bottle",
+      "name": "una botella de tinta negra",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "ink-pen",
+      "name": "una pluma",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un cuchillo peque\u00f1o",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "la carta de un colega muerto con una pregunta que a\u00fan no sabes responder",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "common-clothes",
+      "name": "una muda de ropa com\u00fan",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [],
-  "wealth": ""
+  "wealth": "10"
 }

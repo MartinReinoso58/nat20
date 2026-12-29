@@ -116,7 +116,7 @@
           "applied_effects": [],
           "attack": {
             "ability": "dex",
-            "bonus": "",
+            "bonus": "-1",
             "critical": {
               "threshold": null
             },

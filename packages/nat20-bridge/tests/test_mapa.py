@@ -356,3 +356,29 @@ def test_un_area_no_delata_a_los_ocultos(mesa: tuple[Mundo, TestClient, TestClie
     assert "Emboscada" not in str(r.json())
     assert "Emboscada" not in str(_estado(jug)["registro"])
     assert "Emboscada" in str(_estado(dm)["registro"])
+
+
+@pytest.mark.parametrize(
+    ("edicion", "slug", "accion", "bono", "cd"),
+    [
+        ("2014", "horned-devil", "Arrojar llama", 7, None),
+        ("2014", "lich", "Toque paralizante", 12, None),
+        ("2014", "swarm-of-bats", "Mordiscos", 4, None),
+        ("2014", "cat", "Garras", 0, None),
+        ("2024", "violet-fungus", "Toque putrefacto", 2, None),
+        ("2024", "adult-blue-dragon", "Aliento de relámpago", None, 19),
+        ("2024", "rust-monster", "Antenas", None, 11),
+    ],
+)
+def test_bono_y_cd_de_monstruos_como_el_motor(
+    tmp_path: Path, edicion: str, slug: str, accion: str, bono: int | None, cd: int | None
+) -> None:
+    from nat20_bridge.acciones_mapa import acciones_de_monstruo
+    from nat20_bridge.app import create_app
+    from nat20_bridge.state import BridgeState
+
+    st = BridgeState(homebrew_path=tmp_path / "h.json", default_edition=edicion)
+    create_app(st)
+    assert st.loader is not None
+    a = next(x for x in acciones_de_monstruo(slug, st.loader) if x["nombre"] == accion)
+    assert a.get("bono") == bono and a.get("cd") == cd

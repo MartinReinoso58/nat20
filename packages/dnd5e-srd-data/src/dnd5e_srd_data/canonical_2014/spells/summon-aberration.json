@@ -135,9 +135,9 @@
   "level": 4,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 400,
     "supply": 0,
-    "value": ""
+    "value": "un tent\u00e1culo en salmuera y un ojo dentro de un vial con adornos de platino de al menos 400 po"
   },
   "name": "Summon Aberration (Invocar aberraci\u00f3n)",
   "passive_effects": [],

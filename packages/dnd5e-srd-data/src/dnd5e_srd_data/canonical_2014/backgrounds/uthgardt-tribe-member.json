@@ -4,10 +4,19 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Atletismo, Supervivencia.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Herencia uthgardt: conoc\u00e9s bien la naturaleza del Norte y las tribus te reciben.\n\nHerramienta: un instrumento o unas herramientas de artesano.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Atletismo, Supervivencia.\n\nHerramientas: una a elecci\u00f3n entre un instrumento musical o unas herramientas de artesano.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Herencia uthgardt: conoc\u00e9s bien la naturaleza del Norte y las tribus te reciben.\n\nEquipo: una trampa para cazar, un t\u00f3tem o unos tatuajes que muestran tu lealtad a Uthgar y a tu tribu, una muda de ropa de viaje y una bolsa con 10 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Uthgardt Tribe Member (Miembro de tribu Uthgardt)",
+  "proficiency_choices": [
+    {
+      "count": 1,
+      "pool": [
+        "tool:music:*",
+        "tool:art:*"
+      ]
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",
@@ -27,10 +36,27 @@
     "sur"
   ],
   "slug": "uthgardt-tribe-member",
-  "starting_equipment": [],
-  "starting_feat_slug": "",
-  "tool_proficiencies": [
-    "music:*"
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "hunting-trap",
+      "name": "una trampa para cazar",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un t\u00f3tem o unos tatuajes que muestran tu lealtad a Uthgar y a tu tribu",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "travelers-clothes",
+      "name": "una muda de ropa de viaje",
+      "type": "linked"
+    }
   ],
-  "wealth": ""
+  "starting_feat_slug": "",
+  "tool_proficiencies": [],
+  "wealth": "10"
 }
