@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a wizard",
   "cost_gp": null,
-  "description": "Libro de conjuros de evocaci\u00f3n; los conjuros de evocaci\u00f3n hacen 2d6 de fuerza extra.",
+  "description": "Libro de conjuros de evocaci\u00f3n; 3 cargas: reacci\u00f3n para hacer 2d6 de fuerza extra y derribar.",
   "item_kind": "magic_item",
   "name": "Fulminating Treatise (Tratado fulminante)",
   "passive_effects": [],

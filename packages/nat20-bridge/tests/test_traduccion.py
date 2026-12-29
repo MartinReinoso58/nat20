@@ -7,6 +7,7 @@ from typing import Any
 
 import pytest
 from dnd5e_engine.events import CombatEvent
+from dnd5e_srd_data.descripciones import descripciones_es
 from dnd5e_srd_data.loader import BundledAssetLoader
 from fastapi.testclient import TestClient
 
@@ -116,6 +117,18 @@ def test_las_explicaciones_largas_llegan_enteras() -> None:
         ficha = ficha_especie(loader, slug)
         assert ficha is not None
         assert ficha["descripcion"].split() == texto.split()
+
+
+def test_sin_notas_de_foundry() -> None:
+    textos = descripciones_es()
+    malos = [
+        f"{edicion}/{grupo}/{slug}"
+        for edicion, grupos in textos.items()
+        for grupo, entradas in grupos.items()
+        for slug, texto in entradas.items()
+        if re.search(r"fo?undry|arrastrar tus? elecci", limpiar(texto, 99999), re.I)
+    ]
+    assert not malos
 
 
 def test_una_raza_editada_no_muestra_la_explicacion() -> None:

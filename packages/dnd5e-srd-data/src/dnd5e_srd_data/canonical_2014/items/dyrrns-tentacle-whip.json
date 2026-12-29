@@ -104,7 +104,7 @@
       "dice": "1d4"
     }
   ],
-  "description": "L\u00e1tigo simbionte que hace da\u00f1o ps\u00edquico extra y aturde.",
+  "description": "L\u00e1tigo simbionte +2: 1d6 ps\u00edquico extra y aturde con un 20. Desventaja contra aberraciones.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 0,

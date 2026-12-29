@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Simbionte: respiras en cualquier ambiente y lanzas r\u00e1faga de viento.",
+  "description": "Reemplazan tus pulmones: respiras en cualquier ambiente, ventaja contra gases y r\u00e1faga de viento una vez por d\u00eda (CD 15).",
   "item_kind": "magic_item",
   "name": "Ventilating Lungs (Pulmones de ventilaci\u00f3n)",
   "passive_effects": [],

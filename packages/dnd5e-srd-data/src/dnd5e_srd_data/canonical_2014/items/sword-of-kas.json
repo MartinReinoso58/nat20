@@ -104,7 +104,7 @@
       "dice": "1d8"
     }
   ],
-  "description": "Espada larga +3 artefacto: cr\u00edtico con 19-20, +1d10 a la iniciativa y da\u00f1o extra contra no muertos. Odia a Vecna.",
+  "description": "Espada larga +3 artefacto: cr\u00edtico con 19-20, +1d10 a la iniciativa y 2d10 extra contra muertos vivientes. Odia a Vecna.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 3,

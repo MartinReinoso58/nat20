@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a wizard",
   "cost_gp": null,
-  "description": "Libro de conjuros con conjuros de conjuraci\u00f3n; reacci\u00f3n para teletransportarte al ser impactado.",
+  "description": "Libro de conjuros con conjuros de conjuraci\u00f3n; 3 cargas: reacci\u00f3n para teletransportarte 10 pies al ser impactado.",
   "item_kind": "magic_item",
   "name": "Atlas of Endless Horizons (Atlas de horizontes infinitos)",
   "passive_effects": [],
@@ -16,7 +16,7 @@
       "5.1"
     ]
   },
-  "rarity": "uncommon",
+  "rarity": "rare",
   "requires_attunement": true,
   "review": {
     "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",

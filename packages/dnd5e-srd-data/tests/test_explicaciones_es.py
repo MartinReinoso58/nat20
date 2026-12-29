@@ -57,7 +57,9 @@ def test_las_razas_de_los_libros_y_sus_rasgos_tienen_explicacion() -> None:
     assert faltan == []
 
 
-@pytest.mark.parametrize("grupo", ["features", "feats", "backgrounds", "subclasses"])
+@pytest.mark.parametrize(
+    "grupo", ["features", "feats", "backgrounds", "subclasses", "spells", "items"]
+)
 def test_todo_lo_de_los_libros_2014_tiene_explicacion(grupo: str) -> None:
     textos = explicaciones_es()["2014"][grupo]
     slugs = [a.stem for a in sorted((CARPETA["2014"] / grupo).glob("*.json"))]

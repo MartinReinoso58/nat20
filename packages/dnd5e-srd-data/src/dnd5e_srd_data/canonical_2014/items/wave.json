@@ -104,7 +104,7 @@
       "dice": "1d6"
     }
   ],
-  "description": "Tridente +3 sintiente. Un cr\u00edtico hace da\u00f1o necr\u00f3tico extra igual a la mitad de los PG del objetivo. Respiras bajo el agua, velocidad nadando 60 pies, resistencia a fr\u00edo.",
+  "description": "Tridente +3 consciente. Un cr\u00edtico hace adem\u00e1s necr\u00f3tico igual a la mitad de los PG m\u00e1ximos del objetivo. Da aire bajo el agua y funciona como cubo de fuerza.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 3,

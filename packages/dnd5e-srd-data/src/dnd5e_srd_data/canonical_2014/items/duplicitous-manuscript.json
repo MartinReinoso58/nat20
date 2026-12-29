@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a wizard",
   "cost_gp": null,
-  "description": "Libro de conjuros de ilusi\u00f3n; las pruebas para descubrir tus ilusiones son m\u00e1s dif\u00edciles.",
+  "description": "Libro de conjuros de ilusi\u00f3n; 3 cargas: reacci\u00f3n para dar desventaja contra una ilusi\u00f3n tuya.",
   "item_kind": "magic_item",
   "name": "Duplicitous Manuscript (Manuscrito enga\u00f1oso)",
   "passive_effects": [],
