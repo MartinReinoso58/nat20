@@ -439,6 +439,7 @@ def resolve_attack(
                 governing_ability,
                 knock_out=_pulls_blow(activity, ctx, weapon, target),
             )
+            _smite_on_miss(ctx, weapon, target)
 
 
 def _resolve_cleave_chain(
@@ -1188,6 +1189,50 @@ def _lucky_reroll(
     return again, total - natural + again
 
 
+def _smite_applies(
+    ctx: ActivityResolutionContext, weapon: Weapon | None, target: Combatant
+) -> bool:
+    """¿El castigo preparado vale para este ataque? Hace falta un arma, que no
+    se haya usado ya y que el ataque sea del alcance que pide el conjuro."""
+    smite = ctx.pending_smite
+    if smite is None or weapon is None or ctx.smite_hit:
+        return False
+    ranged = _attack_is_effectively_ranged(weapon, ctx.target_distance_ft.get(target.entity_id))
+    return smite.reach == "any" or ranged == (smite.reach == "ranged")
+
+
+def _smite_replacing_weapon(
+    ctx: ActivityResolutionContext,
+    weapon: Weapon,
+    target: Combatant,
+    by_type: dict[str, int],
+    first_type: str | None,
+    *,
+    is_crit: bool,
+) -> str | None:
+    """PHB 2014 Flecha de relámpago: su daño va en lugar del daño del arma.
+    Devuelve el tipo al que se suman los demás bonos."""
+    smite = ctx.pending_smite
+    if smite is None or not smite.replaces_weapon or not _smite_applies(ctx, weapon, target):
+        return first_type
+    by_type.clear()
+    by_type[smite.damage_type] += roll_expr(smite.dice, ctx.rng, crit=is_crit)
+    ctx.smite_hit.append(target.entity_id)
+    return smite.damage_type
+
+
+def _smite_on_miss(
+    ctx: ActivityResolutionContext, weapon: Weapon | None, target: Combatant
+) -> None:
+    """PHB 2014 Flecha de relámpago: si el ataque falla, la mitad del daño."""
+    smite = ctx.pending_smite
+    if smite is None or not smite.replaces_weapon or not _smite_applies(ctx, weapon, target):
+        return
+    ctx.smite_hit.append(target.entity_id)
+    amount = roll_expr(smite.dice, ctx.rng) // 2
+    apply_damage(target, {smite.damage_type: amount}, ctx, magical=True)
+
+
 def _fold_marks(
     ctx: ActivityResolutionContext,
     target: Combatant,
@@ -1207,13 +1252,10 @@ def _fold_marks(
         kind = damage_type or first_type
         if kind is not None:
             by_type[kind] += roll_expr(dice, ctx.rng, crit=is_crit)
-    smite = ctx.pending_smite
-    if smite is not None and weapon is not None and not ctx.smite_hit:
-        dice, damage_type, melee_only = smite
-        distance = ctx.target_distance_ft.get(target.entity_id)
-        if not (melee_only and _attack_is_effectively_ranged(weapon, distance)):
-            by_type[damage_type] += roll_expr(dice, ctx.rng, crit=is_crit)
-            ctx.smite_hit.append(target.entity_id)
+    if (smite := ctx.pending_smite) is not None and _smite_applies(ctx, weapon, target):
+        if smite.dice:
+            by_type[smite.damage_type] += roll_expr(smite.dice, ctx.rng, crit=is_crit)
+        ctx.smite_hit.append(target.entity_id)
     strike = ctx.divine_strike
     if strike is not None and (weapon is not None or not strike[2]) and not ctx.divine_strike_hit:
         dice, strike_type, _ = strike
@@ -1347,6 +1389,9 @@ def _apply_on_hit_damage(
         if activity.damage.include_base and weapon is not None:
             first_type = _roll_base_weapon_damage(
                 weapon, ctx, by_type, governing_ability, is_crit=is_crit, die_floor=die_floor
+            )
+            first_type = _smite_replacing_weapon(
+                ctx, weapon, target, by_type, first_type, is_crit=is_crit
             )
 
         for part in _stat_block_damage_parts(activity, ctx, weapon):

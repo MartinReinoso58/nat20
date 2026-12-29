@@ -387,7 +387,20 @@ _INVOCAR = json.loads(
 )["activities"][0]
 
 
-_TIPOS_DE_DANO = ["acid", "bludgeoning", "cold", "fire", "force", "lightning", "necrotic", "piercing", "poison", "radiant", "slashing", "thunder"]
+_TIPOS_DE_DANO = [
+    "acid",
+    "bludgeoning",
+    "cold",
+    "fire",
+    "force",
+    "lightning",
+    "necrotic",
+    "piercing",
+    "poison",
+    "radiant",
+    "slashing",
+    "thunder",
+]
 
 
 def _fingir_muerte(doc: dict[str, Any]) -> dict[str, Any]:

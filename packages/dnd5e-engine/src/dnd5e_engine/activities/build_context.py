@@ -17,7 +17,7 @@ from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, cast
 
 from dnd5e_engine.activities.actor_stats import ability_modifier_of, proficiency_bonus_of
-from dnd5e_engine.activities.context import ActivityResolutionContext
+from dnd5e_engine.activities.context import ActivityResolutionContext, PendingSmite
 from dnd5e_engine.activities.dice import roll_expr
 from dnd5e_engine.events import Ability, CombatEvent
 from dnd5e_engine.rules.conditions import active_condition_names
@@ -238,7 +238,7 @@ def build_activity_context(
     target_protected: dict[str, bool] | None = None,
     defensive_reactions: dict[str, dict[str, int]] | None = None,
     mark_damage: dict[str, list[tuple[str, str | None, bool]]] | None = None,
-    pending_smite: tuple[str, str, bool] | None = None,
+    pending_smite: PendingSmite | None = None,
     polearm_butt: bool = False,
     weapon_crit_threshold: int | None = None,
     divine_strike: tuple[str, str | None, bool] | None = None,
