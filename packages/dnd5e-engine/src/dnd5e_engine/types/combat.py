@@ -210,6 +210,9 @@ class Combatant(BaseModel):
     # this slug alone. ``None`` for monsters / NPCs / fixtures that do not
     # project class info.
     class_slug: str | None = None
+    # Tamaño (``CreatureSize`` del corpus: tiny … gargantuan), de la especie o
+    # del perfil. Solo lo leen reglas de 2014 (armas pesadas, agarrar, empujar).
+    creature_size: str | None = None
     # Per-class levels (``PartyMemberSpec.classes``); empty for a single class,
     # a monster or a fixture.
     classes: dict[str, int] = Field(default_factory=dict)
@@ -341,6 +344,13 @@ class Combatant(BaseModel):
     # data: the dataset schema carries no bypass field, so a future one must
     # be wired in both the translator and that hydration.
     physical_resistances_nonmagical_only: bool = True
+    # MM 2014: lo mismo para ``damage_immunities`` (gólems, licántropos, liche:
+    # solo son inmunes a los ataques no mágicos). False = incondicional.
+    physical_immunities_nonmagical_only: bool = False
+    # MM 2014: materiales de arma que también superan esas defensas físicas:
+    # ``"silvered"`` (licántropos, diablos) y ``"adamantine"`` (gólems,
+    # gárgola, xorn).
+    physical_defense_materials: tuple[str, ...] = ()
     # SRD 5.2 §Legendary Actions — Legendary Action Uses pool ("it regains
     # all expended uses at the start of each of its turns"): reset to
     # ``legendary_actions_max`` at the start of the monster's OWN turn
@@ -411,6 +421,8 @@ class Combatant(BaseModel):
     # PHB 2014 Golpe divino: lo mismo para el paladín (un uso por impacto
     # cuerpo a cuerpo con arma, independiente de Golpe aturdidor).
     smite_hits_this_turn: tuple[str, ...] = ()
+    # Los de esos impactos que fueron críticos: el Golpe divino duplica dados.
+    smite_crits_this_turn: tuple[str, ...] = ()
     # SRD 5.2 Action Surge: "On your turn, you can take one additional action,
     # except the Magic action." The additional actions a committed surge left
     # unspent this turn, and whether one was used this turn ("only once on a

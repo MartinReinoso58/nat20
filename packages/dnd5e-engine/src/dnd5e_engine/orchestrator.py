@@ -92,6 +92,7 @@ from dnd5e_engine.activities.actor_stats import (
 )
 from dnd5e_engine.activities.apply import _apply_modifiers
 from dnd5e_engine.activities.attack import (
+    STRENGTH_ONLY,
     _is_monk_weapon,
     attacker_advantage_flags,
     is_melee_attack,
@@ -136,6 +137,7 @@ from dnd5e_engine.activities.passive_stats import (
     interpret_passive_stats,
 )
 from dnd5e_engine.activities.resolver import resolve_activity
+from dnd5e_engine.activities.save_primitive import roll_save_bonus
 from dnd5e_engine.activities.scale import build_scale_values, feature_owners
 from dnd5e_engine.areas import (
     AreaAim,
@@ -149,7 +151,7 @@ from dnd5e_engine.areas import (
     is_harmful,
     select_affected,
 )
-from dnd5e_engine.death_saves import DeathSaveState, roll_death_save
+from dnd5e_engine.death_saves import DeathSaveState, exhaustion_save_sources, roll_death_save
 from dnd5e_engine.events import (
     Ability,
     ActorMoved,
@@ -227,6 +229,7 @@ from dnd5e_engine.rules.conditions import (
     project_passive_save_modifiers,
     project_speed,
 )
+from dnd5e_engine.rules.defenses import PhysicalDefenses, physical_defenses_2014
 from dnd5e_engine.rules.dice import ability_modifier, proficiency_bonus
 from dnd5e_engine.rules.effects import filter_changes_by_bucket
 from dnd5e_engine.rules.uses import UsesRollData, evaluate_uses_formula
@@ -1947,16 +1950,21 @@ def _record_sneak_attack_spent(
     damaged_ids = {
         e.target_id for e in live.event_log[pre_event_count:] if isinstance(e, DamageApplied)
     }
-    fired = any(
-        target.entity_id in damaged_ids
-        and sneak_attack_triggers(
-            actx,
-            weapon,
-            target,
-            attacker_has_advantage=has_advantage,
-            attacker_has_disadvantage=has_disadvantage,
+    # PHB 2014: el resolvedor decide con la ventaja de la tirada y lo anota.
+    fired = (
+        bool(actx.sneak_attack_hit)
+        if is_2014()
+        else any(
+            target.entity_id in damaged_ids
+            and sneak_attack_triggers(
+                actx,
+                weapon,
+                target,
+                attacker_has_advantage=has_advantage,
+                attacker_has_disadvantage=has_disadvantage,
+            )
+            for target in targets
         )
-        for target in targets
     )
     if not fired:
         return
@@ -3639,6 +3647,11 @@ class _LiveCombat:
     undead_fortitude_holds: dict[str, bool] = field(default_factory=dict)
     # Tasha Intercepción: objetivo -> aliado que intercepta este ataque.
     interceptors: dict[str, str] = field(default_factory=dict)
+    # PHB 2014: golpe con varios tipos de daño a medio aplicar. Objetivo ->
+    # (PG antes del golpe, daño tras PG temporales, daño total hasta ahora).
+    hit_carry: dict[str, tuple[int, int, int]] = field(default_factory=dict)
+    # PHB 2014 Golpe divino: el impacto que paga el castigo en curso fue crítico.
+    divine_smite_is_crit: bool = False
     # DMG 2014 Capa de desplazamiento: quienes recibieron daño desde el
     # comienzo de su último turno (la ilusión se apaga hasta su próximo turno).
     displacement_broken: set[str] = field(default_factory=set)
@@ -5672,6 +5685,7 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
                     "martial_arts_attack_taken": False,
                     "melee_hits_this_turn": (),
                     "smite_hits_this_turn": (),
+                    "smite_crits_this_turn": (),
                     # SRD 5.2 Action Surge — an unspent additional action and
                     # the once-per-turn mark lapse at the actor's turn start.
                     "extra_actions_remaining": 0,
@@ -5794,22 +5808,25 @@ def _relentless_2014(live: _LiveCombat, target_id: str, overflow: int) -> bool:
         uses = counters.get(_RELENTLESS_RAGE, {}).get("spent", 0)
         counters[_RELENTLESS_RAGE] = {"spent": uses + 1}
         dc = 10 + 5 * uses
-        roll = roll_d20_test(live.rng, save_modifier(target, "con").total, AdvantageSources())
+        roll = roll_d20_test(
+            live.rng, save_modifier(target, "con").total, exhaustion_save_sources(target)
+        )
+        roll_total = roll.total + _roll_save_bonus_2014(live, target)
         _emit(
             live,
             SaveRolled(
                 target_id=target_id,
                 ability="con",
                 dc=dc,
-                roll_total=roll.total,
-                succeeded=roll.total >= dc,
+                roll_total=roll_total,
+                succeeded=roll_total >= dc,
                 advantage=roll.mode,
                 natural=roll.kept,
                 modifier=roll.modifier,
                 sources=list(roll.sources),
             ),
         )
-        if roll.total >= dc:
+        if roll_total >= dc:
             return True
     if target.species_slug == "half-orc" and not counters.get(_RELENTLESS_ENDURANCE, {}).get(
         "spent", 0
@@ -5839,6 +5856,26 @@ def _emit_apply_damage(
         absorbed = min(temp, remaining)
         live.tracked_temp_hp[event.target_id] = temp - absorbed
         remaining -= absorbed
+    # PHB 2014: las partes de un mismo golpe (``DamageApplied._more_parts``) se
+    # suman; todo lo que sigue se decide una vez, con el total.
+    hit_amount = event.amount
+    carried = live.hit_carry.pop(event.target_id, None)
+    if carried is not None:
+        tracked = carried[0]
+        remaining += carried[1]
+        hit_amount += carried[2]
+    if event._more_parts:
+        live.hit_carry[event.target_id] = (tracked, remaining, hit_amount)
+        _end_polymorph_on_depletion(live, event.target_id)
+        partial_hp = max(0, tracked - remaining)
+        live.tracked_hp[event.target_id] = partial_hp
+        _update_combatant(
+            live,
+            event.target_id,
+            hp_current=partial_hp,
+            temp_hp=live.tracked_temp_hp.get(event.target_id, 0),
+        )
+        return
     # SRD 5.2 Polymorph ends the moment its Temporary Hit Points are gone; the
     # rest of this hit then lands on the creature's own Hit Points.
     _end_polymorph_on_depletion(live, event.target_id)
@@ -5869,8 +5906,16 @@ def _emit_apply_damage(
         and event.target_id not in live.dead_ids
         and event.target_id not in live.summons
     )
-    if pulled or (
-        new_hp <= 0 < tracked and _relentless_2014(live, event.target_id, remaining - tracked)
+    # PHB 2014 Noquear: el objetivo queda a 0 PG, inconsciente y estable (2024:
+    # a 1 PG). Si no puede quedar inconsciente, el golpe lo mata como siempre.
+    pulled_2014 = False
+    if pulled and is_2014():
+        victim = _find_combatant(live, event.target_id)
+        pulled = pulled_2014 = victim is not None and not is_condition_immune(victim, "unconscious")
+    if (pulled and not pulled_2014) or (
+        not pulled
+        and new_hp <= 0 < tracked
+        and _relentless_2014(live, event.target_id, remaining - tracked)
     ):
         new_hp = 1
     # "The creature then has the Unconscious condition": a creature immune to
@@ -5895,6 +5940,8 @@ def _emit_apply_damage(
     # Self-damage is excluded so Hellish Rebuke's validation can't ping-pong.
     if dealer_id and dealer_id != event.target_id:
         update_payload["last_damaged_by"] = dealer_id
+    if pulled_2014:
+        update_payload["death_saves"] = DeathSaveState(is_stable=True).to_dict()
     for idx, c in enumerate(live.initiative):
         if c.entity_id == event.target_id:
             live.initiative[idx] = c.model_copy(update=update_payload)
@@ -5913,10 +5960,11 @@ def _emit_apply_damage(
     # Done BEFORE death synthesis so a dropped-conc + slain caster
     # still surface the cascade before the Death event.
     caster_chain = live.concentration_chain.get(event.target_id)
-    if caster_chain:
+    # PHB 2014: solo se tira si se sufre daño; con 0 (inmunidad) no hay tirada.
+    if caster_chain and (hit_amount > 0 or not is_2014()):
         # 2014 (PHB, "Concentración"): CD 10 o la mitad del daño, la que sea
         # mayor, SIN tope. 2024 (SRD 5.2) la limita a 30.
-        dc = max(10, event.amount // 2)
+        dc = max(10, hit_amount // 2)
         if not is_2014():
             dc = min(30, dc)
         concentrator = _find_combatant(live, event.target_id)
@@ -5933,7 +5981,7 @@ def _emit_apply_damage(
             else 0
         )
         roll = roll_d20_test(live.rng, modifier, _concentration_sources(concentrator))
-        roll_total = roll.total
+        roll_total = roll.total + _roll_save_bonus_2014(live, concentrator)
         succeeded = roll_total >= dc
         # C18 §Monster action economy — Legendary Resistance: the
         # concentration check bypasses ``activities/save_primitive.roll_save``
@@ -6132,6 +6180,8 @@ def _apply_zero_hp_to_character(
     if damage_after_temp <= 0:
         return
     state = DeathSaveState.from_dict(target.death_saves) if target.death_saves else DeathSaveState()
+    if is_2014():
+        state.end_stability()
     # SRD 5.2 "Damage at 0 Hit Points" — the Critical-Hit two-failure clause:
     # a Critical Hit against a creature already at 0 HP counts
     # as TWO death-save failures instead of one. ``DamageApplied.is_crit``
@@ -6266,13 +6316,24 @@ def _bear_totem_rage_2014(live: _LiveCombat, effect: ActiveEffect) -> ActiveEffe
     return effect.model_copy(update={"changes": [*effect.changes, *extra]})
 
 
+def _heavy_armor_rage_2014(live: _LiveCombat, effect: ActiveEffect) -> ActiveEffect:
+    """PHB 2014 Furia: con armadura pesada no da ventaja en Fuerza, ni daño
+    extra, ni resistencia; la furia en sí sigue activa."""
+    if effect.id != _RAGE_EFFECT_ID or not is_2014():
+        return effect
+    barbarian = _find_combatant(live, effect.target_id)
+    if barbarian is None or barbarian.worn_armor != "heavy":
+        return effect
+    return effect.model_copy(update={"changes": []})
+
+
 def _emit_apply_effect_applied(live: _LiveCombat, event: EffectApplied) -> None:
     """Fold an ``EffectApplied`` into running state: track the active effect,
     stamp one ``ActiveCondition`` entry per (status, effect) — the same key
     the ``start_combat`` seed stamps (``_seed_active_effects``) — onto the
     target's conditions, and record concentration spell-slot expenditure
     for PCs."""
-    applied = _bear_totem_rage_2014(live, event.effect)
+    applied = _heavy_armor_rage_2014(live, _bear_totem_rage_2014(live, event.effect))
     live.active_effects.setdefault(applied.target_id, []).append(applied)
     # One entry per (status, effect), the seed's key: an effect that lands a
     # condition the target already holds from another effect gets its own
@@ -6469,7 +6530,7 @@ def _maybe_roll_death_save(live: _LiveCombat) -> None:
     if actor.death_saves and actor.death_saves.get("is_stable"):
         return
     # PC is at 0 HP — roll one death save.
-    result = roll_death_save(actor, live.rng)
+    result = roll_death_save(actor, live.rng, bonus_expr=_save_bonus_expr_2014(live, actor))
     for ev in result.events:
         _emit(live, ev)
     # Replace the combatant in initiative with the updated copy.
@@ -6810,6 +6871,9 @@ def _fold_active_effect_changes(
                 # damage-bonus sidecar; attack.py gates each on the swing's
                 # own melee/ranged + weapon/spell shape.
                 sidecar_field = _FOUNDRY_DAMAGE_BONUS_KEY_TO_SIDECAR[key]
+                if active_effect.id == _RAGE_EFFECT_ID and is_2014():
+                    # PHB 2014 Furia: solo en ataques que usan Fuerza.
+                    signed_str = f"{signed_str}[{STRENGTH_ONLY}]"
                 existing = per_target_dmg.get(sidecar_field)
                 per_target_dmg[sidecar_field] = (
                     f"{existing} {signed_str}" if existing else signed_str.lstrip("+")
@@ -6890,7 +6954,8 @@ def _project_target_modifiers(
     both are always present (F1d — every combatant carries the six ability-check
     modifiers, so the check entry is no longer condition-gated).
     """
-    cond_names = [ac.condition for ac in c.conditions]
+    # Con los marcadores del agotamiento 2014 (``exhaustion-N``).
+    cond_names = _condition_names(c)
     damage_proj = project_passive_damage_modifiers(cond_names)
     save_proj = project_passive_save_modifiers(cond_names)
     check_proj = project_passive_check_modifiers(
@@ -7815,6 +7880,9 @@ def _end_rage_on_incapacitation(live: _LiveCombat, entity_id: str, condition: st
     if _rage_effect(live, entity_id) is None:
         return
     unconscious = is_condition_active(Condition.UNCONSCIOUS, [condition])
+    if not unconscious and is_2014():
+        # PHB 2014: solo la corta quedar inconsciente, no la incapacitación.
+        return
     if not unconscious and _has_persistent_rage(live, entity_id):
         return
     _end_rage(live, entity_id, "incapacitated")
@@ -7829,6 +7897,28 @@ def _extends_rage(live: _LiveCombat, actor_id: str, event: CombatEvent) -> bool:
     if isinstance(event, AttackRolled):
         return event.attacker_id == actor_id and _is_enemy(live, actor_id, event.target_id)
     return isinstance(event, SaveRolled) and _is_enemy(live, actor_id, event.target_id)
+
+
+def _sustains_rage_2014(live: _LiveCombat, actor_id: str, event: CombatEvent) -> bool:
+    """PHB 2014 Furia: acaba al final de tu turno solo si desde tu turno
+    anterior no atacaste a un enemigo NI recibiste daño. Forzar una salvación
+    no cuenta (es de 2024)."""
+    if isinstance(event, AttackRolled):
+        return event.attacker_id == actor_id and _is_enemy(live, actor_id, event.target_id)
+    return isinstance(event, DamageApplied) and event.target_id == actor_id and event.amount > 0
+
+
+def _events_since_last_turn(live: _LiveCombat, actor_id: str) -> list[CombatEvent]:
+    """Los eventos desde el final del turno anterior de ``actor_id`` hasta el
+    turno que termina (incluye los turnos ajenos del medio)."""
+    started = False
+    for i in range(len(live.event_log) - 1, -1, -1):
+        ev = live.event_log[i]
+        if isinstance(ev, TurnStarted) and ev.actor_id == actor_id:
+            started = True
+        elif started and isinstance(ev, TurnEnded) and ev.actor_id == actor_id:
+            return live.event_log[i + 1 :]
+    return list(live.event_log)
 
 
 def _hook_rage_extension(live: _LiveCombat, actor_id: str | None) -> None:
@@ -7847,9 +7937,18 @@ def _hook_rage_extension(live: _LiveCombat, actor_id: str | None) -> None:
     rage = _rage_effect(live, actor_id)
     if (
         rage is None
-        or extended_by_bonus_action
+        or (extended_by_bonus_action and not is_2014())
         or _effect_applied_during_current_turn(live, actor_id, (actor_id, rage.id, rage.origin))
-        or any(_extends_rage(live, actor_id, ev) for ev in _current_turn_events(live, actor_id))
+        or (
+            any(
+                _sustains_rage_2014(live, actor_id, ev)
+                for ev in _events_since_last_turn(live, actor_id)
+            )
+            if is_2014()
+            else any(
+                _extends_rage(live, actor_id, ev) for ev in _current_turn_events(live, actor_id)
+            )
+        )
         or _has_persistent_rage(live, actor_id)
     ):
         return
@@ -7989,6 +8088,20 @@ def _tick_durations_at_turn_end(live: _LiveCombat, actor_id: str) -> None:
 #: SRD 5.2 §Duration — "a round represents about 6 seconds in the game world".
 #: The conversion factor for ``ActiveEffectDuration.seconds`` -> rounds.
 _SECONDS_PER_ROUND = 6
+
+
+def _save_bonus_expr_2014(live: _LiveCombat, c: Combatant) -> str | None:
+    """PHB 2014: los dados y bonos que los efectos suman a cualquier salvación
+    de ``c`` (Bendición, Perdición, Anillo de protección), para las que el
+    combate tira fuera de una actividad: concentración, muerte y repetidas."""
+    if not is_2014():
+        return None
+    return _project_target_modifiers(c, live, {})[0].get("passive_save_bonus")
+
+
+def _roll_save_bonus_2014(live: _LiveCombat, c: Combatant | None) -> int:
+    expr = _save_bonus_expr_2014(live, c) if c is not None else None
+    return roll_save_bonus(expr, live.rng) if expr else 0
 
 
 def _concentration_sources(concentrator: Combatant | None) -> AdvantageSources:
@@ -8244,7 +8357,8 @@ def _run_end_of_turn_saves(live: _LiveCombat, actor_id: str) -> None:
                     else ()
                 )
                 roll = roll_d20_test(live.rng, modifier, AdvantageSources(disadvantage=dis))
-                roll_total, succeeded = roll.total, roll.total >= dc
+                roll_total = roll.total + _roll_save_bonus_2014(live, target)
+                succeeded = roll_total >= dc
                 mode, natural, roll_modifier = roll.mode, roll.kept, roll.modifier
                 roll_sources = list(roll.sources)
             # C18 §Monster action economy — Legendary Resistance: this save
@@ -8484,6 +8598,7 @@ def _build_pc_combatants(
                 subclass_slug=pc.subclass_slug,
                 extra_subclass_slugs=tuple(pc.extra_subclass_slugs),
                 species_slug=pc.species_slug,
+                creature_size=_species_size(pc.species_slug),
                 save_proficiencies=list(pc.save_proficiencies),
                 skill_proficiencies=list(pc.skill_proficiencies),
                 skill_expertise=list(pc.skill_expertise),
@@ -8511,6 +8626,11 @@ def _build_pc_combatants(
             custom_counters_by_entity[pc.entity_id] = {
                 k: dict(v) for k, v in pc.custom_counters.items()
             }
+
+
+def _species_size(slug: str | None) -> str | None:
+    species = get_lib_loader().get_species(slug) if slug else None
+    return str(species.size.value) if species is not None else None
 
 
 def _build_foe_combatants(
@@ -8541,7 +8661,11 @@ def _build_foe_combatants(
         # defaults True for the SRD 5.1 convention).
         resistances = list(foe.damage_resistances)
         immunities = list(foe.damage_immunities)
-        nonmagical_only = foe.physical_resistances_nonmagical_only
+        defenses = PhysicalDefenses(
+            physical_resistances_nonmagical_only=foe.physical_resistances_nonmagical_only,
+            physical_immunities_nonmagical_only=False,
+            physical_defense_materials=(),
+        )
         # F1b (2026-08-26) — hydrate the five non-DEX ability scores,
         # proficiency bonus, and save/skill proficiencies from the SRD
         # monster template when one is set. Dexterity is spec-authoritative
@@ -8568,9 +8692,14 @@ def _build_foe_combatants(
                 if not resistances and not immunities:
                     resistances = list(monster.damage_resistances)
                     immunities = list(monster.damage_immunities)
-                    nonmagical_only = False
+                    defenses["physical_resistances_nonmagical_only"] = False
                 sc = monster.ability_scores
+                if is_2014():
+                    defenses = physical_defenses_2014(
+                        monster.slug, str(monster.creature_type.value), immunities
+                    )
                 template_kw = {
+                    "creature_size": str(monster.creature_size.value),
                     "strength": sc.str,
                     "constitution": sc.con,
                     "intelligence": sc.int,
@@ -8624,7 +8753,7 @@ def _build_foe_combatants(
                 damage_vulnerabilities=vulnerabilities,
                 condition_immunities=condition_immunities,
                 senses=senses if senses is not None else CombatantSenses(),
-                physical_resistances_nonmagical_only=nonmagical_only,
+                **defenses,
                 base_speed=foe.base_speed,
                 movement_remaining=foe.base_speed,
                 **template_kw,
@@ -9281,7 +9410,8 @@ def _roll_simple_save(
             ("condition:target",) if upper in save_proj.get("passive_save_dis", []) else ()
         )
         roll = roll_d20_test(live.rng, modifier, AdvantageSources(disadvantage=dis))
-        total, ok = roll.total, roll.total >= dc
+        total = roll.total + _roll_save_bonus_2014(live, target)
+        ok = total >= dc
         mode, natural, mod, sources = roll.mode, roll.kept, roll.modifier, list(roll.sources)
     if not ok and _consume_armed_legendary_resistance(live, target) is not None:
         ok = True
@@ -10107,7 +10237,24 @@ def _spend_divine_smite(live: _LiveCombat, actor_id: str, intent: PlayerIntent) 
     if actor is not None and intent.target_id in actor.smite_hits_this_turn:
         hits = list(actor.smite_hits_this_turn)
         hits.remove(intent.target_id)
-        _update_combatant(live, actor_id, smite_hits_this_turn=tuple(hits))
+        # Si este objetivo recibió un crítico, el castigo paga ese impacto.
+        crits = list(actor.smite_crits_this_turn)
+        live.divine_smite_is_crit = intent.target_id in crits
+        if live.divine_smite_is_crit:
+            crits.remove(intent.target_id)
+        _update_combatant(
+            live,
+            actor_id,
+            smite_hits_this_turn=tuple(hits),
+            smite_crits_this_turn=tuple(crits),
+        )
+
+
+def _set_smite_crit(live: _LiveCombat, actx: ActivityResolutionContext) -> None:
+    """PHB 2014: el Golpe divino que paga un impacto crítico duplica sus dados."""
+    if live.divine_smite_is_crit:
+        live.divine_smite_is_crit = False
+        actx.variables["part_of_attack_crit"] = 1
 
 
 def _record_melee_weapon_hits(
@@ -10132,6 +10279,11 @@ def _record_melee_weapon_hits(
         for e in live.event_log[pre_event_count:]
         if isinstance(e, AttackRolled) and e.attacker_id == current.entity_id and e.is_hit
     )
+    crits = tuple(
+        e.target_id
+        for e in live.event_log[pre_event_count:]
+        if isinstance(e, AttackRolled) and e.attacker_id == current.entity_id and e.is_crit
+    )
     if hits:
         actor = _find_combatant(live, current.entity_id)
         if actor is not None:
@@ -10140,6 +10292,7 @@ def _record_melee_weapon_hits(
                 current.entity_id,
                 melee_hits_this_turn=actor.melee_hits_this_turn + hits,
                 smite_hits_this_turn=actor.smite_hits_this_turn + hits,
+                smite_crits_this_turn=actor.smite_crits_this_turn + crits,
             )
 
 
@@ -12589,7 +12742,12 @@ def _physical_stat_fields(form: Monster) -> dict[str, Any]:
         "damage_immunities": list(form.damage_immunities),
         "damage_vulnerabilities": list(form.damage_vulnerabilities),
         "condition_immunities": list(form.condition_immunities),
-        "physical_resistances_nonmagical_only": False,
+        **(
+            physical_defenses_2014(form.slug, str(form.creature_type.value), form.damage_immunities)
+            if is_2014()
+            else {"physical_resistances_nonmagical_only": False}
+        ),
+        "creature_size": str(form.creature_size.value),
         "trait_mechanics": [a.mechanic for a in form.special_abilities if a.mechanic is not None],
     }
 
@@ -15979,6 +16137,12 @@ def _pc_attack_context_kwargs(
         "mark_damage": _mark_damage_2014(live, current, geometry_targets),
         "pending_smite": _pending_smite_2014(live, current),
         "weapon_crit_threshold": _weapon_crit_threshold_2014(current, live, geometry_targets),
+        "any_attack_crit_threshold": (
+            19
+            if is_2014()
+            and any(_cursed_by(live, t.entity_id, current.entity_id) for t in geometry_targets)
+            else None
+        ),
         "divine_strike": _divine_strike_2014(live, current, geometry_targets),
         # SRD 5.2 §Actions in Combat — Dodge: per-target dodge-benefit flag
         # folded into attack disadvantage (attack.py). C16b: *"any attack roll
@@ -16546,6 +16710,7 @@ async def submit_player_intent(
             ),
         )
         _set_item_uses_value(live, current, intent, actx)
+        _set_smite_crit(live, actx)
         for activity in activities:
             resolve_activity(activity, actx, weapon=fetched_weapon)
 
