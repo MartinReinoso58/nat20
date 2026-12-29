@@ -519,6 +519,18 @@
           "optional": false,
           "ref_type": "feature",
           "slug": "twinned-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "seeking-spell"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "transmuted-spell"
         }
       ],
       "restriction_subtype": "metamagic",
@@ -571,6 +583,18 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "sorcerous-restoration"
+    },
+    {
+      "level": 4,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "sorcerous-versatility-tce"
+    },
+    {
+      "level": 5,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "magical-guidance-tce"
     }
   ],
   "hit_die": "d6",

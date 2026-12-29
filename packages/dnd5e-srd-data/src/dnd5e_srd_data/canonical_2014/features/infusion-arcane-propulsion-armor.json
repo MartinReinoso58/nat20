@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Una armadura (sinton\u00eda): +5 pies de velocidad, guanteletes de 1d8 de fuerza que se arrojan a 20/60 pies y vuelven, y reemplaza miembros perdidos.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "",
+  "name": "Armadura de propulsi\u00f3n arcana (Arcane Propulsion Armor)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "infusion-arcane-propulsion-armor",
+  "source_slug": "artificer",
+  "uses": null
+}

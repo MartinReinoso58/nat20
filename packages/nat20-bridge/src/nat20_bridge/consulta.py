@@ -11,6 +11,7 @@ from __future__ import annotations
 from typing import Any
 
 from dnd5e_srd_data.loader import AssetLoader
+from dnd5e_srd_data.requisitos import requisito
 
 from nat20_bridge.fichas import en_espanol, limpiar, nombre
 
@@ -86,8 +87,13 @@ def opciones_de_clase(loader: AssetLoader) -> list[dict[str, Any]]:
                 if fuente not in fila["fuentes"]:
                     fila["fuentes"].append(fuente)
     filas = list(vistos.values())
+    edicion = str(getattr(loader, "edition", "2024"))
     for f in filas:
+        pide = requisito(edicion, f["slug"])
+        f["requisito"] = pide.texto if pide else ""
         f["detalle"] = f"{f['tipo']} · {', '.join(f['fuentes'])}"
+        if pide:
+            f["detalle"] += f" · Pide {pide.texto}"
     filas += maniobras()
     return sorted(filas, key=lambda f: (f["tipo"], f["nombre"]))
 
@@ -134,7 +140,8 @@ _MANIOBRAS: list[tuple[str, str, str, str]] = [
         "Ataque provocador",
         "Manual del Jugador",
         "Al impactar, sumás el dado al daño y el objetivo hace salvación de Sabiduría; si "
-        "falla, tiene desventaja para atacar a otros que no seas vos hasta tu próximo turno.",
+        "falla, tiene desventaja para atacar a otros que no seas vos hasta el final de tu "
+        "próximo turno.",
     ),
     (
         "lunging-attack",
@@ -217,7 +224,8 @@ _MANIOBRAS: list[tuple[str, str, str, str]] = [
         "Cambio de lugar",
         "Caldero de Tasha",
         "En tu turno, gastás 5 pies de movimiento para cambiar de lugar con un aliado "
-        "dispuesto a 5 pies; uno de los dos suma el dado a la CA hasta tu próximo turno.",
+        "dispuesto a 5 pies que no esté incapacitado, sin provocar ataques de oportunidad; uno "
+        "de los dos, a tu elección, suma el dado a la CA hasta el comienzo de tu próximo turno.",
     ),
     (
         "brace",

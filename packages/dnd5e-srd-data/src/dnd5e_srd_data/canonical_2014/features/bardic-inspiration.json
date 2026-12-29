@@ -34,8 +34,8 @@
         "concentration": false,
         "override": false,
         "special": "",
-        "units": "hour",
-        "value": "1"
+        "units": "minute",
+        "value": "10"
       },
       "effects": [
         {
@@ -112,10 +112,10 @@
   "passive_effects": [
     {
       "changes": [],
-      "description": "<p>You have received Bardic Inspiration. Once within the next hour when you fail a D20 Test, you can roll the Bardic Inspiration die and add the number rolled to the d20, potentially turning the failure into a success. A Bardic Inspiration die is expended when it's rolled.</p>",
+      "description": "<p>Tienes un dado de Inspiraci\u00f3n de bardo. Una sola vez, en los pr\u00f3ximos 10 minutos, puedes tirarlo y sumarlo a una prueba de caracter\u00edstica, una tirada de ataque o una salvaci\u00f3n.</p>",
       "disabled": false,
       "duration": {
-        "seconds": 3600
+        "seconds": 600
       },
       "id": "WIHaOwkGqnX71mK1",
       "name": "Inspired",

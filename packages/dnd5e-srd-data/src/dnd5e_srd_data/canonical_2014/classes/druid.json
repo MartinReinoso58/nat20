@@ -508,6 +508,18 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "archdruid"
+    },
+    {
+      "level": 2,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "wild-companion-tce"
+    },
+    {
+      "level": 4,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "cantrip-versatility-druid-tce"
     }
   ],
   "hit_die": "d8",

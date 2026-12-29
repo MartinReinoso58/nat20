@@ -20,6 +20,7 @@ from tools.contenido_2014.base import (
     sc,
     uses,
 )
+from tools.contenido_2014.opciones import pool_infusiones
 
 TCE = "Caldero de Tasha para todo"
 ERLW = "Eberron: Surgiendo de la Última Guerra"
@@ -293,9 +294,9 @@ def _clase_artifice() -> None:
             "value": {},
         }
 
-    def trait(level: int, grants: list[str], choices=None, ident: str = "") -> dict:
+    def trait(level: int, grants: list[str], choices=None, ident="", restriccion="") -> dict:
         return {
-            "class_restriction": "",
+            "class_restriction": restriccion,
             "configuration": {
                 "allowReplacements": False,
                 "choices": choices or [],
@@ -314,12 +315,19 @@ def _clase_artifice() -> None:
     subclass = next(a for a in paladin["advancement"] if a["type"] == "Subclass")
     advancement = [
         dict(hit_points, id="artificerhitpts1"),
-        trait(1, ["armor:lgt", "armor:med", "armor:shl"], ident="armor"),
-        trait(1, ["weapon:sim"], ident="weapons"),
-        trait(1, ["saves:con", "saves:int"], ident="saves"),
+        # "primary": solo si artífice es la primera clase. Como clase secundaria da
+        # armaduras, escudos y las dos herramientas fijas. El orden importa: los
+        # personajes guardados nombran cada elección por su posición.
         trait(
             1,
-            ["tool:thief", "tool:art:tinker"],
+            ["armor:lgt", "armor:med", "armor:shl", "tool:thief", "tool:art:tinker"],
+            ident="armor",
+        ),
+        trait(1, ["weapon:sim"], ident="weapons", restriccion="primary"),
+        trait(1, ["saves:con", "saves:int"], ident="saves", restriccion="primary"),
+        trait(
+            1,
+            [],
             [
                 {
                     "count": 2,
@@ -332,9 +340,11 @@ def _clase_artifice() -> None:
                         "skills:prc",
                         "skills:slt",
                     ],
-                }
+                },
+                {"count": 1, "pool": ["tool:art:*"]},
             ],
             ident="skills",
+            restriccion="primary",
         ),
         dict(subclass, id="artificersubcls3", level=3, title="Artificer Specialist"),
         *(asi(level) for level in (4, 8, 12, 16, 19)),
@@ -355,6 +365,7 @@ def _clase_artifice() -> None:
                 {"ref_type": "feature", "slug": f"artificer-{suf}", "level": lvl, "optional": False}
                 for lvl, suf, _, _ in RASGOS_CLASE
             ],
+            "feature_choices": [pool_infusiones()],
             "provenance": _provenance(TCE),
             "review": _review(TCE),
         }

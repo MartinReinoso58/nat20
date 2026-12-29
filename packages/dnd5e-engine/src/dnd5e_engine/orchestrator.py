@@ -8391,11 +8391,13 @@ def _roll_save_bonus_2014(live: _LiveCombat, c: Combatant | None) -> int:
 
 def _concentration_sources(concentrator: Combatant | None) -> AdvantageSources:
     """Ventaja o desventaja en la salvación de concentración. PHB 2014: Lanzador
-    de guerra (``war-caster``) da ventaja; el agotamiento 3 da desventaja en
+    de guerra (``war-caster``) y la invocación Mente sobrenatural
+    (``eldritch-mind``) dan ventaja; el agotamiento 3 da desventaja en
     las salvaciones (``project_passive_save_modifiers``)."""
     if concentrator is None or not is_2014():
         return AdvantageSources()
-    adv: tuple[AdvantageSource, ...] = ("trait",) if "war-caster" in concentrator.feats else ()
+    steady = "war-caster" in concentrator.feats or "eldritch-mind" in concentrator.chosen_features
+    adv: tuple[AdvantageSource, ...] = ("trait",) if steady else ()
     save_proj = _save_projection(concentrator)
     dis: tuple[AdvantageSource, ...] = (
         ("condition:target",) if "CON" in save_proj.get("passive_save_dis", []) else ()
@@ -16210,6 +16212,9 @@ _DIVINE_STRIKE_2014: Final[dict[str, str | None]] = {
     "twilight-domain": "radiant",
 }
 _DIVINE_STRIKE_LEVEL: Final = 8
+# TCE Golpes benditos (opcional, clérigo 8): 1d8 radiante en vez de Golpe divino
+# o Lanzamiento potente. El motor lo suma a los ataques con arma.
+_BLESSED_STRIKES_2014: Final = "blessed-strikes-tce"
 _DIVINE_STRIKE_UPGRADE: Final = 14
 # PHB 2014 Lanzamiento potente (clérigo 8): +SAB al daño de los trucos.
 _POTENT_SPELLCASTING_2014: Final = frozenset(
@@ -16446,6 +16451,7 @@ def _divine_strike_2014(
       radiante o ``chosen_traits`` ``divine-fury:necrotic``;
     * Golpes temibles (Errante feérico 3): 1d4 psíquico, 1d6 en 11;
     * Enjambre reunido (Guardián del enjambre 3): 1d6 perforante;
+    * Golpes benditos (opcional de Tasha, clérigo 8): 1d8 radiante;
     * Ira del genio (brujo del Genio 1): +BC del tipo de su genio
       (``chosen_traits`` ``genie:dao|djinni|efreeti|marid``)."""
     if not is_2014() or c.divine_strike_spent_this_turn or live.current_actor_id != c.entity_id:
@@ -16469,6 +16475,8 @@ def _divine_strike_2014(
         kind = _GENIE_TYPES_2014.get(_chosen_suffix(c, "genie") or "")
         if kind is not None:
             return str(proficiency_bonus_of(c)), kind, False
+    if _BLESSED_STRIKES_2014 in c.chosen_features:
+        return "1d8", "radiant", True
     domain = next((s for s in sorted(c.subclass_slugs) if s in _DIVINE_STRIKE_2014), None)
     if domain is None:
         return None
@@ -16505,6 +16513,7 @@ def _spell_damage_bonus_2014(
     if (
         spell.level == 0
         and spellcasting_ability == "wis"
+        and _BLESSED_STRIKES_2014 not in c.chosen_features
         and _subclass_class_level(c, _POTENT_SPELLCASTING_2014, "cleric")
         >= _POTENT_SPELLCASTING_LEVEL
     ):

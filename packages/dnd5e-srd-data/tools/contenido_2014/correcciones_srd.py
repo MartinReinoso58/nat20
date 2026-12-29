@@ -134,6 +134,24 @@ def _forma_animal(texto: str) -> dict[str, Any]:
 #: ``kind``, en las actividades) del elemento y ``"+"`` agrega los elementos
 #: cuyo ``slug`` todavía no está.
 CORRECCIONES: dict[tuple[str, str], dict[str, Any]] = {
+    # Manual del Jugador 2014. Las actividades de Imposición de manos y de
+    # Inspiración de bardo se copian de 2024: aquí van las diferencias.
+    ("features", "lay-on-hands"): {
+        "activities": {i: {"activation": {"type": "action"}} for i in (0, 1)}
+    },
+    ("features", "bardic-inspiration"): {
+        "activities": {0: {"duration": {"units": "minute", "value": "10"}}},
+        "passive_effects": {
+            0: {
+                "duration": {"seconds": 600},
+                "description": (
+                    "<p>Tienes un dado de Inspiración de bardo. Una sola vez, en los próximos "
+                    "10 minutos, puedes tirarlo y sumarlo a una prueba de característica, una "
+                    "tirada de ataque o una salvación.</p>"
+                ),
+            }
+        },
+    },
     # Manual de Monstruos 2014
     ("monsters", "will-o-wisp"): {"movement": {"walk": 0, "fly": 50, "hover": True}},
     ("monsters", "priest"): {"movement": {"walk": 25}, "skills": {"religion": 4}},

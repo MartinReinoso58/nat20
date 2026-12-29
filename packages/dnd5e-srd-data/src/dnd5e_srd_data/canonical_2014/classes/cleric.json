@@ -457,6 +457,24 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "divine-intervention"
+    },
+    {
+      "level": 2,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "harness-divine-power-cleric-tce"
+    },
+    {
+      "level": 4,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "cantrip-versatility-cleric-tce"
+    },
+    {
+      "level": 8,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "blessed-strikes-tce"
     }
   ],
   "hit_die": "d8",
