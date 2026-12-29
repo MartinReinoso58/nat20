@@ -236,6 +236,7 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Aasimar (Mordenkainen) | aasimar-motm-celestial-resistance 📄, aasimar-motm-healing-hands 📄, aasimar-motm-light-bearer 📄, aasimar-motm-celestial-revelation 📄 |
 | Protector Aasimar (Volo) | aasimar-protector-volo-celestial-resistance 📄, aasimar-protector-volo-healing-hands 📄, aasimar-protector-volo-light-bearer 📄, aasimar-protector-volo-radiant-soul 📄 |
 | Scourge Aasimar (Volo) | aasimar-scourge-volo-celestial-resistance 📄, aasimar-scourge-volo-healing-hands 📄, aasimar-scourge-volo-light-bearer 📄, aasimar-scourge-volo-radiant-consumption 📄 |
+| Bugbear (Eberron) | bugbear-volo-long-limbed 📄, bugbear-volo-powerful-build 📄, bugbear-volo-sneaky 📄, bugbear-volo-surprise-attack 📄 |
 | Bugbear (Mordenkainen) | bugbear-motm-fey-ancestry 📄, bugbear-motm-long-limbed 📄, bugbear-motm-powerful-build 📄, bugbear-motm-sneaky 📄, bugbear-motm-surprise-attack 📄 |
 | Bugbear (Volo) | bugbear-volo-long-limbed 📄, bugbear-volo-powerful-build 📄, bugbear-volo-sneaky 📄, bugbear-volo-surprise-attack 📄 |
 | Centauro (Centaur, Theros) | centaur-moot-charge 📄, centaur-moot-hooves ✅, centaur-moot-equine-build 📄, centaur-moot-survivor 📄 |
@@ -275,6 +276,7 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Ghostwise Halfling (Costa de la Espada) | lucky 📄, brave 📄, halfling-nimbleness 📄, ghostwise-halfling-scag-silent-speech 📄 |
 | Githyanki (Mordenkainen) | githyanki-motm-astral-knowledge 📄, githyanki-motm-githyanki-psionics 📄, githyanki-motm-psychic-resilience 📄 |
 | Githzerai (Mordenkainen) | githzerai-motm-githzerai-psionics 📄, githzerai-motm-mental-discipline 📄, githzerai-motm-psychic-resilience 📄 |
+| Goblin (Eberron) | goblin-volo-fury-of-the-small 📄, goblin-volo-nimble-escape 📄 |
 | Goblin (Mordenkainen) | goblin-motm-fey-ancestry 📄, goblin-motm-fury-of-the-small 📄, goblin-motm-nimble-escape 📄 |
 | Goblin (Volo) | goblin-volo-fury-of-the-small 📄, goblin-volo-nimble-escape 📄 |
 | Goliath (Mordenkainen) | goliath-motm-little-giant 📄, goliath-motm-mountain-born 📄, goliath-motm-stones-endurance 📄 |
@@ -287,7 +289,8 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Half-Orc | relentless-endurance ✅, savage-attacks 📄 |
 | Harengon (Mordenkainen) | harengon-motm-hare-trigger 📄, harengon-motm-leporine-senses 📄, harengon-motm-lucky-footwork 📄, harengon-motm-rabbit-hop 📄 |
 | High Elf | fey-ancestry 📄, trance 📄 |
-| Hill Dwarf | dwarven-resilience 📄, stonecunning 📄 |
+| Hill Dwarf | dwarven-resilience 📄, stonecunning 📄, dwarven-toughness 📄 |
+| Hobgoblin (Eberron) | hobgoblin-volo-martial-training 📄, hobgoblin-volo-saving-face 📄 |
 | Hobgoblin (Mordenkainen) | hobgoblin-motm-fey-ancestry 📄, hobgoblin-motm-fey-gift 📄, hobgoblin-motm-fortune-from-the-many 📄 |
 | Hobgoblin (Volo) | hobgoblin-volo-martial-training 📄, hobgoblin-volo-saving-face 📄 |
 | Human | — |
@@ -311,10 +314,11 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Mark of Sentinel Human (Eberron) | mark-of-sentinel-eberron-intuition 📄, mark-of-sentinel-eberron-magic 📄 |
 | Mark of Shadow Elf (Eberron) | fey-ancestry 📄, trance 📄, mark-of-shadow-eberron-intuition 📄, mark-of-shadow-eberron-magic 📄 |
 | Mark of Storm Half-Elf (Eberron) | fey-ancestry 📄, mark-of-storm-eberron-intuition 📄, mark-of-storm-eberron-magic 📄 |
-| Mark of Warding Dwarf (Eberron) | dwarven-resilience 📄, mark-of-warding-eberron-intuition 📄, mark-of-warding-eberron-magic 📄 |
+| Mark of Warding Dwarf (Eberron) | dwarven-resilience 📄, stonecunning 📄, mark-of-warding-eberron-intuition 📄, mark-of-warding-eberron-magic 📄 |
 | Minotauro (Minotaur, Theros) | minotaur-moot-horns ✅, minotaur-moot-goring-rush 📄, minotaur-moot-hammering-horns 📄, minotaur-moot-imposing-presence 📄 |
 | Minotaur (Mordenkainen) | minotaur-motm-horns ✅, minotaur-motm-goring-rush 📄, minotaur-motm-hammering-horns 📄, minotaur-motm-labyrinthine-recall 📄 |
 | Mountain Dwarf (Enano de las montañas) | dwarven-resilience 📄, stonecunning 📄, dwarven-armor-training 📄 |
+| Orc (Eberron) | orc-volo-aggressive 📄, orc-volo-powerful-build 📄, orc-eberron-primal-intuition 📄 |
 | Orc (Mordenkainen) | orc-motm-adrenaline-rush 📄, orc-motm-powerful-build 📄, orc-motm-relentless-endurance 📄 |
 | Orc (Volo) | orc-volo-aggressive 📄, orc-volo-menacing 📄, orc-volo-powerful-build 📄 |
 | Buhónido (Owlin) | owlin-scc-flight ✅, owlin-scc-silent-feathers 📄 |
@@ -334,10 +338,11 @@ Subclases: Bladesinging (Canción del Filo), Order of Scribes (Orden de los Escr
 | Tabaxi (Volo) | tabaxi-volo-feline-agility 📄, tabaxi-volo-cats-claws ✅, tabaxi-volo-cats-talent 📄 |
 | Tiefling | hellish-resistance 📄, infernal-legacy 📄, hellish-rebuke (conjuro), darkness (conjuro), thaumaturgy (conjuro) |
 | Tiefling, Devil's Tongue (Costa de la Espada) | hellish-resistance 📄, tiefling-devils-tongue-scag-variant 📄 |
-| Tiefling, Feral (Costa de la Espada) | hellish-resistance 📄, tiefling-feral-scag-variant 📄 |
-| Tiefling, Hellfire (Costa de la Espada) | hellish-resistance 📄, tiefling-hellfire-scag-variant 📄 |
+| Tiefling, Feral (Costa de la Espada) | hellish-resistance 📄, infernal-legacy 📄, tiefling-feral-scag-variant 📄 |
+| Tiefling, Hellfire (Costa de la Espada) | hellish-resistance 📄, infernal-legacy 📄, tiefling-hellfire-scag-variant 📄 |
 | Tiefling, Winged (Costa de la Espada) | hellish-resistance 📄, tiefling-winged-scag-variant 📄 |
 | Tortle (Mordenkainen) | tortle-motm-claws ✅, tortle-motm-hold-breath 📄, tortle-motm-natural-armor 📄, tortle-motm-natures-intuition 📄, tortle-motm-shell-defense 📄 |
+| Tritón (Triton, Theros) | triton-volo-amphibious 📄, triton-volo-control-air-and-water 📄, triton-volo-emissary-of-the-sea 📄, triton-volo-guardians-of-the-depths 📄 |
 | Triton (Mordenkainen) | triton-motm-amphibious 📄, triton-motm-control-air-and-water 📄, triton-motm-emissary-of-the-sea 📄, triton-motm-guardian-of-the-depths 📄 |
 | Triton (Volo) | triton-volo-amphibious 📄, triton-volo-control-air-and-water 📄, triton-volo-emissary-of-the-sea 📄, triton-volo-guardians-of-the-depths 📄 |
 | Variant Human (Humano variante) | variant-human-traits 📄 |
