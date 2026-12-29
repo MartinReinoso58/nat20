@@ -242,3 +242,11 @@ def test_ajuste_imposible_se_ignora_en_el_laboratorio(lab: TestClient) -> None:
     for ruta in ("/v1/laboratorio/simular", "/v1/laboratorio/combate"):
         r = lab.post(ruta, json={"personajes": [pj], "monstruos": [{"slug": "goblin"}], "veces": 2})
         assert r.status_code == 200, r.text
+
+
+def test_las_invocadas_no_se_ofrecen_y_avisan_en_espanol(lab: TestClient) -> None:
+    slugs = {f["slug"] for f in lab.get("/v1/laboratorio/monstruos").json()}
+    assert "goblin" in slugs and "aberrant-spirit" not in slugs
+    body = {"personajes": [GUERRERO], "monstruos": [{"slug": "aberrant-spirit"}], "veces": 1}
+    r = lab.post("/v1/laboratorio/simular", json=body)
+    assert r.status_code == 422 and "conjuro que la invoca" in r.json()["detail"]

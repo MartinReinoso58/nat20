@@ -27,6 +27,7 @@ from dnd5e_engine import (
     start_combat,
     submit_player_intent,
 )
+from dnd5e_engine.activities.conjuration import uses_summon_roll_data
 from dnd5e_engine.events import CombatantJoined
 from dnd5e_engine.orchestrator import IntentRejectedError
 from dnd5e_engine.rules.character import subclass_gate_level
@@ -275,15 +276,18 @@ def _specs(state: BridgeState, req: CombateLab) -> tuple[list[Any], list[Any], d
                 ) from exc
         raise HTTPException(status_code=422, detail=_que_falla(exc)) from exc
     enemigos = _slugs(req.monstruos)
-    foes, nombres_foes = _build_encounter_specs(state, enemigos)
-    aliados, nombres_aliados = _build_encounter_specs(
-        state,
-        _slugs(req.aliados),
-        side="party",
-        first_number=len(enemigos) + 1,
-        column=0,
-        first_row=len(party),
-    )
+    try:
+        foes, nombres_foes = _build_encounter_specs(state, enemigos)
+        aliados, nombres_aliados = _build_encounter_specs(
+            state,
+            _slugs(req.aliados),
+            side="party",
+            first_number=len(enemigos) + 1,
+            column=0,
+            first_row=len(party),
+        )
+    except HTTPException as exc:
+        raise HTTPException(status_code=exc.status_code, detail=error_es(exc.detail)) from exc
     nombres = {**nombres_party, **nombres_foes, **nombres_aliados}
     # Nombres de monstruos en español cuando los hay.
     for spec in [*foes, *aliados]:
@@ -1118,7 +1122,8 @@ class _Laboratorio:
         filas = []
         for slug in loader.list_slugs("monsters"):
             m = loader.get_monster(slug)
-            if m is None:
+            # Las criaturas invocadas solo entran con su conjuro: sola no pelea.
+            if m is None or uses_summon_roll_data(m):
                 continue
             filas.append(
                 {
