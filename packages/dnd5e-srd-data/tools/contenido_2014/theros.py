@@ -348,7 +348,8 @@ OBJETOS: list[Objeto] = [
         rareza=R,
         bonus=1,
         descripcion=(
-            "Honda +1. Al acertar, podés hacer que la munición rebote hacia otra criatura a 10 pies y la "
+            "Honda +1. Al acertar, podés hacer que la munición rebote hacia otra "
+            "criatura a 10 pies y la "
             "atacás también."
         ),
     ),
