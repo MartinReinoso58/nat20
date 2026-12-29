@@ -417,7 +417,8 @@ class _Armado:
 
 def _casa(opcion: dict[str, Any]) -> str:
     herr = [nombre_herramienta(h).replace(" (a elección)", " a elección") for h in opcion["tools"]]
-    return f"{opcion['name']}: {' y '.join(h[0].lower() + h[1:] for h in herr)}"
+    *antes, ultima = [h[0].lower() + h[1:] for h in herr]
+    return f"{opcion['name']}: {', '.join(antes)} y {ultima}"
 
 
 def competencias(

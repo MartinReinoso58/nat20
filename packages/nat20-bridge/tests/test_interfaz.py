@@ -182,7 +182,7 @@ def test_elecciones_de_trasfondo_2014(c2014: TestClient) -> None:
     casas = _elecciones(c2014, "human", "house-agent")["trasfondo:casa"]["opciones"]
     assert len(casas) == 13
     lyrandar = next(o for o in casas if "Lyrandar" in o["nombre"])
-    assert "Vehículos aéreos" in lyrandar["nombre"]
+    assert "navegante, vehículos aéreos y vehículos acuáticos" in lyrandar["nombre"]
     gremio = _elecciones(c2014, "human", "guild-artisan")["trasfondo:0:herr"]
     valores = {o["valor"] for o in gremio["opciones"]}
     assert {"herr:navg", "herr:art:smith", "idioma:elvish"} <= valores
