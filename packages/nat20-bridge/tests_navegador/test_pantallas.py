@@ -6,7 +6,7 @@ import contextlib
 import re
 
 import pytest
-from ayudas import abrir, esperar_calculo, guardado_lento
+from ayudas import abrir, esperar_calculo, guardado_lento, panel, pestana
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import expect
 
@@ -355,3 +355,76 @@ def test_laboratorio_dice_que_personaje_falla(motor, crear, malo):
     assert "Torrick" in r.json()["detail"]
     assert "unknown" not in r.text
     assert "more than one" not in r.text
+
+
+def test_atacar_no_cierra_el_turno(motor, crear):
+    """Se ataca hasta gastar la acción y el turno sigue hasta «Terminar turno»."""
+    pid = crear("Rurik", classes={"fighter": 5}, equipment=["longsword"])
+    datos = motor.get(f"/v1/personajes/{pid}").json()["datos"]
+    pedido = {
+        "personajes": [{"nombre": "Rurik", "datos": datos}],
+        "monstruos": [{"slug": "ogre", "cantidad": 3}],
+    }
+    r = motor.post("/v1/laboratorio/combate", json=pedido).json()
+    ruta = f"/v1/laboratorio/combate/{r['combate']}"
+    vista = r["vista"]
+    while not vista["es_personaje"] and not vista["terminado"]:
+        vista = motor.post(f"{ruta}/auto", json={}).json()["vista"]
+    if vista["terminado"]:
+        pytest.skip("los ogros ganaron antes de su primer turno")
+    yo = vista["actual"]
+    ogro = next(o["id"] for o in vista["orden"] if o["bando"] != "pj")
+    motor.post(f"{ruta}/acercarse", json={"actor_id": yo, "target_id": ogro})
+    golpe = {"actor_id": yo, "intent_type": "attack", "weapon_id": "longsword", "target_id": ogro}
+    for quedan in (1, 0):
+        r = motor.post(f"{ruta}/accion", json=golpe).json()
+        assert r["fallo"] == ""
+        assert r["vista"]["actual"] == yo
+        assert r["vista"]["ataques_restantes"] == quedan
+    assert motor.post(f"{ruta}/accion", json=golpe).json()["fallo"] == "no_action_economy"
+    r = motor.post(f"{ruta}/accion", json={"actor_id": yo, "intent_type": "pass"}).json()
+    assert r["vista"]["actual"] != yo
+
+
+@pytest.mark.parametrize(("clase", "avisa"), [("wizard", True), ("fighter", False)])
+def test_aviso_de_armadura_sin_competencia(pagina, crear, clase, avisa):
+    abrir(pagina, f"#pj/{crear(classes={clase: 1}, equipment=['plate-armor'])}")
+    aviso = pagina.locator(".aviso-armadura")
+    if avisa:
+        expect(aviso).to_contain_text("sin competencia")
+    else:
+        expect(aviso).to_be_hidden()
+
+
+def test_conjuro_repetido_sale_una_vez(pagina, crear):
+    abrir(pagina, "#compendio/conjuros")
+    pagina.locator(".comp-buscar").fill("castigo marcador")
+    expect(pagina.locator(".comp-item")).to_have_count(1)
+    # Un personaje que ya lo tenía con el otro nombre lo sigue viendo.
+    pid = crear(classes={"paladin": 5}, datos={"conjuros": ["shining-smite"]})
+    abrir(pagina, f"#pj/{pid}")
+    pestana(pagina, "conjuros")
+    expect(panel(pagina, "conjuros")).to_contain_text("Castigo")
+
+
+@pytest.mark.parametrize("edicion", ["2014", "2024"])
+def test_todos_los_monstruos_de_la_lista_pueden_pelear(motor, crear, edicion):
+    """Los que solo entran por un conjuro no tienen que ofrecerse."""
+    motor.put("/v1/modos", json={"edicion": edicion})
+    crear("Rurik", edicion=edicion)
+    pid = motor.get("/v1/personajes").json()["personajes"][0]["id"]
+    datos = motor.get(f"/v1/personajes/{pid}").json()["datos"]
+    mal = {}
+    for m in motor.get("/v1/laboratorio/monstruos").json():
+        r = motor.post(
+            "/v1/laboratorio/combate",
+            json={
+                "personajes": [{"nombre": "Rurik", "datos": datos}],
+                "monstruos": [{"slug": m["slug"], "cantidad": 1}],
+            },
+        )
+        if r.status_code != 200:
+            mal[m["slug"]] = r.json()["detail"]
+        else:
+            motor.post(f"/v1/laboratorio/combate/{r.json()['combate']}/terminar")
+    assert not mal, mal
