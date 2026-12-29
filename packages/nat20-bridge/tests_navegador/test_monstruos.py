@@ -192,10 +192,13 @@ def cd_esperadas(m: Any) -> set[int]:
                 salv = getattr(act, "save", None)
                 if salv is None:
                     continue
-                if (salv.dc.formula or "").isdigit():
-                    out.add(int(salv.dc.formula))
-                elif salv.dc.calculation in mod:
+                # Con característica indicada, el número de la fórmula no cuenta.
+                if salv.dc.calculation in mod:
                     out.add(8 + m.proficiency_bonus + mod[salv.dc.calculation])
+                elif (salv.dc.formula or "").isdigit():
+                    out.add(int(salv.dc.formula))
+                elif (salv.dc.formula or "").replace(" ", "") == "8+@prof":
+                    out.add(8 + m.proficiency_bonus)
                 else:
                     out |= {8 + m.proficiency_bonus + x for x in mod.values()}
     if m.spellcasting_ability:
