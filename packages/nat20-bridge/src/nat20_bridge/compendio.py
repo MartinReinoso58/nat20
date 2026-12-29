@@ -644,6 +644,9 @@ def _consulta(m: Any, accion: Any, ruta: str, resto: str) -> str:  # noqa: C901
 
 def nombre_accion(edicion: str, monstruo: str, original: str) -> str:
     """El nombre de una acción o rasgo en español (o el original)."""
+    suyo = accion_propia(original, monstruo)
+    if suyo:
+        return suyo
     es = nombre_accion_es(edicion, monstruo, original)
     return corregir(es) if es else accion_propia(original) or original
 

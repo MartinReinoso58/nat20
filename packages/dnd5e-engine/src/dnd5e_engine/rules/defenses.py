@@ -71,7 +71,13 @@ def physical_defenses_2014(
     * Inmunidad: solo contra ataques no mágicos cuando cubre los tres tipos; la
       de un solo tipo (los cienos frente a lo cortante) es incondicional.
     """
-    always = slug.startswith("swarm-of-") or slug.endswith("-spirit") or creature_type == "plant"
+    # El semiliche resiste además las armas mágicas: su inmunidad ya cubre el resto.
+    always = (
+        slug == "demilich"
+        or slug.startswith("swarm-of-")
+        or slug.endswith("-spirit")
+        or creature_type == "plant"
+    )
     materials: tuple[str, ...] = ()
     if slug in _SILVERED_SLUGS:
         materials = (SILVERED,)
