@@ -269,7 +269,7 @@ function selectorConFicha(tipo, lista, actual, alElegir, ayuda) {
   let q = "";
   // Filtro por libro y orden, como en Consultar. Se recuerdan por tipo.
   S.selFiltro = S.selFiltro || {};
-  const F = S.selFiltro[tipo] = S.selFiltro[tipo] || { libro: "", orden: "alfa" };
+  const F = S.selFiltro[tipo] = S.selFiltro[tipo] || { libro: "", orden: "alfa", abiertas: new Set() };
   const libros = [...new Set(lista.map((o) => o.libro).filter(Boolean))].sort((a, b) => ordenLibro(a).localeCompare(ordenLibro(b), "es"));
   if (!libros.includes(F.libro)) F.libro = "";
   const alfa = (x, y) => normal(x.nombre).localeCompare(normal(y.nombre), "es");
@@ -292,8 +292,12 @@ function selectorConFicha(tipo, lista, actual, alElegir, ayuda) {
       // Razas agrupadas por familia: "Elfo" se abre y muestra todos los elfos.
       const orden = agrupar(filas, familiaDe);
       resultados.replaceChildren(...orden.map(([fam, os]) => os.length === 1 ? boton(os[0])
-        : el("details", { class: "comp-familia", open: !!q.trim() || !!F.libro || os.some((o) => o.slug === elegido) },
-          el("summary", { text: `${fam} · ${os.length} variantes` }), ...os.map(boton))));
+        : el("details", { class: "comp-familia", open: F.abiertas.has(fam) || !!q.trim() || !!F.libro || os.some((o) => o.slug === elegido) },
+          el("summary", { text: `${fam} · ${os.length} variantes`,
+            // El clic llega antes de abrir o cerrar. Se recuerda porque el paso se
+            // vuelve a dibujar cuando contesta el motor, y la familia se cerraba sola.
+            onclick: (e) => { if (e.currentTarget.parentElement.open) F.abiertas.delete(fam); else F.abiertas.add(fam); } }),
+          ...os.map(boton))));
     } else {
       resultados.replaceChildren(...filas.map(boton));
     }
