@@ -6,6 +6,7 @@ import asyncio
 import http.client
 import io
 import json
+import subprocess
 import sys
 import time
 from collections.abc import Callable, Iterator
@@ -426,23 +427,25 @@ time.sleep(60)
 
 @pytest.fixture
 def panel(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    # Windows no ejecuta scripts con "#!": ahí el programa falso es un .cmd
-    # que llama a Python con el script.
-    script = tmp_path / "falso.py"
-    script.write_text(FALSO, encoding="utf-8")
-    if sys.platform == "win32":
-        programa = tmp_path / "falso.cmd"
-        programa.write_text(f'@"{sys.executable}" "{script}" %*\r\n', encoding="utf-8")
-    else:
-        programa = tmp_path / "falso"
-        programa.write_text(f"#!{sys.executable}\n{FALSO}", encoding="utf-8")
-        programa.chmod(0o755)
+    programa = tmp_path / "falso"
+    programa.write_text(FALSO, encoding="utf-8")
+    _con_python(monkeypatch)
     monkeypatch.setattr(
         sala_tunel, "conseguir_programa", lambda c, _=None: _con_carpeta(programa, c)
     )
     app = create_app(BridgeState(homebrew_path=tmp_path / "homebrew.json"))
     with TestClient(app, base_url="http://127.0.0.1:8020") as c:
         yield c
+
+
+def _con_python(monkeypatch: pytest.MonkeyPatch) -> None:
+    """El programa falso es un guion: lo corre Python, también en Windows."""
+    de_verdad = subprocess.Popen
+
+    def popen(args: list[str], **kw: Any) -> Any:
+        return de_verdad([sys.executable, *args], **kw)
+
+    monkeypatch.setattr(sala_tunel.subprocess, "Popen", popen)
 
 
 def _con_carpeta(programa: Path, carpeta: Path) -> Path:
@@ -519,8 +522,8 @@ def _correr_tunel(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, guion: str, espera: float = 30
 ) -> list[tuple[str, str]]:
     programa = tmp_path / "falso"
-    programa.write_text(f"#!{sys.executable}\nimport sys, time\n{guion}", encoding="utf-8")
-    programa.chmod(0o755)
+    programa.write_text(f"import sys, time\n{guion}", encoding="utf-8")
+    _con_python(monkeypatch)
     monkeypatch.setattr(
         sala_tunel, "conseguir_programa", lambda c, _=None: _con_carpeta(programa, c)
     )
