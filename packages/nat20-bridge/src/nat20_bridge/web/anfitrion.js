@@ -40,7 +40,7 @@ const hacer = (f) => async (ev) => {
 
 const ESTADOS = {
   bajando: "Preparando la conexión. La primera vez baja un programa de 56 MB y puede tardar unos minutos…",
-  conectando: "Conectando por internet…",
+  conectando: "Conectando por internet. Suele tardar unos segundos; como mucho, un minuto y medio…",
   local: "La partida está abierta solo en esta computadora.",
 };
 
@@ -86,6 +86,7 @@ function gente(c) {
 function campana(c) {
   return el("section", { class: "caja-host" }, el("h2", { text: c.nombre }),
     el("p", {}, el("span", { class: "etiqueta", text: `Reglas ${c.edicion}` }), ` ${c.gente.length} de 8 personas`), gente(c),
+    el("p", { class: "ayuda", text: "El link para tus amigos aparece cuando tocás «Abrir partida»." }),
     el("div", { class: "fila-host" },
       el("button", { type: "button", class: "boton", text: "Abrir partida", onclick: hacer(() => api("POST", "/v1/sala/abrir", { campana: c.id })) }),
       el("button", { type: "button", class: "boton chico peligro", text: "Borrar", onclick: hacer(async () => {
@@ -106,7 +107,8 @@ function partidaAbierta(c) {
     caja.append(el("p", { class: "error-host", text: R.conexion.error }),
       el("button", { type: "button", class: "boton", text: "Reintentar", onclick: hacer(() => api("POST", "/v1/sala/conectar")) }));
   } else {
-    caja.append(el("p", { text: ESTADOS[R.conexion.estado] || "" }));
+    caja.append(el("p", {}, el("strong", { text: "Tu link va a aparecer acá. " }), ESTADOS[R.conexion.estado] || "",
+      R.conexion.avance ? ` ${R.conexion.avance}%` : ""));
   }
   caja.append(el("h3", { text: `Personas (${c.gente.length} de 8)` }), gente(c), el("div", { class: "fila-host" },
     el("button", { type: "button", class: "boton", text: "Entrar a la partida", onclick: () => {

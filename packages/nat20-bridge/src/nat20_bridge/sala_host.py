@@ -106,6 +106,8 @@ class Anfitrion:
             return  # uno viejo que se está cerrando
         self.red.host_publico = dato if estado == "lista" else ""
         self.conexion = {"estado": estado, "error": dato if estado == "error" else ""}
+        if estado == "bajando" and dato:
+            self.conexion["avance"] = dato
 
     async def cerrar(self) -> None:
         tunel, self.tunel = self.tunel, None

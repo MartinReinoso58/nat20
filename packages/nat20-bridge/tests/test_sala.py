@@ -435,7 +435,9 @@ def panel(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClien
         programa = tmp_path / "falso"
         programa.write_text(f"#!{sys.executable}\n{FALSO}", encoding="utf-8")
         programa.chmod(0o755)
-    monkeypatch.setattr(sala_tunel, "conseguir_programa", lambda _: _con_carpeta(programa, _))
+    monkeypatch.setattr(
+        sala_tunel, "conseguir_programa", lambda c, _=None: _con_carpeta(programa, c)
+    )
     app = create_app(BridgeState(homebrew_path=tmp_path / "homebrew.json"))
     with TestClient(app, base_url="http://127.0.0.1:8020") as c:
         yield c
@@ -509,3 +511,70 @@ def test_programa_cambiado_no_se_usa(tmp_path: Path, monkeypatch: pytest.MonkeyP
     with pytest.raises(sala_tunel.TunelError, match="original"):
         sala_tunel.conseguir_programa(tmp_path / "c")
     assert list((tmp_path / "c").iterdir()) == []
+
+
+def _correr_tunel(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, guion: str, espera: float = 30
+) -> list[tuple[str, str]]:
+    programa = tmp_path / "falso"
+    programa.write_text(f"#!{sys.executable}\nimport sys, time\n{guion}", encoding="utf-8")
+    programa.chmod(0o755)
+    monkeypatch.setattr(
+        sala_tunel, "conseguir_programa", lambda c, _=None: _con_carpeta(programa, c)
+    )
+    monkeypatch.setattr(sala_tunel, "ESPERA", espera)
+    avisos: list[tuple[str, str]] = []
+    sala_tunel.Tunel(1, tmp_path / "c", lambda e, d: avisos.append((e, d)))._correr()
+    return avisos
+
+
+@pytest.mark.parametrize(
+    ("salida", "mensaje"),
+    [
+        ("status 429 Too Many Requests", "Esperá unos minutos"),
+        ("failed to request quick Tunnel: no such host", "Revisá tu conexión"),
+        ("panic", "se cerró"),
+    ],
+)
+def test_tunel_que_no_arranca(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, salida: str, mensaje: str
+) -> None:
+    avisos = _correr_tunel(tmp_path, monkeypatch, f"print({salida!r}, file=sys.stderr)")
+    assert avisos[-1][0] == "error"
+    assert mensaje in avisos[-1][1]
+    assert salida in (tmp_path / "c" / "ultima-falla.txt").read_text(encoding="utf-8")
+
+
+def test_tunel_prueba_el_otro_camino(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    guion = """
+print("https://uno.trycloudflare.com", file=sys.stderr, flush=True)
+if "http2" in sys.argv:
+    print("Registered tunnel connection", file=sys.stderr, flush=True)
+else:
+    time.sleep(60)
+"""
+    avisos = _correr_tunel(tmp_path, monkeypatch, guion, 1.5)
+    assert ("lista", "uno.trycloudflare.com") in avisos
+
+
+def test_tunel_bloqueado_avisa(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    avisos = _correr_tunel(tmp_path, monkeypatch, "time.sleep(60)", 0.3)
+    assert avisos[-1][0] == "error"
+    assert "antivirus" in avisos[-1][1]
+    assert "lista" not in {e for e, _ in avisos}
+
+
+def test_descarga_con_curl_si_python_no_puede(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def sin_certificado(*_: Any, **__: Any) -> None:
+        raise OSError("CERTIFICATE_VERIFY_FAILED")
+
+    pedidos: list[list[str]] = []
+    monkeypatch.setattr(sala_tunel.urllib.request, "urlopen", sin_certificado)
+    monkeypatch.setattr(sala_tunel.shutil, "which", lambda _: "curl")
+    monkeypatch.setattr(sala_tunel.subprocess, "run", lambda a, **_: pedidos.append(a))
+    sala_tunel._bajar("https://x/y", tmp_path / "y", lambda _: None)
+    assert pedidos[0][-1] == "https://x/y"
+    assert "--insecure" not in pedidos[0]
+    assert "-k" not in pedidos[0]
