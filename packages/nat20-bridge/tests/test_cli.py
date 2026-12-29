@@ -15,7 +15,7 @@ def test_main_builds_app_and_creates_data_dir(
     data_dir = tmp_path / "nat20-bridge-data"
     captured: dict[str, Any] = {}
 
-    def fake_run(app: Any, host: str, port: int) -> None:
+    def fake_run(app: Any, host: str, port: int, **_: Any) -> None:
         captured["app"] = app
         captured["host"] = host
         captured["port"] = port
@@ -37,7 +37,7 @@ def test_main_builds_app_and_creates_data_dir(
 def test_main_defaults(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
     captured: dict[str, Any] = {}
     monkeypatch.setattr(
-        cli.uvicorn, "run", lambda app, host, port: captured.update(host=host, port=port)
+        cli.uvicorn, "run", lambda app, host, port, **_: captured.update(host=host, port=port)
     )
     monkeypatch.setattr(cli.Path, "home", classmethod(lambda cls: tmp_path))
     monkeypatch.setattr("sys.argv", ["nat20-bridge"])
@@ -57,7 +57,7 @@ def test_max_combats_reaches_the_state(monkeypatch: pytest.MonkeyPatch, tmp_path
         return object()
 
     monkeypatch.setattr(cli, "create_app", fake_create_app)
-    monkeypatch.setattr(cli.uvicorn, "run", lambda app, host, port: None)
+    monkeypatch.setattr(cli.uvicorn, "run", lambda app, host, port, **_: None)
     monkeypatch.setattr(
         "sys.argv", ["nat20-bridge", "--data-dir", str(tmp_path), "--max-combats", "3"]
     )
