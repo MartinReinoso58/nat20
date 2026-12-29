@@ -221,6 +221,15 @@ def test_trasfondo_2024_fija_la_lista_del_iniciado(client: TestClient) -> None:
     assert any(e["id"] == "origen:idioma" and e["cantidad"] == 2 for e in r["elecciones"])
 
 
+@pytest.mark.parametrize("clase", ["barbarian", "fighter", "paladin", "ranger", "rogue"])
+def test_maestria_2024_no_es_una_eleccion_de_competencia(client: TestClient, clase: str) -> None:
+    body = {"species_slug": "dwarf", "classes": {clase: 1}, "background_slug": "sage"}
+    r = client.post("/v1/interfaz/elecciones", json=body).json()
+    assert not [e["id"] for e in r["elecciones"] if e["id"].endswith(":arma")]
+    ficha = client.get(f"/v1/interfaz/ficha/clase/{clase}").json()
+    assert any(x.startswith("maestría con") for x in ficha["a_eleccion"])
+
+
 def test_fichas_del_creador(c2014: TestClient, client: TestClient) -> None:
     enano = c2014.get("/v1/interfaz/ficha/especie/hill-dwarf").json()
     assert enano["nombre"] == "Enano de las colinas"
