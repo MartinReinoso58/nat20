@@ -21,6 +21,25 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:acr"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijshifter-swift",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {

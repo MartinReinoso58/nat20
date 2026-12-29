@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Enga\u00f1o, Sigilo.\n\nRasgo: Contacto criminal: alguien de confianza te conecta con una red delictiva. Variante: Esp\u00eda.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Enga\u00f1o, Sigilo.\n\nRasgo: Contacto criminal: alguien de confianza te conecta con una red delictiva. Variante: Esp\u00eda.\n\nEquipo: una palanqueta, una muda de ropa com\u00fan oscura con capucha y una bolsa con 15 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Criminal",
@@ -27,11 +27,24 @@
     "ste"
   ],
   "slug": "criminal",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "crowbar",
+      "name": "una palanqueta",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "common-clothes",
+      "name": "una muda de ropa com\u00fan oscura con capucha",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "game:*",
     "thief"
   ],
-  "wealth": ""
+  "wealth": "15"
 }

@@ -1,0 +1,153 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 2,
+          "dex": 0,
+          "int": 1,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 0
+      },
+      "hint": "",
+      "id": "asihobgoblin-ebe",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "weapon:mar:battleaxe",
+              "weapon:mar:flail",
+              "weapon:mar:glaive",
+              "weapon:mar:greataxe",
+              "weapon:mar:greatsword",
+              "weapon:mar:halberd",
+              "weapon:mar:lance",
+              "weapon:mar:longsword",
+              "weapon:mar:maul",
+              "weapon:mar:morningstar",
+              "weapon:mar:pike",
+              "weapon:mar:rapier",
+              "weapon:mar:scimitar",
+              "weapon:mar:shortsword",
+              "weapon:mar:trident",
+              "weapon:mar:war-pick",
+              "weapon:mar:warhammer",
+              "weapon:mar:whip",
+              "weapon:mar:blowgun",
+              "weapon:mar:hand-crossbow",
+              "weapon:mar:heavy-crossbow",
+              "weapon:mar:longbow",
+              "weapon:mar:net",
+              "weapon:mar:double-bladed-scimitar"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "equ0hobgoblin-eb",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijhobgoblin-ebe",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "goblinoid",
+    "value": "humanoid"
+  },
+  "description": "Goblinoide disciplinado de Darguun.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "hobgoblin-volo-martial-training"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "hobgoblin-volo-saving-face"
+    }
+  ],
+  "languages": [
+    "common",
+    "goblin"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Hobgoblin (Eberron)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Eberron: Surgiendo de la \u00daltima Guerra",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Eberron: Surgiendo de la \u00daltima Guerra.",
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "hobgoblin-eberron",
+  "trait_grants": [
+    "armor:lgt"
+  ]
+}

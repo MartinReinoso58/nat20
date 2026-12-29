@@ -405,6 +405,8 @@ class DerivedSheet(BaseModel):
     hit_dice: dict[int, int]
     ac: int
     ac_calc_mode: AcCalcMode
+    # 2014: el tamaño elegido (``size:``); ``None`` si no se eligió ninguno.
+    size: str | None = None
 
 
 def _class_docs(classes: Mapping[str, int], loader: AssetLoader) -> dict[str, Class]:
@@ -807,7 +809,8 @@ def _racial_increases_2014(
 
 
 # PHB 2014 humano variante y linaje personalizado de Tasha: una dote en el nivel 1.
-_SPECIES_WITH_FEAT_2014: Final = frozenset({"variant-human", "custom-lineage-tce"})
+_CUSTOM_LINEAGE: Final = "custom-lineage-tce"
+_SPECIES_WITH_FEAT_2014: Final = frozenset({"variant-human", _CUSTOM_LINEAGE})
 
 
 _ABILITY_ES: Final[dict[str, AbilityName]] = {
@@ -899,6 +902,44 @@ def _medium_armor_master_2014(
     if body is None or body.armor_category != "medium" or body.dex_bonus_max != 2:
         return 0
     return 1 if modifiers["dexterity"] >= 3 else 0
+
+
+_SIZE_CODES: Final = {"small": "sm", "medium": "med"}
+
+
+def _check_race_picks(species: Species, choices: ParsedChoices, loader: AssetLoader) -> None:
+    """2014: el tamaño, las armas o herramientas y la visión en la oscuridad que
+    se eligen tienen que ser una opción de la raza. No elegir está permitido."""
+    if not choices.race_picks:
+        return
+    if not _is_2014(loader):
+        raise ValueError("size:, weapon:, tool: and darkvision: choices are 2014 only")
+    sizes = {
+        s
+        for entry in species.advancement
+        if entry.type == "Size"
+        for s in entry.configuration.get("sizes", ())
+    }
+    if choices.size is not None and (len(sizes) < 2 or _SIZE_CODES[choices.size] not in sizes):
+        raise ValueError(f"species {species.slug!r} does not choose its size")
+    if choices.darkvision is not None and species.slug != _CUSTOM_LINEAGE:
+        raise ValueError(f"species {species.slug!r} does not choose darkvision")
+    count, pool = 0, set[str]()
+    for entry in species.advancement:
+        if entry.type != "Trait":
+            continue
+        for choice in entry.configuration.get("choices", ()):
+            if any(str(p).startswith("weapon:") for p in choice.get("pool", ())):
+                count += int(choice.get("count", 1))
+                pool |= {str(p) for p in choice["pool"]}
+    weapons = {p.rpartition(":")[2] for p in pool if p.startswith("weapon:")}
+    bad = [w for w in choices.weapons if w not in weapons]
+    if choices.tools and "tool:*" not in pool:
+        bad += choices.tools
+    if bad:
+        raise ValueError(f"species {species.slug!r} does not offer proficiency in {bad}")
+    if len(choices.weapons) + len(choices.tools) > count:
+        raise ValueError(f"species {species.slug!r} chooses {count} weapon or tool proficiencies")
 
 
 def _species_feat_2014(species: Species, choices: ParsedChoices, loader: AssetLoader) -> list[str]:
@@ -1108,6 +1149,7 @@ _FEAT_SPELLS_2014: Final[
     "telekinetic": (("mage-hand",), (), None),
     "wood-elf-magic": ((), ("longstrider", "pass-without-trace"), "wis"),
     "drow-high-magic": ((), ("levitate", "dispel-magic"), "cha"),
+    "svirfneblin-magic-scag": ((), ("blindness-deafness", "blur", "disguise-self"), "int"),
     "gift-of-the-metallic-dragon": ((), ("cure-wounds",), None),
     "draconic-gift-psionic-reach": ((), ("telekinesis",), None),
 }
@@ -1181,6 +1223,12 @@ def _with_blindsight(senses: CombatantSenses, feet: int | None) -> CombatantSens
     if feet is None or (senses.blindsight or 0) >= feet:
         return senses
     return senses.model_copy(update={"blindsight": feet})
+
+
+def _with_darkvision(senses: CombatantSenses, feet: int | None) -> CombatantSenses:
+    if feet is None or (senses.darkvision or 0) >= feet:
+        return senses
+    return senses.model_copy(update={"darkvision": feet})
 
 
 # Alas que no sostienen armadura media ni pesada (Buhónido, Hada, Aarakocra:
@@ -1349,6 +1397,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     ]
     picked_features, picked_feats = _split_picks(choices.picks, _choice_options(level_sources))
     traits = _trait_choices(choices.traits, species, level_sources)
+    _check_race_picks(species, choices, loader)
     features = list(dict.fromkeys([*leveled_feature_slugs(level_sources), *picked_features]))
     if _is_2014(loader):
         features = sheet_2014.without_replaced(features, picked_features)
@@ -1397,7 +1446,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     weapons = grants.weapons | weapon_proficiencies_from_changes(changes)
     if in_2014:
         training |= sheet_2014.armor_training([*features, *feats])
-        weapons |= sheet_2014.weapon_proficiencies(features)
+        weapons |= sheet_2014.weapon_proficiencies(features) | set(choices.weapons)
     worn = _worn(spec, loader, training, changes, features)
     mode = _ac_mode(
         spec.ac_calc_mode, changes, modifiers, worn, list(spec.classes) if in_2014 else None
@@ -1439,6 +1488,33 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     immune_damage, immune_conditions = (
         sheet_2014.poison_immunities(features) if in_2014 else ((), ())
     )
+    ac = (
+        armor_class(
+            mode,
+            modifiers,
+            body_armor=worn.body,
+            body_armor_bonus=worn.body_bonus,
+            shield_bonus=worn.shield_bonus,
+        )
+        + _item_unarmored_base_bonus(item_changes, mode, worn.body)
+        + _medium_armor_master_2014(feats, worn.body, modifiers, loader)
+    )
+    if in_2014:
+        if spec.ac_calc_mode is None:
+            ac = sheet_2014.natural_armor_class(
+                ac,
+                species=species.slug,
+                feats=feats,
+                dexterity=modifiers["dexterity"],
+                shield_bonus=worn.shield_bonus,
+                wearing_armor=worn.body is not None,
+            )
+        ac += sheet_2014.flat_ac_bonus(
+            species=species.slug,
+            feats=feats,
+            equipment=spec.equipment,
+            shield=worn.shield is not None,
+        )
     return DerivedSheet(
         ability_scores=AbilityScores(**scores),
         ability_modifiers=modifiers,
@@ -1455,7 +1531,9 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
             + _feat_speed_bonus(feats)
         ),
         movement_modes=_movement_modes(species, passive.movement_modes, worn.body),
-        senses=_with_blindsight(passive.senses, feat_blindsight),
+        senses=_with_darkvision(
+            _with_blindsight(passive.senses, feat_blindsight), choices.darkvision
+        ),
         damage_resistances=tuple(
             dict.fromkeys(
                 [
@@ -1506,18 +1584,11 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         hp_max=_hit_points(spec, die_sizes, modifiers["constitution"], changes)
         + _feat_hp_bonus(feats, spec.level),
         hit_dice=hit_dice_pool(spec.classes, die_sizes),
-        ac=armor_class(
-            mode,
-            modifiers,
-            body_armor=worn.body,
-            body_armor_bonus=worn.body_bonus,
-            shield_bonus=worn.shield_bonus,
-        )
+        ac=ac
         + defense_ac_bonus([*feats, *features], wearing_armor=worn.body is not None)
-        + _item_ac_bonus(item_changes)
-        + _item_unarmored_base_bonus(item_changes, mode, worn.body)
-        + _medium_armor_master_2014(feats, worn.body, modifiers, loader),
+        + _item_ac_bonus(item_changes),
         ac_calc_mode=mode,
+        size=choices.size,
     )
 
 

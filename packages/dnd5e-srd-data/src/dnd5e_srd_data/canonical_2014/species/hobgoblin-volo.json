@@ -21,6 +21,71 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "weapon:mar:battleaxe",
+              "weapon:mar:flail",
+              "weapon:mar:glaive",
+              "weapon:mar:greataxe",
+              "weapon:mar:greatsword",
+              "weapon:mar:halberd",
+              "weapon:mar:lance",
+              "weapon:mar:longsword",
+              "weapon:mar:maul",
+              "weapon:mar:morningstar",
+              "weapon:mar:pike",
+              "weapon:mar:rapier",
+              "weapon:mar:scimitar",
+              "weapon:mar:shortsword",
+              "weapon:mar:trident",
+              "weapon:mar:war-pick",
+              "weapon:mar:warhammer",
+              "weapon:mar:whip",
+              "weapon:mar:blowgun",
+              "weapon:mar:hand-crossbow",
+              "weapon:mar:heavy-crossbow",
+              "weapon:mar:longbow",
+              "weapon:mar:net"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "equ0hobgoblin-vo",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "armor:lgt"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijhobgoblin-vol",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {

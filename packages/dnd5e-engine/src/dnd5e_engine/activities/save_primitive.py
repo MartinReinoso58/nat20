@@ -279,7 +279,13 @@ _MAGIC_RESISTANT_SPECIES_2014: Final = frozenset(
     {"satyr-moot", "satyr-motm", "yuan-ti-motm", "yuan-ti-pureblood-volo"}
 )
 _GNOME_CUNNING_SPECIES_2014: Final = frozenset(
-    {"rock-gnome", "forest-gnome", "deep-gnome-motm", "svirfneblin-scag"}
+    {
+        "rock-gnome",
+        "forest-gnome",
+        "deep-gnome-motm",
+        "svirfneblin-scag",
+        "mark-of-scribing-eberron",
+    }
 )
 
 

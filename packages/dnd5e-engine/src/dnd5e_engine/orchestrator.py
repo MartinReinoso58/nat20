@@ -233,6 +233,7 @@ from dnd5e_engine.rules.conditions import (
 from dnd5e_engine.rules.defenses import PhysicalDefenses, physical_defenses_2014
 from dnd5e_engine.rules.dice import ability_modifier, proficiency_bonus
 from dnd5e_engine.rules.effects import filter_changes_by_bucket
+from dnd5e_engine.rules.sheet_2014 import species_initiative_bonus
 from dnd5e_engine.rules.uses import UsesRollData, evaluate_uses_formula
 from dnd5e_engine.spatial import GridTopology, SpatialTopology, cell_id, parse_cell
 from dnd5e_engine.specs import (
@@ -8887,7 +8888,7 @@ def _build_pc_combatants(
                 subclass_slug=pc.subclass_slug,
                 extra_subclass_slugs=tuple(pc.extra_subclass_slugs),
                 species_slug=pc.species_slug,
-                creature_size=_species_size(pc.species_slug),
+                creature_size=pc.creature_size or _species_size(pc.species_slug),
                 save_proficiencies=list(pc.save_proficiencies),
                 skill_proficiencies=list(pc.skill_proficiencies),
                 skill_expertise=list(pc.skill_expertise),
@@ -9363,10 +9364,15 @@ def _initiative_bonus(spec: PartyMemberSpec | EncounterMemberSpec) -> int:
     """SRD 5.2 Alert: "When you roll Initiative, you can add your Proficiency
     Bonus to the roll." Only an engine-rolled Initiative reaches here: a host
     that rolls its own adds the bonus itself."""
+    bonus = 0
     if isinstance(spec, PartyMemberSpec) and _ALERT in spec.feats:
         # PHB 2014 Alerta: +5 a la iniciativa (2024: + bonificador por competencia).
-        return 5 if is_2014() else proficiency_bonus(spec.character_level)
-    return 0
+        bonus = 5 if is_2014() else proficiency_bonus(spec.character_level)
+    if isinstance(spec, PartyMemberSpec) and is_2014():
+        bonus += species_initiative_bonus(
+            spec.species_slug, proficiency_bonus(spec.character_level)
+        )
+    return bonus
 
 
 def _initiative_dexterity(spec: PartyMemberSpec | EncounterMemberSpec) -> int:

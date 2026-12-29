@@ -21,6 +21,91 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "skills:*"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "hab0githyanki-mo",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "weapon:sim:club",
+              "weapon:sim:dagger",
+              "weapon:sim:greatclub",
+              "weapon:sim:handaxe",
+              "weapon:sim:javelin",
+              "weapon:sim:light-hammer",
+              "weapon:sim:mace",
+              "weapon:sim:quarterstaff",
+              "weapon:sim:sickle",
+              "weapon:sim:spear",
+              "weapon:sim:light-crossbow",
+              "weapon:sim:dart",
+              "weapon:sim:shortbow",
+              "weapon:sim:sling",
+              "weapon:mar:battleaxe",
+              "weapon:mar:flail",
+              "weapon:mar:glaive",
+              "weapon:mar:greataxe",
+              "weapon:mar:greatsword",
+              "weapon:mar:halberd",
+              "weapon:mar:lance",
+              "weapon:mar:longsword",
+              "weapon:mar:maul",
+              "weapon:mar:morningstar",
+              "weapon:mar:pike",
+              "weapon:mar:rapier",
+              "weapon:mar:scimitar",
+              "weapon:mar:shortsword",
+              "weapon:mar:trident",
+              "weapon:mar:war-pick",
+              "weapon:mar:warhammer",
+              "weapon:mar:whip",
+              "weapon:mar:blowgun",
+              "weapon:mar:hand-crossbow",
+              "weapon:mar:heavy-crossbow",
+              "weapon:mar:longbow",
+              "weapon:mar:net",
+              "tool:*"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "equ0githyanki-mo",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {

@@ -3,7 +3,8 @@
 Tablas y cuentas puras que ``build_spec.derive_sheet`` aplica solo con el
 cargador en edición 2014: competencias con armadura y armas que dan subclases y
 dotes, movimiento de monje y bárbaro, Campeón primigenio, Pureza de cuerpo y el
-límite de sintonización del artífice.
+límite de sintonización del artífice, y la CA y la iniciativa que dan algunas
+razas y dotes.
 """
 
 from __future__ import annotations
@@ -77,6 +78,63 @@ _UNARMORED_MODE_CLASS: Final[dict[AcCalcMode, str]] = {
     "unarmored_barbarian": "barbarian",
     "unarmored_monk": "monk",
 }
+
+
+# Armadura natural: raza -> (CA base, suma la Destreza, puede usar armadura).
+_NATURAL_ARMOR: Final[dict[str, tuple[int, bool, bool]]] = {
+    "lizardfolk-motm": (13, True, True),
+    "lizardfolk-volo": (13, True, True),
+    "tortle-motm": (17, False, False),
+}
+_DOUBLE_SCIMITAR: Final = "double-bladed-scimitar"
+
+
+def natural_armor_class(
+    computed: int,
+    *,
+    species: str,
+    feats: Collection[str],
+    dexterity: int,
+    shield_bonus: int,
+    wearing_armor: bool,
+) -> int:
+    """La CA con la armadura natural de la raza o con Piel de dragón, si supera
+    a ``computed`` (la de lo que lleva puesto o de otro rasgo). El tortuga no
+    puede llevar armadura: la que lleve puesta no le cuenta."""
+    options = [computed]
+    if species in _NATURAL_ARMOR:
+        base, adds_dexterity, armor_allowed = _NATURAL_ARMOR[species]
+        natural = base + (dexterity if adds_dexterity else 0) + shield_bonus
+        if wearing_armor and not armor_allowed:
+            return natural
+        options.append(natural)
+    if "dragon-hide" in feats and not wearing_armor:
+        options.append(13 + dexterity + shield_bonus)
+    return max(options)
+
+
+def flat_ac_bonus(
+    *, species: str, feats: Collection[str], equipment: Collection[str], shield: bool
+) -> int:
+    """+1 de Protección integrada (forjado) y +1 de Hoja revivida con una
+    cimitarra doble a dos manos (sin escudo)."""
+    total = 1 if species == "warforged-eberron" else 0
+    if REVENANT_BLADE in feats and _DOUBLE_SCIMITAR in equipment and not shield:
+        total += 1
+    return total
+
+
+REVENANT_BLADE: Final = "revenant-blade-eberron"
+
+
+def finesse_for(weapon_slug: str, feats: Collection[str]) -> bool:
+    """Hoja revivida: la cimitarra doble cuenta como sutil."""
+    return weapon_slug == _DOUBLE_SCIMITAR and REVENANT_BLADE in feats
+
+
+def species_initiative_bonus(species: str | None, proficiency: int) -> int:
+    """Gatillo de liebre (liebrén): suma el bonificador por competencia."""
+    return proficiency if species == "harengon-motm" else 0
 
 
 def armor_training(sources: Collection[str]) -> frozenset[ArmorTraining]:

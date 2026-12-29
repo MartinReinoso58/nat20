@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Trato con animales, Supervivencia.\n\nRasgo: Hospitalidad r\u00fastica: la gente com\u00fan te esconde y te da refugio.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Trato con animales, Supervivencia.\n\nRasgo: Hospitalidad r\u00fastica: la gente com\u00fan te esconde y te da refugio.\n\nEquipo: unas herramientas de artesano a tu elecci\u00f3n, una pala, una olla de hierro, una muda de ropa com\u00fan y una bolsa con 10 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Folk Hero (H\u00e9roe del pueblo)",
@@ -27,11 +27,36 @@
     "sur"
   ],
   "slug": "folk-hero",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "unas herramientas de artesano a tu elecci\u00f3n",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "shovel",
+      "name": "una pala",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "iron-pot",
+      "name": "una olla de hierro",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "common-clothes",
+      "name": "una muda de ropa com\u00fan",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "art:*",
     "vehicle:land"
   ],
-  "wealth": ""
+  "wealth": "10"
 }

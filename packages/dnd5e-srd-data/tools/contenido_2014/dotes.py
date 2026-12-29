@@ -24,6 +24,7 @@ PHB = "Manual del Jugador (2014)"
 XGE = "Guía de Xanathar para todo"
 TCE = "Caldero de Tasha para todo"
 ERLW = "Eberron: Surgiendo de la Última Guerra"
+SCAG = "Guía del Aventurero de la Costa de la Espada"
 
 # (slug, nombre, libro, requisito, descripción)
 DOTES: list[tuple[str, str, str, str, str]] = [
@@ -94,7 +95,7 @@ DOTES: list[tuple[str, str, str, str, str]] = [
         "",
         "Ventaja para "
         "detectar puertas secretas y en salvaciones contra trampas; resistencia al daño de "
-        "trampas; buscar trampas a ritmo normal.",
+        "trampas; viajar a ritmo rápido no te quita 5 a la Percepción pasiva.",
     ),
     (
         "durable",
@@ -608,7 +609,25 @@ DOTES: list[tuple[str, str, str, str, str]] = [
         ERLW,
         "Sin marca de dragón",
         "+1 CON. Un truco y un conjuro de nivel 1 de hechicero; al lanzar "
-        "este último podés gastar un dado de golpe para reponerlo con efectos secundarios.",
+        "este último podés gastar y tirar un dado de golpe: par, PG temporales; impar, ese daño de "
+        "fuerza a una criatura al azar a 30 pies (o a vos).",
+    ),
+    (
+        "revenant-blade-eberron",
+        "Revenant Blade (Hoja revivida)",
+        ERLW,
+        "Elfo",
+        "+1 FUE o DES. Empuñando a dos manos una cimitarra doble, +1 a la CA, y esa arma "
+        "cuenta como sutil en tus manos.",
+    ),
+    # ── Costa de la Espada ──────────────────────────────────────────────────
+    (
+        "svirfneblin-magic-scag",
+        "Svirfneblin Magic (Magia svirfneblin)",
+        SCAG,
+        "Gnomo de las profundidades",
+        "Indetectable a voluntad sobre vos, sin componente material; ceguera/sordera, contorno "
+        "borroso y disfrazarse, una vez cada uno por descanso largo. Aptitud: INT.",
     ),
 ]
 

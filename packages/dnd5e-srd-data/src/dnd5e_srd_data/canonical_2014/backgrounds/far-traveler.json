@@ -4,10 +4,19 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Perspicacia, Percepci\u00f3n.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Todos los ojos sobre ti: tu origen ex\u00f3tico atrae curiosidad e invitaciones.\n\nHerramienta: un instrumento musical o un juego.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Perspicacia, Percepci\u00f3n.\n\nHerramientas: una a elecci\u00f3n entre un juego o un instrumento musical.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Todos los ojos sobre ti: tu origen ex\u00f3tico atrae curiosidad e invitaciones.\n\nEquipo: una muda de ropa de viaje, un instrumento musical o un juego con el que seas competente, unos mapas toscos de tu tierra, una joya peque\u00f1a de tu pa\u00eds que vale 10 piezas de oro y una bolsa con 5 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Far Traveler (Viajero lejano)",
+  "proficiency_choices": [
+    {
+      "count": 1,
+      "pool": [
+        "tool:game:*",
+        "tool:music:*"
+      ]
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",
@@ -27,10 +36,33 @@
     "prc"
   ],
   "slug": "far-traveler",
-  "starting_equipment": [],
-  "starting_feat_slug": "",
-  "tool_proficiencies": [
-    "music:*"
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "travelers-clothes",
+      "name": "una muda de ropa de viaje",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un instrumento musical o un juego con el que seas competente",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "unos mapas toscos de tu tierra",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "una joya peque\u00f1a de tu pa\u00eds que vale 10 piezas de oro",
+      "type": "text"
+    }
   ],
-  "wealth": ""
+  "starting_feat_slug": "",
+  "tool_proficiencies": [],
+  "wealth": "5"
 }

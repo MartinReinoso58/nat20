@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Arcanos, Naturaleza.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Dote Iniciado de Strixhaven (Qu\u00e1ndrix). Si ten\u00e9s Lanzamiento de conjuros o Magia del pacto, sum\u00e1s a tu lista de clase (niveles 1 a 5): enmara\u00f1ar, saeta guiada; agrandar/reducir, v\u00f3rtice deformador; aura de vitalidad, acelerar; controlar agua, libertad de movimiento; c\u00edrculo de poder, pasamuros.\n\nNo sube caracter\u00edsticas; da la dote indicada.",
+  "description": "Habilidades: Arcanos, Naturaleza.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Dote Iniciado de Strixhaven (Qu\u00e1ndrix). Si ten\u00e9s Lanzamiento de conjuros o Magia del pacto, sum\u00e1s a tu lista de clase (niveles 1 a 5): enmara\u00f1ar, saeta guiada; agrandar/reducir, v\u00f3rtice deformador; aura de vitalidad, acelerar; controlar agua, libertad de movimiento; c\u00edrculo de poder, pasamuros.\n\nEquipo: una botella de tinta negra, una pluma, un \u00e1baco, un libro de teor\u00eda arcana, un uniforme escolar y una bolsa con 15 piezas de oro.\n\nNo sube caracter\u00edsticas; da la dote indicada.",
   "entry_kind": "background",
   "languages": [],
   "name": "Estudiante de Qu\u00e1ndrix (Quandrix Student)",
@@ -27,10 +27,41 @@
     "nat"
   ],
   "slug": "quandrix-student",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "ink-bottle",
+      "name": "una botella de tinta negra",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "ink-pen",
+      "name": "una pluma",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "abacus",
+      "name": "un \u00e1baco",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un libro de teor\u00eda arcana",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un uniforme escolar",
+      "type": "text"
+    }
+  ],
   "starting_feat_slug": "strixhaven-initiate-quandrix",
   "tool_proficiencies": [
     "art:*"
   ],
-  "wealth": ""
+  "wealth": "15"
 }

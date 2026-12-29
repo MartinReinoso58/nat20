@@ -83,6 +83,7 @@ from dnd5e_engine.rules.conditions import (
     conditions_grant_advantage_on_attack,
 )
 from dnd5e_engine.rules.defenses import weapon_material
+from dnd5e_engine.rules.sheet_2014 import finesse_for
 from dnd5e_engine.spatial import cover_bonus
 
 if TYPE_CHECKING:
@@ -869,7 +870,7 @@ def sneak_attack_triggers(
     """
     if weapon is None:
         return False
-    is_finesse = WeaponProperty.FINESSE in weapon.properties
+    is_finesse = _is_finesse(weapon, ctx)
     is_ranged = weapon.weapon_category in _RANGED_CATEGORIES
     if not (is_finesse or is_ranged):
         return False
@@ -1079,6 +1080,12 @@ def _is_ranged_spell_attack(activity: AttackActivity, weapon: Weapon | None) -> 
     return weapon is None and activity.attack.type.value == "ranged"
 
 
+def _is_finesse(weapon: Weapon, ctx: ActivityResolutionContext) -> bool:
+    if WeaponProperty.FINESSE in weapon.properties:
+        return True
+    return is_2014() and finesse_for(weapon.slug, ctx.caster.feats)
+
+
 def _weapon_default_ability(weapon: Weapon, ctx: ActivityResolutionContext) -> str:
     """SRD default attack/damage ability for a weapon with no explicit ability.
 
@@ -1091,7 +1098,7 @@ def _weapon_default_ability(weapon: Weapon, ctx: ActivityResolutionContext) -> s
     schema permits it) takes the finesse better-of branch, matching SRD intent
     that finesse always grants the STR/DEX choice.
     """
-    if WeaponProperty.FINESSE in weapon.properties:
+    if _is_finesse(weapon, ctx):
         return "str" if ctx.ability_mod("str") >= ctx.ability_mod("dex") else "dex"
     if weapon.weapon_category in _RANGED_CATEGORIES:
         return "dex"

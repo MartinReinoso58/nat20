@@ -21,6 +21,54 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "tool:art:brewer",
+              "tool:art:mason",
+              "tool:art:smith"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "equ0duergar-scag",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim:handaxe",
+          "weapon:sim:lighthammer",
+          "weapon:mar:battleaxe",
+          "weapon:mar:warhammer"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijduergar-scag",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {
@@ -107,6 +155,10 @@
   "size": "medium",
   "slug": "duergar-scag",
   "trait_grants": [
-    "dr:poison"
+    "dr:poison",
+    "weapon:sim:handaxe",
+    "weapon:sim:lighthammer",
+    "weapon:mar:battleaxe",
+    "weapon:mar:warhammer"
   ]
 }

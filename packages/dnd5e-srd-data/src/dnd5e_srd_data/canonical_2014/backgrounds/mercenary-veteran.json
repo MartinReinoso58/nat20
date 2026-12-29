@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Atletismo, Persuasi\u00f3n.\n\nRasgo: Vida de mercenario: conoc\u00e9s las compa\u00f1\u00edas mercenarias y consegu\u00eds trabajo.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Atletismo, Persuasi\u00f3n.\n\nRasgo: Vida de mercenario: conoc\u00e9s las compa\u00f1\u00edas mercenarias y consegu\u00eds trabajo.\n\nEquipo: el uniforme de tu compa\u00f1\u00eda, una insignia de tu rango, un juego a tu elecci\u00f3n y una bolsa con 10 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Mercenary Veteran (Mercenario veterano)",
@@ -27,11 +27,30 @@
     "per"
   ],
   "slug": "mercenary-veteran",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "el uniforme de tu compa\u00f1\u00eda",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "una insignia de tu rango",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un juego a tu elecci\u00f3n",
+      "type": "text"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "game:*",
     "vehicle:land"
   ],
-  "wealth": ""
+  "wealth": "10"
 }

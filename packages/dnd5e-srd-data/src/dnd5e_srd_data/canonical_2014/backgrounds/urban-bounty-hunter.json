@@ -4,10 +4,29 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Perspicacia, Sigilo.\n\nRasgo: Contacto oculto: ten\u00e9s acceso a un contacto en los bajos fondos o en la alta sociedad.\n\nDos habilidades entre Enga\u00f1o, Perspicacia, Persuasi\u00f3n y Sigilo; dos herramientas entre juego, instrumento y herramientas de ladr\u00f3n.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: dos a elecci\u00f3n entre Enga\u00f1o, Perspicacia, Persuasi\u00f3n o Sigilo.\n\nHerramientas: dos a elecci\u00f3n entre un juego, un instrumento musical o herramientas de ladr\u00f3n.\n\nRasgo: Contacto oculto: ten\u00e9s acceso a un contacto en los bajos fondos o en la alta sociedad.\n\nEquipo: una muda de ropa adecuada para tu trabajo y una bolsa con 20 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Urban Bounty Hunter (Cazarrecompensas urbano)",
+  "proficiency_choices": [
+    {
+      "count": 2,
+      "pool": [
+        "skills:dec",
+        "skills:ins",
+        "skills:per",
+        "skills:ste"
+      ]
+    },
+    {
+      "count": 2,
+      "pool": [
+        "tool:game:*",
+        "tool:music:*",
+        "tool:thief"
+      ]
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",
@@ -22,16 +41,17 @@
     "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
     "requires_user_decision": false
   },
-  "skill_proficiencies": [
-    "ins",
-    "ste"
-  ],
+  "skill_proficiencies": [],
   "slug": "urban-bounty-hunter",
-  "starting_equipment": [],
-  "starting_feat_slug": "",
-  "tool_proficiencies": [
-    "game:*",
-    "thief"
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "una muda de ropa adecuada para tu trabajo",
+      "type": "text"
+    }
   ],
-  "wealth": ""
+  "starting_feat_slug": "",
+  "tool_proficiencies": [],
+  "wealth": "20"
 }

@@ -174,6 +174,22 @@ _REGLAS: tuple[tuple[str, Callable[[_M], str]], ...] = (
         r"does not take that feat|build lacks it",
         lambda m: "Hay elecciones de una dote que no tiene.",
     ),
+    (
+        r"size:, weapon:, tool: and darkvision:",
+        lambda m: "Esas elecciones de raza son solo de las reglas 2014.",
+    ),
+    (
+        rf"species {_Q} (?:does not choose|does not offer)",
+        lambda m: "Esa raza no ofrece esa elección.",
+    ),
+    (
+        rf"species {_Q} chooses (\d+) weapon or tool",
+        lambda m: f"Esa raza da a elegir {m[2]} armas o herramientas, no más.",
+    ),
+    (
+        r"not a valid (?:size|weapon|tool|darkvision) choice",
+        lambda m: "Una elección de la raza no es válida.",
+    ),
     (rf"species {_Q} grants no feat", lambda m: "Esa raza no da ninguna dote."),
     (r"repeats skill picks", lambda m: "Elegiste la misma habilidad dos veces."),
     (

@@ -180,28 +180,147 @@ HABILIDADES_A_ELECCION: dict[str, list[tuple[int, list[str]]]] = {
     "shifter-motm": [(1, ["acr", "ath", "itm", "sur"])],
     "warforged-eberron": [(1, ["*"])],
     "leonin-moot": [(1, ["ath", "itm", "prc", "sur"])],
+    "centaur-moot": [(1, ["ani", "med", "nat", "sur"])],
+    "minotaur-moot": [(1, ["itm", "per"])],
+    "githyanki-motm": [(1, ["*"])],
+    "orc-eberron": [(2, ["ani", "ins", "itm", "med", "nat", "prc", "sur"])],
 }
 
+_SENCILLAS = [
+    "club",
+    "dagger",
+    "greatclub",
+    "handaxe",
+    "javelin",
+    "light-hammer",
+    "mace",
+    "quarterstaff",
+    "sickle",
+    "spear",
+    "light-crossbow",
+    "dart",
+    "shortbow",
+    "sling",
+]
+_MARCIALES = [
+    "battleaxe",
+    "flail",
+    "glaive",
+    "greataxe",
+    "greatsword",
+    "halberd",
+    "lance",
+    "longsword",
+    "maul",
+    "morningstar",
+    "pike",
+    "rapier",
+    "scimitar",
+    "shortsword",
+    "trident",
+    "war-pick",
+    "warhammer",
+    "whip",
+    "blowgun",
+    "hand-crossbow",
+    "heavy-crossbow",
+    "longbow",
+    "net",
+]
+_ARMAS_MARCIALES = [f"weapon:mar:{a}" for a in _MARCIALES]
+_ARMAS_MANUAL = [f"weapon:sim:{a}" for a in _SENCILLAS] + _ARMAS_MARCIALES
+_HERRAMIENTA_ENANA = [(1, ["tool:art:brewer", "tool:art:mason", "tool:art:smith"])]
 
-def _avance_habilidades(slug: str) -> list[dict[str, Any]]:
-    return [
-        {
-            "class_restriction": "",
-            "configuration": {
-                "allowReplacements": False,
-                "choices": [{"count": n, "pool": [f"skills:{c}" for c in pool]}],
-                "grants": [],
-                "mode": "default",
-            },
-            "hint": "",
-            "id": f"hab{i}{slug[:12]}",
-            "level": 0,
-            "title": "",
-            "type": "Trait",
-            "value": {"chosen": []},
-        }
+# Herramientas y armas a elección, con las claves de Foundry (``tool:art:*``;
+# las armas, por su slug).
+EQUIPO_A_ELECCION: dict[str, list[tuple[int, list[str]]]] = {
+    "mountain-dwarf": _HERRAMIENTA_ENANA,
+    "duergar-scag": _HERRAMIENTA_ENANA,
+    "mark-of-warding-eberron": _HERRAMIENTA_ENANA,
+    "satyr-moot": [(1, ["tool:music:*"])],
+    "satyr-motm": [(1, ["tool:music:*"])],
+    "mark-of-making-eberron": [(1, ["tool:art:*"])],
+    "warforged-eberron": [(1, ["tool:*"])],
+    "githyanki-motm": [(1, [*_ARMAS_MANUAL, "tool:*"])],
+    "hobgoblin-volo": [(2, _ARMAS_MARCIALES)],
+    "hobgoblin-eberron": [(2, [*_ARMAS_MARCIALES, "weapon:mar:double-bladed-scimitar"])],
+}
+
+# Razas que eligen ser Medianas o Pequeñas (``Species.size`` guarda la opción
+# por defecto).
+TAMANO_A_ELECCION = frozenset(
+    {
+        "aasimar-motm",
+        "changeling-motm",
+        "custom-lineage-tce",
+        "genasi-air-motm",
+        "genasi-earth-motm",
+        "genasi-fire-motm",
+        "genasi-water-motm",
+        "harengon-motm",
+        "kenku-motm",
+        "owlin-scc",
+        "tabaxi-motm",
+        "tortle-motm",
+        "yuan-ti-motm",
+    }
+)
+
+
+def _avance_trait(
+    id_: str, *, choices: list[dict[str, Any]] | None = None, grants: list[str] | None = None
+) -> dict[str, Any]:
+    return {
+        "class_restriction": "",
+        "configuration": {
+            "allowReplacements": False,
+            "choices": choices or [],
+            "grants": grants or [],
+            "mode": "default",
+        },
+        "hint": "",
+        "id": id_,
+        "level": 0,
+        "title": "",
+        "type": "Trait",
+        "value": {"chosen": []},
+    }
+
+
+def _avances_trait(raza: Raza) -> list[dict[str, Any]]:
+    """Lo que la raza da o deja elegir. La interfaz guarda cada elección por su
+    posición, así que lo nuevo se agrega siempre al final."""
+    slug = raza.slug
+    avances = [
+        _avance_trait(
+            f"hab{i}{slug[:12]}",
+            choices=[{"count": n, "pool": [f"skills:{c}" for c in pool]}],
+        )
         for i, (n, pool) in enumerate(HABILIDADES_A_ELECCION.get(slug, []))
     ]
+    avances += [
+        _avance_trait(f"equ{i}{slug[:12]}", choices=[{"count": n, "pool": list(pool)}])
+        for i, (n, pool) in enumerate(EQUIPO_A_ELECCION.get(slug, []))
+    ]
+    # El motor lee de acá las competencias fijas (de ``trait_grants`` solo toma
+    # resistencias e inmunidades).
+    fijas = [g for g in raza.trait_grants if g.startswith(("skills:", "weapon:", "armor:"))]
+    if fijas:
+        avances.append(_avance_trait(f"fij{slug[:13]}", grants=fijas))
+    if slug in TAMANO_A_ELECCION:
+        avances.append(
+            {
+                "class_restriction": "",
+                "configuration": {"sizes": ["sm", "med"]},
+                "hint": "",
+                "id": f"tam{slug[:13]}",
+                "level": 0,
+                "title": "",
+                "type": "Size",
+                "value": {},
+            }
+        )
+    return avances
 
 
 def escribir_razas(razas: list[Raza]) -> list[Path]:
@@ -273,7 +392,7 @@ def escribir_razas(razas: list[Raza]) -> list[Path]:
                         "type": "AbilityScoreImprovement",
                         "value": {},
                     },
-                    *_avance_habilidades(raza.slug),
+                    *_avances_trait(raza),
                 ],
                 "granted_features": [
                     {"ref_type": "feature", "slug": s, "level": 0, "optional": False}

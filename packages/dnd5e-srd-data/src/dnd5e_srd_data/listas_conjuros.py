@@ -25,6 +25,143 @@ from typing import Any
 #: pero no está en ninguna lista de clase.
 DUPLICADOS_2014: dict[str, str] = {"shining-smite": "branding-smite"}
 
+#: Eberron: los conjuros que cada marca de dragón suma a la lista de la clase
+#: lanzadora del personaje, dos por nivel del 1 al 4 y uno de nivel 5.
+CONJUROS_DE_MARCA_2014: dict[str, tuple[str, ...]] = {
+    "mark-of-detection-eberron": (
+        "detect-evil-and-good",
+        "detect-poison-and-disease",
+        "detect-thoughts",
+        "find-traps",
+        "clairvoyance",
+        "nondetection",
+        "arcane-eye",
+        "divination",
+        "legend-lore",
+    ),
+    "mark-of-finding-eberron": (
+        "faerie-fire",
+        "longstrider",
+        "locate-animals-or-plants",
+        "locate-object",
+        "clairvoyance",
+        "speak-with-plants",
+        "divination",
+        "locate-creature",
+        "commune-with-nature",
+    ),
+    "mark-of-handling-eberron": (
+        "animal-friendship",
+        "speak-with-animals",
+        "beast-sense",
+        "calm-emotions",
+        "beacon-of-hope",
+        "conjure-animals",
+        "aura-of-life",
+        "dominate-beast",
+        "awaken",
+    ),
+    "mark-of-healing-eberron": (
+        "cure-wounds",
+        "healing-word",
+        "lesser-restoration",
+        "prayer-of-healing",
+        "aura-of-vitality",
+        "mass-healing-word",
+        "aura-of-purity",
+        "aura-of-life",
+        "greater-restoration",
+    ),
+    "mark-of-hospitality-eberron": (
+        "goodberry",
+        "sleep",
+        "aid",
+        "calm-emotions",
+        "create-food-and-water",
+        "tiny-hut",
+        "aura-of-purity",
+        "private-sanctum",
+        "hallow",
+    ),
+    "mark-of-making-eberron": (
+        "identify",
+        "floating-disk",
+        "continual-flame",
+        "magic-weapon",
+        "conjure-barrage",
+        "elemental-weapon",
+        "fabricate",
+        "stone-shape",
+        "creation",
+    ),
+    "mark-of-passage-eberron": (
+        "expeditious-retreat",
+        "jump",
+        "misty-step",
+        "pass-without-trace",
+        "blink",
+        "phantom-steed",
+        "dimension-door",
+        "freedom-of-movement",
+        "teleportation-circle",
+    ),
+    "mark-of-scribing-eberron": (
+        "comprehend-languages",
+        "illusory-script",
+        "animal-messenger",
+        "silence",
+        "sending",
+        "tongues",
+        "arcane-eye",
+        "confusion",
+        "dream",
+    ),
+    "mark-of-sentinel-eberron": (
+        "compelled-duel",
+        "shield-of-faith",
+        "warding-bond",
+        "zone-of-truth",
+        "counterspell",
+        "protection-from-energy",
+        "death-ward",
+        "guardian-of-faith",
+        "arcane-hand",
+    ),
+    "mark-of-shadow-eberron": (
+        "disguise-self",
+        "silent-image",
+        "darkness",
+        "pass-without-trace",
+        "clairvoyance",
+        "major-image",
+        "greater-invisibility",
+        "hallucinatory-terrain",
+        "mislead",
+    ),
+    "mark-of-storm-eberron": (
+        "feather-fall",
+        "fog-cloud",
+        "gust-of-wind",
+        "levitate",
+        "sleet-storm",
+        "wind-wall",
+        "conjure-minor-elementals",
+        "control-water",
+        "conjure-elemental",
+    ),
+    "mark-of-warding-eberron": (
+        "alarm",
+        "armor-of-agathys",
+        "arcane-lock",
+        "knock",
+        "glyph-of-warding",
+        "magic-circle",
+        "secret-chest",
+        "faithful-hound",
+        "antilife-shell",
+    ),
+}
+
 #: Lo que suma el contenido propio (modo homebrew), por edición: listas de
 #: conjuros y cantidades de clases propias. Lo pone ``configurar_listas_propias``.
 _PROPIAS: dict[str, dict[str, dict[str, Any]]] = {}
@@ -72,6 +209,11 @@ def clases_del_conjuro(edicion: str, slug: str) -> tuple[str, ...]:
     return tuple(sorted(c for c, s in listas_conjuros(edicion).items() if slug in s))
 
 
+def conjuros_de_especie(edicion: str, slug: str) -> tuple[str, ...]:
+    """Los conjuros que la raza agrega a la lista de la clase lanzadora."""
+    return CONJUROS_DE_MARCA_2014.get(slug, ()) if str(edicion) == "2014" else ()
+
+
 def conjuro_principal(edicion: str, slug: str) -> str:
     """El slug con el que se ofrece ese conjuro (el mismo si no está repetido)."""
     return DUPLICADOS_2014.get(slug, slug) if str(edicion) == "2014" else slug
@@ -84,11 +226,13 @@ def cantidades_conjuros(edicion: str) -> dict[str, dict[str, Any]]:
 
 
 __all__ = [
+    "CONJUROS_DE_MARCA_2014",
     "DUPLICADOS_2014",
     "cantidades_conjuros",
     "clases_del_conjuro",
     "configurar_listas_propias",
     "conjuro_principal",
+    "conjuros_de_especie",
     "listas_conjuros",
     "listas_conjuros_oficiales",
 ]

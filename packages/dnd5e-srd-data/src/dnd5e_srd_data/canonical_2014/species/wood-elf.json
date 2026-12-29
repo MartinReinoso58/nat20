@@ -21,6 +21,29 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:prc",
+          "weapon:sim:shortbow",
+          "weapon:mar:longbow",
+          "weapon:mar:longsword",
+          "weapon:mar:shortsword"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijwood-elf",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {
