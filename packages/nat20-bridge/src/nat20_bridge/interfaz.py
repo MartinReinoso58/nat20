@@ -260,8 +260,20 @@ def _catalogo_dotes(loader: AssetLoader) -> list[dict[str, Any]]:
     return filas
 
 
+_CACHE_CATALOGO: dict[str, Any] = {}
+
+
 def catalogo(state: BridgeState) -> dict[str, Any]:
+    """El catálogo, guardado en memoria: se vuelve a armar solo cuando cambia
+    el cargador (contenido propio, ediciones o modos lo reconstruyen)."""
     loader = _loader(state)
+    clave = (id(loader), _edicion(state))
+    if _CACHE_CATALOGO.get("clave") != clave or _CACHE_CATALOGO.get("loader") is not loader:
+        _CACHE_CATALOGO.update(clave=clave, loader=loader, valor=_armar_catalogo(state, loader))
+    return dict(_CACHE_CATALOGO["valor"])
+
+
+def _armar_catalogo(state: BridgeState, loader: AssetLoader) -> dict[str, Any]:
     return {
         "edicion": _edicion(state),
         "especies": _con_libro(

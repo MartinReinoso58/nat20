@@ -248,7 +248,8 @@ def _pedido(p: PersonajeLab, loader: AssetLoader, indice: int) -> PartyValidateR
     except Exception as exc:  # datos guardados raros: decir cuál y por qué
         raise HTTPException(
             status_code=422,
-            detail=f"No se puede usar a «{p.nombre}»: {_que_falla(exc)}. Abrilo y revisá su hoja.",
+            detail=f"No se puede usar a «{p.nombre}»: {_que_falla(exc).rstrip('.')}. "
+            "Abrilo y revisá su hoja.",
         ) from exc
 
 
@@ -269,7 +270,7 @@ def _specs(state: BridgeState, req: CombateLab) -> tuple[list[Any], list[Any], d
             except Exception as uno:  # noqa: BLE001 - es para nombrar al que falla
                 raise HTTPException(
                     status_code=422,
-                    detail=f"No se puede usar a «{pedido.name}»: {_que_falla(uno)}. "
+                    detail=f"No se puede usar a «{pedido.name}»: {_que_falla(uno).rstrip('.')}. "
                     "Abrilo y revisá su hoja.",
                 ) from exc
         raise HTTPException(status_code=422, detail=_que_falla(exc)) from exc
