@@ -58,7 +58,8 @@
     }
   ],
   "languages": [
-    "common"
+    "common",
+    "elvish"
   ],
   "movement": {
     "burrow": null,

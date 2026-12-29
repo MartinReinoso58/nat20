@@ -1,7 +1,7 @@
 {
   "activities": [],
   "advancement": [],
-  "description": "Ventaja contra asustado y encantado.",
+  "description": "Ventaja contra asustado y hechizado.",
   "entry_kind": "feature",
   "feature_type": "species_trait",
   "foundry_id": "",
