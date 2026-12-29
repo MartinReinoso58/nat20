@@ -263,3 +263,69 @@ def test_solo_paginas_de_esta_pc(tmp_path: Path) -> None:
         assert r.status_code == 200
         assert r.headers["access-control-allow-origin"] == origen
     assert c.get("/v1/personajes").status_code == 200  # sin Origin (curl, pruebas)
+
+
+def test_arreglos_del_hilo_de_pruebas(mesa: tuple[Mundo, TestClient, TestClient, str]) -> None:
+    _m, dm, jug, uid = mesa
+    dm.post("/sala/mapa/fichas", json={"tipo": "monstruo", "slug": "goblin", "x": 6, "y": 1})
+    oculto = dm.post(
+        "/sala/mapa/fichas",
+        json={"tipo": "otro", "nombre": "Emboscada", "x": 9, "y": 9, "oculto": True},
+    ).json()["id"]
+    # 26: sin ficha no ve enemigos.
+    assert [f["tipo"] for f in _mapa(jug)["fichas"]] == []
+    fid = dm.post("/sala/mapa/fichas", json={"tipo": "pj", "de": uid, "x": 1, "y": 1}).json()["id"]
+    assert jug.delete(f"/sala/mapa/fichas/{fid}").status_code == 403
+    # 27: el registro no nombra a la ficha oculta para el jugador.
+    assert dm.post("/sala/mapa/combate").status_code == 200
+    textos = " ".join(f.get("texto", "") for f in _estado(jug)["registro"])
+    assert "Emboscada" not in textos
+    assert "Emboscada" in " ".join(f.get("texto", "") for f in _estado(dm)["registro"])
+    # 28: una ficha nueva entra al orden.
+    nuevo = dm.post(
+        "/sala/mapa/fichas", json={"tipo": "monstruo", "slug": "goblin", "x": 3, "y": 8}
+    ).json()["id"]
+    assert nuevo in _mapa(dm)["combate"]["orden"]
+    # 29: si se saca la que tiene el turno, la siguiente arranca con 0 pies movidos.
+    turno = _mapa(dm)["combate"]["turno_de"]
+    dm.delete(f"/sala/mapa/fichas/{turno}")
+    sigue = _mapa(dm)["combate"]["turno_de"]
+    assert next(f for f in _mapa(dm)["fichas"] if f["id"] == sigue)["movido"] == 0
+    # Al levantarse de la mesa, su ficha sale del mapa.
+    if fid != turno:
+        assert jug.delete("/sala/mesa").status_code == 200
+        assert all(f["id"] != fid for f in _mapa(dm)["fichas"])
+    assert oculto in {f["id"] for f in _mapa(dm)["fichas"]} or oculto == turno
+
+
+def test_alcances_y_proyectil(mesa: tuple[Mundo, TestClient, TestClient, str]) -> None:
+    _m, dm, jug, uid = mesa
+    mago = PJ | {
+        "nombre": "Merlina",
+        "datos": {
+            "build": {
+                **PJ["datos"]["build"],
+                "classes": {"wizard": 3},
+                "equipment": ["longbow", "javelin", "glaive"],
+            },  # type: ignore[index]
+            "conjuros": ["magic-missile"],
+        },
+    }
+    pid = jug.post("/v1/personajes", json=mago).json()["id"]
+    jug.put("/sala/mesa", json={"pid": pid})
+    fid = dm.post("/sala/mapa/fichas", json={"tipo": "pj", "de": uid, "x": 0, "y": 0}).json()["id"]
+    gob = dm.post(
+        "/sala/mapa/fichas", json={"tipo": "otro", "nombre": "Muñeco", "pg": 200, "x": 4, "y": 0}
+    ).json()["id"]
+    acciones = {a["id"]: a for a in jug.get(f"/sala/mapa/fichas/{fid}/acciones").json()["acciones"]}
+    assert acciones["arma:longbow"]["alcance"] == 150
+    assert acciones["arma:javelin"]["alcance"] == 30
+    assert acciones["arma:glaive"]["alcance"] == 10
+    r = jug.post(
+        f"/sala/mapa/fichas/{fid}/actuar",
+        json={"accion": "conjuro:magic-missile", "objetivos": [gob, gob]},
+    )
+    assert r.status_code == 200, r.text
+    assert len(r.json()["lineas"]) == 1  # el mismo blanco repetido cuenta una vez
+    pg = next(f for f in _mapa(dm)["fichas"] if f["id"] == gob)["pg"]
+    assert 200 - 15 <= pg <= 200 - 6  # tres dardos de 1d4+1

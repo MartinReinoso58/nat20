@@ -84,6 +84,7 @@ class MapaSala:
     def __init__(self, sala: Sala) -> None:
         self.sala = sala
         self._cache_vista: dict[tuple[Any, ...], set[tuple[int, int]]] = {}
+        self._cache_zonas: dict[tuple[Any, ...], set[tuple[int, int]]] = {}
 
     # ── lo básico ──────────────────────────────────────────────────────────
 
@@ -267,6 +268,23 @@ class MapaSala:
 
     # ── fichas ─────────────────────────────────────────────────────────────
 
+    def _ficha_pj(self, uid: str, de: str, x: int, y: int) -> dict[str, Any]:
+        if de != uid and not self.sala.es_master(uid):
+            raise SalaError("Solo podés poner tu propio personaje.", 403)
+        p = self._pjs().get(de)
+        if p is None or not p.get("listo"):
+            raise SalaError("Ese jugador todavía no eligió un personaje armado.", 409)
+        if any(f["tipo"] == "pj" and f["de"] == de for f in self.m["fichas"].values()):
+            raise SalaError("Ese personaje ya está en el mapa.", 409)
+        self._dentro(x, y)
+        return {
+            "tipo": "pj",
+            "de": de,
+            "nombre": p["nombre"],
+            "tam": 1,
+            "vel": int(p.get("velocidad", 30) or 30),
+        }
+
     def poner_ficha(self, uid: str, datos: dict[str, Any]) -> str:
         m = self.m
         master = self.sala.es_master(uid)
@@ -275,22 +293,7 @@ class MapaSala:
         tipo = datos.get("tipo", "pj")
         x, y = int(datos.get("x", 0)), int(datos.get("y", 0))
         if tipo == "pj":
-            de = datos.get("de") or uid
-            if de != uid and not master:
-                raise SalaError("Solo podés poner tu propio personaje.", 403)
-            p = self._pjs().get(de)
-            if p is None or not p.get("listo"):
-                raise SalaError("Ese jugador todavía no eligió un personaje armado.", 409)
-            if any(f["tipo"] == "pj" and f["de"] == de for f in m["fichas"].values()):
-                raise SalaError("Ese personaje ya está en el mapa.", 409)
-            self._dentro(x, y)
-            ficha = {
-                "tipo": "pj",
-                "de": de,
-                "nombre": p["nombre"],
-                "tam": 1,
-                "vel": int(p.get("velocidad", 30) or 30),
-            }
+            ficha = self._ficha_pj(uid, str(datos.get("de") or uid), x, y)
         elif tipo == "monstruo":
             if not master:
                 raise SalaError("Los monstruos los pone el máster.", 403)
@@ -342,21 +345,68 @@ class MapaSala:
             "color": _COLORES[len(m["fichas"]) % len(_COLORES)],
         }
         m["fichas"][fid] = ficha
+        if m["combate"]["activo"]:
+            self._sumar_al_orden(uid, ficha)
         self._guardar()
         return fid
 
     def quitar_ficha(self, uid: str, fid: str) -> None:
-        f = self._ficha(fid)
-        self._suya_o_master(uid, f)
+        # Solo el máster: un jugador que saca su ficha no puede quedar mirando todo.
+        self.sala.solo_master(uid)
+        self._ficha(fid)
+        self._sacar(fid)
+        self._guardar()
+
+    def quitar_de(self, uid: str) -> None:
+        """Se levantó de la mesa o lo sacaron: su personaje sale del mapa."""
+        if "mapa" not in self.sala.campana:
+            return
+        fids = [
+            f["id"] for f in self.m["fichas"].values() if f["tipo"] == "pj" and f.get("de") == uid
+        ]
+        for fid in fids:
+            self._sacar(fid)
+        if fids:
+            self._guardar()
+
+    def _sacar(self, fid: str) -> None:
         del self.m["fichas"][fid]
         c = self.m["combate"]
-        if fid in c["orden"]:
-            i = c["orden"].index(fid)
-            c["orden"].remove(fid)
-            if i < c["turno"]:
-                c["turno"] -= 1
-            c["turno"] = c["turno"] % len(c["orden"]) if c["orden"] else 0
-        self._guardar()
+        if fid not in c["orden"]:
+            return
+        i = c["orden"].index(fid)
+        tenia_turno = i == c["turno"]
+        c["orden"].remove(fid)
+        if i < c["turno"]:
+            c["turno"] -= 1
+        c["turno"] = c["turno"] % len(c["orden"]) if c["orden"] else 0
+        if tenia_turno and c["orden"]:
+            sigue = self.m["fichas"][c["orden"][c["turno"]]]
+            sigue["movido"], sigue["corre"] = 0, False
+
+    def _bono_iniciativa(self, f: dict[str, Any]) -> int:
+        if f["tipo"] == "pj":
+            return int((self._pjs().get(f["de"]) or {}).get("iniciativa", 0))
+        return int(f.get("des", 0))
+
+    def _sumar_al_orden(self, uid: str, f: dict[str, Any]) -> None:
+        """Una ficha que llega con el combate empezado tira iniciativa y entra en su lugar."""
+        m, c = self.m, self.m["combate"]
+        f["iniciativa"] = tirar(f"1d20{self._bono_iniciativa(f):+d}")["total"]
+        f["movido"], f["corre"] = 0, False
+        i = 0
+        while (
+            i < len(c["orden"])
+            and int(m["fichas"][c["orden"][i]].get("iniciativa", 0)) >= f["iniciativa"]
+        ):
+            i += 1
+        c["orden"].insert(i, f["id"])
+        if i <= c["turno"] and len(c["orden"]) > 1:
+            c["turno"] += 1
+        texto = f"{f['nombre']} entra al combate con iniciativa {f['iniciativa']}."
+        self.sala.store.anotar(
+            self.sala.campana, uid, "mapa", texto=texto, secreta=bool(f.get("oculto"))
+        )
 
     def cambiar_ficha(self, uid: str, fid: str, cambios: dict[str, Any]) -> None:
         """Cosas del máster: ocultar, PG, CA, nombre, tamaño y estados."""
@@ -425,11 +475,7 @@ class MapaSala:
             raise SalaError("Primero poné fichas en el mapa.", 409)
         tiradas = []
         for f in m["fichas"].values():
-            bono = (
-                int((self._pjs().get(f["de"]) or {}).get("iniciativa", 0))
-                if f["tipo"] == "pj"
-                else int(f.get("des", 0))
-            )
+            bono = self._bono_iniciativa(f)
             t = tirar(f"1d20{bono:+d}")
             f["iniciativa"] = t["total"]
             f["movido"], f["corre"] = 0, False
@@ -441,10 +487,21 @@ class MapaSala:
             "turno": 0,
             "ronda": 1,
         }
-        lista = ", ".join(f"{m['fichas'][fid]['nombre']} {total}" for total, _, fid in tiradas)
-        self.sala.store.anotar(
-            self.sala.campana, uid, "mapa", texto=f"¡Empieza el combate! Iniciativa: {lista}."
-        )
+
+        # Los jugadores no se enteran de las fichas ocultas: el máster ve la lista entera.
+        def lista(con_ocultas: bool) -> str:
+            return ", ".join(
+                f"{m['fichas'][fid]['nombre']} {total}"
+                for total, _, fid in tiradas
+                if con_ocultas or not m["fichas"][fid].get("oculto")
+            )
+
+        texto = "¡Empieza el combate! Iniciativa: {}."
+        self.sala.store.anotar(self.sala.campana, uid, "mapa", texto=texto.format(lista(False)))
+        if any(f.get("oculto") for f in m["fichas"].values()):
+            self.sala.store.anotar(
+                self.sala.campana, uid, "mapa", texto=texto.format(lista(True)), secreta=True
+            )
         self._guardar()
 
     def pasar_turno(self, uid: str) -> None:
@@ -462,7 +519,11 @@ class MapaSala:
         # Las marcas que dejó quien empieza su turno se borran (duran hasta su próximo turno).
         m["zonas"] = [z for z in m["zonas"] if z.get("por") != nuevo["id"] or z.get("fija")]
         self.sala.store.anotar(
-            self.sala.campana, uid, "mapa", texto=f"Ronda {c['ronda']}: turno de {nuevo['nombre']}."
+            self.sala.campana,
+            uid,
+            "mapa",
+            texto=f"Ronda {c['ronda']}: turno de {nuevo['nombre']}.",
+            secreta=bool(nuevo.get("oculto")),
         )
         self._guardar()
 
@@ -521,6 +582,28 @@ class MapaSala:
 
     def _celdas_zona(self, z: dict[str, Any]) -> set[tuple[int, int]]:
         m = self.m
+        clave = (
+            "zona",
+            z["id"],
+            z["forma"],
+            z["ox"],
+            z["oy"],
+            z["dx"],
+            z["dy"],
+            z["pies"],
+            z["ancho"],
+            m["cols"],
+            m["filas"],
+            self._huella_paredes(),
+        )
+        if clave not in self._cache_zonas:
+            if len(self._cache_zonas) > 200:
+                self._cache_zonas.clear()
+            self._cache_zonas[clave] = self._calcular_zona(z)
+        return self._cache_zonas[clave]
+
+    def _calcular_zona(self, z: dict[str, Any]) -> set[tuple[int, int]]:
+        m = self.m
         lado = m["pies"]
         forma = z["forma"]
         tam = z["pies"] / lado
@@ -548,7 +631,7 @@ class MapaSala:
             return None
         mias = [f for f in self.m["fichas"].values() if f.get("de") == uid]
         if not mias:
-            return None
+            return set()  # sin ficha en el mapa no ve nada (salvo a los otros personajes)
         m = self.m
         ojos = [geo.centro(f) for f in mias]
         clave = (tuple(ojos), m["cols"], m["filas"], self._alcance_vision(), self._huella_paredes())
@@ -573,6 +656,8 @@ class MapaSala:
                 return True
             if f.get("oculto"):
                 return False
+            if f["tipo"] == "pj":
+                return True  # los compañeros siempre se ubican entre ellos
             return vistas is None or any(c in vistas for c in geo.casillas(f))
 
         fichas = []
@@ -586,7 +671,9 @@ class MapaSala:
                     "id": f["id"],
                     "tipo": f["tipo"],
                     "de": f.get("de", ""),
-                    "nombre": f["nombre"],
+                    "nombre": (self._pjs().get(f["de"]) or {}).get("nombre", f["nombre"])
+                    if f["tipo"] == "pj"
+                    else f["nombre"],
                     "x": f["x"],
                     "y": f["y"],
                     "tam": f.get("tam", 1),
@@ -706,6 +793,8 @@ class MapaSala:
             and c["orden"][c["turno"]] != fid
         ):
             raise SalaError("Todavía no es tu turno.", 409)
+        if not self.sala.es_master(uid) and self._vida(f)[0] <= 0:
+            raise SalaError(f"{f['nombre']} está caído: con 0 PG no puede actuar.", 409)
         lista = await self.acciones(uid, fid)
         accion = next((a for a in lista if a["id"] == accion_id), None)
         if accion is None:
@@ -772,7 +861,7 @@ class MapaSala:
     ) -> list[dict[str, Any]]:
         if not objetivos:
             raise SalaError("Elegí a quién va dirigida.", 422)
-        blancos = [self._ficha(o) for o in objetivos[:10]]
+        blancos = [self._ficha(o) for o in dict.fromkeys(objetivos[:10])]
         if self.sala.es_master(uid):
             return blancos
         m = self.m
@@ -822,11 +911,20 @@ class MapaSala:
             elif tipo == "salvacion":
                 lineas.append(self._salvar(accion, g, hojas, comun))
             elif tipo == "danio":
-                lineas.append(self._daniar(g, tirar(danio)["total"], accion))
+                lineas.append(self._daniar(g, self._danio_directo(accion, blancos, g), accion))
             elif tipo == "cura":
                 antes, despues = self._cambiar_pg(g, tirar(danio)["total"])
                 lineas.append(f"{g['nombre']}: recupera {despues - antes} PG.")
         return lineas or ["No hay nadie en el área."]
+
+    @staticmethod
+    def _danio_directo(
+        accion: dict[str, Any], blancos: list[dict[str, Any]], g: dict[str, Any]
+    ) -> int:
+        """Proyectil mágico: los dardos se reparten entre los blancos y cada uno tira aparte."""
+        dardos = int(accion.get("dardos") or 1)
+        mios = dardos // len(blancos) + (1 if blancos.index(g) < dardos % len(blancos) else 0)
+        return sum(tirar(accion["danio"])["total"] for _ in range(max(1, mios)))
 
     def _daniar(
         self, g: dict[str, Any], total: int, accion: dict[str, Any], antes_txt: str = ""
