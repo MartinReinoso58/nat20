@@ -801,11 +801,18 @@ async def _una_pelea(
         live = get_live(handle)
         ronda_final = live.round_number
         pg = {e: live.tracked_hp.get(e, 0) for e in miembros}
+        # Todo el grupo caído (aunque nadie haya muerto) es una derrota; todos
+        # los enemigos fuera, una victoria. El motor solo lo marca si mueren.
+        decidido = (
+            "defeat_tpk"
+            if not _vivos(live, set(miembros))
+            else ("victory" if not _vivos(live, set(live.encounter_ids)) else "")
+        )
     finally:
         usos = _USOS.pop(handle.handle_id, Counter())
         final = await end_combat(handle)
     return {
-        "resultado": final.outcome.ended_reason,
+        "resultado": decidido or final.outcome.ended_reason,
         "rondas": min(ronda_final, rondas),
         "danio": dict(danio),
         "golpes": dict(golpes),
