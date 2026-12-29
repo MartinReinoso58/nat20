@@ -412,3 +412,26 @@ table.tabla { width: 100%; border-collapse: collapse; font-size: .93rem; }
 .comp-familia > summary small { font-weight: 400; color: var(--tinta-suave); }
 .comp-familia .comp-item { padding-left: 1.4rem; }
 .texto-ficha p, .rasgo p { white-space: pre-line; }
+
+/* Cargar contenido desde un archivo */
+.archivo-zona { border: 2px dashed var(--borde); border-radius: var(--radio); padding: 1rem; text-align: center; background: #fff; }
+.archivo-zona.encima { border-color: var(--oro); background: #fbf4e4; }
+.archivo-zona p { margin: .2rem 0 .5rem; }
+.archivo-panel > :first-child { margin-top: 1rem; }
+.archivo-panel h3 { margin: 1rem 0 .3rem; }
+.archivo-lista { list-style: none; margin: 0; padding: 0; }
+.archivo-cosa { border: 1px solid var(--borde); border-left: 4px solid var(--verde); border-radius: 8px; padding: .5rem .8rem; margin-bottom: .4rem; background: #fff; overflow-wrap: anywhere; }
+.archivo-cosa.con-error { border-left-color: var(--rojo); }
+.archivo-cosa p.ayuda { margin: .2rem 0 0; }
+.archivo-estado { float: right; font-size: .8rem; padding: .1rem .5rem; border-radius: 99px; background: #efe5d1; }
+.archivo-estado.nueva { background: #e2efe3; color: var(--verde); }
+.archivo-estado.mal { background: #f7e1e1; color: var(--rojo); }
+.archivo-problemas { margin: .4rem 0 0; padding-left: 1.1rem; font-size: .88rem; }
+.archivo-problemas .mal { color: var(--rojo); }
+.archivo-problemas .ojo { color: #7a5a14; }
+.archivo-reemplazar { display: block; margin: .8rem 0; }
+.archivo-panel .acciones { display: flex; gap: .5rem; margin-top: .8rem; }
+.archivo-elegir { columns: 2; margin-bottom: .8rem; }
+.archivo-elegir label { display: block; break-inside: avoid; padding: .15rem 0; }
+@media (max-width: 700px) { .archivo-elegir { columns: 1; } }
+.propio .bloque { overflow-x: auto; }

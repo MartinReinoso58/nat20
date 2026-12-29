@@ -260,6 +260,13 @@ def _duracion(d: Any) -> str:
     return dur
 
 
+def _nombre_clase(loader: AssetLoader, slug: str) -> str:
+    if slug in _CLASES:
+        return _CLASES[slug]
+    cls = loader.get_class(slug) or loader.get_subclass(slug)
+    return cls.name if cls is not None else slug
+
+
 def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[str, Any] | None:
     sp = loader.get_spell(slug)
     if sp is None:
@@ -274,7 +281,7 @@ def ficha_conjuro(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict
     comp = ", ".join(componentes)
     if sp.materials.value:
         comp += f" ({texto_es(sp.materials.value)})"
-    clases = [_CLASES.get(c, c) for c in clases_del_conjuro(edicion, slug)]
+    clases = [_nombre_clase(loader, c) for c in clases_del_conjuro(edicion, slug)]
     extras = [t for t, si in (("ritual", sp.ritual), ("concentración", sp.concentration)) if si]
     return {
         "tipo": "conjuro",

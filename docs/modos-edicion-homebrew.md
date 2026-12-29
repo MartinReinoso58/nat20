@@ -41,6 +41,9 @@ También se puede importar una entrada entera (`POST /v1/homebrew/{categoría}`)
 cambiarla (`PATCH ... {"cambios": {...}}`), listarlas
 (`GET /v1/homebrew/detalle`) y borrarlas (`DELETE /v1/homebrew/{slug}`).
 
+Para cargar muchas cosas juntas o compartirlas, ver
+[Cargar contenido propio desde un archivo](contenido-desde-archivo.md).
+
 ## Modo edición: cambiar lo oficial
 
 Para cambiar algo que ya existe (la regla de la casa de tu mesa: un monstruo
