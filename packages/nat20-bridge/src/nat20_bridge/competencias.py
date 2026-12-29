@@ -333,7 +333,9 @@ class _Armado:
                     self.idiomas.append(nombre_idioma(g))
                 elif g.startswith("tool:"):
                     self.herramientas.append(nombre_herramienta(g))
-            if entry.configuration.get("mode") == "expertise":
+            # La Maestría con armas de 2024 ("mastery") no es una competencia:
+            # la elige el equipo, no una lista de esta pantalla.
+            if entry.configuration.get("mode") in ("expertise", "mastery"):
                 continue
             for j, ch in enumerate(entry.configuration.get("choices", ())):
                 self._eleccion_trait(f"{prefijo}:{i}:{j}", nombre, ch)
