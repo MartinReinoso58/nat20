@@ -28,6 +28,10 @@ class Rasgo:
     description: str
     uses: dict[str, Any] | None = None
     passive_effects: list[dict[str, Any]] = field(default_factory=list)
+    # Actividad propia (aliento de los dracónidos de Fizban…) y tablas
+    # ScaleValue del rasgo (``@scale.<slug>.<id>``).
+    activities: list[dict[str, Any]] = field(default_factory=list)
+    advancement: list[dict[str, Any]] = field(default_factory=list)
 
 
 @dataclass
@@ -70,6 +74,7 @@ def escribir(subclases: list[Subclase]) -> list[Path]:
     """Valida cada entrada con el esquema y la escribe en ``canonical_2014``."""
     from dnd5e_srd_data.schema.class_ import Subclass
     from dnd5e_srd_data.schema.feature import Feature
+    from tools.contenido_2014.opciones_subclase import elecciones_de
 
     escritos: list[Path] = []
     for sub in subclases:
@@ -81,7 +86,8 @@ def escribir(subclases: list[Subclase]) -> list[Path]:
                     "description": r.description,
                     "feature_type": "subclass_feature",
                     "source_slug": sub.slug,
-                    "activities": [],
+                    "activities": r.activities,
+                    "advancement": r.advancement,
                     "passive_effects": r.passive_effects,
                     "uses": r.uses,
                     "provenance": _provenance(sub.libro),
@@ -114,6 +120,7 @@ def escribir(subclases: list[Subclase]) -> list[Path]:
                     {"ref_type": "feature", "slug": r.slug, "level": r.level, "optional": False}
                     for r in sub.rasgos
                 ],
+                "feature_choices": elecciones_de(sub.slug),
                 "provenance": _provenance(sub.libro),
                 "review": _review(sub.libro),
             }
@@ -158,6 +165,166 @@ class Raza:
     asi_tope: int = 2
 
 
+# Habilidades a elección de razas fuera del SRD (datos de juego, no texto de
+# los libros): slug → [(cantidad, códigos de habilidad o "*")]. Se escriben
+# como avance Trait con ``choices``, igual que el semielfo del SRD, para que
+# la interfaz las ofrezca.
+HABILIDADES_A_ELECCION: dict[str, list[tuple[int, list[str]]]] = {
+    "variant-human": [(1, ["*"])],
+    "kenku-volo": [(2, ["acr", "dec", "ste", "slt"])],
+    "kenku-motm": [(2, ["*"])],
+    "lizardfolk-volo": [(2, ["ani", "nat", "prc", "ste", "sur"])],
+    "lizardfolk-motm": [(2, ["ani", "med", "nat", "prc", "ste", "sur"])],
+    "tortle-motm": [(1, ["ani", "med", "nat", "prc", "ste", "sur"])],
+    "changeling-eberron": [(2, ["dec", "ins", "itm", "per"])],
+    "changeling-motm": [(2, ["dec", "ins", "itm", "prf", "per"])],
+    "centaur-motm": [(1, ["ani", "med", "nat", "sur"])],
+    "shifter-motm": [(1, ["acr", "ath", "itm", "sur"])],
+    "warforged-eberron": [(1, ["*"])],
+    "leonin-moot": [(1, ["ath", "itm", "prc", "sur"])],
+    "centaur-moot": [(1, ["ani", "med", "nat", "sur"])],
+    "minotaur-moot": [(1, ["itm", "per"])],
+    "githyanki-motm": [(1, ["*"])],
+    "orc-eberron": [(2, ["ani", "ins", "itm", "med", "nat", "prc", "sur"])],
+}
+
+_SENCILLAS = [
+    "club",
+    "dagger",
+    "greatclub",
+    "handaxe",
+    "javelin",
+    "light-hammer",
+    "mace",
+    "quarterstaff",
+    "sickle",
+    "spear",
+    "light-crossbow",
+    "dart",
+    "shortbow",
+    "sling",
+]
+_MARCIALES = [
+    "battleaxe",
+    "flail",
+    "glaive",
+    "greataxe",
+    "greatsword",
+    "halberd",
+    "lance",
+    "longsword",
+    "maul",
+    "morningstar",
+    "pike",
+    "rapier",
+    "scimitar",
+    "shortsword",
+    "trident",
+    "war-pick",
+    "warhammer",
+    "whip",
+    "blowgun",
+    "hand-crossbow",
+    "heavy-crossbow",
+    "longbow",
+    "net",
+]
+_ARMAS_MARCIALES = [f"weapon:mar:{a}" for a in _MARCIALES]
+_ARMAS_MANUAL = [f"weapon:sim:{a}" for a in _SENCILLAS] + _ARMAS_MARCIALES
+_HERRAMIENTA_ENANA = [(1, ["tool:art:brewer", "tool:art:mason", "tool:art:smith"])]
+
+# Herramientas y armas a elección, con las claves de Foundry (``tool:art:*``;
+# las armas, por su slug).
+EQUIPO_A_ELECCION: dict[str, list[tuple[int, list[str]]]] = {
+    "mountain-dwarf": _HERRAMIENTA_ENANA,
+    "duergar-scag": _HERRAMIENTA_ENANA,
+    "mark-of-warding-eberron": _HERRAMIENTA_ENANA,
+    "satyr-moot": [(1, ["tool:music:*"])],
+    "satyr-motm": [(1, ["tool:music:*"])],
+    "mark-of-making-eberron": [(1, ["tool:art:*"])],
+    "warforged-eberron": [(1, ["tool:*"])],
+    "githyanki-motm": [(1, [*_ARMAS_MANUAL, "tool:*"])],
+    "hobgoblin-volo": [(2, _ARMAS_MARCIALES)],
+    "hobgoblin-eberron": [(2, [*_ARMAS_MARCIALES, "weapon:mar:double-bladed-scimitar"])],
+}
+
+# Razas que eligen ser Medianas o Pequeñas (``Species.size`` guarda la opción
+# por defecto).
+TAMANO_A_ELECCION = frozenset(
+    {
+        "aasimar-motm",
+        "changeling-motm",
+        "custom-lineage-tce",
+        "genasi-air-motm",
+        "genasi-earth-motm",
+        "genasi-fire-motm",
+        "genasi-water-motm",
+        "harengon-motm",
+        "kenku-motm",
+        "owlin-scc",
+        "tabaxi-motm",
+        "tortle-motm",
+        "yuan-ti-motm",
+    }
+)
+
+
+def _avance_trait(
+    id_: str, *, choices: list[dict[str, Any]] | None = None, grants: list[str] | None = None
+) -> dict[str, Any]:
+    return {
+        "class_restriction": "",
+        "configuration": {
+            "allowReplacements": False,
+            "choices": choices or [],
+            "grants": grants or [],
+            "mode": "default",
+        },
+        "hint": "",
+        "id": id_,
+        "level": 0,
+        "title": "",
+        "type": "Trait",
+        "value": {"chosen": []},
+    }
+
+
+def _avances_trait(raza: Raza) -> list[dict[str, Any]]:
+    """Lo que la raza da o deja elegir. La interfaz guarda cada elección por su
+    posición, así que lo nuevo se agrega siempre al final."""
+    slug = raza.slug
+    avances = [
+        _avance_trait(
+            f"hab{i}{slug[:12]}",
+            choices=[{"count": n, "pool": [f"skills:{c}" for c in pool]}],
+        )
+        for i, (n, pool) in enumerate(HABILIDADES_A_ELECCION.get(slug, []))
+    ]
+    avances += [
+        _avance_trait(f"equ{i}{slug[:12]}", choices=[{"count": n, "pool": list(pool)}])
+        for i, (n, pool) in enumerate(EQUIPO_A_ELECCION.get(slug, []))
+    ]
+    # El motor lee de acá las competencias fijas (de ``trait_grants`` solo toma
+    # resistencias e inmunidades).
+    fijas = [g for g in raza.trait_grants if g.startswith(("skills:", "weapon:", "armor:"))]
+    if fijas:
+        avances.append(_avance_trait(f"fij{slug[:13]}", grants=fijas))
+    if slug in TAMANO_A_ELECCION:
+        avances.append(
+            {
+                "class_restriction": "",
+                "configuration": {"sizes": ["sm", "med"]},
+                "hint": "",
+                "id": f"tam{slug[:13]}",
+                "level": 0,
+                "title": "",
+                "type": "Size",
+                "value": {},
+            }
+        )
+    return avances
+
+
 def escribir_razas(razas: list[Raza]) -> list[Path]:
     """Valida y escribe razas 2014 (y sus rasgos nuevos) en ``canonical_2014``.
     ``rasgos_existentes`` reutiliza rasgos ya generados (``fey-ancestry``…)."""
@@ -179,6 +346,8 @@ def escribir_razas(razas: list[Raza]) -> list[Path]:
                     "description": r.description,
                     "feature_type": "species_trait",
                     "source_slug": raza.slug,
+                    "activities": r.activities,
+                    "advancement": r.advancement,
                     "passive_effects": r.passive_effects,
                     "uses": r.uses,
                     "provenance": _provenance(raza.libro),
@@ -224,7 +393,8 @@ def escribir_razas(razas: list[Raza]) -> list[Path]:
                         "title": "",
                         "type": "AbilityScoreImprovement",
                         "value": {},
-                    }
+                    },
+                    *_avances_trait(raza),
                 ],
                 "granted_features": [
                     {"ref_type": "feature", "slug": s, "level": 0, "optional": False}

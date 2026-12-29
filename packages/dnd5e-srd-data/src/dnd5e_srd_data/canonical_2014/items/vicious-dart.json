@@ -31,7 +31,7 @@
       },
       "damage": {
         "critical": {
-          "bonus": "2d6"
+          "bonus": "7"
         },
         "include_base": true,
         "parts": []
@@ -104,7 +104,7 @@
       "dice": "1d4"
     }
   ],
-  "description": "A small thrown implement crafted with a short wooden shaft and crossed feathres with a sharp wooden or metal tip. Darts can be thrown with sufficient force to puncture the skin.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 2d6 damage of the weapon's type.",
+  "description": "A small thrown implement crafted with a short wooden shaft and crossed feathres with a sharp wooden or metal tip. Darts can be thrown with sufficient force to puncture the skin.\n\nWhen you roll a 20 on your attack roll with this magic weapon, your critical hit deals an extra 7 damage of the weapon's type.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 0,

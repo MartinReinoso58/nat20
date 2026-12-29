@@ -80,9 +80,9 @@
       "target": {
         "affects": {
           "choice": false,
-          "count": "",
+          "count": "1 + @item.level",
           "special": "",
-          "type": ""
+          "type": "creature"
         },
         "override": false,
         "prompt": true,

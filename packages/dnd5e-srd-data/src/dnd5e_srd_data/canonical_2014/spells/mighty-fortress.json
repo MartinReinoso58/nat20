@@ -94,19 +94,19 @@
     "V"
   ],
   "concentration": false,
-  "description": "Levantas una fortaleza de piedra con sirvientes.",
+  "description": "Levantas una fortaleza de piedra con sirvientes, que se deshace a los siete d\u00edas.",
   "duration": {
-    "units": "day",
-    "value": 7
+    "units": "inst",
+    "value": null
   },
   "entry_kind": "spell",
   "foundry_uuid": "",
   "level": 8,
   "materials": {
-    "consumed": false,
-    "cost": 0,
+    "consumed": true,
+    "cost": 500,
     "supply": 0,
-    "value": ""
+    "value": "un diamante de al menos 500 po, que se gasta"
   },
   "name": "Mighty Fortress (Fortaleza poderosa)",
   "passive_effects": [],
@@ -126,7 +126,7 @@
   },
   "range": {
     "special": null,
-    "units": "ft",
+    "units": "mi",
     "value": 1
   },
   "review": {

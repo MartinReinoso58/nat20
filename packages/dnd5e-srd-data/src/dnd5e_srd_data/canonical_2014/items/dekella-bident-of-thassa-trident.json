@@ -1,0 +1,148 @@
+{
+  "activities": [
+    {
+      "activation": {
+        "condition": "",
+        "override": false,
+        "reaction_conditions": [],
+        "type": "action",
+        "value": 1
+      },
+      "applied_effects": [],
+      "attack": {
+        "ability": "",
+        "bonus": "",
+        "critical": {
+          "threshold": null
+        },
+        "flat": false,
+        "type": {
+          "classification": "weapon",
+          "value": "melee"
+        }
+      },
+      "consumption": {
+        "scaling": {
+          "allowed": false,
+          "max": ""
+        },
+        "spell_slot": true,
+        "targets": []
+      },
+      "damage": {
+        "critical": {
+          "bonus": ""
+        },
+        "include_base": true,
+        "parts": []
+      },
+      "description": {
+        "chat_flavor": ""
+      },
+      "duration": {
+        "concentration": false,
+        "override": false,
+        "special": "",
+        "units": "",
+        "value": ""
+      },
+      "effects": [],
+      "flags": {},
+      "id": "dnd5eactivity000",
+      "img": "",
+      "kind": "attack",
+      "name": "",
+      "range": {
+        "override": false,
+        "special": "",
+        "units": "ft",
+        "value": "20"
+      },
+      "sort": 0,
+      "target": {
+        "affects": {
+          "choice": false,
+          "count": "",
+          "special": "",
+          "type": ""
+        },
+        "override": false,
+        "prompt": true,
+        "template": {
+          "contiguous": false,
+          "count": "",
+          "height": "",
+          "size": "",
+          "stationary": false,
+          "type": "",
+          "units": "",
+          "width": ""
+        }
+      },
+      "uses": {
+        "max": "",
+        "recovery": [],
+        "spent": 0
+      },
+      "visibility": {
+        "identifier": "",
+        "level": {
+          "max": null,
+          "min": null
+        },
+        "require_attunement": false,
+        "require_identification": false,
+        "require_magic": false
+      }
+    }
+  ],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "damage_parts": [
+    {
+      "damage_type": "piercing",
+      "dice": "1d6"
+    }
+  ],
+  "description": "Tridente +3, +2d10 de fr\u00edo al impactar. Acci\u00f3n (1/anochecer): calm\u00e1s o desat\u00e1s una tormenta en el mar a 1 milla. Dominar monstruo sobre bestias y monstruosidades nadadoras y polimorfar verdadero en criaturas nadadoras (cada uno 1/anochecer, CD 18). Piedad 10: respir\u00e1s bajo el agua y nad\u00e1s 60. Con piedad suficiente hacia su dios gana propiedades de artefacto; si no lo ador\u00e1s, tiene propiedades perjudiciales (las decide el DM).",
+  "item_kind": "weapon",
+  "magical": true,
+  "magical_bonus": 3,
+  "mastery": null,
+  "name": "Dekella, bidente de Thassa (Dekella, Bident of Thassa) (Trident)",
+  "passive_effects": [],
+  "properties": [
+    "thrown",
+    "versatile"
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "range": {
+    "kind": "melee",
+    "long": 60,
+    "units": "ft",
+    "value": 20
+  },
+  "rarity": "artifact",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "dekella-bident-of-thassa-trident",
+  "uses": null,
+  "versatile_damage": {
+    "damage_type": "piercing",
+    "dice": "1d8"
+  },
+  "weapon_category": "martial_melee",
+  "weight": 4.0
+}

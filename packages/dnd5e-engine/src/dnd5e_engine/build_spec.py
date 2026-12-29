@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import logging
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Final, cast
+from typing import Any, Final, TypedDict, cast
 
+from dnd5e_srd_data.listas_conjuros import conjuros_siempre, listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.schema.advancement import AdvancementEntry
 from dnd5e_srd_data.schema.background import Background
@@ -28,6 +29,7 @@ from dnd5e_engine.activities.passive_stats import (
     interpret_passive_stats,
 )
 from dnd5e_engine.events import Ability
+from dnd5e_engine.rules import sheet_2014
 from dnd5e_engine.rules.character import (
     ABILITY_NAME_BY_CODE,
     AbilityName,
@@ -58,7 +60,12 @@ from dnd5e_engine.rules.character import (
     validate_increase_budget,
     weapon_proficiencies_from_changes,
 )
-from dnd5e_engine.rules.choices import MagicInitiatePick, ParsedChoices, parse_selected_choices
+from dnd5e_engine.rules.choices import (
+    MagicInitiatePick,
+    ParsedChoices,
+    StrixhavenInitiatePick,
+    parse_selected_choices,
+)
 from dnd5e_engine.rules.dice import ability_modifier, proficiency_bonus
 from dnd5e_engine.rules.skills import SKILL_CODE_TO_SLUG, Skill, passive_perception
 from dnd5e_engine.spellcasting import (
@@ -113,6 +120,9 @@ class CharacterBuildSpec(BaseModel):
     class_slug: str = ""
     classes: dict[str, int] = Field(default_factory=dict)
     subclass_slug: str | None = None
+    # Multiclase: la subclase de cada clase que no es la de ``subclass_slug``
+    # (PHB: cada clase elige su propia subclase al llegar a su nivel).
+    extra_subclass_slugs: tuple[str, ...] = ()
     level: int = Field(ge=1, le=20, default=1)
     ability_scores: AbilityScores = Field(default_factory=AbilityScores)
     equipment: tuple[str, ...] = ()
@@ -216,6 +226,7 @@ def make_build_spec(
     level: int | None = None,
     classes: Mapping[str, int] | None = None,
     subclass_slug: str | None = None,
+    extra_subclass_slugs: tuple[str, ...] = (),
     ability_scores: dict[str, int] | None = None,
     equipment: tuple[str, ...] = (),
     selected_choices: tuple[str, ...] = (),
@@ -229,6 +240,7 @@ def make_build_spec(
     payload: dict[str, Any] = {
         "species_slug": species_slug,
         "subclass_slug": subclass_slug,
+        "extra_subclass_slugs": tuple(extra_subclass_slugs),
         "ability_scores": _normalize_abilities(ability_scores or {}),
         "equipment": equipment,
         "selected_choices": selected_choices,
@@ -249,7 +261,10 @@ def make_build_spec(
 
 
 def _progressions(
-    classes: Mapping[str, int], loader: AssetLoader, subclass_slug: str | None = None
+    classes: Mapping[str, int],
+    loader: AssetLoader,
+    subclass_slug: str | None = None,
+    extra_subclass_slugs: Sequence[str] = (),
 ) -> dict[str, tuple[SpellcastingProgression, int]]:
     out: dict[str, tuple[SpellcastingProgression, int]] = {}
     for slug, lvl in classes.items():
@@ -257,8 +272,10 @@ def _progressions(
         if cls is None:
             raise ValueError(f"unknown class: {slug!r}")
         out[slug] = (cast(SpellcastingProgression, str(cls.spellcasting.progression)), lvl)
-    sub = loader.get_subclass(subclass_slug) if subclass_slug else None
-    if sub is not None and sub.class_identifier in out:
+    for sub_slug in (subclass_slug, *extra_subclass_slugs):
+        sub = loader.get_subclass(sub_slug) if sub_slug else None
+        if sub is None or sub.class_identifier not in out:
+            continue
         progression = str(sub.spellcasting.progression)
         level = out[sub.class_identifier][1]
         # Caballero arcano / Embaucador arcano: lanzadores de un tercio desde el nivel 3.
@@ -272,6 +289,7 @@ def derive_multiclass_slots(
     *,
     loader: AssetLoader | None = None,
     subclass_slug: str | None = None,
+    extra_subclass_slugs: Sequence[str] = (),
 ) -> dict[int, int]:
     """Multiclass Spellcasting-feature slots for a ``{class_slug: level}`` map.
 
@@ -284,7 +302,7 @@ def derive_multiclass_slots(
         from dnd5e_engine.lib_loader import get_lib_loader
 
         loader = get_lib_loader()
-    progressions = _progressions(classes, loader, subclass_slug)
+    progressions = _progressions(classes, loader, subclass_slug, extra_subclass_slugs)
     if getattr(loader, "edition", "2024") == "2014":
         return _slots_2014(progressions)
     return slots_for_caster_level(multiclass_caster_level(progressions))
@@ -362,6 +380,9 @@ class DerivedSheet(BaseModel):
     skill_expertise: frozenset[Skill]
     weapon_proficiencies: frozenset[str]
     armor_training: frozenset[ArmorTraining]
+    # PHB 2014: lleva puesta una armadura o un escudo sin competencia. Siempre
+    # ``False`` en 2024.
+    untrained_armor: bool
     passive_perception: int
     jack_of_all_trades: bool
     reliable_talent: bool
@@ -384,6 +405,8 @@ class DerivedSheet(BaseModel):
     hit_dice: dict[int, int]
     ac: int
     ac_calc_mode: AcCalcMode
+    # 2014: el tamaño elegido (``size:``); ``None`` si no se eligió ninguno.
+    size: str | None = None
 
 
 def _class_docs(classes: Mapping[str, int], loader: AssetLoader) -> dict[str, Class]:
@@ -403,29 +426,33 @@ def _species(slug: str, loader: AssetLoader) -> Species:
     return species
 
 
-def _subclass(
+def _subclasses(
     spec: CharacterBuildSpec, class_docs: Mapping[str, Class], loader: AssetLoader
-) -> tuple[Subclass | None, int]:
-    """The subclass and its owning class's level. SRD 5.2 grants a subclass at
+) -> list[tuple[Subclass, int]]:
+    """Each subclass and its owning class's level. SRD 5.2 grants a subclass at
     the class's ``Subclass`` advancement level, so naming one earlier is not a
-    legal build; a multiclass subclass may belong to any class taken."""
-    if spec.subclass_slug is None:
-        return None, 0
-    sub = loader.get_subclass(spec.subclass_slug)
-    if sub is None:
-        raise ValueError(f"unknown subclass: {spec.subclass_slug!r}")
-    owner = sub.class_identifier
-    if owner not in spec.classes:
-        raise ValueError(
-            f"subclass {spec.subclass_slug!r} is not a subclass of any of {sorted(spec.classes)}"
-        )
-    gate = subclass_gate_level(class_docs[owner])
-    level = spec.classes[owner]
-    if gate is not None and level < gate:
-        raise ValueError(
-            f"subclass {spec.subclass_slug!r} needs {owner} level {gate}; the build has {level}"
-        )
-    return sub, level
+    legal build; a multiclass subclass may belong to any class taken, and each
+    class takes at most one (``subclass_slug`` plus ``extra_subclass_slugs``)."""
+    out: list[tuple[Subclass, int]] = []
+    owners: set[str] = set()
+    for slug in [s for s in (spec.subclass_slug, *spec.extra_subclass_slugs) if s]:
+        sub = loader.get_subclass(slug)
+        if sub is None:
+            raise ValueError(f"unknown subclass: {slug!r}")
+        owner = sub.class_identifier
+        if owner not in spec.classes:
+            raise ValueError(
+                f"subclass {slug!r} is not a subclass of any of {sorted(spec.classes)}"
+            )
+        if owner in owners:
+            raise ValueError(f"two subclasses for {owner!r}: a class takes only one")
+        owners.add(owner)
+        gate = subclass_gate_level(class_docs[owner])
+        level = spec.classes[owner]
+        if gate is not None and level < gate:
+            raise ValueError(f"subclass {slug!r} needs {owner} level {gate}; the build has {level}")
+        out.append((sub, level))
+    return out
 
 
 def _always_on_changes(features: Sequence[str], loader: AssetLoader) -> list[PassiveEffectChange]:
@@ -484,9 +511,12 @@ def _background_feats(background: Background | None, loader: AssetLoader) -> lis
 
 
 def _skills(
-    grants: ProficiencyGrants, background: Background | None, choices: ParsedChoices
+    grants: ProficiencyGrants,
+    background: Background | None,
+    choices: ParsedChoices,
+    from_features: frozenset[Skill] = frozenset(),
 ) -> tuple[frozenset[Skill], frozenset[Skill]]:
-    skills = set(grants.skills) | set(choices.skills)
+    skills = set(grants.skills) | set(choices.skills) | from_features
     if background is not None:
         skills |= {
             SKILL_CODE_TO_SLUG[c] for c in background.skill_proficiencies if c in SKILL_CODE_TO_SLUG
@@ -499,7 +529,8 @@ def _skills(
 
 def _choice_options(level_sources: Sequence[_LeveledSource]) -> dict[str, str]:
     """Every option of every feature-choice pool the build has reached (a pool
-    opens at its first schedule level with a non-zero count) → its ref type."""
+    opens at its first schedule level with a non-zero count) and every optional
+    grant at or below its source's level → its ref type."""
     options: dict[str, str] = {}
     for source, level in level_sources:
         if source is None:
@@ -508,29 +539,50 @@ def _choice_options(level_sources: Sequence[_LeveledSource]) -> dict[str, str]:
             if any(step.count > 0 and step.level <= level for step in choice.schedule):
                 for option in choice.pool:
                     options.setdefault(option.slug, option.ref_type)
+        for grant in source.granted_features:
+            if grant.optional and grant.level <= level:
+                options.setdefault(grant.slug, grant.ref_type)
     return options
 
 
-def _trait_choices(tokens: Sequence[str], species: Species) -> tuple[str, ...]:
-    """The trait choices ``tokens`` pick, checked against the species' trait
-    choice pools (SRD 5.2 Dragonborn, Damage Resistance: "You have Resistance to
-    the damage type determined by your Draconic Ancestry trait"): each token in
-    a pool, no more than its count."""
+def _trait_choices(
+    tokens: Sequence[str], species: Species, level_sources: Sequence[_LeveledSource] = ()
+) -> tuple[str, ...]:
+    """The trait choices ``tokens`` pick, checked against the trait choice pools
+    of the species (SRD 5.2 Dragonborn, Damage Resistance: "You have Resistance
+    to the damage type determined by your Draconic Ancestry trait") and of the
+    classes and subclass at the levels reached (Draconic Sorcery's Elemental
+    Affinity): each token in a pool, no more than its count."""
     pools = [
         (choice.get("count", 1), set(choice.get("pool", ())))
         for entry in species.advancement
         if entry.type == "Trait"
         for choice in entry.configuration.get("choices", ())
+        if any(str(p).startswith("dr:") for p in choice.get("pool", ()))
     ]
+    for source, level in level_sources:
+        if source is None or source is species:
+            continue
+        pools += [
+            (choice.get("count", 1), set(choice.get("pool", ())))
+            for entry in source.advancement
+            if entry.type == "Trait" and entry.level <= level
+            for choice in entry.configuration.get("choices", ())
+            if any(str(p).startswith("dr:") for p in choice.get("pool", ()))
+        ]
     for token in tokens:
         if not any(token in pool for _, pool in pools):
             raise ValueError(
                 f"selected_choices token {token!r} is not a trait choice of the species"
             )
+    remaining = list(tokens)
     for count, pool in pools:
-        picked = [t for t in tokens if t in pool]
-        if len(picked) > count:
-            raise ValueError(f"selected_choices picks {picked} where the species allows {count}")
+        picked = [t for t in remaining if t in pool][:count]
+        for t in picked:
+            remaining.remove(t)
+    if remaining:
+        allowed = sum(count for count, _ in pools)
+        raise ValueError(f"selected_choices picks {list(tokens)} where the build allows {allowed}")
     return tuple(tokens)
 
 
@@ -757,7 +809,8 @@ def _racial_increases_2014(
 
 
 # PHB 2014 humano variante y linaje personalizado de Tasha: una dote en el nivel 1.
-_SPECIES_WITH_FEAT_2014: Final = frozenset({"variant-human", "custom-lineage-tce"})
+_CUSTOM_LINEAGE: Final = "custom-lineage-tce"
+_SPECIES_WITH_FEAT_2014: Final = frozenset({"variant-human", _CUSTOM_LINEAGE})
 
 
 _ABILITY_ES: Final[dict[str, AbilityName]] = {
@@ -851,6 +904,44 @@ def _medium_armor_master_2014(
     return 1 if modifiers["dexterity"] >= 3 else 0
 
 
+_SIZE_CODES: Final = {"small": "sm", "medium": "med"}
+
+
+def _check_race_picks(species: Species, choices: ParsedChoices, loader: AssetLoader) -> None:
+    """2014: el tamaño, las armas o herramientas y la visión en la oscuridad que
+    se eligen tienen que ser una opción de la raza. No elegir está permitido."""
+    if not choices.race_picks:
+        return
+    if not _is_2014(loader):
+        raise ValueError("size:, weapon:, tool: and darkvision: choices are 2014 only")
+    sizes = {
+        s
+        for entry in species.advancement
+        if entry.type == "Size"
+        for s in entry.configuration.get("sizes", ())
+    }
+    if choices.size is not None and (len(sizes) < 2 or _SIZE_CODES[choices.size] not in sizes):
+        raise ValueError(f"species {species.slug!r} does not choose its size")
+    if choices.darkvision is not None and species.slug != _CUSTOM_LINEAGE:
+        raise ValueError(f"species {species.slug!r} does not choose darkvision")
+    count, pool = 0, set[str]()
+    for entry in species.advancement:
+        if entry.type != "Trait":
+            continue
+        for choice in entry.configuration.get("choices", ()):
+            if any(str(p).startswith("weapon:") for p in choice.get("pool", ())):
+                count += int(choice.get("count", 1))
+                pool |= {str(p) for p in choice["pool"]}
+    weapons = {p.rpartition(":")[2] for p in pool if p.startswith("weapon:")}
+    bad = [w for w in choices.weapons if w not in weapons]
+    if choices.tools and "tool:*" not in pool:
+        bad += choices.tools
+    if bad:
+        raise ValueError(f"species {species.slug!r} does not offer proficiency in {bad}")
+    if len(choices.weapons) + len(choices.tools) > count:
+        raise ValueError(f"species {species.slug!r} chooses {count} weapon or tool proficiencies")
+
+
 def _species_feat_2014(species: Species, choices: ParsedChoices, loader: AssetLoader) -> list[str]:
     """La dote de raza (``species-feat:<dote>``) del humano variante o el
     linaje personalizado (PHB 2014 / Tasha)."""
@@ -917,6 +1008,33 @@ def _check_repeats(feats: Sequence[str], loader: AssetLoader) -> None:
             )
 
 
+# PHB 2014 Magic Initiate: "Your spellcasting ability for these spells
+# depends on the class you chose: Charisma for bard, sorcerer, or warlock;
+# Wisdom for cleric or druid; or Intelligence for wizard."
+_MAGIC_INITIATE_ABILITY_2014: Final[dict[str, str]] = {
+    "bard": "cha",
+    "sorcerer": "cha",
+    "warlock": "cha",
+    "cleric": "wis",
+    "druid": "wis",
+    "wizard": "int",
+}
+
+
+def _check_magic_initiate_list(pick: MagicInitiatePick, edition: str) -> None:
+    if edition == "2014":
+        want = _MAGIC_INITIATE_ABILITY_2014[pick.spell_list]
+        if pick.ability != want:
+            raise ValueError(
+                f"Magic Initiate (2014): the {pick.spell_list} list casts with {want}, "
+                f"not {pick.ability}"
+            )
+    elif pick.spell_list not in ("cleric", "druid", "wizard"):
+        raise ValueError(
+            f"Magic Initiate: the spell list is cleric, druid or wizard, not {pick.spell_list!r}"
+        )
+
+
 def _magic_initiate_spells(
     picks: Sequence[MagicInitiatePick], feats: Sequence[str], loader: AssetLoader
 ) -> tuple[dict[str, SpellcastingAbility], tuple[str, ...]]:
@@ -925,8 +1043,8 @@ def _magic_initiate_spells(
     feat's spells"; "Choose a level 1 spell ... You can cast it once without a
     spell slot". One ``magic-initiate:`` token per Magic Initiate the build
     takes; one without a token has no spells chosen yet. Returns each chosen
-    spell's ability and the level 1 spells cast without a slot. Which list a
-    spell is on is not checked: no corpus entry carries spell lists."""
+    spell's ability and the level 1 spells cast without a slot. Each spell must
+    be on the chosen class's list (``dnd5e_srd_data.listas_conjuros``)."""
     taken = feats.count(_MAGIC_INITIATE)
     if len(picks) > taken:
         raise ValueError(
@@ -934,17 +1052,243 @@ def _magic_initiate_spells(
             f"takes Magic Initiate {taken} times"
         )
     abilities: dict[str, SpellcastingAbility] = {}
+    edition = str(getattr(loader, "edition", "2024"))
+    lists = listas_conjuros(edition)
     for pick in picks:
+        _check_magic_initiate_list(pick, edition)
+        on_list = lists.get(pick.spell_list)
         for slug, level in ((pick.cantrips[0], 0), (pick.cantrips[1], 0), (pick.spell, 1)):
             spell = loader.get_spell(slug)
             if spell is None:
                 raise ValueError(f"unknown spell: {slug!r}")
+            # Homebrew spells (hb-) are on no list: the host vouches for them.
+            if on_list is not None and slug not in on_list and not slug.startswith("hb-"):
+                raise ValueError(
+                    f"Magic Initiate: {slug!r} is not on the {pick.spell_list} spell list"
+                )
             if spell.level != level:
                 want = "a cantrip" if level == 0 else "a level 1 spell"
                 got = "a cantrip" if spell.level == 0 else f"a level {spell.level} spell"
                 raise ValueError(f"Magic Initiate: {slug!r} is {got}, not {want}")
             abilities[slug] = pick.ability
     return abilities, tuple(pick.spell for pick in picks)
+
+
+# Strixhaven: A Curriculum of Chaos, Strixhaven Initiate: the cantrips each
+# college offers, and the two class spell lists its level 1 spell comes from.
+_STRIXHAVEN_CANTRIPS: Final[dict[str, frozenset[str]]] = {
+    "lorehold": frozenset({"light", "sacred-flame", "thaumaturgy"}),
+    "prismari": frozenset({"fire-bolt", "prestidigitation", "ray-of-frost"}),
+    "quandrix": frozenset({"druidcraft", "guidance", "mage-hand"}),
+    "silverquill": frozenset({"sacred-flame", "thaumaturgy", "vicious-mockery"}),
+    "witherbloom": frozenset({"chill-touch", "druidcraft", "spare-the-dying"}),
+}
+_STRIXHAVEN_LISTS: Final[dict[str, tuple[str, str]]] = {
+    "lorehold": ("cleric", "wizard"),
+    "prismari": ("bard", "sorcerer"),
+    "quandrix": ("druid", "wizard"),
+    "silverquill": ("bard", "cleric"),
+    "witherbloom": ("druid", "wizard"),
+}
+
+
+def _strixhaven_initiate_spells(
+    picks: Sequence[StrixhavenInitiatePick],
+    feats: Sequence[str],
+    loader: AssetLoader,
+    abilities: dict[str, SpellcastingAbility],
+) -> tuple[str, ...]:
+    """2014 Strixhaven Initiate: two of the college's cantrips and one level 1
+    spell, cast with Intelligence, Wisdom or Charisma; the level 1 spell once
+    per Long Rest without a slot. Adds the spells to ``abilities`` and returns
+    the slotless ones. Each token needs its college's feat in the build."""
+    for pick in picks:
+        feat = f"strixhaven-initiate-{pick.college}"
+        if pick.college not in _STRIXHAVEN_CANTRIPS:
+            raise ValueError(f"Strixhaven Initiate: unknown college {pick.college!r}")
+        if feat not in feats:
+            raise ValueError(f"selected_choices names {feat!r} spells but the build lacks it")
+        offered = _STRIXHAVEN_CANTRIPS[pick.college]
+        for slug, level in ((pick.cantrips[0], 0), (pick.cantrips[1], 0), (pick.spell, 1)):
+            if level == 0 and slug not in offered:
+                raise ValueError(
+                    f"Strixhaven Initiate ({pick.college}): {slug!r} is not one of "
+                    f"{sorted(offered)}"
+                )
+            spell = loader.get_spell(slug)
+            if spell is None:
+                raise ValueError(f"unknown spell: {slug!r}")
+            if spell.level != level:
+                raise ValueError(f"Strixhaven Initiate: {slug!r} is not a level {level} spell")
+            if level == 1:
+                listas = listas_conjuros("2014")
+                a, b = _STRIXHAVEN_LISTS[pick.college]
+                if slug not in listas.get(a, ()) and slug not in listas.get(b, ()):
+                    raise ValueError(
+                        f"Strixhaven Initiate ({pick.college}): {slug!r} is not on the "
+                        f"{a} or {b} spell list"
+                    )
+            if slug in abilities and abilities[slug] != pick.ability:
+                raise ValueError(f"{slug!r} is chosen twice with different abilities")
+            abilities[slug] = pick.ability
+    taken = {pick.college for pick in picks}
+    if len(taken) != len(picks):
+        raise ValueError("selected_choices repeats a Strixhaven Initiate college")
+    return tuple(pick.spell for pick in picks)
+
+
+# 2014: dotes y dones que dan conjuros fijos. Cada entrada: los trucos, los
+# conjuros que se lanzan una vez por descanso largo sin espacio y la
+# característica fija (None = la de ``feat-ability:<dote>:<característica>``).
+_FEAT_SPELLS_2014: Final[
+    dict[str, tuple[tuple[str, ...], tuple[str, ...], SpellcastingAbility | None]]
+] = {
+    "fey-touched": ((), ("misty-step",), None),
+    "shadow-touched": ((), ("invisibility",), None),
+    "telepathic": ((), ("detect-thoughts",), None),
+    "telekinetic": (("mage-hand",), (), None),
+    "wood-elf-magic": ((), ("longstrider", "pass-without-trace"), "wis"),
+    "drow-high-magic": ((), ("levitate", "dispel-magic"), "cha"),
+    "svirfneblin-magic-scag": ((), ("blindness-deafness", "blur", "disguise-self"), "int"),
+    "gift-of-the-metallic-dragon": ((), ("cure-wounds",), None),
+    "draconic-gift-psionic-reach": ((), ("telekinesis",), None),
+}
+
+# 2014: resistencias y sentidos que dan los dones (Fizban, Theros).
+_FEAT_RESISTANCES_2014: Final[dict[str, tuple[str, ...]]] = {
+    "draconic-gift-scaled-toughness": ("slashing", "piercing"),
+    "draconic-gift-psionic-reach": ("psychic",),
+    "supernatural-gift-anvilwrought": ("poison",),
+    "supernatural-gift-inscrutable": ("psychic",),
+    "supernatural-gift-nyxborn": ("necrotic", "radiant"),
+}
+_FEAT_BLINDSIGHT_2014: Final[dict[str, int]] = {"draconic-gift-draconic-senses": 10}
+
+
+def _gifts_2014(choices: ParsedChoices, loader: AssetLoader) -> list[str]:
+    """2014: los dones (``gift:<dote>``) los da el DM o la ambientación (dones
+    dracónicos de Fizban, dones sobrenaturales de Theros); no ocupan una mejora
+    de característica ni piden nivel."""
+    if not choices.gifts:
+        return []
+    if getattr(loader, "edition", "2024") != "2014":
+        raise ValueError("gift: tokens are 2014 only")
+    for slug in choices.gifts:
+        feat = loader.get_feat(slug)
+        if feat is None or feat.category is not FeatCategory.EPIC_BOON:
+            raise ValueError(f"gift:{slug}: not a gift")
+    return list(choices.gifts)
+
+
+def _feat_spells_2014(
+    feats: Sequence[str],
+    choices: ParsedChoices,
+    loader: AssetLoader,
+    abilities: dict[str, SpellcastingAbility],
+) -> tuple[str, ...]:
+    """Suma a ``abilities`` los conjuros fijos de las dotes 2014 tomadas y
+    devuelve los que se lanzan sin espacio. Una dote cuya característica se
+    elige no da conjuros hasta que la elección está en ``feat-ability:``."""
+    if getattr(loader, "edition", "2024") != "2014":
+        return ()
+    codes = {name: code for code, name in ABILITY_NAME_BY_CODE.items()}
+    slotless: list[str] = []
+    for slug in dict.fromkeys(feats):
+        if slug not in _FEAT_SPELLS_2014:
+            continue
+        cantrips, once, fixed = _FEAT_SPELLS_2014[slug]
+        chosen = choices.feat_abilities.get(slug)
+        ability = fixed or (codes[chosen] if chosen else None)
+        if ability not in ("int", "wis", "cha"):
+            continue
+        for spell in (*cantrips, *once):
+            if loader.get_spell(spell) is not None:
+                abilities.setdefault(spell, ability)
+        slotless.extend(s for s in once if loader.get_spell(s) is not None)
+    return tuple(slotless)
+
+
+def _subclass_spells_2014(
+    subclasses: Sequence[tuple[Subclass, int]],
+    picks: Sequence[str],
+    class_docs: Mapping[str, Class],
+    loader: AssetLoader,
+    abilities: dict[str, SpellcastingAbility],
+) -> None:
+    """2014: los conjuros que da la subclase (de dominio, de juramento, de
+    círculo, los del explorador y el hechicero de los libros) se suman a
+    ``abilities`` con la característica de la clase, según los niveles en ella.
+    Uno que ya dio una dote conserva la característica de la dote."""
+    for sub, level in subclasses:
+        cls = class_docs.get(sub.class_identifier)
+        ability = cls.spellcasting.ability if cls is not None else ""
+        if ability not in ("int", "wis", "cha"):
+            continue
+        for slug in conjuros_siempre("2014", sub.slug, level, picks):
+            if loader.get_spell(slug) is not None:
+                abilities.setdefault(slug, ability)
+
+
+# 2014: opciones de subclase que el motor lee como ``chosen_traits``.
+_PICK_TRAITS_2014: Final[dict[str, str]] = {
+    "the-genie-dao": "genie:dao",
+    "the-genie-djinni": "genie:djinni",
+    "the-genie-efreeti": "genie:efreeti",
+    "the-genie-marid": "genie:marid",
+    "totem-spirit-bear": "totem:bear",
+    "totem-spirit-eagle": "totem:eagle",
+    "totem-spirit-elk": "totem:elk",
+    "totem-spirit-tiger": "totem:tiger",
+    "totem-spirit-wolf": "totem:wolf",
+}
+
+
+def _feat_traits_2014(
+    feats: Sequence[str], loader: AssetLoader
+) -> tuple[tuple[str, ...], int | None]:
+    """Resistencias y visión ciega que dan los dones 2014 tomados."""
+    if getattr(loader, "edition", "2024") != "2014":
+        return (), None
+    resist = [t for slug in feats for t in _FEAT_RESISTANCES_2014.get(slug, ())]
+    blind = [_FEAT_BLINDSIGHT_2014[slug] for slug in feats if slug in _FEAT_BLINDSIGHT_2014]
+    return tuple(resist), max(blind) if blind else None
+
+
+def _with_blindsight(senses: CombatantSenses, feet: int | None) -> CombatantSenses:
+    if feet is None or (senses.blindsight or 0) >= feet:
+        return senses
+    return senses.model_copy(update={"blindsight": feet})
+
+
+def _with_darkvision(senses: CombatantSenses, feet: int | None) -> CombatantSenses:
+    if feet is None or (senses.darkvision or 0) >= feet:
+        return senses
+    return senses.model_copy(update={"darkvision": feet})
+
+
+# Alas que no sostienen armadura media ni pesada (Buhónido, Hada, Aarakocra:
+# "no podés volar con armadura mediana o pesada").
+_FLIGHT_WITHOUT_HEAVY_ARMOR: Final = frozenset({"owlin-scc", "fairy-motm", "aarakocra-motm"})
+
+
+def _movement_modes(
+    species: Species, passive: CombatantMovementModes, body: Armor | None
+) -> CombatantMovementModes:
+    """The species' own climb/swim/fly/burrow speeds folded with those its
+    features and items grant (the higher wins). A species whose wings can't
+    bear medium or heavy armor loses its own flight while wearing it."""
+    own = species.movement
+    grounded = (
+        species.slug in _FLIGHT_WITHOUT_HEAVY_ARMOR
+        and body is not None
+        and body.armor_category in ("medium", "heavy")
+    )
+    modes: dict[str, int | None] = {}
+    for mode in ("climb", "swim", "fly", "burrow"):
+        base = None if mode == "fly" and grounded else getattr(own, mode)
+        speeds = [v for v in (base, getattr(passive, mode)) if v]
+        modes[mode] = max(speeds) if speeds else None
+    return CombatantMovementModes(**modes)
 
 
 @dataclass(frozen=True)
@@ -955,13 +1299,32 @@ class _Worn:
     shield_bonus: int
 
 
+_DWARVES_2014: Final = frozenset(
+    {"hill-dwarf", "mountain-dwarf", "duergar-scag", "mark-of-warding-eberron"}
+)
+
+
+class _Wearing(TypedDict):
+    body_category: str | None
+    shield: bool
+
+
+def _is_2014(loader: AssetLoader) -> bool:
+    return getattr(loader, "edition", "2024") == "2014"
+
+
 def _attuned(
-    spec: CharacterBuildSpec, loader: AssetLoader, changes: Sequence[PassiveEffectChange]
+    spec: CharacterBuildSpec,
+    loader: AssetLoader,
+    changes: Sequence[PassiveEffectChange],
+    features: Sequence[str],
 ) -> frozenset[str]:
     attuned = spec.attuned_items
     if len(set(attuned)) != len(attuned):
         raise ValueError(f"attuned_items repeats an item: {sorted(attuned)}")
     limit = attunement_limit(changes)
+    if _is_2014(loader):
+        limit = sheet_2014.attunement_limit(features, limit)
     if len(attuned) > limit:
         raise ValueError(
             f"attuned_items has {len(attuned)} items; SRD 5.2 allows no more than {limit}"
@@ -982,12 +1345,15 @@ def _worn(
     loader: AssetLoader,
     training: frozenset[ArmorTraining],
     changes: Sequence[PassiveEffectChange],
+    features: Sequence[str] = (),
 ) -> _Worn:
     """Worn body armor and wielded Shield. SRD 5.2: "A creature can wear only one
     suit of armor at a time and wield only one Shield at a time"; "You gain the
     Armor Class benefit of a Shield only if you have training with it". A magic
-    bonus counts once the item is attuned, when it requires attunement."""
-    attuned = _attuned(spec, loader, changes)
+    bonus counts once the item is attuned, when it requires attunement. PHB
+    2014: el escudo suma igual sin competencia; el castigo es otro
+    (``DerivedSheet.untrained_armor``)."""
+    attuned = _attuned(spec, loader, changes, features)
     body: list[Armor] = []
     shields: list[Armor] = []
     for slug in spec.equipment:
@@ -1005,7 +1371,8 @@ def _worn(
 
     worn_body = body[0] if body else None
     shield = shields[0] if shields else None
-    shield_bonus = shield.base_ac + bonus(shield) if shield and "shield" in training else 0
+    shield_counts = "shield" in training or _is_2014(loader)
+    shield_bonus = shield.base_ac + bonus(shield) if shield and shield_counts else 0
     return _Worn(worn_body, bonus(worn_body) if worn_body else 0, shield, shield_bonus)
 
 
@@ -1014,7 +1381,10 @@ def _ac_mode(
     changes: Sequence[PassiveEffectChange],
     modifiers: Mapping[AbilityName, int],
     worn: _Worn,
+    classes_2014: Sequence[str] | None = None,
 ) -> AcCalcMode:
+    """``classes_2014``: las clases en orden, solo en modo 2014 (donde vale una
+    única Defensa sin armadura)."""
     wearing, shielded = worn.body is not None, worn.shield is not None
     if explicit is not None:
         if not ac_mode_eligible(explicit, wearing_armor=wearing, wielding_shield=shielded):
@@ -1023,9 +1393,12 @@ def _ac_mode(
                 f"({[a.slug for a in (worn.body, worn.shield) if a]})"
             )
         return explicit
+    offered: Collection[AcCalcMode] = ac_modes_from_changes(changes)
+    if classes_2014 is not None:
+        offered = sheet_2014.first_unarmored_defense(list(offered), classes_2014)
     eligible = sorted(
         mode
-        for mode in ac_modes_from_changes(changes)
+        for mode in offered
         if ac_mode_eligible(mode, wearing_armor=wearing, wielding_shield=shielded)
     )
     return max(
@@ -1050,16 +1423,19 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     choices = parse_selected_choices(spec.selected_choices)
     class_docs = _class_docs(spec.classes, loader)
     species = _species(spec.species_slug, loader)
-    subclass, subclass_level = _subclass(spec, class_docs, loader)
+    subclasses = _subclasses(spec, class_docs, loader)
     background = _background(spec.background_slug, loader)
     level_sources: list[_LeveledSource] = [
         *((class_docs[slug], level) for slug, level in spec.classes.items()),
-        (subclass, subclass_level),
+        *subclasses,
         (species, spec.level),
     ]
     picked_features, picked_feats = _split_picks(choices.picks, _choice_options(level_sources))
-    traits = _trait_choices(choices.traits, species)
+    traits = _trait_choices(choices.traits, species, level_sources)
+    _check_race_picks(species, choices, loader)
     features = list(dict.fromkeys([*leveled_feature_slugs(level_sources), *picked_features]))
+    if _is_2014(loader):
+        features = sheet_2014.without_replaced(features, picked_features)
     item_changes = _equipped_item_changes(spec, loader)
     changes = [*_always_on_changes(features, loader), *item_changes]
     used_asi_slots: set[tuple[str, int]] = set()
@@ -1067,6 +1443,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     scores = _racial_increases_2014(scores, species, loader, choices)
     origin_feats = [
         *_background_feats(background, loader),
+        *_gifts_2014(choices, loader),
         *_species_feat_2014(species, choices, loader),
         *picked_feats,
     ]
@@ -1078,8 +1455,19 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     ]
     _check_repeats(feats, loader)
     scores = _half_feat_increases_2014(scores, feats, choices, loader)
+    in_2014 = _is_2014(loader)
+    if in_2014:
+        scores = sheet_2014.primal_champion(scores, features)
     scores = _item_ability_scores(scores, item_changes)
     spell_abilities, slotless_casts = _magic_initiate_spells(choices.magic_initiate, feats, loader)
+    slotless_casts += _strixhaven_initiate_spells(
+        choices.strixhaven_initiate, feats, loader, spell_abilities
+    )
+    slotless_casts += _feat_spells_2014(feats, choices, loader, spell_abilities)
+    if in_2014:
+        _subclass_spells_2014(subclasses, picked_features, class_docs, loader, spell_abilities)
+        traits += tuple(_PICK_TRAITS_2014[p] for p in picked_features if p in _PICK_TRAITS_2014)
+    feat_resistances, feat_blindsight = _feat_traits_2014(feats, loader)
     modifiers = {name: ability_modifier(score) for name, score in scores.items()}
     pb = proficiency_bonus(spec.level)
     grants = proficiency_grants(
@@ -1088,14 +1476,25 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
                 (class_docs[slug], level, "primary" if index == 0 else "secondary")
                 for index, (slug, level) in enumerate(spec.classes.items())
             ),
-            (subclass, subclass_level, None),
+            *((sub, sub_level, None) for sub, sub_level in subclasses),
             (species, spec.level, None),
         ]
     )
     training = grants.armor | armor_training_from_changes(changes)
-    worn = _worn(spec, loader, training, changes)
-    mode = _ac_mode(spec.ac_calc_mode, changes, modifiers, worn)
-    skills, expertise = _skills(grants, background, choices)
+    weapons = grants.weapons | weapon_proficiencies_from_changes(changes)
+    if in_2014:
+        training |= sheet_2014.armor_training([*features, *feats])
+        weapons |= sheet_2014.weapon_proficiencies(features) | set(choices.weapons)
+    worn = _worn(spec, loader, training, changes, features)
+    mode = _ac_mode(
+        spec.ac_calc_mode, changes, modifiers, worn, list(spec.classes) if in_2014 else None
+    )
+    skills, expertise = _skills(
+        grants,
+        background,
+        choices,
+        sheet_2014.skill_proficiencies(features) if in_2014 else frozenset(),
+    )
     jack = has_flag(changes, "flags.dnd5e.jackOfAllTrades")
     # Disciplined Survivor (Monk 14): "Your physical and mental discipline
     # grant you proficiency in all saving throws."
@@ -1117,6 +1516,43 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
             "derive_sheet: skipped non-allowlisted passive keys",
             extra={"skipped_keys": passive.skipped_keys},
         )
+    wearing: _Wearing = {
+        "body_category": worn.body.armor_category.value if worn.body else None,
+        "shield": worn.shield is not None,
+    }
+    speed_penalty = armor_speed_penalty(worn.body, scores["strength"])
+    if in_2014 and species.slug in _DWARVES_2014:
+        speed_penalty = 0  # PHB 2014: la armadura pesada no frena a los enanos.
+    immune_damage, immune_conditions = (
+        sheet_2014.poison_immunities(features) if in_2014 else ((), ())
+    )
+    ac = (
+        armor_class(
+            mode,
+            modifiers,
+            body_armor=worn.body,
+            body_armor_bonus=worn.body_bonus,
+            shield_bonus=worn.shield_bonus,
+        )
+        + _item_unarmored_base_bonus(item_changes, mode, worn.body)
+        + _medium_armor_master_2014(feats, worn.body, modifiers, loader)
+    )
+    if in_2014:
+        if spec.ac_calc_mode is None:
+            ac = sheet_2014.natural_armor_class(
+                ac,
+                species=species.slug,
+                feats=feats,
+                dexterity=modifiers["dexterity"],
+                shield_bonus=worn.shield_bonus,
+                wearing_armor=worn.body is not None,
+            )
+        ac += sheet_2014.flat_ac_bonus(
+            species=species.slug,
+            feats=feats,
+            equipment=spec.equipment,
+            shield=worn.shield is not None,
+        )
     return DerivedSheet(
         ability_scores=AbilityScores(**scores),
         ability_modifiers=modifiers,
@@ -1124,21 +1560,40 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         base_speed=(
             walk
             + passive.walk_speed_bonus
-            - armor_speed_penalty(worn.body, scores["strength"])
+            - speed_penalty
+            + (
+                sheet_2014.walk_speed_adjustment(features, spec.classes, **wearing)
+                if in_2014
+                else 0
+            )
             + _feat_speed_bonus(feats)
         ),
-        movement_modes=passive.movement_modes,
-        senses=passive.senses,
-        damage_resistances=tuple(
-            dict.fromkeys([*passive.resistances, *(t.partition(":")[2] for t in traits)])
+        movement_modes=_movement_modes(species, passive.movement_modes, worn.body),
+        senses=_with_darkvision(
+            _with_blindsight(passive.senses, feat_blindsight), choices.darkvision
         ),
-        damage_immunities=passive.immunities,
-        condition_immunities=passive.condition_immunities,
+        damage_resistances=tuple(
+            dict.fromkeys(
+                [
+                    *passive.resistances,
+                    *(t.removeprefix("dr:") for t in traits if t.startswith("dr:")),
+                    *feat_resistances,
+                ]
+            )
+        ),
+        damage_immunities=tuple(dict.fromkeys([*passive.immunities, *immune_damage])),
+        condition_immunities=tuple(
+            dict.fromkeys([*passive.condition_immunities, *immune_conditions])
+        ),
         save_proficiencies=save_proficiencies | _resilient_saves_2014(feats, choices, loader),
         skill_proficiencies=skills,
         skill_expertise=expertise,
-        weapon_proficiencies=grants.weapons | weapon_proficiencies_from_changes(changes),
+        weapon_proficiencies=weapons,
         armor_training=training,
+        untrained_armor=in_2014
+        and sheet_2014.wears_untrained(
+            training, body_slug=worn.body.slug if worn.body else None, **wearing
+        ),
         passive_perception=passive_perception(
             scores["wisdom"],
             "perception" in skills,
@@ -1156,26 +1611,22 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         chosen_features=tuple(dict.fromkeys(picked_features)),
         chosen_traits=traits,
         spell_abilities=spell_abilities,
-        slotless_casts=slotless_casts,
+        slotless_casts=tuple(dict.fromkeys(slotless_casts)),
         spell_slots=derive_multiclass_slots(
-            spec.classes, loader=loader, subclass_slug=spec.subclass_slug
+            spec.classes,
+            loader=loader,
+            subclass_slug=spec.subclass_slug,
+            extra_subclass_slugs=spec.extra_subclass_slugs,
         ),
         pact_slots=derive_multiclass_pact_slots(spec.classes, loader=loader),
         hp_max=_hit_points(spec, die_sizes, modifiers["constitution"], changes)
         + _feat_hp_bonus(feats, spec.level),
         hit_dice=hit_dice_pool(spec.classes, die_sizes),
-        ac=armor_class(
-            mode,
-            modifiers,
-            body_armor=worn.body,
-            body_armor_bonus=worn.body_bonus,
-            shield_bonus=worn.shield_bonus,
-        )
+        ac=ac
         + defense_ac_bonus([*feats, *features], wearing_armor=worn.body is not None)
-        + _item_ac_bonus(item_changes)
-        + _item_unarmored_base_bonus(item_changes, mode, worn.body)
-        + _medium_armor_master_2014(feats, worn.body, modifiers, loader),
+        + _item_ac_bonus(item_changes),
         ac_calc_mode=mode,
+        size=choices.size,
     )
 
 

@@ -32,6 +32,8 @@ _CLAVES = {
     "system.bonuses.rsak.attack": "ataque de conjuro",
     "system.bonuses.spell.dc": "CD de conjuros",
     "system.traits.dr.value": "resistencia",
+    "system.traits.di.value": "inmunidad",
+    "system.traits.ci.value": "inmunidad al estado",
     "system.attributes.senses.darkvision": "visión en la oscuridad",
 }
 
@@ -88,8 +90,9 @@ def main() -> None:
         "# Objetos del modo 2014",
         "",
         "Generado por `packages/dnd5e-engine/scripts/objetos_2014.py`. Son los objetos",
-        "del SRD 5.1 más los de la Guía del DM, Xanathar, Tasha y Eberron que no",
-        "están en el SRD (columna Libro; descripciones resumidas, no el texto del libro).",
+        "del SRD 5.1 más los de la Guía del DM, Xanathar, Tasha, Eberron, Fizban,",
+        "Theros y Strixhaven que no están en el SRD (columna Libro; descripciones",
+        "resumidas, no el texto del libro).",
         "",
         "Para equipar uno, poné su identificador (columna de la izquierda) en",
         "`equipment`; si pide sintonía, también en `attuned_items`. Lo que figura en",

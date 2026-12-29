@@ -22,7 +22,7 @@ def test_override_preserved_on_regen(tmp_path):
     on_disk_path = canonical_dir / "longsword.json"
     import json
 
-    blob = json.loads(on_disk_path.read_text())
+    blob = json.loads(on_disk_path.read_text(encoding="utf-8"))
     blob["weight"] = 4.0  # corrected value
     blob["review"]["known_divergence"] = "Foundry has 3.0; SRD PDF says 4.0"
     on_disk_path.write_text(json.dumps(blob))
@@ -36,6 +36,6 @@ def test_override_preserved_on_regen(tmp_path):
     write_canonical_with_overrides(w2, canonical_dir)
 
     # Reviewer's corrections must survive
-    final = json.loads(on_disk_path.read_text())
+    final = json.loads(on_disk_path.read_text(encoding="utf-8"))
     assert final["weight"] == 4.0
     assert final["review"]["known_divergence"] == "Foundry has 3.0; SRD PDF says 4.0"

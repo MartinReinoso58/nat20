@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Tras estudiarlo, +1d4 a una caracter\u00edstica (m\u00e1ximo 24) y un defecto de personalidad. Da conjuros y poderes malignos.",
+  "description": "Tras estudiarlo, +2 a una caracter\u00edstica (m\u00e1ximo 24) y -2 a otra. Da poderes malignos y exige hacer el mal.",
   "item_kind": "magic_item",
   "name": "Book of Vile Darkness (Libro de la oscuridad vil)",
   "passive_effects": [],

@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "3 veces por d\u00eda, como acci\u00f3n adicional te vuelves incorp\u00f3reo hasta tu siguiente turno.",
+  "description": "3 cargas por d\u00eda: como acci\u00f3n adicional te vuelves incorp\u00f3reo hasta el final de tu siguiente turno.",
   "item_kind": "magic_item",
   "name": "Ghost Step Tattoo (Tatuaje de paso fantasmal)",
   "passive_effects": [],

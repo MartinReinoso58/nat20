@@ -56,6 +56,7 @@ class Espiritu:
     inmunidades: list[str] = field(default_factory=list)
     estados: list[str] = field(default_factory=list)
     notas: str = ""
+    libro: str = TCE
 
 
 ESPIRITUS: list[Espiritu] = [
@@ -258,6 +259,34 @@ ESPIRITUS: list[Espiritu] = [
         estados=["poisoned"],
         notas="Demonio: estalla al morir. Formas diablo (40 PG) y yugoloth (60 PG) descritas.",
     ),
+    # El tesoro de los dragones de Fizban.
+    Espiritu(
+        "summon-draconic-spirit",
+        "draconic-spirit-ftd",
+        "Espíritu dracónico (Draconic Spirit)",
+        "cromático o metálico",
+        "dragon",
+        "large",
+        14,
+        50,
+        "10 * (@item.level - 5)",
+        (19, 14, 17, 10, 14, 14),
+        {"walk": 30, "swim": 30, "fly": 60},
+        "Desgarro",
+        "str",
+        10,
+        (1, 6),
+        "piercing",
+        resistencias=["acid", "cold", "fire", "lightning", "poison"],
+        estados=["charmed", "frightened", "poisoned"],
+        notas=(
+            "Visión ciega 30 pies. Compartís con él una de sus resistencias. Su Multiataque "
+            "también usa el aliento: cono de 30 pies, DES contra tu CD, 2d6 de un tipo al que "
+            "resista (mitad si salva). La familia gema resiste fuerza, necrótico, psíquico, "
+            "radiante y trueno."
+        ),
+        libro="El tesoro de los dragones de Fizban",
+    ),
 ]
 
 POR_CONJURO: dict[str, Espiritu] = {e.conjuro: e for e in ESPIRITUS}
@@ -333,8 +362,8 @@ def _documento(e: Espiritu) -> dict[str, Any]:
             "damage_immunities": e.inmunidades,
             "languages": ["entiende los idiomas que conocés"],
             "movement": _movimiento(e.mov),
-            "provenance": _provenance(TCE),
-            "review": _review(TCE),
+            "provenance": _provenance(e.libro),
+            "review": _review(e.libro),
         }
     )
     return doc

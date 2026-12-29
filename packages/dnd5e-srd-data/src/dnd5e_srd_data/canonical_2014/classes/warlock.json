@@ -1020,6 +1020,138 @@
           "optional": false,
           "ref_type": "feature",
           "slug": "witch-sight"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "aspect-of-the-moon"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "cloak-of-flies"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "eldritch-smite"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "ghostly-gaze"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "gift-of-the-depths"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "gift-of-the-ever-living-ones"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "grasp-of-hadar"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "improved-pact-weapon"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "lance-of-lethargy"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "maddening-hex"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "relentless-hex"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "shroud-of-shadow"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "tomb-of-levistus"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "tricksters-escape"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "bond-of-the-talisman"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "eldritch-mind"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "far-scribe"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "gift-of-the-protectors"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "investment-of-the-chain-master"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "protection-of-the-talisman"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "rebuke-of-the-talisman"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "undying-servitude"
         }
       ],
       "restriction_subtype": "eldritchInvocation",
@@ -1080,6 +1212,12 @@
           "optional": false,
           "ref_type": "feature",
           "slug": "pact-of-the-tome"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "pact-of-the-talisman"
         }
       ],
       "restriction_subtype": "pact",
@@ -1172,6 +1310,12 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "eldritch-master"
+    },
+    {
+      "level": 4,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "eldritch-versatility-tce"
     }
   ],
   "hit_die": "d8",

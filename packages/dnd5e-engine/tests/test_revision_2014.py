@@ -93,6 +93,7 @@ def _caster(subclase: str) -> SimpleNamespace:
     return SimpleNamespace(
         class_slug="fighter",
         subclass_slug=subclase,
+        extra_subclass_slugs=(),
         classes={"fighter": 7},
         level=7,
         spell_abilities={},

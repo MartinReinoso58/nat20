@@ -282,7 +282,7 @@
     "fly": 0,
     "hover": false,
     "swim": 0,
-    "walk": 30
+    "walk": 25
   },
   "name": "Priest",
   "proficiency_bonus": 2,
@@ -330,7 +330,7 @@
     "perception": null,
     "performance": null,
     "persuasion": 3,
-    "religion": 5,
+    "religion": 4,
     "sleight_of_hand": null,
     "stealth": null,
     "survival": null

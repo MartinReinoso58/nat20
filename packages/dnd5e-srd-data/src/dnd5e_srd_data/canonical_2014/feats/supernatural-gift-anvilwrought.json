@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "epic_boon",
+  "description": "Te forj\u00f3 Purphoros. Ventaja contra envenenado y resistencia a veneno; no com\u00e9s, beb\u00e9s, respir\u00e1s ni dorm\u00eds; inmune a enfermedades y al sue\u00f1o m\u00e1gico. Descans\u00e1s 6 horas inm\u00f3vil pero consciente.",
+  "entry_kind": "feat",
+  "name": "Don sobrenatural: Forjado en el yunque (Anvilwrought)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Don sobrenatural (1 por h\u00e9roe)"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "supernatural-gift-anvilwrought"
+}

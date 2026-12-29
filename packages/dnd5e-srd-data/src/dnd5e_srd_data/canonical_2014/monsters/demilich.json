@@ -1,0 +1,322 @@
+{
+  "ability_scores": {
+    "cha": 20,
+    "con": 10,
+    "dex": 20,
+    "int": 20,
+    "str": 1,
+    "wis": 17
+  },
+  "ac": 20,
+  "actions": [
+    {
+      "activities": [],
+      "description": "Cada criatura a 30 pies o menos que lo oiga debe hacer una salvaci\u00f3n de Constituci\u00f3n CD 15. Quien falla baja a 0 puntos de golpe. Quien la supera queda asustado hasta el final de su pr\u00f3ximo turno.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Howl",
+      "recharge": "5-6",
+      "slug": "howl",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "on_save": "none",
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 6,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "necrotic"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "save",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "10"
+          },
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "",
+              "formula": "19"
+            },
+            "ignore_cover": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "special": "",
+              "type": "creature"
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "Una criatura que vea a 10 pies o menos hace una salvaci\u00f3n de Constituci\u00f3n CD 19: recibe 21 (6d6) de da\u00f1o necr\u00f3tico si la falla, y nada si la supera. Elige hasta tres criaturas que vea a 10 pies o menos. Recupera tantos puntos de golpe como el da\u00f1o total causado.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Life Drain",
+      "recharge": null,
+      "slug": "life-drain",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Neutral Evil",
+  "condition_immunities": [
+    "charmed",
+    "deafened",
+    "exhaustion",
+    "frightened",
+    "paralyzed",
+    "petrified",
+    "poisoned",
+    "prone",
+    "stunned"
+  ],
+  "cr": 18.0,
+  "creature_size": "tiny",
+  "creature_type": "undead",
+  "damage_immunities": [
+    "bludgeoning",
+    "necrotic",
+    "piercing",
+    "poison",
+    "psychic",
+    "slashing"
+  ],
+  "damage_resistances": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+  ],
+  "damage_vulnerabilities": [],
+  "description": "Cr\u00e1neo de un liche que dej\u00f3 de alimentarse de almas. Duerme entre polvo y joyas, y al despertar su aullido mata a quien lo oye.",
+  "hp": 80,
+  "hp_dice": "20d4",
+  "lair_actions": [],
+  "languages": [],
+  "legendary_action_uses": 3,
+  "legendary_actions": [
+    {
+      "activities": [],
+      "description": "Vuela hasta la mitad de su velocidad de vuelo.",
+      "kind": "legendary",
+      "legendary_cost": 1,
+      "mechanic": null,
+      "name": "Flight",
+      "recharge": null,
+      "slug": "flight",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Levanta un remolino con su polvo. Cada criatura a 10 pies o menos, aunque est\u00e9 tras una esquina, debe superar una salvaci\u00f3n de Constituci\u00f3n CD 15 o quedar\u00e1 cegada hasta el final del pr\u00f3ximo turno del semiliche. Quien la supera es inmune hasta el final de ese turno.",
+      "kind": "legendary",
+      "legendary_cost": 1,
+      "mechanic": null,
+      "name": "Cloud of Dust",
+      "recharge": null,
+      "slug": "cloud-of-dust",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Cada criatura a 30 pies o menos debe superar una salvaci\u00f3n de Constituci\u00f3n CD 15 o sus puntos de golpe m\u00e1ximos bajan 10 (3d6). Muere si llegan a 0. Se recuperan con restablecimiento mayor o magia parecida.",
+      "kind": "legendary",
+      "legendary_cost": 2,
+      "mechanic": null,
+      "name": "Energy Drain",
+      "recharge": null,
+      "slug": "energy-drain",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Una criatura que vea a 30 pies o menos debe superar una salvaci\u00f3n de Sabidur\u00eda CD 15 o quedar\u00e1 maldita, con desventaja en las tiradas de ataque y en las salvaciones. Repite la salvaci\u00f3n al final de cada uno de sus turnos.",
+      "kind": "legendary",
+      "legendary_cost": 3,
+      "mechanic": null,
+      "name": "Vile Curse",
+      "recharge": null,
+      "slug": "vile-curse",
+      "uses_per_day": null
+    }
+  ],
+  "legendary_resistance_uses": 3,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 30,
+    "hover": true,
+    "swim": null,
+    "walk": 0
+  },
+  "name": "Demilich",
+  "proficiency_bonus": 6,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": 11,
+    "con": 6,
+    "dex": null,
+    "int": 11,
+    "str": null,
+    "wis": 9
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": 13,
+    "tremorsense": null,
+    "truesight": 120
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "demilich",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Cuando falla una salvaci\u00f3n puede decidir superarla.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "legendary_resistance",
+      "name": "Legendary Resistance",
+      "recharge": null,
+      "slug": "legendary-resistance",
+      "uses_per_day": 3
+    },
+    {
+      "activities": [],
+      "description": "Cuando un efecto le permite salvar para recibir la mitad del da\u00f1o, no recibe nada si supera la salvaci\u00f3n y solo la mitad si la falla.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Avoidance",
+      "recharge": null,
+      "slug": "avoidance",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Los efectos que expulsan muertos vivientes no le hacen nada.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Turn Immunity",
+      "recharge": null,
+      "slug": "turn-immunity",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

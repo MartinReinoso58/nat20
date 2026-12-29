@@ -265,8 +265,9 @@ counts are pinned by `packages/dnd5e-engine/tests/test_capability_matrix.py`.
   default a Tough's Mace rolls d20 + 0 for 1d6 where SRD 5.2 says +4 and
   1d6 + 2. Only a transformed creature gets its stat block's real numbers
   (`StatBlockMagnitudes`); giving them to every template monster re-pins
-  every template-monster fixture. The bridge's `/v1/combat` passes no
-  `attack_bonus`, so every foe it builds rolls at +0.
+  every template-monster fixture. A host opts in with
+  `attack_bonus=None`, which reads the stat block; the bridge does so in
+  both editions.
   (`packages/dnd5e-engine/src/dnd5e_engine/activities/build_context.py::_attack_bonus_override`,
   `packages/nat20-bridge/src/nat20_bridge/routes_combat.py::_build_encounter_specs`)
 

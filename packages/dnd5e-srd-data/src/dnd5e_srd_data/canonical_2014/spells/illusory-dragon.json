@@ -5,7 +5,7 @@
         "condition": "",
         "override": false,
         "reaction_conditions": [],
-        "type": "bonus",
+        "type": "action",
         "value": null
       },
       "applied_effects": [],
@@ -85,7 +85,7 @@
   ],
   "casting_time": {
     "condition": "",
-    "unit": "bonus",
+    "unit": "action",
     "value": 1
   },
   "components": [

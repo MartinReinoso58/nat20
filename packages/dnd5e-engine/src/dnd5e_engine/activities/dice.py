@@ -121,6 +121,33 @@ def _fold_rounding(expr: str) -> str:
     return _PAREN_COUNT_RE.sub(lambda m: f"{m.group(1)}d", expr)
 
 
+# Foundry ``NdXxM=V``: dados que explotan con V, como mucho M dados extra
+# (Estallido hechicero 2024: ``1d8x@mod=8``, "por cada d8 que saque 8 tirás
+# otro, hasta tu modificador de conjuros veces").
+_EXPLODE_RE = re.compile(r"(\d+)d(\d+)x(\d+)=(\d+)")
+
+
+def _roll_limited_explosions(expr: str, rng: random.Random, *, crit: bool) -> str:
+    """Tira cada término ``NdXxM=V`` y lo reemplaza por su total, para que
+    ``d20`` reciba un número. En un crítico se duplican los dados base."""
+
+    def tirar(match: re.Match[str]) -> str:
+        num, size, limit, trigger = (int(g) for g in match.groups())
+        if crit:
+            num *= 2
+        faces = [rng.randint(1, size) for _ in range(num)]
+        pending = sum(1 for f in faces if f >= trigger)
+        extra = 0
+        while pending and extra < limit:
+            face = rng.randint(1, size)
+            faces.append(face)
+            extra += 1
+            pending += (1 if face >= trigger else 0) - 1
+        return str(sum(faces))
+
+    return _EXPLODE_RE.sub(tirar, expr)
+
+
 def _parse(expr: str) -> d20.Expression:
     """Parse ``expr``, re-raising d20 parse failures as ``ValueError``.
 
@@ -198,11 +225,13 @@ def _eval_node(node: d20.ast.Node, rng: random.Random, die_floor: int | None = N
     raise ValueError(f"Unsupported node in dice expression: {type(node).__name__}")
 
 
-def roll_typed_expr(expr: str, rng: random.Random) -> list[tuple[str | None, int]]:
+def roll_typed_expr(
+    expr: str, rng: random.Random, *, crit: bool = False
+) -> list[tuple[str | None, int]]:
     """Tira ``expr`` y separa los términos con tipo de daño (``+1d8[Radiant]``,
     el formato de Foundry para un bono como Favor divino o Golpe divino
     mejorado): devuelve ``(tipo o None, total)`` por término, en orden, con
-    las mismas tiradas que ``roll_expr``."""
+    las mismas tiradas que ``roll_expr`` (``crit`` duplica los dados)."""
     out: list[tuple[str | None, int]] = []
 
     def walk(node: d20.ast.Node, sign: int) -> None:
@@ -219,7 +248,8 @@ def roll_typed_expr(expr: str, rng: random.Random) -> list[tuple[str | None, int
         else:
             out.append((None, sign * _eval_node(node, rng)))
 
-    walk(_parse(expr).roll, 1)
+    ast = _parse(expr)
+    walk((_double_dice(ast) if crit else ast).roll, 1)
     return out
 
 
@@ -271,6 +301,12 @@ def roll_damage_part(
         else str(part.dice)  # type: ignore[union-attr]
     )
 
+    if _EXPLODE_RE.search(expr):
+        expr = _roll_limited_explosions(expr, rng, crit=crit)
+    if not expr.strip():
+        # Parte vacía (sin dados, sin bono ni fórmula: un dato incompleto del
+        # bloque de estadísticas): no suma daño en vez de romper el turno.
+        return _scaling_formula_bonus(part, steps, rng)
     ast = _parse(expr)
     if crit:
         ast = _double_dice(ast)

@@ -34,6 +34,7 @@ from dnd5e_engine import (
     start_combat,
     submit_player_intent,
 )
+from dnd5e_engine.activities.conjuration import uses_summon_roll_data
 from dnd5e_engine.events import CombatantJoined
 from dnd5e_engine.orchestrator import IntentRejectedError
 from dnd5e_engine.specs import Side
@@ -43,7 +44,7 @@ from pydantic import BaseModel, ConfigDict
 from nat20_bridge.models import PartyValidateRequest, resolve_seed, slugify
 from nat20_bridge.narrate import narrate
 from nat20_bridge.sheet import derive_sheet
-from nat20_bridge.state import BridgeState, CombatSession
+from nat20_bridge.state import BridgeState, CombatSession, ajustes_en_uso
 
 _CONTROL_CHARS_RE = re.compile(r"[\x00-\x1f\x7f]+")
 _WHITESPACE_RE = re.compile(r"\s+")
@@ -144,6 +145,7 @@ def _build_party_specs(
                 loader=loader,
                 hp_current=member_req.hp_current,
                 spells_known=member_req.spells_known,
+                ajustes=ajustes_en_uso(state, member_req.ajustes),
                 zone_id=cell_id(0, i),
                 # The engine rolls it from the combat's own seeded generator:
                 # d20 + the derived Dexterity modifier, plus Alert's bonus.
@@ -176,6 +178,13 @@ def _build_encounter_specs(
         monster = loader.get_monster(slug)
         if monster is None:
             raise HTTPException(status_code=404, detail=f"unknown monster: {slug!r}")
+        if uses_summon_roll_data(monster):
+            # Sus números salen del conjuro que la invoca (nivel, modificador
+            # del lanzador): sola no tiene valores y sus ataques no resuelven.
+            raise HTTPException(
+                status_code=422,
+                detail=f"{slug!r} is a summoned creature: it joins combat through its spell",
+            )
         n = first_number + i
         entity_id = f"mon:{slug}-{n}"
         enc = EncounterMemberSpec(
@@ -187,6 +196,9 @@ def _build_encounter_specs(
             hp_current=monster.hp,
             hp_max=monster.hp,
             ac=monster.ac or 10,
+            # Los números del perfil: cada ataque suma su característica y
+            # competencia, y las salvaciones usan la CD de la ficha.
+            attack_bonus=None,
             dexterity=monster.ability_scores.dex,
             zone_id=cell_id(column, first_row + i),
             monster_template_slug=slug,

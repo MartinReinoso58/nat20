@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Vinculado a un candado o arc\u00f3n; solo t\u00fa lo abres. Requiere la Marca de guardia.",
+  "description": "Vincula hasta tres alarmas, cerraduras arcanas o glifos a la llave. Requiere la Marca de la Protecci\u00f3n.",
   "item_kind": "magic_item",
   "name": "Keycharm (Amuleto llave)",
   "passive_effects": [],

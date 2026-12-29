@@ -123,6 +123,8 @@ class LiveCombatView:
     # C21 — caster-owned spell constructs keyed by ``construct_id``; empty when
     # none is live.
     constructs: dict[str, ConstructView] = field(default_factory=dict)
+    # Ids de los efectos activos de cada criatura (por ejemplo ``effect:rage``).
+    active_effect_ids: dict[str, list[str]] = field(default_factory=dict)
     # C21 — transformed creatures keyed by entity id; empty when none is.
     transformations: dict[str, TransformView] = field(default_factory=dict)
     # C21 — summoned creatures keyed by entity id; empty when none is seated.
@@ -158,6 +160,7 @@ class LiveCombatView:
             tracked_hp=dict(live.tracked_hp),
             tracked_temp_hp=dict(live.tracked_temp_hp),
             active_conditions={k: set(v) for k, v in live.active_conditions.items()},
+            active_effect_ids={k: [e.id for e in v] for k, v in live.active_effects.items()},
             actor_zone=dict(live.actor_zone),
             spell_slots_by_entity={k: dict(v) for k, v in live.spell_slots_by_entity.items()},
             pact_slots_by_entity={k: dict(v) for k, v in live.pact_slots_by_entity.items()},

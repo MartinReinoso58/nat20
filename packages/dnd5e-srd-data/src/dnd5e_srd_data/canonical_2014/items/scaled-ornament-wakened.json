@@ -1,0 +1,46 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Lo de turbado y, como reacci\u00f3n (1/d\u00eda), anul\u00e1s un da\u00f1o del tipo del aliento del drag\u00f3n y te cur\u00e1s esa cantidad.",
+  "item_kind": "magic_item",
+  "name": "Adorno escamoso, despierto (Scaled Ornament)",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.attributes.ac.bonus",
+          "mode": 2,
+          "priority": null,
+          "value": "+1"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "480916daf6232fc1",
+      "name": "Adorno escamoso, despierto (Scaled Ornament)",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "scaled-ornament-wakened",
+  "uses": null,
+  "weight": 0.0
+}

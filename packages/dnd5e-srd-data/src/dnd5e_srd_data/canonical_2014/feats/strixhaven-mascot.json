@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Lanz\u00e1s encontrar familiar como ritual y el familiar puede ser la mascota de tu facultad. Al usar la acci\u00f3n de Atacar pod\u00e9s renunciar a un ataque para que tu familiar ataque con su reacci\u00f3n. Acci\u00f3n: intercambi\u00e1s lugar por teletransporte con tu familiar a 60 pies (1/desc. largo, o gastando un espacio de nivel 2+).",
+  "entry_kind": "feat",
+  "name": "Mascota de Strixhaven (Strixhaven Mascot)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Nivel 4 e Iniciado de Strixhaven"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "slug": "strixhaven-mascot"
+}

@@ -72,6 +72,8 @@ class BuildRequest(BaseModel):
     level: int | None = None
     classes: dict[str, int] | None = None
     subclass_slug: str | None = None
+    # Multiclase: subclases de las demás clases (una por clase).
+    extra_subclass_slugs: tuple[str, ...] = ()
     ability_scores: AbilityScoresModel = Field(default_factory=lambda: AbilityScoresModel())
     equipment: tuple[str, ...] = ()
     selected_choices: tuple[str, ...] = ()
@@ -90,17 +92,43 @@ class BuildRequest(BaseModel):
         )
 
 
+class AjustesPersonaje(BaseModel):
+    """Modo edición de un personaje: valores puestos a mano que pisan los que
+    calcula el motor (por ejemplo, un objeto que el motor no conoce, o una
+    regla de la mesa). Solo se usan con el modo edición prendido. Lo que no
+    se completa queda como lo calcula el motor.
+
+    Las características (Fuerza, Destreza...) no van acá: se cambian en la
+    construcción (``build.ability_scores``) para que el motor recalcule todo
+    lo que depende de ellas (CA, salvaciones, ataques)."""
+
+    hp_max: int | None = Field(default=None, ge=1)
+    ac: int | None = Field(default=None, ge=0, le=40)
+    base_speed: int | None = Field(default=None, ge=0)
+    # Se suman a las que ya da el personaje.
+    damage_resistances: list[str] = Field(default_factory=list)
+    damage_immunities: list[str] = Field(default_factory=list)
+    damage_vulnerabilities: list[str] = Field(default_factory=list)
+    condition_immunities: list[str] = Field(default_factory=list)
+    nota: str = ""
+
+    def vacio(self) -> bool:
+        return self == AjustesPersonaje(nota=self.nota)
+
+
 class PartyValidateRequest(BaseModel):
     name: str
     entity_id: str | None = None
     build: BuildRequest
     spells_known: list[str] | None = None
     hp_current: int | None = None
+    ajustes: AjustesPersonaje | None = None
 
 
 __all__ = [
     "ABILITY_ALIASES",
     "AbilityScoresModel",
+    "AjustesPersonaje",
     "BuildRequest",
     "PartyValidateRequest",
     "full_ability",

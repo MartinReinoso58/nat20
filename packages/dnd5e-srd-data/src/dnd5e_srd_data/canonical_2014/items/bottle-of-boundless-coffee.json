@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Da caf\u00e9 caliente sin fin; con un 1 en un d20 al beber, deja de dar caf\u00e9 1 hora.",
+  "item_kind": "magic_item",
+  "name": "Botella de caf\u00e9 ilimitado (Bottle of Boundless Coffee)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "common",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "slug": "bottle-of-boundless-coffee",
+  "uses": null,
+  "weight": 0.0
+}

@@ -355,8 +355,8 @@
       "range": {
         "override": false,
         "special": "",
-        "units": "self",
-        "value": null
+        "units": "ft",
+        "value": "5"
       },
       "sort": 200000,
       "target": {
@@ -398,7 +398,12 @@
   ],
   "attunement_constraint": "by a bard, cleric, or druid",
   "cost_gp": 40000.0,
-  "damage_parts": [],
+  "damage_parts": [
+    {
+      "damage_type": "bludgeoning",
+      "dice": "1d6"
+    }
+  ],
   "description": "(Requires attunement by a bard, cleric, or druid)\n\nThis staff has 10 charges. While holding it, you can use an action to expend 1 or more of its charges to cast one of the following spells from it, using your spell save DC and spellcasting ability modifier: Cure Wounds (1 charge per spell level, up to 4th), Lesser Restoration (2 charges), or Mass Cure Wounds (5 charges).\n\nThe staff regains 1d6 + 4 expended charges daily at dawn. If you expend the last charge, roll a d20. On a 1, the staff vanishes in a flash of light, lost forever.",
   "item_kind": "weapon",
   "magical": true,
@@ -406,7 +411,9 @@
   "mastery": null,
   "name": "Staff of Healing",
   "passive_effects": [],
-  "properties": [],
+  "properties": [
+    "versatile"
+  ],
   "provenance": {
     "ingest_date": "2026-05-30",
     "ingest_version": "foundry-translator-v1",
@@ -423,7 +430,7 @@
     "units": null,
     "value": null
   },
-  "rarity": "very_rare",
+  "rarity": "rare",
   "requires_attunement": true,
   "review": {
     "known_divergence": null,
@@ -442,7 +449,10 @@
     ],
     "spent": 0
   },
-  "versatile_damage": null,
+  "versatile_damage": {
+    "damage_type": "bludgeoning",
+    "dice": "1d8"
+  },
   "weapon_category": "simple_melee",
   "weight": 4.0
 }

@@ -381,7 +381,7 @@
       }
     }
   ],
-  "attunement_constraint": null,
+  "attunement_constraint": "llevando puestos un cintur\u00f3n de fuerza de gigante y los guanteletes de poder de ogro",
   "cost_gp": 200000.0,
   "damage_parts": [
     {
@@ -412,7 +412,7 @@
         }
       ],
       "description": "<p>While attuned to the Hammer of Thunderbolts, your Strength score increases by 4 and can exceed 20, but not 30.</p>",
-      "disabled": false,
+      "disabled": true,
       "duration": null,
       "id": "95tYhecAl2D69Gtv",
       "name": "Hammer of Thunderbolts",

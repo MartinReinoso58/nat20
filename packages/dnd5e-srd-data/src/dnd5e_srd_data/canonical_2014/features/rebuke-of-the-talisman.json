@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Reacci\u00f3n cuando golpean a quien lleva tu talism\u00e1n: si ves al atacante a 30 pies o menos, recibe da\u00f1o ps\u00edquico igual a tu bonificador de competencia y lo empujas hasta 10 pies.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "",
+  "name": "Reprimenda del talism\u00e1n (Rebuke of the Talisman)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "rebuke-of-the-talisman",
+  "source_slug": "warlock",
+  "uses": null
+}

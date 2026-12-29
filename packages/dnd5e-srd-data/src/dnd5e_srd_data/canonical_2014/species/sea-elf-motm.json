@@ -21,11 +21,30 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:prc"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijsea-elf-motm",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {
     "custom": "",
-    "subtype": "",
+    "subtype": "elf",
     "value": "humanoid"
   },
   "description": "Elfo del oc\u00e9ano. Caracter\u00edsticas: +2 a una y +1 a otra, o +1 a tres distintas, a elecci\u00f3n (regla de Mordenkainen).",

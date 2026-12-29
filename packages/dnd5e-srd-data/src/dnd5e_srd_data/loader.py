@@ -217,6 +217,12 @@ class OverlayAssetLoader:
         self._base = base
         self._overlay = overlay
 
+    @property
+    def edition(self) -> str:
+        """La edición de la base: con contenido propio encima, el motor sigue
+        sabiendo si juega 2014 o 2024 (``lib_loader.current_edition``)."""
+        return str(getattr(self._base, "edition", "2024"))
+
     def replace_overlay(self, overlay: MemoryAssetLoader) -> None:
         """Swap the homebrew layer in place; the base and this object stay put."""
         self._overlay = overlay

@@ -1,0 +1,410 @@
+{
+  "ability_scores": {
+    "cha": 8,
+    "con": 11,
+    "dex": 10,
+    "int": 11,
+    "str": 13,
+    "wis": 10
+  },
+  "ac": 13,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "piercing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "20"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "Ataque cuerpo a cuerpo o a distancia: +3 al golpe, alcance 5 pies o distancia 20/60 pies. [[/damage extended]]. Si la usa a dos manos cuerpo a cuerpo, el primer da\u00f1o es 5 (1d8 + 1) de da\u00f1o perforante.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Spear",
+      "recharge": null,
+      "slug": "spear",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 4,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "piercing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Bite",
+      "recharge": null,
+      "slug": "bite",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Ataque con arma a distancia: +3 al golpe, distancia 5/15 pies, contra una criatura Grande o m\u00e1s peque\u00f1a. Si acierta, el objetivo queda apresado. Alguien a su alcance puede gastar una acci\u00f3n en una prueba de Fuerza CD 10 para liberarlo. Tambi\u00e9n se libera si la red (CA 10) recibe 5 de da\u00f1o cortante, que la destruye.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Net",
+      "recharge": null,
+      "slug": "net",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Neutral Evil",
+  "condition_immunities": [],
+  "cr": 0.25,
+  "creature_size": "medium",
+  "creature_type": "humanoid",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Hombre pez de la Infraoscuridad, enloquecido por siglos de esclavitud. Adora a dioses que su propia fe termina por hacer reales.",
+  "hp": 18,
+  "hp_dice": "4d8",
+  "lair_actions": [],
+  "languages": [
+    "infracom\u00fan"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": 30,
+    "walk": 30
+  },
+  "name": "Kuo-toa",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 120,
+    "passive_perception": 14,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 4,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "kuo-toa",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Respira tanto en el aire como en el agua.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "amphibious",
+      "name": "Amphibious",
+      "recharge": null,
+      "slug": "amphibious",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Nota a las criaturas invisibles o en el Plano Et\u00e9reo que est\u00e9n a 30 pies o menos, y sabe d\u00f3nde est\u00e1n si se mueven.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Otherworldly Perception",
+      "recharge": null,
+      "slug": "otherworldly-perception",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las pruebas de caracter\u00edstica y en las salvaciones para librarse de un agarre.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Slippery",
+      "recharge": null,
+      "slug": "slippery",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Bajo la luz del sol tiene desventaja en las tiradas de ataque y en las pruebas de Sabidur\u00eda (Percepci\u00f3n) que dependan de la vista.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "sunlight_sensitivity",
+      "name": "Sunlight Sensitivity",
+      "recharge": null,
+      "slug": "sunlight-sensitivity",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Cuando un ataque con arma cuerpo a cuerpo lo falla, puede atrapar el arma con su escudo. El atacante debe superar una salvaci\u00f3n de Fuerza CD 11 o el arma se queda pegada. Si no la suelta, est\u00e1 agarrado mientras siga as\u00ed. El arma no se puede usar, y se despega con una acci\u00f3n y una prueba de Fuerza CD 11.",
+      "kind": "reaction",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Sticky Shield",
+      "recharge": null,
+      "slug": "sticky-shield",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

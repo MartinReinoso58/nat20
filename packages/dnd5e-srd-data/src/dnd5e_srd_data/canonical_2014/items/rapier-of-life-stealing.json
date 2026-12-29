@@ -31,7 +31,7 @@
       },
       "damage": {
         "critical": {
-          "bonus": "3d6"
+          "bonus": "10"
         },
         "include_base": true,
         "parts": []
@@ -104,7 +104,7 @@
       "dice": "1d8"
     }
   ],
-  "description": "(Requires attunement)\n\nWhen you attack a creature with this magic weapon and roll a 20 on the attack roll, that target takes an extra 3d6 necrotic damage, provided that the target isn't a construct or an undead. You gain temporary hit points equal to the extra damage dealt.",
+  "description": "(Requires attunement)\n\nWhen you attack a creature with this magic weapon and roll a 20 on the attack roll, that target takes an extra 10 necrotic damage, provided that the target isn't a construct or an undead. You gain temporary hit points equal to the extra damage dealt.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 0,

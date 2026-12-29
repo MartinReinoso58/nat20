@@ -4,10 +4,27 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Supervivencia, Arcanos.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Herencia: ten\u00e9s un objeto o conocimiento heredado de gran valor.\n\nSegunda habilidad entre Arcanos, Historia y Religi\u00f3n; herramienta: un juego o un instrumento.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Supervivencia, una a elecci\u00f3n entre Arcanos, Historia o Religi\u00f3n.\n\nHerramientas: una a elecci\u00f3n entre un juego o un instrumento musical.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Herencia: ten\u00e9s un objeto o conocimiento heredado de gran valor.\n\nEquipo: tu herencia, una muda de ropa de viaje, una herramienta, un juego o un instrumento con el que seas competente y una bolsa con 15 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Inheritor (Heredero)",
+  "proficiency_choices": [
+    {
+      "count": 1,
+      "pool": [
+        "skills:arc",
+        "skills:his",
+        "skills:rel"
+      ]
+    },
+    {
+      "count": 1,
+      "pool": [
+        "tool:game:*",
+        "tool:music:*"
+      ]
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",
@@ -23,14 +40,30 @@
     "requires_user_decision": false
   },
   "skill_proficiencies": [
-    "sur",
-    "arc"
+    "sur"
   ],
   "slug": "inheritor",
-  "starting_equipment": [],
-  "starting_feat_slug": "",
-  "tool_proficiencies": [
-    "game:*"
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "tu herencia",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "travelers-clothes",
+      "name": "una muda de ropa de viaje",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "una herramienta, un juego o un instrumento con el que seas competente",
+      "type": "text"
+    }
   ],
-  "wealth": ""
+  "starting_feat_slug": "",
+  "tool_proficiencies": [],
+  "wealth": "15"
 }

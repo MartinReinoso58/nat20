@@ -3,7 +3,71 @@
   "class_identifier": "fighter",
   "description": "Guerrero con runas gigantes.",
   "entry_kind": "subclass",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "rune-cloud"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "rune-fire"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "rune-frost"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "rune-stone"
+        },
+        {
+          "level": 7,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "rune-hill"
+        },
+        {
+          "level": 7,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "rune-storm"
+        }
+      ],
+      "restriction_subtype": "rune",
+      "schedule": [
+        {
+          "count": 2,
+          "level": 3,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 7,
+          "replacement": true
+        },
+        {
+          "count": 1,
+          "level": 10,
+          "replacement": true
+        },
+        {
+          "count": 1,
+          "level": 15,
+          "replacement": true
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 3,

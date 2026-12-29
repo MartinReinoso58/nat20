@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "epic_boon",
+  "description": "Acci\u00f3n adicional: las criaturas que elijas a 120 pies hacen SAB contra 8 + BC + CAR o quedan asustadas 1 minuto (repiten al final de sus turnos). Usos: tu BC por descanso largo.",
+  "entry_kind": "feat",
+  "name": "Don drac\u00f3nico: Presencia aterradora (muy raro)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Don del DM"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "draconic-gift-frightful-presence"
+}

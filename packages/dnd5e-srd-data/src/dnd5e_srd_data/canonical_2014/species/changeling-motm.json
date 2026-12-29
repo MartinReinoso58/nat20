@@ -21,6 +21,49 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 2,
+            "pool": [
+              "skills:dec",
+              "skills:ins",
+              "skills:itm",
+              "skills:prf",
+              "skills:per"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "hab0changeling-m",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "sm",
+          "med"
+        ]
+      },
+      "hint": "",
+      "id": "tamchangeling-mo",
+      "level": 0,
+      "title": "",
+      "type": "Size",
+      "value": {}
     }
   ],
   "creature_type": {

@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a spellcaster",
+  "cost_gp": null,
+  "description": "Lo de antes y 1/d\u00eda cada conjuro de la familia: crom\u00e1tico, hielo inmovilizador de Escarcha e inmovilizar monstruo; gema, v\u00ednculo telep\u00e1tico de Rary y lanza ps\u00edquica de Raulothim; met\u00e1lico, conocer las leyendas y escudo de platino de Fizban.",
+  "item_kind": "magic_item",
+  "name": "Canalizador tocado por dragones, despierto (Dragon-Touched Focus)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "very_rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "dragon-touched-focus-wakened",
+  "uses": null,
+  "weight": 0.0
+}

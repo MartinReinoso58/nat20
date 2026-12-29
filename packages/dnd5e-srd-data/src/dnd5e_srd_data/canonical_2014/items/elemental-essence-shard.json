@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a sorcerer",
   "cost_gp": null,
-  "description": "Foco: al usar Metamagia obtienes un efecto elemental (da\u00f1o, vuelo, resistencia\u2026).",
+  "description": "Foco: al usar Metamagia obtienes el efecto de su elemento (vuelo, resistencia, fuego o una ola).",
   "item_kind": "magic_item",
   "name": "Elemental Essence Shard (Cristal de esencia elemental)",
   "passive_effects": [],

@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Indetectable a voluntad sobre vos, sin componente material; ceguera/sordera, contorno borroso y disfrazarse, una vez cada uno por descanso largo. Aptitud: INT.",
+  "entry_kind": "feat",
+  "name": "Svirfneblin Magic (Magia svirfneblin)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Gnomo de las profundidades"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Gu\u00eda del Aventurero de la Costa de la Espada",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Aventurero de la Costa de la Espada.",
+    "requires_user_decision": false
+  },
+  "slug": "svirfneblin-magic-scag"
+}

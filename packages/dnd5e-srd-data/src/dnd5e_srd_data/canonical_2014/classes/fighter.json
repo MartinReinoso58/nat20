@@ -659,6 +659,12 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "three-extra-attacks"
+    },
+    {
+      "level": 4,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "martial-versatility-fighter-tce"
     }
   ],
   "hit_die": "d10",

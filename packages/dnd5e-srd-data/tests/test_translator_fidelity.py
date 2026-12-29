@@ -34,7 +34,7 @@ CANONICAL = ROOT / "src" / "dnd5e_srd_data" / "canonical"
 # preserve a field for, with rationale. Same pattern as the 5e-bits
 # known_oracle_divergence.json.
 KNOWN_FIDELITY_EXCEPTIONS: dict[str, list[str]] = json.loads(
-    (ROOT / "tests" / "oracle" / "known_fidelity_exceptions.json").read_text()
+    (ROOT / "tests" / "oracle" / "known_fidelity_exceptions.json").read_text(encoding="utf-8")
 )
 
 

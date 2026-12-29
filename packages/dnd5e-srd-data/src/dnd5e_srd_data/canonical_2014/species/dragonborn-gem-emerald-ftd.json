@@ -1,0 +1,99 @@
+{
+  "advancement": [
+    {
+      "class_restriction": "",
+      "configuration": {
+        "cap": 2,
+        "fixed": {
+          "cha": 0,
+          "con": 0,
+          "dex": 0,
+          "int": 0,
+          "str": 0,
+          "wis": 0
+        },
+        "locked": [],
+        "points": 3
+      },
+      "hint": "",
+      "id": "asidragonborn-ge",
+      "level": 0,
+      "title": "",
+      "type": "AbilityScoreImprovement",
+      "value": {}
+    }
+  ],
+  "creature_type": {
+    "custom": "",
+    "subtype": "dragonborn",
+    "value": "humanoid"
+  },
+  "description": "Drac\u00f3nido de linaje gema: ancestro drag\u00f3n esmeralda (ps\u00edquico). Idiomas: com\u00fan y otro a acordar con el DM (se deja drac\u00f3nico). Caracter\u00edsticas: +2 a una y +1 a otra, o +1 a tres distintas, a elecci\u00f3n.",
+  "entry_kind": "species",
+  "feature_choices": [],
+  "granted_features": [
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "dragonborn-gem-emerald-ftd-breath"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "dragonborn-gem-emerald-ftd-resilience"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "dragonborn-gem-emerald-ftd-psionic-mind"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "dragonborn-gem-emerald-ftd-gem-flight"
+    }
+  ],
+  "languages": [
+    "common",
+    "draconic"
+  ],
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 30
+  },
+  "name": "Drac\u00f3nido gema (esmeralda)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": null,
+    "passive_perception": null,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "size": "medium",
+  "slug": "dragonborn-gem-emerald-ftd",
+  "trait_grants": [
+    "dr:psychic"
+  ]
+}

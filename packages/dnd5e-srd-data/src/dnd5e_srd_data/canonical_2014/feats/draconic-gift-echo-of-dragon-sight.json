@@ -1,0 +1,30 @@
+{
+  "activities": [],
+  "category": "epic_boon",
+  "description": "Lanz\u00e1s contactar con otro plano como ritual; contact\u00e1s a un drag\u00f3n de otro mundo.",
+  "entry_kind": "feat",
+  "name": "Don drac\u00f3nico: Eco de la visi\u00f3n drac\u00f3nica (muy raro)",
+  "prerequisites": [
+    {
+      "feats": [],
+      "level": null,
+      "requirement": "Don del DM"
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "draconic-gift-echo-of-dragon-sight"
+}

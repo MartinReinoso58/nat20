@@ -1,0 +1,365 @@
+{
+  "ability_scores": {
+    "cha": 11,
+    "con": 14,
+    "dex": 14,
+    "int": 13,
+    "str": 8,
+    "wis": 14
+  },
+  "ac": 14,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "piercing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Bite",
+      "recharge": null,
+      "slug": "bite",
+      "uses_per_day": null
+    },
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "on_save": "half",
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 10,
+                "number": 3,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "necrotic"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "save",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "90"
+          },
+          "save": {
+            "ability": [
+              "con"
+            ],
+            "dc": {
+              "calculation": "",
+              "formula": "13"
+            },
+            "ignore_cover": false
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "1",
+              "special": "",
+              "type": "creature"
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "Una criatura que vea a 90 pies o menos hace una salvaci\u00f3n de Constituci\u00f3n CD 13: recibe 16 (3d10) de da\u00f1o necr\u00f3tico si la falla, o la mitad si la supera. Dispara hasta dos rayos distintos contra una o dos criaturas que vea a 90 pies o menos. Todas las salvaciones tienen CD 13. En el combate autom\u00e1tico se resuelve el rayo hiriente. Los otros son: de confusi\u00f3n (Sabidur\u00eda o pierde las reacciones, no se mueve y en su pr\u00f3ximo turno ataca a una criatura al azar), paralizador (Constituci\u00f3n o paralizado 1 minuto) y aterrador (Sabidur\u00eda o asustado 1 minuto). La par\u00e1lisis y el miedo permiten repetir la salvaci\u00f3n al final de cada turno.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Eye Rays",
+      "recharge": null,
+      "slug": "eye-rays",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Crea por magia el alimento y el agua que necesita para 24 horas.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Create Food and Water",
+      "recharge": null,
+      "slug": "create-food-and-water",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Lawful Neutral",
+  "condition_immunities": [
+    "prone"
+  ],
+  "cr": 3.0,
+  "creature_size": "medium",
+  "creature_type": "aberration",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Contemplador menor con cuatro ojos en ped\u00fanculos, tra\u00eddo de otro plano para custodiar un tesoro. Cumple su encargo al pie de la letra y a veces acepta conversar.",
+  "hp": 39,
+  "hp_dice": "6d8 + 12",
+  "lair_actions": [],
+  "languages": [
+    "habla de las profundidades",
+    "infracom\u00fan",
+    "telepat\u00eda 120 pies"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 30,
+    "hover": true,
+    "swim": null,
+    "walk": 0
+  },
+  "name": "Spectator",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 120,
+    "passive_perception": 16,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 6,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "spectator",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Cuando supera la salvaci\u00f3n contra un conjuro o un ataque de conjuro lo falla, puede desviar ese conjuro hacia otra criatura que vea a 30 pies o menos, incluido quien lo lanz\u00f3. El nuevo objetivo hace su propia salvaci\u00f3n, o se repite la tirada de ataque contra \u00e9l.",
+      "kind": "reaction",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Spell Reflection",
+      "recharge": null,
+      "slug": "spell-reflection",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

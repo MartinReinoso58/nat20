@@ -1,0 +1,57 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "+5 pies de velocidad, y velocidades de trepar y nadar iguales a la de caminar. Pide haber elegido Explorador diestro.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "",
+  "name": "Explorador diestro: errante (Roving)",
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.attributes.movement.walk",
+          "mode": 2,
+          "priority": null,
+          "value": "5"
+        },
+        {
+          "key": "system.attributes.movement.climb",
+          "mode": 4,
+          "priority": null,
+          "value": "@attributes.movement.walk"
+        },
+        {
+          "key": "system.attributes.movement.swim",
+          "mode": 4,
+          "priority": null,
+          "value": "@attributes.movement.walk"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "nat20deftexplore",
+      "name": "Explorador diestro: errante (Roving)",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "deft-explorer-roving-tce",
+  "source_slug": "ranger",
+  "uses": null
+}

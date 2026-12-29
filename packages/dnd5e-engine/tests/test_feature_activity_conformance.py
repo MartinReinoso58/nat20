@@ -66,7 +66,7 @@ HERO = "char:hero"
 FOE = "mon:foe"
 LEVELS = range(1, 21)
 CANONICAL = Path(__file__).resolve().parents[2] / "dnd5e-srd-data/src/dnd5e_srd_data/canonical"
-BACKLOG = (Path(__file__).resolve().parents[3] / "BACKLOG.md").read_text()
+BACKLOG = (Path(__file__).resolve().parents[3] / "BACKLOG.md").read_text(encoding="utf-8")
 # Every modifier differs, so a value read from the wrong ability shows:
 # STR -1, DEX +1, CON +2, INT +0, WIS +3, CHA +1 (CHA 12 gives +1 too, so 13).
 SCORES = AbilityScores(
@@ -1619,3 +1619,27 @@ def test_each_attack_action_holds_its_own_exhalation() -> None:
     assert not [e for e in live.event_log if isinstance(e, CastFailed)]
     assert _counter(live, "breath-weapon") == 3
     assert sum(isinstance(e, SaveRolled) for e in live.event_log) == 3
+
+
+def test_a_subclass_trait_choice_is_accepted_from_its_level() -> None:
+    """Draconic Sorcery's Elemental Affinity (sorcerer 6) picks a damage
+    resistance like the Dragonborn's ancestry: accepted from level 6 only."""
+    from dnd5e_srd_data.loader import BundledAssetLoader
+
+    from dnd5e_engine import derive_sheet, make_build_spec
+
+    loader = BundledAssetLoader(edition="2024")
+
+    def sheet(level: int) -> Any:
+        spec = make_build_spec(
+            species_slug="human",
+            class_slug="sorcerer",
+            level=level,
+            subclass_slug="draconic",
+            selected_choices=("dr:fire",),
+        )
+        return derive_sheet(spec, loader=loader)
+
+    assert "fire" in sheet(6).damage_resistances
+    with pytest.raises(ValueError, match="not a trait choice"):
+        sheet(5)

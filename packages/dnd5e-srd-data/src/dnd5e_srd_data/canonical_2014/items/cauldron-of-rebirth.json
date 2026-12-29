@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a druid or warlock",
   "cost_gp": null,
-  "description": "Foco de druida y brujo. Prepara una poci\u00f3n de curaci\u00f3n superior una vez por d\u00eda y puede revivir a un muerto con revivir los muertos.",
+  "description": "Foco de druida y brujo. Prepara una poci\u00f3n de curaci\u00f3n mayor tras cada descanso largo y puede revivir a un muerto cada 7 d\u00edas.",
   "item_kind": "magic_item",
   "name": "Cauldron of Rebirth (Caldero del renacer)",
   "passive_effects": [],

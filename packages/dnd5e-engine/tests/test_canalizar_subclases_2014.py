@@ -115,10 +115,17 @@ def test_voto_de_enemistad_da_ventaja_y_es_accion_adicional() -> None:
     assert events(live, AttackRolled)[-1].advantage == "advantage"
 
 
-def test_presencia_conquistadora_asusta() -> None:
+@pytest.mark.parametrize(
+    ("subclase", "opcion"),
+    [
+        ("oath-of-conquest", "oath-of-conquest-conquering-presence"),
+        ("oathbreaker", "oathbreaker-dreadful-aspect"),
+    ],
+)
+def test_presencia_conquistadora_y_aspecto_aterrador_asustan(subclase: str, opcion: str) -> None:
     for seed in range(20):
-        handle, live = start([_heroe("paladin", "oath-of-conquest")], seed=seed)
-        _usar(handle, "oath-of-conquest-conquering-presence")
+        handle, live = start([_heroe("paladin", subclase)], seed=seed)
+        _usar(handle, opcion)
         [save] = events(live, SaveRolled)
         if not save.succeeded:
             assert "frightened" in _estados(live)

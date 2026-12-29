@@ -465,10 +465,10 @@
   "movement": {
     "burrow": 0,
     "climb": 0,
-    "fly": 0,
-    "hover": false,
+    "fly": 50,
+    "hover": true,
     "swim": 0,
-    "walk": 30
+    "walk": 0
   },
   "name": "Will-o'-Wisp",
   "proficiency_bonus": 2,

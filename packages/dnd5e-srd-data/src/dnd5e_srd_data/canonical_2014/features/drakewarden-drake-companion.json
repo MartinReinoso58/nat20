@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Acci\u00f3n: invoc\u00e1s tu draco (Peque\u00f1o, CA 14 + BC, PG 5 + 5 \u00d7 nivel de explorador, mordisco +3 + BC por 1d6 + BC perforante; reacci\u00f3n Golpes imbuidos: +1d6 de su Esencia a un aliado a 30 pies que acierte). Eleg\u00eds su Esencia: \u00e1cido, fr\u00edo, fuego, rel\u00e1mpago o veneno (inmunidad). Act\u00faa tras vos; solo Esquiva salvo que le ordenes con acci\u00f3n adicional. 1/desc. largo, o gastando un espacio.",
+  "entry_kind": "feature",
+  "feature_type": "subclass_feature",
+  "foundry_id": "",
+  "name": "Compa\u00f1ero draco",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "drakewarden-drake-companion",
+  "source_slug": "drakewarden",
+  "uses": {
+    "max": "1",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

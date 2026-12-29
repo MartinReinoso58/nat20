@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Sab\u00e9s si hay celestiales o infernales a 30 pies y d\u00f3nde. Al terminar un descanso largo guard\u00e1s el conjuro de un dios (CD 13). 3 cargas (1d3 al amanecer), 1 por lanzamiento. Athreos: protecci\u00f3n contra el bien y el mal; Ephara: santuario; Erebos: infligir heridas; Heliod: saeta guiada; Iroas: hero\u00edsmo; Karametra: bayas nutritivas; Keranos: castigo atronador; Klothys: enmara\u00f1ar; Kruphix: susurros disonantes; Mogis: reprensi\u00f3n infernal; Nylea: fuego fe\u00e9rico; Pharika: restablecimiento menor; Phenax: hechizar persona; Purphoros: castigo abrasador; Thassa: identificar.",
+  "item_kind": "magic_item",
+  "name": "Yelmo de los dioses (Helm of the Gods)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Odiseas m\u00edticas de Theros",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "rare",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Odiseas m\u00edticas de Theros.",
+    "requires_user_decision": false
+  },
+  "slug": "helm-of-the-gods",
+  "uses": null,
+  "weight": 0.0
+}

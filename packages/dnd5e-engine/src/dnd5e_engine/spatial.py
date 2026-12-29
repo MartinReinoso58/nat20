@@ -8,6 +8,7 @@ the backend: a ``GridScene`` of ``"col,row"`` cells under Chebyshev distance.
 
 from __future__ import annotations
 
+import copy
 import heapq
 import math
 from collections import deque
@@ -231,6 +232,8 @@ class GridTopology:
         self._build_wall_index()
         self._cover_cells: dict[str, str] = dict(scene.cover_cells)
         self._difficult: set[str] = set(scene.difficult_terrain_cells)
+        self._crawling = False
+        self._dragging = False
         self._lighting: dict[str, LightLevel] = dict(scene.lighting)
         self._default_lighting: LightLevel = scene.default_lighting
         self._obscurement: dict[str, Obscurement] = dict(scene.obscurement_cells)
@@ -350,8 +353,23 @@ class GridTopology:
             return None
         cost = self._cell_size_ft
         if b in self._difficult:
-            cost *= 2
-        return cost
+            cost += self._cell_size_ft
+        if self._crawling:
+            cost += self._cell_size_ft
+        return cost * 2 if self._dragging else cost
+
+    def for_mover(
+        self, *, occupied: Collection[str], crawling: bool, dragging: bool
+    ) -> GridTopology:
+        """La misma grilla con los costes de paso de UNA criatura en 2014: el
+        espacio de otra criatura es terreno difícil (no se acumula con el del
+        suelo), arrastrarse cuesta 1 pie extra por pie, y llevar a una criatura
+        agarrada reduce la velocidad a la mitad (cada paso cuesta el doble)."""
+        grid = copy.copy(self)
+        grid._difficult = self._difficult | set(occupied)
+        grid._crawling = crawling
+        grid._dragging = dragging
+        return grid
 
     def within_range(self, caster: str, target: str, range_ft: int) -> bool:
         dist = self._chebyshev(caster, target)

@@ -31,6 +31,7 @@ from dnd5e_srd_data.schema.monster import MonsterTraitMechanic
 from dnd5e_engine.activities.actor_stats import save_modifier
 from dnd5e_engine.activities.d20 import AdvantageSources, roll_d20_test
 from dnd5e_engine.events import DamageApplied, DamageType, SaveRolled
+from dnd5e_engine.lib_loader import is_2014
 
 if TYPE_CHECKING:
     from dnd5e_engine.activities.context import ActivityResolutionContext
@@ -50,7 +51,11 @@ _PHYSICAL_TYPES: Final[frozenset[str]] = frozenset({"bludgeoning", "piercing", "
 
 
 def _effective_resistances(
-    target: Combatant, sidecar: dict[str, list[str]], *, magical: bool
+    target: Combatant,
+    sidecar: dict[str, list[str]],
+    *,
+    magical: bool,
+    material: str | None = None,
 ) -> set[str]:
     """Static ``Combatant.damage_resistances`` + sidecar (effect-granted)
     resistances, minus the B/P/S entries a magical source overcomes.
@@ -73,9 +78,37 @@ def _effective_resistances(
     static_resistances = set(target.damage_resistances)
     sidecar_resistances = set(sidecar.get("resistances", ()))
     effect_granted = sidecar_resistances - static_resistances
-    if magical and target.physical_resistances_nonmagical_only:
+    overcomes = magical or _material_overcomes(target, material)
+    if overcomes and target.physical_resistances_nonmagical_only:
         static_resistances -= _PHYSICAL_TYPES
     return static_resistances | effect_granted
+
+
+def _material_overcomes(target: Combatant, material: str | None) -> bool:
+    """PHB/MM 2014: un arma plateada o de adamantina supera las defensas
+    físicas de las criaturas cuyo perfil la nombra
+    (``Combatant.physical_defense_materials``)."""
+    return material is not None and material in target.physical_defense_materials
+
+
+def _effective_immunities(
+    target: Combatant,
+    sidecar: dict[str, list[str]],
+    *,
+    magical: bool,
+    material: str | None = None,
+) -> set[str]:
+    """Las inmunidades del perfil más las que dan los efectos. MM 2014: la
+    inmunidad "contra ataques no mágicos" (``physical_immunities_nonmagical_
+    only``) no vale contra un arma mágica, un conjuro o el material indicado;
+    las que da un efecto son siempre incondicionales."""
+    static = set(target.damage_immunities)
+    granted = set(sidecar.get("immunities", ())) - static
+    if target.physical_immunities_nonmagical_only and (
+        magical or _material_overcomes(target, material)
+    ):
+        static -= _PHYSICAL_TYPES
+    return static | granted
 
 
 def apply_damage(
@@ -87,6 +120,7 @@ def apply_damage(
     source_id: str | None = None,
     is_crit: bool = False,
     knock_out: bool = False,
+    material: str | None = None,
 ) -> int:
     """Apply a per-damage-type rolled amount to ``target`` and emit one
     ``DamageApplied`` per valid type.
@@ -114,6 +148,14 @@ def apply_damage(
     the orchestrator's fold leaves a creature it would have dropped at 1 Hit
     Point, Unconscious.
 
+    ``material`` — ``"silvered"`` or ``"adamantine"``, the attacking weapon's
+    special material (PHB 2014), for the stat blocks whose physical defenses
+    it overcomes (``Combatant.physical_defense_materials``).
+
+    PHB 2014 — a hit with several damage types is ONE damage: Undead Fortitude,
+    ``is_overkill`` and (through ``DamageApplied._more_parts``) concentration,
+    dropping to 0 Hit Points and instant death read the sum of its parts.
+
     Returns the TOTAL final (post-modifier) amount actually dealt across every
     valid type — Vex: "hit a creature ... and deal damage to the
     creature" needs the AFTER-immunity total (a damage-immune target dealt 0
@@ -121,11 +163,12 @@ def apply_damage(
     Existing callers that ignore the return are unaffected.
     """
     sidecar = ctx.passive_damage_modifiers.get(target.entity_id, {})
-    resistances = _effective_resistances(target, sidecar, magical=magical)
-    immunities = set(target.damage_immunities) | set(sidecar.get("immunities", ()))
+    resistances = _effective_resistances(target, sidecar, magical=magical, material=material)
+    immunities = _effective_immunities(target, sidecar, magical=magical, material=material)
     vulnerabilities = set(sidecar.get("vulnerabilities", ()))
 
     total_dealt = 0
+    finals: list[tuple[DamageType, int]] = []
     for damage_type_str, amount in rolled_by_type.items():
         if damage_type_str not in _SRD_DAMAGE_TYPES:
             _LOGGER.warning(
@@ -135,9 +178,24 @@ def apply_damage(
             )
             continue
         srd_type = cast(DamageType, damage_type_str)
-        final_amount = _apply_modifiers(amount, srd_type, resistances, immunities, vulnerabilities)
+        # Un dado bajo con modificador negativo (1d4 - 2) no puede curar: el
+        # daño nunca baja de 0.
+        final_amount = _apply_modifiers(
+            max(0, amount), srd_type, resistances, immunities, vulnerabilities
+        )
+        finals.append((srd_type, final_amount))
+
+    one_hit = is_2014()
+    hit_total = sum(amount for _, amount in finals)
+    hit_has_radiant = any(kind == "radiant" and amount > 0 for kind, amount in finals)
+    for index, (srd_type, final_amount) in enumerate(finals):
         total_dealt += final_amount
-        is_overkill = final_amount > target.hp_current
+        last = index == len(finals) - 1
+        # PHB 2014: el golpe entero cuenta como un solo daño (con la última
+        # parte); 2024 sigue tratando cada tipo por separado.
+        judged = hit_total if one_hit else final_amount
+        is_radiant = hit_has_radiant if one_hit else srd_type == "radiant"
+        is_overkill = (total_dealt if one_hit else final_amount) > target.hp_current
         # C18 §Monster action economy — SRD 5.2 stat-block trait "Undead
         # Fortitude": "If damage reduces the [monster] to 0 Hit Points, it
         # makes a Constitution saving throw (DC 5 plus the damage taken)
@@ -149,16 +207,17 @@ def apply_damage(
         # narration is "took 12 damage but held on"); only ``is_overkill``
         # and ``target.hp_current`` reflect the trait's save.
         if (
-            final_amount >= target.hp_current
+            (last or not one_hit)
+            and judged >= target.hp_current
             and MonsterTraitMechanic.UNDEAD_FORTITUDE in target.trait_mechanics
-            and srd_type != "radiant"
+            and not is_radiant
             and not is_crit
             # A pulled blow reduces the creature to 1 Hit Point "instead" of
             # 0, so the trait's trigger never happens and no die is drawn; a
             # creature the blow cannot knock out still drops to 0.
             and not (knock_out and target.entity_id not in ctx.knock_out_exempt_ids)
         ):
-            dc = 5 + final_amount
+            dc = 5 + judged
             roll = roll_d20_test(ctx.rng, save_modifier(target, "con").total, AdvantageSources())
             succeeded = roll.total >= dc
             ctx.event_emitter(
@@ -187,17 +246,18 @@ def apply_damage(
                 # emitter call synchronously re-enters the orchestrator's
                 # fold for THIS exact event.
                 ctx.undead_fortitude_holds[target.entity_id] = True
-        ctx.event_emitter(
-            DamageApplied(
-                target_id=target.entity_id,
-                amount=final_amount,
-                damage_type=srd_type,
-                is_overkill=is_overkill,
-                source_id=source_id,
-                is_crit=is_crit,
-                knock_out=knock_out,
-            )
+        event = DamageApplied(
+            target_id=target.entity_id,
+            amount=final_amount,
+            damage_type=srd_type,
+            is_overkill=is_overkill,
+            source_id=source_id,
+            is_crit=is_crit,
+            knock_out=knock_out,
         )
+        if one_hit and not last:
+            event._more_parts = True
+        ctx.event_emitter(event)
     return total_dealt
 
 

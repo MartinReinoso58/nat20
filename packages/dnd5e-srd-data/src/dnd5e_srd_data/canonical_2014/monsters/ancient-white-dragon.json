@@ -1059,7 +1059,7 @@
   ],
   "legendary_resistance_uses": 3,
   "movement": {
-    "burrow": 30,
+    "burrow": 40,
     "climb": 0,
     "fly": 80,
     "hover": false,

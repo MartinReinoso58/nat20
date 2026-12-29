@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a wizard",
   "cost_gp": null,
-  "description": "Artefacto de Vecna. Sirve de libro de conjuros; una vez por d\u00eda lanzas un conjuro del tomo sin gastar espacio.",
+  "description": "Sirve de libro de conjuros y foco; una vez por d\u00eda, como acci\u00f3n adicional, lanzas un conjuro del tomo sin gastar espacio.",
   "item_kind": "magic_item",
   "name": "Tome of the Stilled Tongue (Tomo de la lengua detenida)",
   "passive_effects": [],
@@ -16,7 +16,7 @@
       "5.1"
     ]
   },
-  "rarity": "artifact",
+  "rarity": "legendary",
   "requires_attunement": true,
   "review": {
     "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Gu\u00eda del Dungeon Master (2014).",

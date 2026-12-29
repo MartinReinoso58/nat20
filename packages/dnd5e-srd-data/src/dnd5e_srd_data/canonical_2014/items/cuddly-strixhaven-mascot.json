@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": null,
+  "cost_gp": null,
+  "description": "Peluche que se queda pegado a tu brazo u hombro 1 hora. Al salvar contra asustado pod\u00e9s darte ventaja; si salv\u00e1s, no lo us\u00e1s as\u00ed hasta un descanso largo.",
+  "item_kind": "magic_item",
+  "name": "Adorable mascota de Strixhaven (Cuddly Strixhaven Mascot)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "common",
+  "requires_attunement": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "slug": "cuddly-strixhaven-mascot",
+  "uses": null,
+  "weight": 0.0
+}

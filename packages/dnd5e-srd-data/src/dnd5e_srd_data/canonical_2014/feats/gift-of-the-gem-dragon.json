@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "+1 INT, SAB o CAR. Represalia telequin\u00e9tica (reacci\u00f3n cuando te da\u00f1a una criatura a 10 pies): FUE contra 8 + BC + la caracter\u00edstica subida, 2d8 de fuerza y empujada 10 pies (mitad y sin empuje si salva). Usos: tu BC por descanso largo.",
+  "entry_kind": "feat",
+  "name": "Don del drag\u00f3n gema (Gift of the Gem Dragon)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "gift-of-the-gem-dragon"
+}

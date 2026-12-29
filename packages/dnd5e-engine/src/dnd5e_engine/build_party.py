@@ -61,7 +61,9 @@ def build_party_member(
         class_slug=build_spec.class_slug,
         classes=dict(build_spec.classes),
         subclass_slug=build_spec.subclass_slug,
+        extra_subclass_slugs=build_spec.extra_subclass_slugs,
         species_slug=build_spec.species_slug,
+        creature_size=sheet.size,
         base_speed=sheet.base_speed if instance.base_speed is None else instance.base_speed,
         equipment=build_spec.equipment,
         attuned_items=build_spec.attuned_items,
@@ -77,6 +79,7 @@ def build_party_member(
         skill_proficiencies=tuple(sorted(sheet.skill_proficiencies)),
         skill_expertise=tuple(sorted(sheet.skill_expertise)),
         weapon_proficiencies=tuple(sorted(sheet.weapon_proficiencies)),
+        untrained_armor=sheet.untrained_armor,
     )
     if instance.attack_bonus is not None:
         # model_copy marks the field as set (pydantic 2.13), which keeps the C15

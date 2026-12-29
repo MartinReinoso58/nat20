@@ -801,6 +801,12 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "stroke-of-luck"
+    },
+    {
+      "level": 3,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "steady-aim-tce"
     }
   ],
   "hit_die": "d8",

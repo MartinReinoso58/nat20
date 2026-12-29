@@ -2,9 +2,10 @@
 Espada y Eberron.
 
 En 2014 el trasfondo da competencias (habilidades, herramientas, idiomas) y un
-rasgo narrativo; no sube características ni da una dote (eso es de 2024). Las
-habilidades "a elección" se anotan en la descripción y se fija la opción más
-común. Descripciones con palabras propias, solo mecánicas.
+rasgo narrativo; no sube características ni da una dote (eso es de 2024). Lo que
+el libro deja elegir va en ``elecciones`` (``Background.proficiency_choices``).
+El equipo inicial está en ``equipo_trasfondos``. Descripciones con palabras
+propias, solo mecánicas.
 
 Ejecutar desde ``packages/dnd5e-srd-data``:
 ``python -m tools.contenido_2014.trasfondos``.
@@ -15,7 +16,9 @@ from __future__ import annotations
 import json
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Any
 
+from tools.contenido_2014 import equipo_trasfondos as equipo
 from tools.contenido_2014.base import CANONICAL_2014, _provenance, _review
 
 PHB = "Manual del Jugador (2014)"
@@ -33,7 +36,47 @@ class Trasfondo:
     tools: list[str] = field(default_factory=list)
     idiomas_a_eleccion: int = 0
     notas: str = ""
+    # Los trasfondos de Strixhaven sí dan una dote (Iniciado de Strixhaven).
+    dote: str = ""
+    # Competencias a elección: (cantidad, claves de Foundry).
+    elecciones: list[tuple[int, list[str]]] = field(default_factory=list)
+    # Agente de casa: cada casa da sus dos herramientas.
+    casas: dict[str, list[str]] = field(default_factory=dict)
 
+
+#: Las habilidades de Inteligencia, Sabiduría y Carisma.
+_MENTALES = [
+    "arc",
+    "his",
+    "inv",
+    "nat",
+    "rel",
+    "ani",
+    "ins",
+    "med",
+    "prc",
+    "sur",
+    "dec",
+    "itm",
+    "prf",
+    "per",
+]
+
+CASAS = {
+    "Cannith": ["art:alchemist", "art:tinker"],
+    "Deneith": ["game:*", "vehicle:land"],
+    "Ghallanda": ["art:brewer", "art:cook"],
+    "Jorasco": ["art:alchemist", "herb"],
+    "Kundarak": ["thief", "art:tinker"],
+    "Lyrandar": ["navg", "vehicle:air", "vehicle:water"],
+    "Medani": ["disg", "thief"],
+    "Orien": ["game:*", "vehicle:land"],
+    "Phiarlan": ["disg", "music:*"],
+    "Sivis": ["art:calligrapher", "forg"],
+    "Tharashk": ["game:*", "thief"],
+    "Thuranni": ["music:*", "pois"],
+    "Vadalis": ["herb", "vehicle:land"],
+}
 
 TRASFONDOS = [
     # ── Manual del Jugador ──────────────────────────────────────────────────
@@ -85,8 +128,9 @@ TRASFONDOS = [
         PHB,
         ["ins", "per"],
         "Membresía del gremio: el gremio te aloja y te respalda. Variante: Mercader gremial.",
-        tools=["art:*"],
         idiomas_a_eleccion=1,
+        elecciones=[(1, ["tool:art:*", "tool:navg", "languages:*"])],
+        notas="El artesano es competente con unas herramientas de artesano. El mercader gremial puede cambiarlas por herramientas de navegante o un idioma más, y empezar con una mula y una carreta en lugar de las herramientas.",  # noqa: E501
     ),
     Trasfondo(
         "hermit",
@@ -172,10 +216,10 @@ TRASFONDOS = [
         "cloistered-scholar",
         "Cloistered Scholar (Erudito enclaustrado)",
         SCAG,
-        ["his", "arc"],
+        ["his"],
         "Acceso a la biblioteca: tenés acceso libre a la biblioteca de tu institución.",
         idiomas_a_eleccion=2,
-        notas="Segunda habilidad a elegir entre Arcanos, Naturaleza y Religión.",
+        elecciones=[(1, ["skills:arc", "skills:nat", "skills:rel"])],
     ),
     Trasfondo(
         "courtier",
@@ -189,10 +233,10 @@ TRASFONDOS = [
         "faction-agent",
         "Faction Agent (Agente de facción)",
         SCAG,
-        ["ins", "per"],
+        ["ins"],
         "Refugio seguro: los agentes de tu facción te dan apoyo y alojamiento.",
         idiomas_a_eleccion=2,
-        notas="Segunda habilidad a elegir entre las de INT, SAB o CAR.",
+        elecciones=[(1, [f"skills:{c}" for c in _MENTALES])],
     ),
     Trasfondo(
         "far-traveler",
@@ -200,31 +244,32 @@ TRASFONDOS = [
         SCAG,
         ["ins", "prc"],
         "Todos los ojos sobre ti: tu origen exótico atrae curiosidad e invitaciones.",
-        tools=["music:*"],
         idiomas_a_eleccion=1,
-        notas="Herramienta: un instrumento musical o un juego.",
+        elecciones=[(1, ["tool:game:*", "tool:music:*"])],
     ),
     Trasfondo(
         "inheritor",
         "Inheritor (Heredero)",
         SCAG,
-        ["sur", "arc"],
+        ["sur"],
         "Herencia: tenés un objeto o conocimiento heredado de gran valor.",
-        tools=["game:*"],
         idiomas_a_eleccion=1,
-        notas="Segunda habilidad entre Arcanos, Historia y Religión; herramienta: un "
-        "juego o un instrumento.",
+        elecciones=[
+            (1, ["skills:arc", "skills:his", "skills:rel"]),
+            (1, ["tool:game:*", "tool:music:*"]),
+        ],
     ),
     Trasfondo(
         "knight-of-the-order",
         "Knight of the Order (Caballero de la orden)",
         SCAG,
-        ["per", "rel"],
+        ["per"],
         "Servicio de caballero: tu orden y sus aliados te dan alojamiento y ayuda.",
-        tools=["game:*"],
         idiomas_a_eleccion=1,
-        notas="Segunda habilidad entre Arcanos, Historia, Naturaleza y Religión; "
-        "herramienta: un juego o un instrumento.",
+        elecciones=[
+            (1, ["skills:arc", "skills:his", "skills:nat", "skills:rel"]),
+            (1, ["tool:game:*", "tool:music:*"]),
+        ],
     ),
     Trasfondo(
         "mercenary-veteran",
@@ -238,11 +283,12 @@ TRASFONDOS = [
         "urban-bounty-hunter",
         "Urban Bounty Hunter (Cazarrecompensas urbano)",
         SCAG,
-        ["ins", "ste"],
+        [],
         "Contacto oculto: tenés acceso a un contacto en los bajos fondos o en la alta sociedad.",
-        tools=["game:*", "thief"],
-        notas="Dos habilidades entre Engaño, Perspicacia, Persuasión y Sigilo; dos "
-        "herramientas entre juego, instrumento y herramientas de ladrón.",
+        elecciones=[
+            (2, ["skills:dec", "skills:ins", "skills:per", "skills:ste"]),
+            (2, ["tool:game:*", "tool:music:*", "tool:thief"]),
+        ],
     ),
     Trasfondo(
         "uthgardt-tribe-member",
@@ -250,9 +296,8 @@ TRASFONDOS = [
         SCAG,
         ["ath", "sur"],
         "Herencia uthgardt: conocés bien la naturaleza del Norte y las tribus te reciben.",
-        tools=["music:*"],
         idiomas_a_eleccion=1,
-        notas="Herramienta: un instrumento o unas herramientas de artesano.",
+        elecciones=[(1, ["tool:music:*", "tool:art:*"])],
     ),
     Trasfondo(
         "waterdhavian-noble",
@@ -260,9 +305,8 @@ TRASFONDOS = [
         SCAG,
         ["his", "per"],
         "Comodidades del hogar: en Aguas Profundas y alrededores te reciben como noble.",
-        tools=["game:*"],
         idiomas_a_eleccion=1,
-        notas="Herramienta: un juego o un instrumento.",
+        elecciones=[(1, ["tool:game:*", "tool:music:*"])],
     ),
     # ── Eberron ──────────────────────────────────────────────────────────────
     Trasfondo(
@@ -271,8 +315,7 @@ TRASFONDOS = [
         EBERRON,
         ["inv", "per"],
         "Contactos de la casa: tu casa con marca de dragón te da recursos y ayuda.",
-        tools=["art:*"],
-        notas="Dos herramientas según la casa a la que servís.",
+        casas=CASAS,
     ),
 ]
 
@@ -298,16 +341,61 @@ _SKILL_NAMES = {
 }
 
 
+_TOOL_NAMES = {
+    "tool:game:*": "un juego",
+    "tool:music:*": "un instrumento musical",
+    "tool:art:*": "unas herramientas de artesano",
+    "tool:thief": "herramientas de ladrón",
+}
+
+
+def _a_elegir(t: Trasfondo, prefijo: str) -> list[str]:
+    """«una a elección entre Arcanos, Naturaleza o Religión»."""
+    textos = []
+    for n, pool in t.elecciones:
+        if not pool[0].startswith(prefijo):
+            continue
+        cuantas = "dos" if n == 2 else "una"
+        if len(pool) > 6:
+            textos.append(f"{cuantas} a elección de INT, SAB o CAR")
+            continue
+        nombres = [
+            _SKILL_NAMES[p.removeprefix(prefijo)] if prefijo == "skills:" else _TOOL_NAMES[p]
+            for p in pool
+            if p in _TOOL_NAMES or prefijo == "skills:"
+        ]
+        textos.append(f"{cuantas} a elección entre {', '.join(nombres[:-1])} o {nombres[-1]}")
+    return textos
+
+
+def _elecciones(t: Trasfondo) -> list[dict[str, Any]]:
+    out: list[dict[str, Any]] = [{"count": n, "pool": pool} for n, pool in t.elecciones]
+    if t.casas:
+        opciones = [
+            {"name": casa, "tools": [f"tool:{h}" for h in herr]} for casa, herr in t.casas.items()
+        ]
+        out.append({"count": 1, "options": opciones})
+    return out
+
+
 def _descripcion(t: Trasfondo) -> str:
-    partes = [
-        "Habilidades: " + ", ".join(_SKILL_NAMES[s] for s in t.skills) + ".",
-    ]
+    fijas = [_SKILL_NAMES[s] for s in t.skills]
+    partes = ["Habilidades: " + ", ".join([*fijas, *_a_elegir(t, "skills:")]) + "."]
+    herramientas = _a_elegir(t, "tool:")
+    if herramientas and t.slug != "guild-artisan":
+        partes.append("Herramientas: " + ", ".join(herramientas) + ".")
+    if t.casas:
+        partes.append("Herramientas: dos, según la casa a la que servís.")
     if t.idiomas_a_eleccion:
         partes.append(f"Idiomas: {t.idiomas_a_eleccion} a elección.")
     partes.append(f"Rasgo: {t.rasgo}")
     if t.notas:
         partes.append(t.notas)
-    partes.append("En 2014 el trasfondo no sube características ni da dote.")
+    partes.append(f"Equipo: {equipo.frase(t.slug)}.")
+    if t.dote:
+        partes.append("No sube características; da la dote indicada.")
+    else:
+        partes.append("En 2014 el trasfondo no sube características ni da dote.")
     return "\n\n".join(partes)
 
 
@@ -326,8 +414,11 @@ def escribir_trasfondos(trasfondos: list[Trasfondo]) -> list[Path]:
                 "ability_options": {"options": [], "cap": 0, "points": 0},
                 "skill_proficiencies": t.skills,
                 "tool_proficiencies": t.tools,
+                "proficiency_choices": _elecciones(t),
+                "starting_equipment": equipo.entradas(t.slug),
+                "wealth": equipo.oro(t.slug),
                 "languages": [],
-                "starting_feat_slug": "",
+                "starting_feat_slug": t.dote,
                 "provenance": _provenance(t.libro),
                 "review": _review(t.libro),
             }

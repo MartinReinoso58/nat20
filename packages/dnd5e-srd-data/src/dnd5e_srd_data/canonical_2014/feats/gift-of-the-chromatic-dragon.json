@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Impregnaci\u00f3n crom\u00e1tica (acci\u00f3n adicional, 1/desc. largo): un arma sencilla o marcial hace +1d4 de \u00e1cido, fr\u00edo, fuego, rel\u00e1mpago o veneno durante 1 minuto. Resistencia reactiva (reacci\u00f3n al recibir uno de esos da\u00f1os): resistencia a ese da\u00f1o; usos: tu BC por descanso largo.",
+  "entry_kind": "feat",
+  "name": "Don del drag\u00f3n crom\u00e1tico (Gift of the Chromatic Dragon)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:El tesoro de los dragones de Fizban",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde El tesoro de los dragones de Fizban.",
+    "requires_user_decision": false
+  },
+  "slug": "gift-of-the-chromatic-dragon"
+}

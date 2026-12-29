@@ -1,0 +1,28 @@
+{
+  "activities": [],
+  "attunement_constraint": "by a spellcaster",
+  "cost_gp": null,
+  "description": "3 cargas (recupera 1d3 al amanecer). Con el tomo en la mano, gast\u00e1s 1 carga para sumar 1d4 a una prueba de Naturaleza o Supervivencia despu\u00e9s de tirar. Si lo estudi\u00e1s al terminar un descanso largo, eleg\u00eds un conjuro de nivel 1 de la lista de druida o mago y pod\u00e9s lanzarlo una vez sin espacio antes del pr\u00f3ximo descanso largo (INT, SAB o CAR a elecci\u00f3n).",
+  "item_kind": "magic_item",
+  "name": "Manual de Flosmarcitus (Witherbloom Primer)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "rarity": "uncommon",
+  "requires_attunement": true,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "slug": "witherbloom-primer",
+  "uses": null,
+  "weight": 0.0
+}

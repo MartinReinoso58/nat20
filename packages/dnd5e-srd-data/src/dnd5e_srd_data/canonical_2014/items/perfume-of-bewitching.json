@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": null,
   "cost_gp": null,
-  "description": "Ventaja en Carisma contra humanoides a 5 pies durante 1 hora.",
+  "description": "Durante 1 hora, ventaja en Carisma con humanoides de valor de desaf\u00edo 1 o menor.",
   "item_kind": "magic_item",
   "name": "Perfume of Bewitching (Perfume de embrujo)",
   "passive_effects": [],

@@ -334,6 +334,17 @@
       "recharge": null,
       "slug": "innate-spellcasting",
       "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Recibe el doble de da\u00f1o perforante cuando el arma es m\u00e1gica y quien la empu\u00f1a es una criatura de alineamiento bueno.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Vulnerabilidad al da\u00f1o perforante",
+      "recharge": null,
+      "slug": "vulnerabilidad-perforante",
+      "uses_per_day": null
     }
   ],
   "spellcasting_ability": null

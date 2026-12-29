@@ -65,10 +65,19 @@ SUBCLASES = [
                 "disciple-of-the-elements",
                 "Disciple of the Elements (Discípulo de los elementos)",
                 3,
-                "Sintonía elemental y una disciplina elemental más a elección; aprende otra en "
-                "los niveles 6, 11 y 17 y puede cambiar una al subir. CD de las disciplinas: "
-                "8 + competencia + SAB. Máximo de ki por disciplina: 2 (nivel 5), 3 (9), 4 (13), "
-                "5 (17).",
+                "Armonía con los elementos y una disciplina elemental más a elección; aprende "
+                "otra en los niveles 6, 11 y 17 y puede cambiar una al subir. CD de las "
+                "disciplinas: 8 + competencia + SAB. Desde nivel 5 puede subir el nivel de un "
+                "conjuro con ki; máximo por conjuro, con su costo: 3 (nivel 5), 4 (9), 5 (13), "
+                "6 (17).",
+            ),
+            Rasgo(
+                "discipline-elemental-attunement",
+                "Elemental Attunement (Armonía con los elementos)",
+                3,
+                "Acción: un efecto elemental menor e inofensivo a 30 pies (chispas, brisa, "
+                "prender o apagar una llama, enfriar o calentar 1 libra, dar forma a 1 pie "
+                "cúbico).",
             ),
             Rasgo(
                 "elemental-discipline-6",
@@ -285,9 +294,8 @@ SUBCLASES = [
                 "Flurry of Healing and Harm (Ráfaga de sanación y daño)",
                 11,
                 "Cada golpe de Ráfaga puede reemplazarse por Mano sanadora sin ki. Mano dañina "
-                "con un golpe de Ráfaga no gasta ki, una vez por turno; usos sin ki = SAB por "
-                "descanso largo.",
-                uses=uses("max(1,@abilities.wis.mod)"),
+                "con un golpe de Ráfaga no gasta ki y sigue siendo una vez por turno. Sin "
+                "límite de usos.",
             ),
             Rasgo(
                 "hand-of-ultimate-mercy",

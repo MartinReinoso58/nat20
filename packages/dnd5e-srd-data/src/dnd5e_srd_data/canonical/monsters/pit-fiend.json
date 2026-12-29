@@ -272,7 +272,9 @@
             "value": null
           },
           "save": {
-            "ability": [],
+            "ability": [
+              "con"
+            ],
             "dc": {
               "calculation": "cha",
               "formula": "8 + @mod + @prof"
@@ -1048,7 +1050,7 @@
     ]
   },
   "review": {
-    "known_divergence": null,
+    "known_divergence": "Foundry deja vac\u00eda la caracter\u00edstica de la salvaci\u00f3n del Mordisco; el SRD 5.2 dice Constituci\u00f3n.",
     "requires_user_decision": false
   },
   "saving_throws": {

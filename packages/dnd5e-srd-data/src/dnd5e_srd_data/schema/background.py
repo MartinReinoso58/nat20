@@ -25,7 +25,14 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, NonNegativeInt, field_serializer
+from pydantic import (
+    BaseModel,
+    Field,
+    NonNegativeInt,
+    SerializerFunctionWrapHandler,
+    field_serializer,
+    model_serializer,
+)
 
 from dnd5e_srd_data.schema.common import Provenance, ReviewState
 
@@ -65,6 +72,12 @@ class Background(BaseModel):
     """Foundry tool keys (``art:calligrapher``, ``thief``, ``game:*`` …) from
     the proficiency ``Trait`` advancement's ``tool:<...>`` grants — both fixed
     grants and ``game:*``-style player choices. Source order preserved."""
+    proficiency_choices: list[dict[str, Any]] = Field(default_factory=list)
+    """2014 backgrounds that let the player pick a proficiency: each entry is
+    ``{"count": n, "pool": [...]}`` as in a ``Trait`` advancement's ``choices``
+    (``skills:arc``, ``tool:game:*``, ``languages:*``), or ``{"count": 1,
+    "options": [{"name", "tools"}]}`` when each option is a set of tools (the
+    House Agent's house). Left out of the JSON when empty."""
     languages: list[str] = Field(default_factory=list)
     """Granted language slugs from the language ``Trait`` advancement's
     ``languages:<group>:<slug>`` grants (e.g. ``common``). The two free
@@ -87,3 +100,10 @@ class Background(BaseModel):
     review: ReviewState
 
     entry_kind: Literal["background"] = "background"
+
+    @model_serializer(mode="wrap")
+    def _omit_empty_choices(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        data: dict[str, Any] = handler(self)
+        if not data.get("proficiency_choices"):
+            data.pop("proficiency_choices", None)
+        return data

@@ -1,0 +1,24 @@
+{
+  "activities": [],
+  "category": "general",
+  "description": "Facultad Prismari. Aprend\u00e9s dos trucos entre descarga de fuego, prestidigitaci\u00f3n, rayo de escarcha y un conjuro de nivel 1 de la lista de bardo o hechicero. El de nivel 1 lo lanz\u00e1s una vez sin gastar espacio (recarga en descanso largo) y tambi\u00e9n con tus espacios. Caracter\u00edstica de lanzamiento: INT, SAB o CAR (a elecci\u00f3n al tomar la dote).",
+  "entry_kind": "feat",
+  "name": "Iniciado de Strixhaven: Prismari (Strixhaven Initiate, Prismari)",
+  "prerequisites": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "repeatable": false,
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "slug": "strixhaven-initiate-prismari"
+}

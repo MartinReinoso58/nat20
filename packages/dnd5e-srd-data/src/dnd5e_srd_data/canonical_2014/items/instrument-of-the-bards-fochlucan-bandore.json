@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a bard",
   "cost_gp": null,
-  "description": "Instrumento de bardo que lanza, una vez al d\u00eda cada uno, volar, invisibilidad, levitar y protecci\u00f3n contra el bien y el mal, adem\u00e1s de: enmara\u00f1ar, fuego fe\u00e9rico, garrote, shillelagh. Quien no sea bardo y lo toque debe superar una salvaci\u00f3n o quedar hechizado.",
+  "description": "Instrumento de bardo que lanza, una vez al d\u00eda cada uno, volar, invisibilidad, levitar y protecci\u00f3n contra el bien y el mal, adem\u00e1s de: enmara\u00f1ar, fuego fe\u00e9rico, hablar con los animales, shillelagh. Quien no sea bardo y lo toque supera Sabidur\u00eda CD 15 o recibe 2d4 de da\u00f1o ps\u00edquico.",
   "item_kind": "magic_item",
   "name": "Instrument of the Bards (Fochlucan Bandore)",
   "passive_effects": [],

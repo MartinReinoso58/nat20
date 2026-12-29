@@ -21,6 +21,12 @@ them against the dataset. One token per choice:
   (Athlete, Resilient…) when it lets you choose the ability;
 * ``dr:<damage type>`` — a damage resistance picked from a species trait
   choice (the Dragonborn's Draconic Ancestry);
+* ``size:small`` / ``size:medium`` — 2014: the size of a race that lets the
+  player choose it;
+* ``weapon:<slug>`` / ``tool:<key>`` — 2014: a weapon or tool proficiency the
+  race lets the player choose (Hobgoblin, Githyanki). The tool is recorded, not
+  used by the engine;
+* ``darkvision:60`` — 2014 Custom Lineage: Darkvision as its Variable Trait;
 * ``<slug>`` — a pick from a class, subclass or species feature-choice pool.
 
 Abilities are long names or 3-letter codes.
@@ -41,12 +47,16 @@ from dnd5e_engine.types.combat import SpellcastingAbility
 _ABILITY_NAMES: Final[frozenset[str]] = frozenset(ABILITY_NAME_BY_CODE.values())
 _INCREASE: Final = re.compile(r"^([a-z]+)\+(\d+)$")
 _SLUG: Final = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
+_TOOL: Final = re.compile(r"^[a-z]+(?::[a-z]+)?$")
+CreatureSizeChoice = Literal["small", "medium"]
 _ABILITY_CODES: Final[dict[str, str]] = {name: code for code, name in ABILITY_NAME_BY_CODE.items()}
 
 # SRD 5.2 Magic Initiate: "two cantrips of your choice from the Cleric, Druid,
 # or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting
 # ability for this feat's spells".
-MagicInitiateList = Literal["cleric", "druid", "wizard"]
+# PHB 2014 Magic Initiate adds the bard, sorcerer and warlock lists; derive_sheet
+# refuses those on a 2024 corpus.
+MagicInitiateList = Literal["bard", "cleric", "druid", "sorcerer", "warlock", "wizard"]
 _MAGIC_INITIATE_LISTS: Final[frozenset[str]] = frozenset(get_args(MagicInitiateList))
 _MAGIC_INITIATE_ABILITIES: Final[frozenset[str]] = frozenset(get_args(SpellcastingAbility))
 
@@ -74,6 +84,18 @@ class MagicInitiatePick:
 
 
 @dataclass(frozen=True)
+class StrixhavenInitiatePick:
+    """2014 Strixhaven Initiate (Strixhaven: A Curriculum of Chaos): the
+    college, the casting ability, two of that college's cantrips and one level 1
+    spell."""
+
+    college: str
+    ability: SpellcastingAbility
+    cantrips: tuple[str, str]
+    spell: str
+
+
+@dataclass(frozen=True)
 class ParsedChoices:
     skills: tuple[Skill, ...] = ()
     expertise: tuple[Skill, ...] = ()
@@ -86,6 +108,43 @@ class ParsedChoices:
     species: dict[AbilityName, int] | None = None
     species_feat: str | None = None
     feat_abilities: dict[str, AbilityName] = field(default_factory=dict)
+    strixhaven_initiate: tuple[StrixhavenInitiatePick, ...] = ()
+    # 2014: dones que da el DM o la ambientación (``gift:<dote>``), sin
+    # gastar una mejora de característica (Fizban, Theros).
+    gifts: tuple[str, ...] = ()
+    # 2014: tamaño, armas, herramientas y visión en la oscuridad que la raza
+    # deja elegir.
+    size: CreatureSizeChoice | None = None
+    weapons: tuple[str, ...] = ()
+    tools: tuple[str, ...] = ()
+    darkvision: int | None = None
+
+    @property
+    def race_picks(self) -> bool:
+        return bool(self.size or self.weapons or self.tools or self.darkvision)
+
+
+@dataclass
+class _RacePicks:
+    """Lo que juntan los tokens ``size:``, ``weapon:``, ``tool:`` y
+    ``darkvision:`` mientras se leen."""
+
+    size: CreatureSizeChoice | None = None
+    weapons: list[str] = field(default_factory=list)
+    tools: list[str] = field(default_factory=list)
+    darkvision: int | None = None
+
+    def add(self, kind: str, rest: str, token: str) -> None:
+        if kind == "size" and self.size is None and rest in ("small", "medium"):
+            self.size = cast(CreatureSizeChoice, rest)
+        elif kind == "darkvision" and self.darkvision is None and rest == "60":
+            self.darkvision = 60
+        elif kind == "weapon" and _SLUG.match(rest):
+            self.weapons.append(rest)
+        elif kind == "tool" and _TOOL.match(rest):
+            self.tools.append(rest)
+        else:
+            raise ValueError(f"selected_choices token {token!r}: not a valid {kind} choice")
 
 
 def _skill(raw: str, token: str) -> Skill:
@@ -131,8 +190,8 @@ def _magic_initiate(token: str) -> MagicInitiatePick:
     _, spell_list, ability, cantrips, spell = parts
     if spell_list not in _MAGIC_INITIATE_LISTS:
         raise ValueError(
-            f"selected_choices token {token!r}: the spell list is cleric, druid or "
-            f"wizard, not {spell_list!r}"
+            f"selected_choices token {token!r}: the spell list is bard, cleric, druid, "
+            f"sorcerer, warlock or wizard, not {spell_list!r}"
         )
     code = _ABILITY_CODES.get(ability.lower(), ability.lower())
     if code not in _MAGIC_INITIATE_ABILITIES:
@@ -153,6 +212,31 @@ def _magic_initiate(token: str) -> MagicInitiatePick:
     )
 
 
+def _strixhaven_initiate(token: str) -> StrixhavenInitiatePick:
+    """``strixhaven-initiate:<college>:<ability>:<cantrip>,<cantrip>:<spell>``."""
+    parts = token.split(":")
+    if len(parts) != 5 or not _SLUG.match(parts[1]):
+        raise ValueError(
+            f"selected_choices token {token!r}: expected "
+            "strixhaven-initiate:<college>:<ability>:<cantrip>,<cantrip>:<spell>"
+        )
+    _, college, ability, cantrips, spell = parts
+    code = _ABILITY_CODES.get(ability.lower(), ability.lower())
+    if code not in _MAGIC_INITIATE_ABILITIES:
+        raise ValueError(
+            f"selected_choices token {token!r}: the spellcasting ability is "
+            f"Intelligence, Wisdom or Charisma, not {ability!r}"
+        )
+    chosen = cantrips.split(",")
+    if len(chosen) != 2 or chosen[0] == chosen[1] or not all(map(_SLUG.match, chosen)):
+        raise ValueError(f"selected_choices token {token!r}: expected two different cantrips")
+    if not _SLUG.match(spell):
+        raise ValueError(f"selected_choices token {token!r}: {spell!r} is not a spell slug")
+    return StrixhavenInitiatePick(
+        college, cast(SpellcastingAbility, code), (chosen[0], chosen[1]), spell
+    )
+
+
 def _feat_ability(rest: str, token: str, out: dict[str, AbilityName]) -> None:
     """``feat-ability:<feat>:<ability>``: the ability a 2014 half feat raises."""
     feat_slug, _, raw = rest.partition(":")
@@ -166,6 +250,16 @@ def _feat_ability(rest: str, token: str, out: dict[str, AbilityName]) -> None:
     out[feat_slug] = cast(AbilityName, ability)
 
 
+def _slug_token(kind: str, rest: str, token: str, out: list[str]) -> None:
+    """``gift:<feat>`` (2014 gift) or ``dr:<type>`` (chosen resistance)."""
+    if not _SLUG.match(rest):
+        raise ValueError(f"selected_choices token {token!r}: {rest!r} is not a slug")
+    value = rest if kind == "gift" else token
+    if value in out:
+        raise ValueError(f"selected_choices token {token!r} is repeated")
+    out.append(value)
+
+
 def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
     """Parse ``selected_choices`` into typed picks. ``ValueError`` for a malformed
     or repeated token; checks against the character's classes, background and
@@ -176,11 +270,14 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
     feats: list[FeatPick] = []
     picks: list[str] = []
     magic_initiate: list[MagicInitiatePick] = []
+    strixhaven: list[StrixhavenInitiatePick] = []
+    gifts: list[str] = []
     traits: list[str] = []
     background: dict[AbilityName, int] | None = None
     species: dict[AbilityName, int] | None = None
     species_feat: str | None = None
     feat_abilities: dict[str, AbilityName] = {}
+    race = _RacePicks()
     for token in tokens:
         kind, sep, rest = token.partition(":")
         if not sep:
@@ -222,10 +319,12 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
                 feats.append(FeatPick(class_slug, level, parts[3]))
         elif kind == "magic-initiate":
             magic_initiate.append(_magic_initiate(token))
-        elif kind == "dr":
-            if not _SLUG.match(rest):
-                raise ValueError(f"selected_choices token {token!r}: {rest!r} is not a type")
-            traits.append(token)
+        elif kind == "strixhaven-initiate":
+            strixhaven.append(_strixhaven_initiate(token))
+        elif kind in ("gift", "dr"):
+            _slug_token(kind, rest, token, gifts if kind == "gift" else traits)
+        elif kind in ("size", "weapon", "tool", "darkvision"):
+            race.add(kind, rest, token)
         else:
             raise ValueError(f"selected_choices token {token!r}: unknown kind {kind!r}")
     # SRD 5.2 Magic Initiate, Repeatable: "you must choose a different spell
@@ -257,14 +356,22 @@ def parse_selected_choices(tokens: Sequence[str]) -> ParsedChoices:
         species,
         species_feat,
         feat_abilities,
+        strixhaven_initiate=tuple(strixhaven),
+        gifts=tuple(gifts),
+        size=race.size,
+        weapons=tuple(race.weapons),
+        tools=tuple(race.tools),
+        darkvision=race.darkvision,
     )
 
 
 __all__ = [
     "AsiPick",
+    "CreatureSizeChoice",
     "FeatPick",
     "MagicInitiateList",
     "MagicInitiatePick",
     "ParsedChoices",
+    "StrixhavenInitiatePick",
     "parse_selected_choices",
 ]

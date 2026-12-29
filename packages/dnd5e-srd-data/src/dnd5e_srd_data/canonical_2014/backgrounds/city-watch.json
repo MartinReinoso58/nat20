@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Atletismo, Perspicacia.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Ojo de vigilante: encontr\u00e1s r\u00e1pido el puesto de guardia y los lugares de mala fama de una ciudad. Variante: Investigador (Investigaci\u00f3n en vez de Atletismo).\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Atletismo, Perspicacia.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Ojo de vigilante: encontr\u00e1s r\u00e1pido el puesto de guardia y los lugares de mala fama de una ciudad. Variante: Investigador (Investigaci\u00f3n en vez de Atletismo).\n\nEquipo: el uniforme de tu unidad con la marca de tu rango, un cuerno para pedir ayuda, unas esposas y una bolsa con 10 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "City Watch (Guardia de la ciudad)",
@@ -27,8 +27,27 @@
     "ins"
   ],
   "slug": "city-watch",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "el uniforme de tu unidad con la marca de tu rango",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "horn",
+      "name": "un cuerno para pedir ayuda",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "manacles",
+      "name": "unas esposas",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [],
-  "wealth": ""
+  "wealth": "10"
 }

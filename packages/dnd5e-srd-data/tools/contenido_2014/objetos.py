@@ -53,6 +53,23 @@ def salvaciones(n: int) -> list[dict[str, Any]]:
     return [_cambio("system.bonuses.abilities.save", n)]
 
 
+def _rasgo_de_dano(rasgo: str, tipos: tuple[str, ...]) -> list[dict[str, Any]]:
+    return [
+        {"key": f"system.traits.{rasgo}.value", "mode": 2, "priority": None, "value": t}
+        for t in tipos
+    ]
+
+
+def resistencia(*tipos: str) -> list[dict[str, Any]]:
+    """Resistencia a esos tipos de daño mientras se lleva puesto."""
+    return _rasgo_de_dano("dr", tipos)
+
+
+def inmunidad(*tipos: str) -> list[dict[str, Any]]:
+    """Inmunidad a esos tipos de daño mientras se lleva puesto."""
+    return _rasgo_de_dano("di", tipos)
+
+
 @dataclass
 class Objeto:
     slug: str
@@ -67,6 +84,8 @@ class Objeto:
     base: str | None = None
     bonus: int = 0
     peso: float = 0.0
+    # Armadura que no da desventaja en Sigilo (Piel de bronce fundido).
+    sin_desventaja_sigilo: bool = False
 
 
 def _bases(kind: str) -> dict[str, dict[str, Any]]:
@@ -86,8 +105,16 @@ def _bases(kind: str) -> dict[str, dict[str, Any]]:
 ESPADAS = ("greatsword", "longsword", "rapier", "scimitar", "shortsword")
 
 
+CANALIZADORES = ("crystal", "orb", "rod", "sprig-of-mistletoe", "totem", "wand", "yew-wand")
+
+
 def _armaduras(*categorias: str) -> list[str]:
-    return [s for s, b in _bases("armor").items() if b["armor_category"] in categorias]
+    # Foundry guarda los canalizadores (varita, orbe…) como armaduras ligeras de CA 10.
+    return [
+        s
+        for s, b in _bases("armor").items()
+        if b["armor_category"] in categorias and s not in CANALIZADORES
+    ]
 
 
 def _armas_de_una_mano_cuerpo_a_cuerpo() -> list[str]:
@@ -309,7 +336,7 @@ _DMG: list[Objeto] = [
             rareza,
             "Instrumento de bardo que lanza, una vez al día cada uno, volar, invisibilidad, "
             f"levitar y protección contra el bien y el mal, además de: {conj}. Quien no "
-            "sea bardo y lo toque debe superar una salvación o quedar hechizado.",
+            "sea bardo y lo toque supera Sabiduría CD 15 o recibe 2d4 de daño psíquico.",
             sintonia=True,
             sintonia_con="by a bard",
         )
@@ -324,26 +351,26 @@ _DMG: list[Objeto] = [
                 "canaith-mandolin",
                 "Canaith Mandolin",
                 R,
-                "curar heridas (3.º), disipar magia, protección contra energía (rayo)",
+                "curar heridas (3.º), disipar magia, protección contra energía (relámpago)",
             ),
-            ("cli-lyre", "Cli Lyre", R, "forma pétrea, muro de fuego, muro de viento"),
+            ("cli-lyre", "Cli Lyre", R, "moldear la piedra, muro de fuego, muro de viento"),
             (
                 "doss-lute",
                 "Doss Lute",
                 U,
-                "amistad animal, protección contra energía (fuego), protección contra veneno",
+                "encantar animal, protección contra energía (fuego), protección contra veneno",
             ),
             (
                 "fochlucan-bandore",
                 "Fochlucan Bandore",
                 U,
-                "enmarañar, fuego feérico, garrote, shillelagh",
+                "enmarañar, fuego feérico, hablar con los animales, shillelagh",
             ),
             (
                 "mac-fuirmidh-cittern",
                 "Mac-Fuirmidh Cittern",
                 U,
-                "piel de corteza, curar heridas, fuego feérico",
+                "curar heridas, nube de oscurecimiento, piel robliza",
             ),
             ("ollamh-harp", "Ollamh Harp", L, "confusión, controlar el clima, tormenta de fuego"),
         )
@@ -405,9 +432,7 @@ _DMG: list[Objeto] = [
         "Wave (Ola)",
         DMG,
         L,
-        "Tridente +3 sintiente. Un crítico hace daño necrótico extra igual a la mitad de "
-        "los PG del objetivo. Respiras bajo el agua, velocidad nadando 60 pies, "
-        "resistencia a frío.",
+        "Tridente +3 consciente. Un crítico hace además necrótico igual a la mitad de los PG máximos del objetivo. Da aire bajo el agua y funciona como cubo de fuerza.",
         sintonia=True,
         sintonia_con="by a creature that worships a god of the sea",
         base="trident",
@@ -433,18 +458,33 @@ _DMG: list[Objeto] = [
         rareza=L,
         sintonia=True,
         bonus=3,
+        efectos=inmunidad("fire"),
         descripcion=(
             "Cota de malla +3. Inmunidad al fuego, entiendes y hablas ígneo y caminas "
             "sobre roca fundida como si fuera suelo firme."
         ),
     ),
     Objeto(
+        "potion-of-invulnerability",
+        "Poción de invulnerabilidad (Potion of Invulnerability)",
+        DMG,
+        R,
+        "Al beberla, durante 1 minuto tienes resistencia a todo el daño.",
+    ),
+    Objeto(
+        "sending-stones",
+        "Piedras mensajeras (Sending Stones)",
+        DMG,
+        U,
+        "Par de piedras. Acción, tocando una: lanzas Recado al portador de la otra. El par "
+        "vuelve a funcionar al amanecer siguiente.",
+    ),
+    Objeto(
         "tome-of-the-stilled-tongue",
         "Tome of the Stilled Tongue (Tomo de la lengua detenida)",
         DMG,
-        A,
-        "Artefacto de Vecna. Sirve de libro de conjuros; una vez por día lanzas un "
-        "conjuro del tomo sin gastar espacio.",
+        L,
+        "Sirve de libro de conjuros y foco; una vez por día, como acción adicional, lanzas un conjuro del tomo sin gastar espacio.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -453,9 +493,7 @@ _DMG: list[Objeto] = [
         "Axe of the Dwarvish Lords (Hacha de los señores enanos)",
         DMG,
         A,
-        "Hacha de batalla +3 artefacto: un crítico decapita a ciertos objetivos, "
-        "visión en la oscuridad 60 pies, ventaja con herreros y canteros y conjuros "
-        "de tierra.",
+        "Hacha de batalla +3 artefacto. Reúne un cinturón enano, un martillo arrojadizo enano y una espada afilada; lanza conjurar elemental y teletransporte.",
         sintonia=True,
         base="battleaxe",
         bonus=3,
@@ -476,8 +514,7 @@ _DMG: list[Objeto] = [
         "Book of Vile Darkness (Libro de la oscuridad vil)",
         DMG,
         A,
-        "Tras estudiarlo, +1d4 a una característica (máximo 24) y un defecto de "
-        "personalidad. Da conjuros y poderes malignos.",
+        "Tras estudiarlo, +2 a una característica (máximo 24) y -2 a otra. Da poderes malignos y exige hacer el mal.",
         sintonia=True,
     ),
     Objeto(
@@ -504,8 +541,7 @@ _DMG: list[Objeto] = [
         "Sword of Kas (Espada de Kas)",
         DMG,
         A,
-        "Espada larga +3 artefacto: crítico con 19-20, +1d10 a la iniciativa y daño "
-        "extra contra no muertos. Odia a Vecna.",
+        "Espada larga +3 artefacto: crítico con 19-20, +1d10 a la iniciativa y 2d10 extra contra muertos vivientes. Odia a Vecna.",
         sintonia=True,
         base="longsword",
         bonus=3,
@@ -515,8 +551,7 @@ _DMG: list[Objeto] = [
         "Wand of Orcus (Varita de Orcus)",
         DMG,
         A,
-        "Maza +3 que hace 2d12 necrótico extra y mata a no orcos que fallen una "
-        "salvación de Constitución CD 17. +3 a la CA y conjuros de muerte.",
+        "Maza +3 con 2d12 necrótico extra y +3 a la CA. Sintonizarse exige Constitución CD 17: si fallas mueres y te levantas como zombi.",
         sintonia=True,
         base="mace",
         bonus=3,
@@ -738,7 +773,7 @@ _XGE: list[Objeto] = [
         "Perfume of Bewitching (Perfume de embrujo)",
         _X,
         C,
-        "Ventaja en Carisma contra humanoides a 5 pies durante 1 hora.",
+        "Durante 1 hora, ventaja en Carisma con humanoides de valor de desafío 1 o menor.",
     ),
     Objeto(
         "pipe-of-smoke-monsters",
@@ -974,8 +1009,8 @@ _TCE: list[Objeto] = [
         "astromancy-archive",
         "Astromancy Archive (Archivo de astromancia)",
         _T,
-        U,
-        "Libro de conjuros con conjuros de adivinación; 3 cargas para dar ventaja o desventaja a una tirada.",
+        R,
+        "Libro de conjuros con conjuros de adivinación; 3 cargas: reacción para sumar o restar 1d4 a una tirada de una criatura a 30 pies.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -983,8 +1018,8 @@ _TCE: list[Objeto] = [
         "atlas-of-endless-horizons",
         "Atlas of Endless Horizons (Atlas de horizontes infinitos)",
         _T,
-        U,
-        "Libro de conjuros con conjuros de conjuración; reacción para teletransportarte al ser impactado.",
+        R,
+        "Libro de conjuros con conjuros de conjuración; 3 cargas: reacción para teletransportarte 10 pies al ser impactado.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -993,7 +1028,7 @@ _TCE: list[Objeto] = [
         "Cauldron of Rebirth (Caldero del renacer)",
         _T,
         MR,
-        "Foco de druida y brujo. Prepara una poción de curación superior una vez por día y puede revivir a un muerto con revivir los muertos.",
+        "Foco de druida y brujo. Prepara una poción de curación mayor tras cada descanso largo y puede revivir a un muerto cada 7 días.",
         sintonia=True,
         sintonia_con="by a druid or warlock",
     ),
@@ -1009,8 +1044,8 @@ _TCE: list[Objeto] = [
         "planecallers-codex",
         "Planecaller's Codex (Códice del llamaplanos)",
         _T,
-        MR,
-        "Libro de conjuros con conjuros de invocación; las criaturas invocadas tienen PG máximos extra.",
+        R,
+        "Libro de conjuros con conjuros de conjuración; 3 cargas: la criatura invocada tiene ventaja en sus ataques 1 minuto.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -1019,7 +1054,7 @@ _TCE: list[Objeto] = [
         "Alchemical Compendium (Compendio alquímico)",
         _T,
         R,
-        "Libro de conjuros de transmutación; convierte objetos no mágicos y prepara un conjuro extra.",
+        "Libro de conjuros con conjuros de transmutación; 3 cargas: convierte un objeto no mágico en otro.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -1027,8 +1062,8 @@ _TCE: list[Objeto] = [
         "revelers-concertina",
         "Reveler's Concertina (Concertina del juerguista)",
         _T,
-        U,
-        "Foco: +2 a la CD de tus conjuros de bardo. Lanza Risa horrible de Tasha (1/día).",
+        R,
+        "Foco: +2 a la CD de tus conjuros de bardo. Lanza baile irresistible de Otto (1/día).",
         sintonia=True,
         sintonia_con="by a bard",
         efectos=[_cambio("system.bonuses.spell.dc", 2)],
@@ -1047,7 +1082,7 @@ _TCE: list[Objeto] = [
         "Elemental Essence Shard (Cristal de esencia elemental)",
         _T,
         R,
-        "Foco: al usar Metamagia obtienes un efecto elemental (daño, vuelo, resistencia…).",
+        "Foco: al usar Metamagia obtienes el efecto de su elemento (vuelo, resistencia, fuego o una ola).",
         sintonia=True,
         sintonia_con="by a sorcerer",
     ),
@@ -1056,7 +1091,7 @@ _TCE: list[Objeto] = [
         "Outer Essence Shard (Cristal de esencia exterior)",
         _T,
         R,
-        "Foco: al usar Metamagia curas o dañas a una criatura según el plano.",
+        "Foco: al usar Metamagia obtienes el efecto de su plano (quitar un estado, dar desventaja, PG temporales o daño necrótico).",
         sintonia=True,
         sintonia_con="by a sorcerer",
     ),
@@ -1083,7 +1118,7 @@ _TCE: list[Objeto] = [
         "Crystalline Chronicle (Crónica cristalina)",
         _T,
         MR,
-        "Libro de conjuros de adivinación y encantamiento; lanzas sin componentes gastando cargas.",
+        "Libro de conjuros de cristal; conoces mano de mago, astilla mental y mensaje. 3 cargas: lanzas un conjuro sin componentes.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -1133,7 +1168,7 @@ _TCE: list[Objeto] = [
         "libram-of-souls-and-flesh",
         "Libram of Souls and Flesh (Libram de almas y carne)",
         _T,
-        U,
+        R,
         "Libro de conjuros de nigromancia; puedes parecer un no muerto.",
         sintonia=True,
         sintonia_con="by a wizard",
@@ -1142,8 +1177,8 @@ _TCE: list[Objeto] = [
         "lyre-of-building",
         "Lyre of Building (Lira de construcción)",
         _T,
-        U,
-        "Lanza reparar y otros conjuros de construcción con cargas.",
+        R,
+        "Lanza reparar; reacción para hacer inmune a un objeto; fabricar, mover la tierra, pasamuros o invocar autómata (1/día cada uno).",
         sintonia=True,
         sintonia_con="by a bard",
     ),
@@ -1160,7 +1195,7 @@ _TCE: list[Objeto] = [
         "heart-weavers-primer",
         "Heart Weaver's Primer (Manual del tejedor de corazones)",
         _T,
-        MR,
+        R,
         "Libro de conjuros de encantamiento; impone desventaja en la salvación de un conjuro.",
         sintonia=True,
         sintonia_con="by a wizard",
@@ -1170,7 +1205,7 @@ _TCE: list[Objeto] = [
         "Duplicitous Manuscript (Manuscrito engañoso)",
         _T,
         R,
-        "Libro de conjuros de ilusión; las pruebas para descubrir tus ilusiones son más difíciles.",
+        "Libro de conjuros de ilusión; 3 cargas: reacción para dar desventaja contra una ilusión tuya.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -1187,7 +1222,7 @@ _TCE: list[Objeto] = [
         "Bell Branch (Rama sonaja)",
         _T,
         R,
-        "Foco de druida y brujo: detecta criaturas y lanza protección contra el bien y el mal.",
+        "Foco de druida y brujo. 3 cargas: detecta tipos de criatura a 60 pies o lanza protección contra el bien y el mal.",
         sintonia=True,
         sintonia_con="by a druid or warlock",
     ),
@@ -1220,7 +1255,7 @@ _TCE: list[Objeto] = [
         "Coiling Grasp Tattoo (Tatuaje de agarre enrollado)",
         _T,
         U,
-        "Como acción, agarra a una criatura a 15 pies y le hace 3d6 de fuerza.",
+        "Como acción, una criatura a 15 pies supera Fuerza CD 14 o recibe 3d6 de fuerza y queda agarrada.",
         sintonia=True,
     ),
     Objeto(
@@ -1258,8 +1293,8 @@ _TCE: list[Objeto] = [
         "shadowfell-brand-tattoo",
         "Shadowfell Brand Tattoo (Tatuaje de marca del Shadowfell)",
         _T,
-        MR,
-        "Visión en la oscuridad, ventaja en Sigilo y reacción para reducir el daño a la mitad.",
+        R,
+        "Visión en la oscuridad 60 pies, ventaja en Sigilo y reacción para reducir el daño a la mitad (1/día).",
         sintonia=True,
     ),
     Objeto(
@@ -1267,7 +1302,7 @@ _TCE: list[Objeto] = [
         "Masquerade Tattoo (Tatuaje de mascarada)",
         _T,
         C,
-        "Cambia de forma y lanza disfrazarse una vez por día.",
+        "Cambias el dibujo del tatuaje y lanzas disfrazarse una vez por día (CD 13).",
         sintonia=True,
     ),
     Objeto(
@@ -1275,23 +1310,24 @@ _TCE: list[Objeto] = [
         "Ghost Step Tattoo (Tatuaje de paso fantasmal)",
         _T,
         MR,
-        "3 veces por día, como acción adicional te vuelves incorpóreo hasta tu siguiente turno.",
+        "3 cargas por día: como acción adicional te vuelves incorpóreo hasta el final de tu siguiente turno.",
         sintonia=True,
     ),
     Objeto(
         "lifewell-tattoo",
         "Lifewell Tattoo (Tatuaje de reserva de vida)",
         _T,
-        R,
+        MR,
         "Resistencia a necrótico; una vez por día, al caer a 0 PG quedas en 1.",
         sintonia=True,
+        efectos=resistencia("necrotic"),
     ),
     Objeto(
         "illuminators-tattoo",
         "Illuminator's Tattoo (Tatuaje del iluminador)",
         _T,
         C,
-        "Escribe sin tinta y lanza runa explosiva o comprensión idiomática.",
+        "Escribes con el dedo sin tinta; una vez por día vuelves invisible un escrito para todos menos para ti y otra criatura.",
         sintonia=True,
     ),
     Objeto(
@@ -1299,7 +1335,7 @@ _TCE: list[Objeto] = [
         "Fulminating Treatise (Tratado fulminante)",
         _T,
         R,
-        "Libro de conjuros de evocación; los conjuros de evocación hacen 2d6 de fuerza extra.",
+        "Libro de conjuros de evocación; 3 cargas: reacción para hacer 2d6 de fuerza extra y derribar.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -1308,7 +1344,7 @@ _TCE: list[Objeto] = [
         "Protective Verses (Versos protectores)",
         _T,
         R,
-        "Libro de conjuros de abjuración; con Custodia arcana ganas PG temporales.",
+        "Libro de conjuros de abjuración; 3 cargas: al lanzar abjuración das 2d10 PG temporales a 30 pies.",
         sintonia=True,
         sintonia_con="by a wizard",
     ),
@@ -1326,7 +1362,7 @@ _ERLW: list[Objeto] = [
         "Keycharm (Amuleto llave)",
         _E,
         C,
-        "Vinculado a un candado o arcón; solo tú lo abres. Requiere la Marca de guardia.",
+        "Vincula hasta tres alarmas, cerraduras arcanas o glifos a la llave. Requiere la Marca de la Protección.",
         sintonia=True,
     ),
     Objeto(
@@ -1334,9 +1370,9 @@ _ERLW: list[Objeto] = [
         "Living Armor (Armadura viva)",
         _E,
         MR,
-        "Simbionte: +1 a la CA, resistencia a un tipo de daño y ataques con ventaja contra quien te ataque; sed de sangre.",
+        "Simbionte: +1 a la CA y resistencia a necrótico, psíquico y veneno; tras cada descanso largo le das la mitad de tus dados de golpe o sufres cansancio.",
         sintonia=True,
-        efectos=ca(1),
+        efectos=[*ca(1), *resistencia("necrotic", "psychic", "poison")],
     ),
     Objeto(
         "arcane-propulsion-arm",
@@ -1368,7 +1404,7 @@ _ERLW: list[Objeto] = [
         "Belashyrra's Beholder Crown (Corona contempladora de Belashyrra)",
         _E,
         L,
-        "Corona de ojos: visión en la oscuridad 120 pies y rayos oculares.",
+        "Corona simbionte: ves en la oscuridad 120 pies y 10 cargas para lanzar conjuros de ojo (CD 16).",
         sintonia=True,
     ),
     Objeto(
@@ -1383,7 +1419,7 @@ _ERLW: list[Objeto] = [
         "Docent (Docente)",
         _E,
         R,
-        "Compañero sintiente para forjados: +1 a Percepción y Perspicacia, consejo y conjuros menores.",
+        "Compañero consciente para forjados: conoce idiomas y una habilidad, te estabiliza y lanza detectar magia o detectar el bien y el mal.",
         sintonia=True,
         sintonia_con="by a warforged",
     ),
@@ -1427,7 +1463,7 @@ _ERLW: list[Objeto] = [
         "Finder's Goggles (Gafas de hallador)",
         _E,
         U,
-        "Ventaja en Perspicacia y Supervivencia para rastrear; lanza encontrar objeto.",
+        "+1d4 a Perspicacia; una vez por día identificas a quien tocó un objeto y lanzas localizar criatura. Requiere la Marca del Hallazgo.",
         sintonia=True,
         sintonia_con="by a creature with the Mark of Finding",
     ),
@@ -1436,7 +1472,7 @@ _ERLW: list[Objeto] = [
         "Living Gloves (Guantes vivos)",
         _E,
         U,
-        "Simbionte: competencia con una herramienta y ventaja con Juego de manos o similar.",
+        "Simbionte: doble competencia con Juego de manos, herramientas de ladrón, unas herramientas de artesano o un instrumento.",
         sintonia=True,
     ),
     Objeto(
@@ -1444,7 +1480,7 @@ _ERLW: list[Objeto] = [
         "Earworm (Gusanoído)",
         _E,
         U,
-        "Simbionte en el oído: entiendes idiomas y lanzas comprensión idiomática.",
+        "Simbionte: hablas el Habla de las Profundidades. 4 cargas: detectar pensamientos (2) o susurros discordantes (1), CD 15.",
         sintonia=True,
     ),
     Objeto(
@@ -1456,7 +1492,7 @@ _ERLW: list[Objeto] = [
         "Dyrrn's Tentacle Whip (Látigo tentacular de Dyrrn)",
         _E,
         MR,
-        "Látigo simbionte que hace daño psíquico extra y aturde.",
+        "Látigo simbionte +2: 1d6 psíquico extra y aturde con un 20. Desventaja contra aberraciones.",
         sintonia=True,
         base="whip",
     ),
@@ -1472,7 +1508,7 @@ _ERLW: list[Objeto] = [
         "Orb of Shielding (Orbe de escudo)",
         _E,
         C,
-        "Foco: una vez por día reduce en 1d4 el daño de un tipo.",
+        "Foco: reacción para reducir en 1d4 el daño del tipo de su material.",
         sintonia=True,
     ),
     Objeto(
@@ -1483,7 +1519,7 @@ _ERLW: list[Objeto] = [
         "Speaking Stone (Piedra parlante)",
         _E,
         MR,
-        "Envía mensajes entre piedras vinculadas.",
+        "Un gnomo con la Marca de la Escritura lanza recado hacia otra piedra parlante.",
     ),
     Objeto(
         "scribes-pen",
@@ -1499,7 +1535,7 @@ _ERLW: list[Objeto] = [
         "Ventilating Lungs (Pulmones de ventilación)",
         _E,
         R,
-        "Simbionte: respiras en cualquier ambiente y lanzas ráfaga de viento.",
+        "Reemplazan tus pulmones: respiras en cualquier ambiente, ventaja contra gases y ráfaga de viento una vez por día (CD 15).",
         sintonia=True,
     ),
     Objeto(
@@ -1536,6 +1572,8 @@ def _documento(o: Objeto) -> dict[str, Any]:
         doc["magical"] = True
         doc["magical_bonus"] = o.bonus
         doc["cost_gp"] = None
+        if o.sin_desventaja_sigilo:
+            doc["stealth_disadvantage"] = False
     else:
         doc = {
             "item_kind": "magic_item",

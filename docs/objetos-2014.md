@@ -1,19 +1,21 @@
 # Objetos del modo 2014
 
 Generado por `packages/dnd5e-engine/scripts/objetos_2014.py`. Son los objetos
-del SRD 5.1 más los de la Guía del DM, Xanathar, Tasha y Eberron que no
-están en el SRD (columna Libro; descripciones resumidas, no el texto del libro).
+del SRD 5.1 más los de la Guía del DM, Xanathar, Tasha, Eberron, Fizban,
+Theros y Strixhaven que no están en el SRD (columna Libro; descripciones
+resumidas, no el texto del libro).
 
 Para equipar uno, poné su identificador (columna de la izquierda) en
 `equipment`; si pide sintonía, también en `attuned_items`. Lo que figura en
 **Se aplica solo** se suma a la hoja o al combate sin hacer nada más.
 
-Total: 1085 objetos.
+Total: 1267 objetos.
 
-## Armas (328)
+## Armas (453)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
+| `akmon-hammer-of-purphoros-warhammer` | Akmon, martillo de Purphoros (Akmon, Hammer of Purphoros) (Warhammer) | Odiseas míticas de Theros | artefacto | sí | +3 ataque y daño, resistencia fire |
 | `armblade-battleaxe` | Armblade (Filo manual) (Battleaxe) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `armblade-club` | Armblade (Filo manual) (Club) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `armblade-dagger` | Armblade (Filo manual) (Dagger) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
@@ -51,6 +53,11 @@ Total: 1085 objetos.
 | `club-1` | Club +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `club-2` | Club +2 | SRD 5.1 | rara |  | +2 ataque y daño |
 | `club-3` | Club +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `crystal-blade-greatsword` | Espada de cristal (Crystal Blade) (Greatsword) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `crystal-blade-longsword` | Espada de cristal (Crystal Blade) (Longsword) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `crystal-blade-rapier` | Espada de cristal (Crystal Blade) (Rapier) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `crystal-blade-scimitar` | Espada de cristal (Crystal Blade) (Scimitar) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `crystal-blade-shortsword` | Espada de cristal (Crystal Blade) (Shortsword) | El tesoro de los dragones de Fizban | rara | sí | — |
 | `dagger` | Dagger | SRD 5.1 | común |  | — |
 | `dagger-1` | Dagger +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `dagger-2` | Dagger +2 | SRD 5.1 | rara |  | +2 ataque y daño |
@@ -70,28 +77,144 @@ Total: 1085 objetos.
 | `defender-rapier` | Defender Rapier | SRD 5.1 | legendaria | sí | +3 ataque y daño |
 | `defender-scimitar` | Defender Scimitar | SRD 5.1 | legendaria | sí | +3 ataque y daño |
 | `defender-shortsword` | Defender Shortsword | SRD 5.1 | legendaria | sí | +3 ataque y daño |
+| `dekella-bident-of-thassa-trident` | Dekella, bidente de Thassa (Dekella, Bident of Thassa) (Trident) | Odiseas míticas de Theros | artefacto | sí | +3 ataque y daño |
 | `devotees-censer` | Devotee's Censer (Incensario del devoto) | Caldero de Tasha para todo | rara | sí | — |
+| `double-bladed-scimitar` | Cimitarra doble (Double-Bladed Scimitar) | Eberron: Surgiendo de la Última Guerra | común |  | — |
 | `dragon-slayer-greatsword` | Dragon Slayer Greatsword | SRD 5.1 | rara |  | +1 ataque y daño |
 | `dragon-slayer-longsword` | Dragon Slayer Longsword | SRD 5.1 | rara |  | +1 ataque y daño |
 | `dragon-slayer-rapier` | Dragon Slayer Rapier | SRD 5.1 | rara |  | +1 ataque y daño |
 | `dragon-slayer-scimitar` | Dragon Slayer Scimitar | SRD 5.1 | rara |  | +1 ataque y daño |
 | `dragon-slayer-shortsword` | Dragon Slayer Shortsword | SRD 5.1 | rara |  | +1 ataque y daño |
+| `dragon-wing-bow-longbow` | Arco de ala de dragón (Dragon Wing Bow) (Longbow) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `dragon-wing-bow-shortbow` | Arco de ala de dragón (Dragon Wing Bow) (Shortbow) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `dragonlance-lance` | Lanza de dragón (Dragonlance) (Lance) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragonlance-pike` | Lanza de dragón (Dragonlance) (Pike) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-battleaxe` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Battleaxe) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-blowgun` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Blowgun) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-club` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Club) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-dagger` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Dagger) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-dart` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Dart) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-flail` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Flail) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-glaive` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Glaive) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-greataxe` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Greataxe) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-greatclub` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Greatclub) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-greatsword` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Greatsword) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-halberd` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Halberd) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-hand-crossbow` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Hand Crossbow) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-handaxe` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Handaxe) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-heavy-crossbow` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Heavy Crossbow) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-javelin` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Javelin) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-lance` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Lance) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-light-crossbow` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Light Crossbow) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-light-hammer` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Light Hammer) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-longbow` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Longbow) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-longsword` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Longsword) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-mace` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Mace) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-maul` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Maul) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-morningstar` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Morningstar) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-pike` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Pike) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-quarterstaff` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Quarterstaff) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-rapier` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Rapier) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-scimitar` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Scimitar) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-shortbow` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Shortbow) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-shortsword` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Shortsword) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-sickle` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Sickle) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-sling` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Sling) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-spear` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Spear) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-trident` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Trident) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-war-pick` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (War Pick) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-warhammer` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Warhammer) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-ascendant-whip` | Arma de la ira del dragón, ascendente (Dragon's Wrath Weapon) (Whip) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
+| `dragons-wrath-weapon-stirring-battleaxe` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Battleaxe) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-blowgun` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Blowgun) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-club` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Club) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-dagger` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Dagger) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-dart` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Dart) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-flail` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Flail) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-glaive` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Glaive) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-greataxe` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Greataxe) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-greatclub` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Greatclub) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-greatsword` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Greatsword) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-halberd` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Halberd) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-hand-crossbow` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Hand Crossbow) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-handaxe` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Handaxe) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-heavy-crossbow` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Heavy Crossbow) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-javelin` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Javelin) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-lance` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Lance) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-light-crossbow` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Light Crossbow) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-light-hammer` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Light Hammer) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-longbow` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Longbow) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-longsword` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Longsword) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-mace` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Mace) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-maul` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Maul) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-morningstar` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Morningstar) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-pike` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Pike) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-quarterstaff` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Quarterstaff) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-rapier` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Rapier) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-scimitar` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Scimitar) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-shortbow` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Shortbow) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-shortsword` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Shortsword) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-sickle` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Sickle) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-sling` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Sling) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-spear` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Spear) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-trident` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Trident) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-war-pick` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (War Pick) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-warhammer` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Warhammer) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-stirring-whip` | Arma de la ira del dragón, turbado (Dragon's Wrath Weapon) (Whip) | El tesoro de los dragones de Fizban | rara | sí | +1 ataque y daño |
+| `dragons-wrath-weapon-wakened-battleaxe` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Battleaxe) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-blowgun` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Blowgun) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-club` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Club) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-dagger` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Dagger) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-dart` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Dart) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-flail` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Flail) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-glaive` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Glaive) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-greataxe` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Greataxe) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-greatclub` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Greatclub) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-greatsword` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Greatsword) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-halberd` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Halberd) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-hand-crossbow` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Hand Crossbow) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-handaxe` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Handaxe) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-heavy-crossbow` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Heavy Crossbow) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-javelin` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Javelin) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-lance` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Lance) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-light-crossbow` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Light Crossbow) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-light-hammer` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Light Hammer) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-longbow` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Longbow) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-longsword` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Longsword) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-mace` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Mace) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-maul` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Maul) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-morningstar` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Morningstar) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-pike` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Pike) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-quarterstaff` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Quarterstaff) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-rapier` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Rapier) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-scimitar` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Scimitar) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-shortbow` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Shortbow) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-shortsword` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Shortsword) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-sickle` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Sickle) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-sling` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Sling) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-spear` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Spear) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-trident` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Trident) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-war-pick` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (War Pick) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-warhammer` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Warhammer) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
+| `dragons-wrath-weapon-wakened-whip` | Arma de la ira del dragón, despierto (Dragon's Wrath Weapon) (Whip) | El tesoro de los dragones de Fizban | muy rara | sí | +2 ataque y daño |
 | `dwarven-thrower` | Dwarven Thrower | SRD 5.1 | muy rara | sí | +3 ataque y daño |
 | `dyrrns-tentacle-whip` | Dyrrn's Tentacle Whip (Látigo tentacular de Dyrrn) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | — |
+| `ephixis-bow-of-nylea-shortbow` | Ephixis, arco de Nylea (Ephixis, Bow of Nylea) (Shortbow) | Odiseas míticas de Theros | artefacto | sí | +3 ataque y daño |
 | `flail` | Flail | SRD 5.1 | común |  | — |
 | `flail-1` | Flail +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `flail-2` | Flail +2 | SRD 5.1 | rara |  | +2 ataque y daño |
 | `flail-3` | Flail +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
+| `flail-of-tiamat-flail` | Mangual de Tiamat (Flail of Tiamat) (Flail) | El tesoro de los dragones de Fizban | legendaria | sí | +3 ataque y daño |
 | `flame-tongue-greatsword` | Flame Tongue Greatsword | SRD 5.1 | rara | sí | — |
 | `flame-tongue-longsword` | Flame Tongue Longsword | SRD 5.1 | rara | sí | — |
 | `flame-tongue-rapier` | Flame Tongue Rapier | SRD 5.1 | rara | sí | — |
 | `flame-tongue-scimitar` | Flame Tongue Scimitar | SRD 5.1 | rara | sí | — |
 | `flame-tongue-shortsword` | Flame Tongue Shortsword | SRD 5.1 | rara | sí | — |
-| `frost-brand-greatsword` | Frost Brand Greatsword | SRD 5.1 | muy rara | sí | — |
-| `frost-brand-longsword` | Frost Brand Longsword | SRD 5.1 | muy rara | sí | — |
-| `frost-brand-rapier` | Frost Brand Rapier | SRD 5.1 | muy rara | sí | — |
-| `frost-brand-scimitar` | Frost Brand Scimitar | SRD 5.1 | muy rara | sí | — |
-| `frost-brand-shortsword` | Frost Brand Shortsword | SRD 5.1 | muy rara | sí | — |
+| `frost-brand-greatsword` | Frost Brand Greatsword | SRD 5.1 | muy rara | sí | resistencia fire |
+| `frost-brand-longsword` | Frost Brand Longsword | SRD 5.1 | muy rara | sí | resistencia fire |
+| `frost-brand-rapier` | Frost Brand Rapier | SRD 5.1 | muy rara | sí | resistencia fire |
+| `frost-brand-scimitar` | Frost Brand Scimitar | SRD 5.1 | muy rara | sí | resistencia fire |
+| `frost-brand-shortsword` | Frost Brand Shortsword | SRD 5.1 | muy rara | sí | resistencia fire |
 | `giant-slayer-battleaxe` | Giant Slayer Battleaxe | SRD 5.1 | rara |  | +1 ataque y daño |
 | `giant-slayer-greataxe` | Giant Slayer Greataxe | SRD 5.1 | rara |  | +1 ataque y daño |
 | `giant-slayer-greatsword` | Giant Slayer Greatsword | SRD 5.1 | rara |  | +1 ataque y daño |
@@ -123,7 +246,7 @@ Total: 1085 objetos.
 | `halberd-1` | Halberd +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `halberd-2` | Halberd +2 | SRD 5.1 | rara |  | +2 ataque y daño |
 | `halberd-3` | Halberd +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
-| `hammer-of-thunderbolts` | Hammer of Thunderbolts | SRD 5.1 | legendaria | sí | +1 ataque y daño, FUE +4 |
+| `hammer-of-thunderbolts` | Hammer of Thunderbolts | SRD 5.1 | legendaria | sí | +1 ataque y daño |
 | `hand-crossbow` | Hand Crossbow | SRD 5.1 | común |  | — |
 | `hand-crossbow-1` | Hand Crossbow +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `hand-crossbow-2` | Hand Crossbow +2 | SRD 5.1 | rara |  | +2 ataque y daño |
@@ -146,6 +269,7 @@ Total: 1085 objetos.
 | `javelin-2` | Javelin +2 | SRD 5.1 | rara |  | +2 ataque y daño |
 | `javelin-3` | Javelin +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
 | `javelin-of-lightning` | Javelin of Lightning | SRD 5.1 | poco común |  | — |
+| `khrusor-spear-of-heliod-spear` | Khrusor, lanza de Heliod (Khrusor, Spear of Heliod) (Spear) | Odiseas míticas de Theros | artefacto | sí | +3 ataque y daño |
 | `lance` | Lance | SRD 5.1 | común |  | — |
 | `lance-1` | Lance +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `lance-2` | Lance +2 | SRD 5.1 | rara |  | +2 ataque y daño |
@@ -169,11 +293,11 @@ Total: 1085 objetos.
 | `longsword-of-life-stealing` | Longsword of Life Stealing | SRD 5.1 | rara | sí | — |
 | `longsword-of-sharpness` | Longsword of Sharpness | SRD 5.1 | muy rara | sí | — |
 | `longsword-of-wounding` | Longsword of Wounding | SRD 5.1 | rara | sí | — |
-| `luck-blade-greatsword` | Luck Blade Greatsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
-| `luck-blade-longsword` | Luck Blade Longsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
-| `luck-blade-rapier` | Luck Blade Rapier | SRD 5.1 | legendaria | sí | +1 ataque y daño |
-| `luck-blade-scimitar` | Luck Blade Scimitar | SRD 5.1 | legendaria | sí | +1 ataque y daño |
-| `luck-blade-shortsword` | Luck Blade Shortsword | SRD 5.1 | legendaria | sí | +1 ataque y daño |
+| `luck-blade-greatsword` | Luck Blade Greatsword | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
+| `luck-blade-longsword` | Luck Blade Longsword | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
+| `luck-blade-rapier` | Luck Blade Rapier | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
+| `luck-blade-scimitar` | Luck Blade Scimitar | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
+| `luck-blade-shortsword` | Luck Blade Shortsword | SRD 5.1 | legendaria | sí | +1 ataque y daño, salvaciones +1 |
 | `mace` | Mace | SRD 5.1 | común |  | — |
 | `mace-1` | Mace +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `mace-2` | Mace +2 | SRD 5.1 | rara |  | +2 ataque y daño |
@@ -181,6 +305,7 @@ Total: 1085 objetos.
 | `mace-of-disruption` | Mace of Disruption | SRD 5.1 | rara | sí | — |
 | `mace-of-smiting` | Mace of Smiting | SRD 5.1 | rara |  | +1 ataque y daño |
 | `mace-of-terror` | Mace of Terror | SRD 5.1 | rara | sí | — |
+| `mastix-whip-of-erebos-whip` | Mastix, látigo de Erebos (Mastix, Whip of Erebos) (Whip) | Odiseas míticas de Theros | artefacto | sí | +3 ataque y daño |
 | `maul` | Maul | SRD 5.1 | común |  | — |
 | `maul-1` | Maul +1 | SRD 5.1 | poco común |  | +1 ataque y daño |
 | `maul-2` | Maul +2 | SRD 5.1 | rara |  | +2 ataque y daño |
@@ -256,7 +381,7 @@ Total: 1085 objetos.
 | `staff-of-charming` | Staff of Charming | SRD 5.1 | rara | sí | — |
 | `staff-of-fire` | Staff of Fire | SRD 5.1 | muy rara | sí | resistencia fire |
 | `staff-of-frost` | Staff of Frost | SRD 5.1 | muy rara | sí | resistencia cold |
-| `staff-of-healing` | Staff of Healing | SRD 5.1 | muy rara | sí | — |
+| `staff-of-healing` | Staff of Healing | SRD 5.1 | rara | sí | — |
 | `staff-of-power` | Staff of Power | SRD 5.1 | muy rara | sí | +2 ataque y daño, CA 2, salvaciones 2, ataque de conjuro 2 |
 | `staff-of-striking` | Staff of Striking | SRD 5.1 | muy rara | sí | +3 ataque y daño |
 | `staff-of-swarming-insects` | Staff of Swarming Insects | SRD 5.1 | rara | sí | — |
@@ -286,6 +411,7 @@ Total: 1085 objetos.
 | `trident-2` | Trident +2 | SRD 5.1 | rara |  | +2 ataque y daño |
 | `trident-3` | Trident +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
 | `trident-of-fish-command` | Trident of Fish Command | SRD 5.1 | poco común | sí | — |
+| `two-birds-sling-sling` | Honda de dos pájaros (Two-Birds Sling) (Sling) | Odiseas míticas de Theros | rara |  | +1 ataque y daño |
 | `unarmed-strike` | Unarmed Strike | SRD 5.1 | común |  | — |
 | `vicious-battleaxe` | Vicious Battleaxe | SRD 5.1 | rara |  | — |
 | `vicious-blowgun` | Vicious Blowgun | SRD 5.1 | rara |  | — |
@@ -343,7 +469,7 @@ Total: 1085 objetos.
 | `whip-3` | Whip +3 | SRD 5.1 | muy rara |  | +3 ataque y daño |
 | `wooden-staff` | Wooden Staff | SRD 5.1 | común |  | — |
 
-## Armaduras y escudos (168)
+## Armaduras y escudos (144)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
@@ -367,7 +493,7 @@ Total: 1085 objetos.
 | `armor-of-gleaming-splint-armor` | Armor of Gleaming (Armadura resplandeciente) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
 | `armor-of-invulnerability` | Armor of Invulnerability | SRD 5.1 | legendaria | sí | — |
 | `armor-of-vulnerability` | Armor of Vulnerability | SRD 5.1 | rara | sí | — |
-| `arrow-catching-shield` | Arrow-Catching Shield | SRD 5.1 | rara |  | — |
+| `arrow-catching-shield` | Arrow-Catching Shield | SRD 5.1 | rara | sí | — |
 | `breastplate` | Breastplate | SRD 5.1 | común |  | — |
 | `breastplate-1` | Breastplate +1 | SRD 5.1 | rara |  | +1 CA |
 | `breastplate-2` | Breastplate +2 | SRD 5.1 | muy rara |  | +2 CA |
@@ -376,22 +502,15 @@ Total: 1085 objetos.
 | `cast-off-armor-breastplate` | Cast-Off Armor (Armadura desmontable) (Breastplate) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-chain-mail` | Cast-Off Armor (Armadura desmontable) (Chain Mail) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-chain-shirt` | Cast-Off Armor (Armadura desmontable) (Chain Shirt) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-crystal` | Cast-Off Armor (Armadura desmontable) (Crystal) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-half-plate-armor` | Cast-Off Armor (Armadura desmontable) (Half Plate Armor) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-hide-armor` | Cast-Off Armor (Armadura desmontable) (Hide Armor) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-leather-armor` | Cast-Off Armor (Armadura desmontable) (Leather Armor) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-orb` | Cast-Off Armor (Armadura desmontable) (Orb) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-padded-armor` | Cast-Off Armor (Armadura desmontable) (Padded Armor) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-plate-armor` | Cast-Off Armor (Armadura desmontable) (Plate Armor) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-ring-mail` | Cast-Off Armor (Armadura desmontable) (Ring Mail) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-rod` | Cast-Off Armor (Armadura desmontable) (Rod) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-scale-mail` | Cast-Off Armor (Armadura desmontable) (Scale Mail) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-splint-armor` | Cast-Off Armor (Armadura desmontable) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-sprig-of-mistletoe` | Cast-Off Armor (Armadura desmontable) (Sprig of Mistletoe) | Guía de Xanathar para todo | común |  | — |
 | `cast-off-armor-studded-leather-armor` | Cast-Off Armor (Armadura desmontable) (Studded Leather Armor) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-totem` | Cast-Off Armor (Armadura desmontable) (Totem) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-wand` | Cast-Off Armor (Armadura desmontable) (Wand) | Guía de Xanathar para todo | común |  | — |
-| `cast-off-armor-yew-wand` | Cast-Off Armor (Armadura desmontable) (Yew Wand) | Guía de Xanathar para todo | común |  | — |
 | `chain-mail` | Chain Mail | SRD 5.1 | común |  | — |
 | `chain-mail-1` | Chain Mail +1 | SRD 5.1 | rara |  | +1 CA |
 | `chain-mail-2` | Chain Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
@@ -402,11 +521,10 @@ Total: 1085 objetos.
 | `chain-shirt-2` | Chain Shirt +2 | SRD 5.1 | muy rara |  | +2 CA |
 | `chain-shirt-3` | Chain Shirt +3 | SRD 5.1 | legendaria |  | +3 CA |
 | `chain-shirt-armor-of-resistance` | Chain Shirt Armor of Resistance | SRD 5.1 | rara | sí | — |
-| `crystal` | Crystal | SRD 5.1 | común |  | — |
 | `demon-armor` | Demon Armor | SRD 5.1 | muy rara | sí | +1 CA |
 | `dragon-scale-mail` | Dragon Scale Mail | SRD 5.1 | muy rara | sí | +1 CA |
 | `dwarven-plate` | Dwarven Plate | SRD 5.1 | muy rara |  | +2 CA |
-| `efreeti-chain-chain-mail` | Efreeti Chain (Malla de ifrit) (Chain Mail) | Guía del Dungeon Master (2014) | legendaria | sí | +3 CA |
+| `efreeti-chain-chain-mail` | Efreeti Chain (Malla de ifrit) (Chain Mail) | Guía del Dungeon Master (2014) | legendaria | sí | +3 CA, inmunidad fire |
 | `elven-chain` | Elven Chain | SRD 5.1 | rara |  | +1 CA |
 | `glamoured-studded-leather` | Glamoured Studded Leather | SRD 5.1 | rara |  | — |
 | `half-plate-armor` | Half Plate Armor | SRD 5.1 | común |  | — |
@@ -427,22 +545,15 @@ Total: 1085 objetos.
 | `mariners-armor-breastplate` | Mariner's Armor (Armadura de marinero) (Breastplate) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-chain-mail` | Mariner's Armor (Armadura de marinero) (Chain Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-chain-shirt` | Mariner's Armor (Armadura de marinero) (Chain Shirt) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-crystal` | Mariner's Armor (Armadura de marinero) (Crystal) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-half-plate-armor` | Mariner's Armor (Armadura de marinero) (Half Plate Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-hide-armor` | Mariner's Armor (Armadura de marinero) (Hide Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-leather-armor` | Mariner's Armor (Armadura de marinero) (Leather Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-orb` | Mariner's Armor (Armadura de marinero) (Orb) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-padded-armor` | Mariner's Armor (Armadura de marinero) (Padded Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-plate-armor` | Mariner's Armor (Armadura de marinero) (Plate Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-ring-mail` | Mariner's Armor (Armadura de marinero) (Ring Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-rod` | Mariner's Armor (Armadura de marinero) (Rod) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-scale-mail` | Mariner's Armor (Armadura de marinero) (Scale Mail) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-splint-armor` | Mariner's Armor (Armadura de marinero) (Splint Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-sprig-of-mistletoe` | Mariner's Armor (Armadura de marinero) (Sprig of Mistletoe) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mariners-armor-studded-leather-armor` | Mariner's Armor (Armadura de marinero) (Studded Leather Armor) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-totem` | Mariner's Armor (Armadura de marinero) (Totem) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-wand` | Mariner's Armor (Armadura de marinero) (Wand) | Guía del Dungeon Master (2014) | poco común |  | — |
-| `mariners-armor-yew-wand` | Mariner's Armor (Armadura de marinero) (Yew Wand) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `mithral-breastplate` | Mithral Breastplate | SRD 5.1 | poco común |  | — |
 | `mithral-chain-mail` | Mithral Chain Mail | SRD 5.1 | poco común |  | — |
 | `mithral-chain-shirt` | Mithral Chain Shirt | SRD 5.1 | poco común |  | — |
@@ -451,7 +562,9 @@ Total: 1085 objetos.
 | `mithral-ring-mail` | Mithral Ring Mail | SRD 5.1 | poco común |  | — |
 | `mithral-scale-mail` | Mithral Scale Mail | SRD 5.1 | poco común |  | — |
 | `mithral-splint-armor` | Mithral Splint Armor | SRD 5.1 | poco común |  | — |
-| `orb` | Orb | SRD 5.1 | común |  | — |
+| `molten-bronze-skin-breastplate` | Piel de bronce fundido (Molten Bronze Skin) (Breastplate) | Odiseas míticas de Theros | rara | sí | resistencia fire |
+| `molten-bronze-skin-half-plate-armor` | Piel de bronce fundido (Molten Bronze Skin) (Half Plate Armor) | Odiseas míticas de Theros | rara | sí | resistencia fire |
+| `molten-bronze-skin-plate-armor` | Piel de bronce fundido (Molten Bronze Skin) (Plate Armor) | Odiseas míticas de Theros | rara | sí | resistencia fire |
 | `padded-armor` | Padded Armor | SRD 5.1 | común |  | — |
 | `padded-armor-1` | Padded Armor +1 | SRD 5.1 | rara |  | +1 CA |
 | `padded-armor-2` | Padded Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
@@ -468,7 +581,7 @@ Total: 1085 objetos.
 | `ring-mail-2` | Ring Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
 | `ring-mail-3` | Ring Mail +3 | SRD 5.1 | legendaria |  | +3 CA |
 | `ring-mail-armor-of-resistance` | Ring Mail Armor of Resistance | SRD 5.1 | rara | sí | — |
-| `rod` | Rod | SRD 5.1 | común |  | — |
+| `sapphire-buckler` | Broquel de zafiro (Sapphire Buckler) | El tesoro de los dragones de Fizban | muy rara | sí | resistencia psychic, resistencia thunder |
 | `scale-mail` | Scale Mail | SRD 5.1 | común |  | — |
 | `scale-mail-1` | Scale Mail +1 | SRD 5.1 | rara |  | +1 CA |
 | `scale-mail-2` | Scale Mail +2 | SRD 5.1 | muy rara |  | +2 CA |
@@ -484,39 +597,28 @@ Total: 1085 objetos.
 | `smoldering-armor-breastplate` | Smoldering Armor (Armadura ardiente) (Breastplate) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-chain-mail` | Smoldering Armor (Armadura ardiente) (Chain Mail) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-chain-shirt` | Smoldering Armor (Armadura ardiente) (Chain Shirt) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-crystal` | Smoldering Armor (Armadura ardiente) (Crystal) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-half-plate-armor` | Smoldering Armor (Armadura ardiente) (Half Plate Armor) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-hide-armor` | Smoldering Armor (Armadura ardiente) (Hide Armor) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-leather-armor` | Smoldering Armor (Armadura ardiente) (Leather Armor) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-orb` | Smoldering Armor (Armadura ardiente) (Orb) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-padded-armor` | Smoldering Armor (Armadura ardiente) (Padded Armor) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-plate-armor` | Smoldering Armor (Armadura ardiente) (Plate Armor) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-ring-mail` | Smoldering Armor (Armadura ardiente) (Ring Mail) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-rod` | Smoldering Armor (Armadura ardiente) (Rod) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-scale-mail` | Smoldering Armor (Armadura ardiente) (Scale Mail) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-splint-armor` | Smoldering Armor (Armadura ardiente) (Splint Armor) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-sprig-of-mistletoe` | Smoldering Armor (Armadura ardiente) (Sprig of Mistletoe) | Guía de Xanathar para todo | común |  | — |
 | `smoldering-armor-studded-leather-armor` | Smoldering Armor (Armadura ardiente) (Studded Leather Armor) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-totem` | Smoldering Armor (Armadura ardiente) (Totem) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-wand` | Smoldering Armor (Armadura ardiente) (Wand) | Guía de Xanathar para todo | común |  | — |
-| `smoldering-armor-yew-wand` | Smoldering Armor (Armadura ardiente) (Yew Wand) | Guía de Xanathar para todo | común |  | — |
 | `spellguard-shield` | Spellguard Shield | SRD 5.1 | muy rara | sí | — |
 | `splint-armor` | Splint Armor | SRD 5.1 | común |  | — |
 | `splint-armor-1` | Splint Armor +1 | SRD 5.1 | rara |  | +1 CA |
 | `splint-armor-2` | Splint Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
 | `splint-armor-3` | Splint Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
 | `splint-armor-of-resistance` | Splint Armor of Resistance | SRD 5.1 | rara | sí | — |
-| `sprig-of-mistletoe` | Sprig of Mistletoe | SRD 5.1 | común |  | — |
 | `studded-leather-armor` | Studded Leather Armor | SRD 5.1 | común |  | — |
 | `studded-leather-armor-1` | Studded Leather Armor +1 | SRD 5.1 | rara |  | +1 CA |
 | `studded-leather-armor-2` | Studded Leather Armor +2 | SRD 5.1 | muy rara |  | +2 CA |
 | `studded-leather-armor-3` | Studded Leather Armor +3 | SRD 5.1 | legendaria |  | +3 CA |
 | `studded-leather-armor-of-resistance` | Studded Leather Armor of Resistance | SRD 5.1 | rara | sí | — |
-| `totem` | Totem | SRD 5.1 | común |  | — |
-| `wand` | Wand | SRD 5.1 | común |  | — |
-| `yew-wand` | Yew Wand | SRD 5.1 | común |  | — |
 
-## Objetos mágicos (437)
+## Objetos mágicos (478)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
@@ -528,6 +630,7 @@ Total: 1085 objetos.
 | `all-purpose-tool-1` | All-Purpose Tool (Herramienta multiusos) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
 | `all-purpose-tool-2` | All-Purpose Tool (Herramienta multiusos) +2 | Caldero de Tasha para todo | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
 | `all-purpose-tool-3` | All-Purpose Tool (Herramienta multiusos) +3 | Caldero de Tasha para todo | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
+| `amethyst-lodestone` | Imán de amatista (Amethyst Lodestone) | El tesoro de los dragones de Fizban | muy rara | sí | — |
 | `amulet-of-health` | Amulet of Health | SRD 5.1 | rara | sí | CON 19 |
 | `amulet-of-proof-against-detection-and-location` | Amulet of Proof against Detection and Location | SRD 5.1 | poco común | sí | — |
 | `amulet-of-the-devout-1` | Amulet of the Devout (Amuleto del devoto) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
@@ -545,8 +648,8 @@ Total: 1085 objetos.
 | `arrow-3` | Arrow +3 | SRD 5.1 | muy rara |  | — |
 | `arrow-of-slaying` | Arrow of Slaying | SRD 5.1 | muy rara |  | — |
 | `astral-shard` | Astral Shard (Cristal astral) | Caldero de Tasha para todo | rara | sí | — |
-| `astromancy-archive` | Astromancy Archive (Archivo de astromancia) | Caldero de Tasha para todo | poco común | sí | — |
-| `atlas-of-endless-horizons` | Atlas of Endless Horizons (Atlas de horizontes infinitos) | Caldero de Tasha para todo | poco común | sí | — |
+| `astromancy-archive` | Astromancy Archive (Archivo de astromancia) | Caldero de Tasha para todo | rara | sí | — |
+| `atlas-of-endless-horizons` | Atlas of Endless Horizons (Atlas de horizontes infinitos) | Caldero de Tasha para todo | rara | sí | — |
 | `baba-yagas-mortar-and-pestle` | Baba Yaga's Mortar and Pestle (Mortero y maja de Baba Yaga) | Caldero de Tasha para todo | artefacto | sí | — |
 | `bag-of-beans` | Bag of Beans | SRD 5.1 | rara |  | — |
 | `bag-of-devouring` | Bag of Devouring | SRD 5.1 | muy rara |  | — |
@@ -581,13 +684,14 @@ Total: 1085 objetos.
 | `boots-of-speed` | Boots of Speed | SRD 5.1 | rara | sí | — |
 | `boots-of-striding-and-springing` | Boots of Striding and Springing | SRD 5.1 | poco común | sí | velocidad walk |
 | `boots-of-the-winterlands` | Boots of the Winterlands | SRD 5.1 | poco común | sí | resistencia cold |
+| `bottle-of-boundless-coffee` | Botella de café ilimitado (Bottle of Boundless Coffee) | Strixhaven: un plan de estudios caótico | común |  | — |
 | `bowl-of-commanding-water-elementals` | Bowl of Commanding Water Elementals | SRD 5.1 | rara |  | — |
 | `bracers-of-archery` | Bracers of Archery | SRD 5.1 | poco común | sí | — |
 | `bracers-of-defense` | Bracers of Defense | SRD 5.1 | rara | sí | CA 2 |
 | `brass-horn-of-valhalla` | Brass Horn of Valhalla | SRD 5.1 | rara |  | — |
 | `brazier-of-commanding-fire-elementals` | Brazier of Commanding Fire Elementals | SRD 5.1 | rara |  | — |
 | `bronze-horn-of-valhalla` | Bronze Horn of Valhalla | SRD 5.1 | muy rara |  | — |
-| `brooch-of-shielding` | Brooch of Shielding | SRD 5.1 | poco común | sí | — |
+| `brooch-of-shielding` | Brooch of Shielding | SRD 5.1 | poco común | sí | resistencia force |
 | `broom-of-flying` | Broom of Flying | SRD 5.1 | poco común |  | — |
 | `candle-of-invocation` | Candle of Invocation | SRD 5.1 | muy rara | sí | — |
 | `candle-of-the-deep` | Candle of the Deep (Vela de las profundidades) | Guía de Xanathar para todo | común |  | — |
@@ -626,6 +730,7 @@ Total: 1085 objetos.
 | `crystalline-chronicle` | Crystalline Chronicle (Crónica cristalina) | Caldero de Tasha para todo | muy rara | sí | — |
 | `cube-of-force` | Cube of Force | SRD 5.1 | rara | sí | — |
 | `cubic-gate` | Cubic Gate | SRD 5.1 | legendaria |  | — |
+| `cuddly-strixhaven-mascot` | Adorable mascota de Strixhaven (Cuddly Strixhaven Mascot) | Strixhaven: un plan de estudios caótico | común |  | — |
 | `dark-shard-amulet` | Dark Shard Amulet (Amuleto de esquirla oscura) | Guía de Xanathar para todo | común | sí | — |
 | `decanter-of-endless-water` | Decanter of Endless Water | SRD 5.1 | poco común |  | — |
 | `deck-of-illusions` | Deck of Illusions | SRD 5.1 | poco común |  | — |
@@ -633,6 +738,18 @@ Total: 1085 objetos.
 | `demonomicon-of-iggwilv` | Demonomicon of Iggwilv (Demonomicón de Iggwilv) | Caldero de Tasha para todo | artefacto | sí | — |
 | `dimensional-shackles` | Dimensional Shackles | SRD 5.1 | rara |  | — |
 | `docent` | Docent (Docente) | Eberron: Surgiendo de la Última Guerra | rara | sí | — |
+| `dragon-touched-focus-ascendant` | Canalizador tocado por dragones, ascendente (Dragon-Touched Focus) | El tesoro de los dragones de Fizban | legendaria | sí | — |
+| `dragon-touched-focus-slumbering` | Canalizador tocado por dragones, durmiente (Dragon-Touched Focus) | El tesoro de los dragones de Fizban | poco común | sí | — |
+| `dragon-touched-focus-stirring` | Canalizador tocado por dragones, turbado (Dragon-Touched Focus) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `dragon-touched-focus-wakened` | Canalizador tocado por dragones, despierto (Dragon-Touched Focus) | El tesoro de los dragones de Fizban | muy rara | sí | — |
+| `dragon-vessel-ascendant` | Recipiente del dragón, ascendente (Dragon Vessel) | El tesoro de los dragones de Fizban | legendaria | sí | — |
+| `dragon-vessel-slumbering` | Recipiente del dragón, durmiente (Dragon Vessel) | El tesoro de los dragones de Fizban | poco común | sí | — |
+| `dragon-vessel-stirring` | Recipiente del dragón, turbado (Dragon Vessel) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `dragon-vessel-wakened` | Recipiente del dragón, despierto (Dragon Vessel) | El tesoro de los dragones de Fizban | muy rara | sí | — |
+| `dragonhide-belt-1` | Cinturón de cuero de dragón +1 (Dragonhide Belt) | El tesoro de los dragones de Fizban | poco común | sí | — |
+| `dragonhide-belt-2` | Cinturón de cuero de dragón +2 (Dragonhide Belt) | El tesoro de los dragones de Fizban | rara | sí | — |
+| `dragonhide-belt-3` | Cinturón de cuero de dragón +3 (Dragonhide Belt) | El tesoro de los dragones de Fizban | muy rara | sí | — |
+| `dragons-wrath-weapon-slumbering` | Arma de la ira del dragón, durmiente (Dragon's Wrath Weapon) | El tesoro de los dragones de Fizban | poco común | sí | — |
 | `dread-helm` | Dread Helm (Yelmo del terror) | Guía de Xanathar para todo | común |  | — |
 | `driftglobe` | Driftglobe (Globo flotante) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `duplicitous-manuscript` | Duplicitous Manuscript (Manuscrito engañoso) | Caldero de Tasha para todo | rara | sí | — |
@@ -650,6 +767,7 @@ Total: 1085 objetos.
 | `elemental-gem-of-fire` | Elemental Gem of Fire | SRD 5.1 | poco común |  | — |
 | `elemental-gem-of-water` | Elemental Gem of Water | SRD 5.1 | poco común |  | — |
 | `elixir-of-health` | Elixir of Health (Elixir de salud) | Guía del Dungeon Master (2014) | rara |  | — |
+| `emerald-pen` | Pluma de esmeralda (Emerald Pen) | El tesoro de los dragones de Fizban | poco común |  | — |
 | `enduring-spellbook` | Enduring Spellbook (Libro duradero) | Guía de Xanathar para todo | común |  | — |
 | `ersatz-eye` | Ersatz Eye (Ojo de imitación) | Guía de Xanathar para todo | común | sí | — |
 | `everbright-lantern` | Everbright Lantern (Linterna siemprebrillante) | Eberron: Surgiendo de la Última Guerra | común |  | — |
@@ -680,6 +798,7 @@ Total: 1085 objetos.
 | `figurine-of-wondrous-power-silver-raven` | Figurine of Wondrous Power (Silver Raven) | SRD 5.1 | poco común |  | — |
 | `finders-goggles` | Finder's Goggles (Gafas de hallador) | Eberron: Surgiendo de la Última Guerra | poco común | sí | — |
 | `flask-of-holy-water` | Flask of Holy Water | SRD 5.1 | común |  | — |
+| `flying-chariot` | Carro volador (Flying Chariot) | Odiseas míticas de Theros | rara |  | — |
 | `folding-boat` | Folding Boat | SRD 5.1 | rara |  | — |
 | `fulminating-treatise` | Fulminating Treatise (Tratado fulminante) | Caldero de Tasha para todo | rara | sí | — |
 | `gauntlets-of-ogre-power` | Gauntlets of Ogre Power | SRD 5.1 | poco común | sí | FUE 19 |
@@ -691,18 +810,20 @@ Total: 1085 objetos.
 | `gloves-of-swimming-and-climbing` | Gloves of Swimming and Climbing | SRD 5.1 | poco común | sí | velocidad climb, velocidad swim |
 | `gloves-of-thievery` | Gloves of Thievery (Guantes de ladrón) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `goggles-of-night` | Goggles of Night | SRD 5.1 | poco común |  | — |
+| `gold-canary-figurine-of-wondrous-power` | Estatuilla de poder maravilloso: canario de oro (Gold Canary Figurine) | El tesoro de los dragones de Fizban | legendaria |  | — |
 | `guardian-emblem` | Guardian Emblem (Emblema guardián) | Caldero de Tasha para todo | poco común | sí | — |
 | `hand-of-vecna` | Hand of Vecna (Mano de Vecna) | Guía del Dungeon Master (2014) | artefacto | sí | FUE +20 |
 | `handy-haversack` | Handy Haversack | SRD 5.1 | rara |  | — |
 | `hat-of-disguise` | Hat of Disguise | SRD 5.1 | poco común | sí | — |
 | `hat-of-vermin` | Hat of Vermin (Sombrero de alimañas) | Guía de Xanathar para todo | común |  | — |
 | `hat-of-wizardry` | Hat of Wizardry (Sombrero de magia) | Guía de Xanathar para todo | común | sí | — |
-| `headband-of-intellect` | Headband of Intellect | SRD 5.1 | poco común | sí | — |
-| `heart-weavers-primer` | Heart Weaver's Primer (Manual del tejedor de corazones) | Caldero de Tasha para todo | muy rara | sí | — |
+| `headband-of-intellect` | Headband of Intellect | SRD 5.1 | poco común | sí | INT 19 |
+| `heart-weavers-primer` | Heart Weaver's Primer (Manual del tejedor de corazones) | Caldero de Tasha para todo | rara | sí | — |
 | `helm-of-brilliance` | Helm of Brilliance | SRD 5.1 | muy rara | sí | — |
 | `helm-of-comprehending-languages` | Helm of Comprehending Languages | SRD 5.1 | poco común |  | — |
 | `helm-of-telepathy` | Helm of Telepathy | SRD 5.1 | poco común | sí | — |
 | `helm-of-teleportation` | Helm of Teleportation | SRD 5.1 | rara | sí | — |
+| `helm-of-the-gods` | Yelmo de los dioses (Helm of the Gods) | Odiseas míticas de Theros | rara | sí | — |
 | `hewards-handy-spice-pouch` | Heward's Handy Spice Pouch (Bolsa práctica de especias de Heward) | Guía de Xanathar para todo | común |  | — |
 | `horn-of-blasting` | Horn of Blasting | SRD 5.1 | rara |  | — |
 | `horn-of-silent-alarm` | Horn of Silent Alarm (Cuerno de alarma silenciosa) | Guía de Xanathar para todo | común |  | — |
@@ -741,23 +862,25 @@ Total: 1085 objetos.
 | `keycharm` | Keycharm (Amuleto llave) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `kyrzins-ooze` | Kyrzin's Ooze (Cieno de Kyrzin) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | — |
 | `lantern-of-revealing` | Lantern of Revealing | SRD 5.1 | poco común |  | — |
-| `libram-of-souls-and-flesh` | Libram of Souls and Flesh (Libram de almas y carne) | Caldero de Tasha para todo | poco común | sí | — |
-| `lifewell-tattoo` | Lifewell Tattoo (Tatuaje de reserva de vida) | Caldero de Tasha para todo | rara | sí | — |
-| `living-armor` | Living Armor (Armadura viva) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | CA +1 |
+| `libram-of-souls-and-flesh` | Libram of Souls and Flesh (Libram de almas y carne) | Caldero de Tasha para todo | rara | sí | — |
+| `lifewell-tattoo` | Lifewell Tattoo (Tatuaje de reserva de vida) | Caldero de Tasha para todo | muy rara | sí | resistencia necrotic |
+| `living-armor` | Living Armor (Armadura viva) | Eberron: Surgiendo de la Última Guerra | muy rara | sí | CA +1, resistencia necrotic, resistencia psychic, resistencia poison |
 | `living-gloves` | Living Gloves (Guantes vivos) | Eberron: Surgiendo de la Última Guerra | poco común | sí | — |
 | `lock-of-trickery` | Lock of Trickery (Candado de trucos) | Guía de Xanathar para todo | común |  | — |
+| `lorehold-primer` | Manual de Sapiéntium (Lorehold Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
 | `lubas-tarokka-of-souls` | Luba's Tarokka of Souls (Tarokka de las almas de Luba) | Caldero de Tasha para todo | artefacto | sí | — |
-| `lyre-of-building` | Lyre of Building (Lira de construcción) | Caldero de Tasha para todo | poco común | sí | — |
+| `lyre-of-building` | Lyre of Building (Lira de construcción) | Caldero de Tasha para todo | rara | sí | — |
 | `mantle-of-spell-resistance` | Mantle of Spell Resistance | SRD 5.1 | rara | sí | — |
 | `manual-of-bodily-health` | Manual of Bodily Health | SRD 5.1 | muy rara |  | — |
 | `manual-of-gainful-exercise` | Manual of Gainful Exercise | SRD 5.1 | muy rara |  | — |
 | `manual-of-golems` | Manual of Golems | SRD 5.1 | muy rara |  | — |
 | `manual-of-quickness-of-action` | Manual of Quickness of Action | SRD 5.1 | muy rara |  | — |
 | `marvelous-pigments` | Marvelous Pigments | SRD 5.1 | muy rara |  | — |
+| `masquerade-charm` | Amuleto de máscara (Masquerade Charm) | Strixhaven: un plan de estudios caótico | común |  | — |
 | `masquerade-tattoo` | Masquerade Tattoo (Tatuaje de mascarada) | Caldero de Tasha para todo | común | sí | — |
 | `medallion-of-thoughts` | Medallion of Thoughts | SRD 5.1 | poco común | sí | — |
 | `mighty-servant-of-leuk-o` | Mighty Servant of Leuk-o (Sirviente poderoso de Leuk-o) | Caldero de Tasha para todo | artefacto | sí | — |
-| `mirror-of-life-trapping` | Mirror of Life Trapping | SRD 5.1 | poco común |  | — |
+| `mirror-of-life-trapping` | Mirror of Life Trapping | SRD 5.1 | muy rara |  | — |
 | `mystery-key` | Mystery Key (Llave misteriosa) | Guía de Xanathar para todo | común |  | — |
 | `natures-mantle` | Nature's Mantle (Manto de la naturaleza) | Caldero de Tasha para todo | poco común | sí | — |
 | `necklace-of-adaptation` | Necklace of Adaptation | SRD 5.1 | poco común | sí | — |
@@ -768,30 +891,34 @@ Total: 1085 objetos.
 | `oil-of-slipperiness` | Oil of Slipperiness | SRD 5.1 | poco común |  | — |
 | `orb-of-direction` | Orb of Direction (Orbe de dirección) | Guía de Xanathar para todo | común |  | — |
 | `orb-of-dragonkind` | Orb of Dragonkind | SRD 5.1 | artefacto | sí | — |
+| `orb-of-murgaxor` | Orbe de Murgaxor (Murgaxor's Orb) | Strixhaven: un plan de estudios caótico | legendaria | sí | — |
 | `orb-of-shielding` | Orb of Shielding (Orbe de escudo) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `orb-of-time` | Orb of Time (Orbe del tiempo) | Guía de Xanathar para todo | común |  | — |
 | `outer-essence-shard` | Outer Essence Shard (Cristal de esencia exterior) | Caldero de Tasha para todo | rara | sí | — |
 | `pearl-of-power` | Pearl of Power | SRD 5.1 | poco común | sí | — |
 | `perfume-of-bewitching` | Perfume of Bewitching (Perfume de embrujo) | Guía de Xanathar para todo | común |  | — |
 | `periapt-of-health` | Periapt of Health | SRD 5.1 | poco común |  | — |
-| `periapt-of-proof-against-poison` | Periapt of Proof against Poison | SRD 5.1 | rara |  | — |
-| `periapt-of-wound-closure` | Periapt of Wound Closure | SRD 5.1 | rara | sí | — |
+| `periapt-of-proof-against-poison` | Periapt of Proof against Poison | SRD 5.1 | rara |  | inmunidad poison, inmunidad al estado poisoned |
+| `periapt-of-wound-closure` | Periapt of Wound Closure | SRD 5.1 | poco común | sí | — |
 | `philter-of-love` | Philter of Love | SRD 5.1 | poco común |  | — |
 | `pipe-of-smoke-monsters` | Pipe of Smoke Monsters (Pipa de monstruos de humo) | Guía de Xanathar para todo | común |  | — |
 | `pipes-of-haunting` | Pipes of Haunting | SRD 5.1 | poco común |  | — |
 | `pipes-of-the-sewers` | Pipes of the Sewers | SRD 5.1 | poco común | sí | — |
-| `planecallers-codex` | Planecaller's Codex (Códice del llamaplanos) | Caldero de Tasha para todo | muy rara | sí | — |
+| `planecallers-codex` | Planecaller's Codex (Códice del llamaplanos) | Caldero de Tasha para todo | rara | sí | — |
+| `platinum-scarf` | Bufanda de platino (Platinum Scarf) | El tesoro de los dragones de Fizban | legendaria | sí | — |
 | `pole-of-angling` | Pole of Angling (Vara de pesca) | Guía de Xanathar para todo | común |  | — |
 | `pole-of-collapsing` | Pole of Collapsing (Vara de colapso) | Guía de Xanathar para todo | común |  | — |
 | `portable-hole` | Portable Hole | SRD 5.1 | rara |  | — |
 | `pot-of-awakening` | Pot of Awakening (Maceta del despertar) | Guía de Xanathar para todo | común |  | — |
 | `potion-of-acid-resistance` | Potion of Acid Resistance | SRD 5.1 | poco común |  | — |
 | `potion-of-animal-friendship` | Potion of Animal Friendship | SRD 5.1 | poco común |  | — |
+| `potion-of-aqueous-form` | Poción de forma acuosa (Potion of Aqueous Form) | Odiseas míticas de Theros | rara |  | — |
 | `potion-of-clairvoyance` | Potion of Clairvoyance | SRD 5.1 | rara |  | — |
 | `potion-of-climbing` | Potion of Climbing | SRD 5.1 | común |  | — |
 | `potion-of-cloud-giant-strength` | Potion of Cloud Giant Strength | SRD 5.1 | muy rara |  | — |
 | `potion-of-cold-resistance` | Potion of Cold Resistance | SRD 5.1 | poco común |  | — |
 | `potion-of-diminution` | Potion of Diminution | SRD 5.1 | rara |  | — |
+| `potion-of-dragons-majesty` | Poción de majestad del dragón (Potion of Dragon's Majesty) | El tesoro de los dragones de Fizban | legendaria |  | — |
 | `potion-of-fire-breath` | Potion of Fire Breath (Poción de aliento de fuego) | Guía del Dungeon Master (2014) | poco común |  | — |
 | `potion-of-fire-giant-strength` | Potion of Fire Giant Strength | SRD 5.1 | rara |  | — |
 | `potion-of-fire-resistance` | Potion of Fire Resistance | SRD 5.1 | poco común |  | — |
@@ -805,6 +932,7 @@ Total: 1085 objetos.
 | `potion-of-heroism` | Potion of Heroism | SRD 5.1 | rara |  | — |
 | `potion-of-hill-giant-strength` | Potion of Hill Giant Strength | SRD 5.1 | poco común |  | — |
 | `potion-of-invisibility` | Potion of Invisibility | SRD 5.1 | muy rara |  | — |
+| `potion-of-invulnerability` | Poción de invulnerabilidad (Potion of Invulnerability) | Guía del Dungeon Master (2014) | rara |  | — |
 | `potion-of-lightning-resistance` | Potion of Lightning Resistance | SRD 5.1 | poco común |  | — |
 | `potion-of-longevity` | Potion of Longevity (Poción de longevidad) | Guía del Dungeon Master (2014) | muy rara |  | — |
 | `potion-of-mind-reading` | Potion of Mind Reading | SRD 5.1 | rara |  | — |
@@ -821,11 +949,14 @@ Total: 1085 objetos.
 | `potion-of-thunder-resistance` | Potion of Thunder Resistance | SRD 5.1 | poco común |  | — |
 | `potion-of-vitality` | Potion of Vitality (Poción de vitalidad) | Guía del Dungeon Master (2014) | muy rara |  | — |
 | `potion-of-water-breathing` | Potion of Water Breathing | SRD 5.1 | poco común |  | — |
+| `prismari-primer` | Manual de Prismari (Prismari Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
 | `prosthetic-limb` | Prosthetic Limb (Extremidad prostética) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `prosthetic-limb-tce` | Prosthetic Limb (Extremidad prostética) | Caldero de Tasha para todo | común |  | — |
 | `protective-verses` | Protective Verses (Versos protectores) | Caldero de Tasha para todo | rara | sí | — |
+| `pyxis-of-pandemonium` | Píxide del pandemonio (Pyxis of Pandemonium) | Odiseas míticas de Theros | legendaria |  | — |
+| `quandrix-primer` | Manual de Quándrix (Quandrix Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
 | `restorative-ointment` | Restorative Ointment | SRD 5.1 | poco común |  | — |
-| `revelers-concertina` | Reveler's Concertina (Concertina del juerguista) | Caldero de Tasha para todo | poco común | sí | CD de conjuros +2 |
+| `revelers-concertina` | Reveler's Concertina (Concertina del juerguista) | Caldero de Tasha para todo | rara | sí | CD de conjuros +2 |
 | `rhythm-makers-drum-1` | Rhythm-Maker's Drum (Tambor del percusionista) +1 | Caldero de Tasha para todo | poco común | sí | ataque de conjuro +1, CD de conjuros +1 |
 | `rhythm-makers-drum-2` | Rhythm-Maker's Drum (Tambor del percusionista) +2 | Caldero de Tasha para todo | rara | sí | ataque de conjuro +2, CD de conjuros +2 |
 | `rhythm-makers-drum-3` | Rhythm-Maker's Drum (Tambor del percusionista) +3 | Caldero de Tasha para todo | muy rara | sí | ataque de conjuro +3, CD de conjuros +3 |
@@ -837,7 +968,7 @@ Total: 1085 objetos.
 | `ring-of-earth-elemental-command` | Ring of Earth Elemental Command | SRD 5.1 | legendaria | sí | — |
 | `ring-of-evasion` | Ring of Evasion | SRD 5.1 | rara | sí | — |
 | `ring-of-feather-falling` | Ring of Feather Falling | SRD 5.1 | rara | sí | — |
-| `ring-of-fire-elemental-command` | Ring of Fire Elemental Command | SRD 5.1 | legendaria | sí | — |
+| `ring-of-fire-elemental-command` | Ring of Fire Elemental Command | SRD 5.1 | legendaria | sí | resistencia fire |
 | `ring-of-fire-resistance` | Ring of Fire Resistance | SRD 5.1 | rara | sí | resistencia fire |
 | `ring-of-force-resistance` | Ring of Force Resistance | SRD 5.1 | rara | sí | resistencia force |
 | `ring-of-free-action` | Ring of Free Action | SRD 5.1 | rara | sí | — |
@@ -865,10 +996,10 @@ Total: 1085 objetos.
 | `ring-of-x-ray-vision` | Ring of X-ray Vision | SRD 5.1 | rara | sí | — |
 | `robe-of-eyes` | Robe of Eyes | SRD 5.1 | rara | sí | — |
 | `robe-of-scintillating-colors` | Robe of Scintillating Colors | SRD 5.1 | muy rara | sí | — |
-| `robe-of-stars` | Robe of Stars | SRD 5.1 | muy rara | sí | — |
-| `robe-of-the-archmagi` | Robe of the Archmagi | SRD 5.1 | legendaria | sí | — |
+| `robe-of-stars` | Robe of Stars | SRD 5.1 | muy rara | sí | salvaciones +1 |
+| `robe-of-the-archmagi` | Robe of the Archmagi | SRD 5.1 | legendaria | sí | ataque de conjuro +2, CD de conjuros +2 |
 | `robe-of-useful-items` | Robe of Useful Items | SRD 5.1 | poco común |  | — |
-| `rod-of-absorption` | Rod of Absorption | SRD 5.1 | legendaria | sí | — |
+| `rod-of-absorption` | Rod of Absorption | SRD 5.1 | muy rara | sí | — |
 | `rod-of-alertness` | Rod of Alertness | SRD 5.1 | muy rara | sí | — |
 | `rod-of-lordly-might` | Rod of Lordly Might | SRD 5.1 | legendaria | sí | — |
 | `rod-of-resurrection` | Rod of Resurrection (Vara de la resurrección) | Guía del Dungeon Master (2014) | legendaria | sí | — |
@@ -881,18 +1012,27 @@ Total: 1085 objetos.
 | `rope-of-entanglement` | Rope of Entanglement | SRD 5.1 | rara |  | — |
 | `rope-of-mending` | Rope of Mending (Cuerda de remendado) | Guía de Xanathar para todo | común |  | — |
 | `ruby-of-the-war-mage` | Ruby of the War Mage (Rubí del mago guerrero) | Guía de Xanathar para todo | común | sí | — |
+| `ruby-weave-gem` | Gema de urdimbre de rubí (Ruby Weave Gem) | El tesoro de los dragones de Fizban | legendaria | sí | — |
 | `saddle-of-the-cavalier` | Saddle of the Cavalier (Silla de monta del caballero) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `scaled-ornament-ascendant` | Adorno escamoso, ascendente (Scaled Ornament) | El tesoro de los dragones de Fizban | legendaria | sí | CA +1 |
+| `scaled-ornament-slumbering` | Adorno escamoso, durmiente (Scaled Ornament) | El tesoro de los dragones de Fizban | poco común | sí | — |
+| `scaled-ornament-stirring` | Adorno escamoso, turbado (Scaled Ornament) | El tesoro de los dragones de Fizban | rara | sí | CA +1 |
+| `scaled-ornament-wakened` | Adorno escamoso, despierto (Scaled Ornament) | El tesoro de los dragones de Fizban | muy rara | sí | CA +1 |
 | `scarab-of-protection` | Scarab of Protection | SRD 5.1 | legendaria | sí | — |
 | `scribes-pen` | Scribe's Pen (Pluma de escriba) | Eberron: Surgiendo de la Última Guerra | común | sí | — |
 | `scroll-of-protection` | Scroll of Protection (Pergamino de protección) | Guía del Dungeon Master (2014) | rara |  | — |
-| `shadowfell-brand-tattoo` | Shadowfell Brand Tattoo (Tatuaje de marca del Shadowfell) | Caldero de Tasha para todo | muy rara | sí | — |
+| `sending-stones` | Piedras mensajeras (Sending Stones) | Guía del Dungeon Master (2014) | poco común |  | — |
+| `shadowfell-brand-tattoo` | Shadowfell Brand Tattoo (Tatuaje de marca del Shadowfell) | Caldero de Tasha para todo | rara | sí | — |
 | `shadowfell-shard` | Shadowfell Shard (Cristal del Shadowfell) | Caldero de Tasha para todo | rara | sí | — |
 | `shiftweave` | Shiftweave (Hilo cambiante) | Eberron: Surgiendo de la Última Guerra | común |  | — |
 | `silver-horn-of-valhalla` | Silver Horn of Valhalla | SRD 5.1 | rara |  | — |
+| `silverquill-primer` | Manual de Plumargéntum (Silverquill Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
+| `siren-song-lyre` | Lira del canto de sirena (Siren Song Lyre) | Odiseas míticas de Theros | rara | sí | — |
 | `sling-bullet-1` | Sling Bullet +1 | SRD 5.1 | poco común |  | — |
 | `sling-bullet-2` | Sling Bullet +2 | SRD 5.1 | rara |  | — |
 | `sling-bullet-3` | Sling Bullet +3 | SRD 5.1 | muy rara |  | — |
 | `sling-bullet-of-slaying` | Sling Bullet of Slaying | SRD 5.1 | muy rara |  | — |
+| `sling-bullets-of-althemone` | Balas de honda de Althemone (Sling Bullets of Althemone) | Odiseas míticas de Theros | muy rara |  | — |
 | `slippers-of-spider-climbing` | Slippers of Spider Climbing | SRD 5.1 | poco común | sí | — |
 | `sovereign-glue` | Sovereign Glue | SRD 5.1 | legendaria |  | — |
 | `speaking-stone` | Speaking Stone (Piedra parlante) | Eberron: Surgiendo de la Última Guerra | muy rara |  | — |
@@ -915,6 +1055,7 @@ Total: 1085 objetos.
 | `staff-of-the-adder` | Staff of the Adder (Bastón de la víbora) | Guía del Dungeon Master (2014) | poco común | sí | — |
 | `stone-of-controlling-earth-elementals` | Stone of Controlling Earth Elementals | SRD 5.1 | rara |  | — |
 | `stone-of-good-luck-luckstone` | Stone of Good Luck (Luckstone) | SRD 5.1 | poco común | sí | salvaciones +1, pruebas +1 |
+| `strixhaven-pennant` | Banderín de Strixhaven (Strixhaven Pennant) | Strixhaven: un plan de estudios caótico | común |  | — |
 | `talisman-of-pure-good` | Talisman of Pure Good | SRD 5.1 | legendaria | sí | — |
 | `talisman-of-the-sphere` | Talisman of the Sphere | SRD 5.1 | legendaria | sí | — |
 | `talisman-of-ultimate-evil` | Talisman of Ultimate Evil | SRD 5.1 | legendaria | sí | — |
@@ -924,8 +1065,9 @@ Total: 1085 objetos.
 | `tentacle-rod` | Tentacle Rod (Vara tentacular) | Guía del Dungeon Master (2014) | rara | sí | — |
 | `tome-of-clear-thought` | Tome of Clear Thought | SRD 5.1 | muy rara |  | — |
 | `tome-of-leadership-and-influence` | Tome of Leadership and Influence | SRD 5.1 | muy rara |  | — |
-| `tome-of-the-stilled-tongue` | Tome of the Stilled Tongue (Tomo de la lengua detenida) | Guía del Dungeon Master (2014) | artefacto | sí | — |
+| `tome-of-the-stilled-tongue` | Tome of the Stilled Tongue (Tomo de la lengua detenida) | Guía del Dungeon Master (2014) | legendaria | sí | — |
 | `tome-of-understanding` | Tome of Understanding | SRD 5.1 | muy rara |  | — |
+| `topaz-annihilator` | Aniquilador de topacio (Topaz Annihilator) | El tesoro de los dragones de Fizban | legendaria | sí | — |
 | `unbreakable-arrow` | Unbreakable Arrow (Flecha irrompible) | Guía de Xanathar para todo | común |  | — |
 | `universal-solvent` | Universal Solvent | SRD 5.1 | legendaria |  | — |
 | `ventilating-lungs` | Ventilating Lungs (Pulmones de ventilación) | Eberron: Surgiendo de la Última Guerra | rara | sí | — |
@@ -957,8 +1099,9 @@ Total: 1085 objetos.
 | `wind-fan` | Wind Fan | SRD 5.1 | poco común |  | — |
 | `winged-boots` | Winged Boots | SRD 5.1 | poco común | sí | — |
 | `wings-of-flying` | Wings of Flying | SRD 5.1 | rara | sí | — |
+| `witherbloom-primer` | Manual de Flosmarcitus (Witherbloom Primer) | Strixhaven: un plan de estudios caótico | poco común | sí | — |
 
-## Equipo, herramientas y otros (152)
+## Equipo, herramientas y otros (192)
 
 | Identificador | Nombre | Libro | Rareza | Sintonía | Se aplica solo |
 |---|---|---|---|---|---|
@@ -971,6 +1114,18 @@ Total: 1085 objetos.
 | `bag-of-sand` | Bag of Sand | SRD 5.1 | común |  | — |
 | `bagpipes` | Bagpipes | SRD 5.1 | común |  | — |
 | `ball-bearings` | Ball Bearings | SRD 5.1 | común |  | — |
+| `barding-breastplate` | Barda de coraza (Breastplate Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-chain-mail` | Barda de cota de malla (Chain Mail Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-chain-shirt` | Barda de camisa de malla (Chain Shirt Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-half-plate-armor` | Barda de media armadura (Half Plate Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-hide-armor` | Barda de pieles (Hide Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-leather-armor` | Barda de cuero (Leather Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-padded-armor` | Barda acolchada (Padded Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-plate-armor` | Barda de placas (Plate Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-ring-mail` | Barda de cota guarnecida (Ring Mail Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-scale-mail` | Barda de cota de escamas (Scale Mail Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-splint-armor` | Barda de bandas (Splint Barding) | Manual del Jugador (2014) | común |  | — |
+| `barding-studded-leather-armor` | Barda de cuero tachonado (Studded Leather Barding) | Manual del Jugador (2014) | común |  | — |
 | `barrel` | Barrel | SRD 5.1 | común |  | — |
 | `basic-poison` | Basic Poison | SRD 5.1 | común |  | — |
 | `basket` | Basket | SRD 5.1 | común |  | — |
@@ -989,12 +1144,16 @@ Total: 1085 objetos.
 | `burglars-pack` | Burglar's Pack | SRD 5.1 | común |  | — |
 | `calligraphers-supplies` | Calligrapher's Supplies | SRD 5.1 | común |  | — |
 | `caltrops` | Caltrops | SRD 5.1 | común |  | — |
+| `camel` | Camello (Camel) | Manual del Jugador (2014) | común |  | — |
 | `candle` | Candle | SRD 5.1 | común |  | — |
 | `carpenters-tools` | Carpenter's Tools | SRD 5.1 | común |  | — |
+| `carriage` | Carruaje (Carriage) | Manual del Jugador (2014) | común |  | — |
+| `cart` | Carreta (Cart) | Manual del Jugador (2014) | común |  | — |
 | `cartographers-tools` | Cartographer's Tools | SRD 5.1 | común |  | — |
 | `censer` | Censer | SRD 5.1 | común |  | — |
 | `chain-10-feet` | Chain (10 feet) | SRD 5.1 | común |  | — |
 | `chalk` | Chalk | SRD 5.1 | común |  | — |
+| `chariot` | Carro de guerra (Chariot) | Manual del Jugador (2014) | común |  | — |
 | `chess-set` | Chess Set | SRD 5.1 | común |  | — |
 | `chest` | Chest | SRD 5.1 | común |  | — |
 | `climbers-kit` | Climber's Kit | SRD 5.1 | común |  | — |
@@ -1006,12 +1165,16 @@ Total: 1085 objetos.
 | `crossbow-bolt` | Crossbow Bolt | SRD 5.1 | común |  | — |
 | `crossbow-bolt-case` | Crossbow Bolt Case | SRD 5.1 | común |  | — |
 | `crowbar` | Crowbar | SRD 5.1 | común |  | — |
+| `crystal` | Crystal | SRD 5.1 | común |  | — |
 | `dice-set` | Dice Set | SRD 5.1 | común |  | — |
 | `diplomats-pack` | Diplomat's Pack | SRD 5.1 | común |  | — |
 | `disguise-kit` | Disguise Kit | SRD 5.1 | común |  | — |
+| `donkey-or-mule` | Burro o mula (Donkey or Mule) | Manual del Jugador (2014) | común |  | — |
+| `draft-horse` | Caballo de tiro (Draft Horse) | Manual del Jugador (2014) | común |  | — |
 | `drum` | Drum | SRD 5.1 | común |  | — |
 | `dulcimer` | Dulcimer | SRD 5.1 | común |  | — |
 | `dungeoneers-pack` | Dungeoneer's Pack | SRD 5.1 | común |  | — |
+| `elephant` | Elefante (Elephant) | Manual del Jugador (2014) | común |  | — |
 | `emblem` | Emblem | SRD 5.1 | común |  | — |
 | `entertainers-pack` | Entertainer's Pack | SRD 5.1 | común |  | — |
 | `exotic-saddle` | Exotic Saddle | SRD 5.1 | común |  | — |
@@ -1022,6 +1185,7 @@ Total: 1085 objetos.
 | `flask` | Flask | SRD 5.1 | común |  | — |
 | `flute` | Flute | SRD 5.1 | común |  | — |
 | `forgery-kit` | Forgery Kit | SRD 5.1 | común |  | — |
+| `galley` | Galera (Galley) | Manual del Jugador (2014) | común |  | — |
 | `glass-bottle` | Glass Bottle | SRD 5.1 | común |  | — |
 | `glassblowers-tools` | Glassblower's Tools | SRD 5.1 | común |  | — |
 | `grappling-hook` | Grappling Hook | SRD 5.1 | común |  | — |
@@ -1039,10 +1203,12 @@ Total: 1085 objetos.
 | `iron-spike` | Iron Spike | SRD 5.1 | común |  | — |
 | `jewelers-tools` | Jeweler's Tools | SRD 5.1 | común |  | — |
 | `jug` | Jug | SRD 5.1 | común |  | — |
+| `keelboat` | Barcaza (Keelboat) | Manual del Jugador (2014) | común |  | — |
 | `ladder-10-foot` | Ladder (10-foot) | SRD 5.1 | común |  | — |
 | `lamp` | Lamp | SRD 5.1 | común |  | — |
 | `leatherworkers-tools` | Leatherworker's Tools | SRD 5.1 | común |  | — |
 | `lock` | Lock | SRD 5.1 | común |  | — |
+| `longship` | Drakkar (Longship) | Manual del Jugador (2014) | común |  | — |
 | `lute` | Lute | SRD 5.1 | común |  | — |
 | `lyre` | Lyre | SRD 5.1 | común |  | — |
 | `magnifying-glass` | Magnifying Glass | SRD 5.1 | común |  | — |
@@ -1050,12 +1216,14 @@ Total: 1085 objetos.
 | `map-case` | Map Case | SRD 5.1 | común |  | — |
 | `map-or-scroll-case` | Map or Scroll Case | SRD 5.1 | común |  | — |
 | `masons-tools` | Mason's Tools | SRD 5.1 | común |  | — |
+| `mastiff` | Mastín (Mastiff) | Manual del Jugador (2014) | común |  | — |
 | `merchants-scale` | Merchant's Scale | SRD 5.1 | común |  | — |
 | `mess-kit` | Mess Kit | SRD 5.1 | común |  | — |
 | `military-saddle` | Military Saddle | SRD 5.1 | común |  | — |
 | `miners-pick` | Miner's Pick | SRD 5.1 | común |  | — |
 | `navigators-tools` | Navigator's Tools | SRD 5.1 | común |  | — |
 | `oil-flask` | Oil Flask | SRD 5.1 | común |  | — |
+| `orb` | Orb | SRD 5.1 | común |  | — |
 | `pack-saddle` | Pack Saddle | SRD 5.1 | común |  | — |
 | `painters-supplies` | Painter's Supplies | SRD 5.1 | común |  | — |
 | `pan-flute` | Pan Flute | SRD 5.1 | común |  | — |
@@ -1067,6 +1235,7 @@ Total: 1085 objetos.
 | `playing-cards-set` | Playing Cards Set | SRD 5.1 | común |  | — |
 | `poisoners-kit` | Poisoner's Kit | SRD 5.1 | común |  | — |
 | `pole` | Pole | SRD 5.1 | común |  | — |
+| `pony` | Poni (Pony) | Manual del Jugador (2014) | común |  | — |
 | `portable-ram` | Portable Ram | SRD 5.1 | común |  | — |
 | `potters-tools` | Potter's Tools | SRD 5.1 | común |  | — |
 | `pouch` | Pouch | SRD 5.1 | común |  | — |
@@ -1076,10 +1245,14 @@ Total: 1085 objetos.
 | `quiver` | Quiver | SRD 5.1 | común |  | — |
 | `rations` | Rations | SRD 5.1 | común |  | — |
 | `reliquary` | Reliquary | SRD 5.1 | común |  | — |
+| `riding-horse` | Caballo de monta (Riding Horse) | Manual del Jugador (2014) | común |  | — |
 | `riding-saddle` | Riding Saddle | SRD 5.1 | común |  | — |
 | `robes` | Robes | SRD 5.1 | común |  | — |
+| `rod` | Rod | SRD 5.1 | común |  | — |
+| `rowboat` | Bote de remos (Rowboat) | Manual del Jugador (2014) | común |  | — |
 | `sack` | Sack | SRD 5.1 | común |  | — |
 | `saddlebags` | Saddlebags | SRD 5.1 | común |  | — |
+| `sailing-ship` | Velero (Sailing Ship) | Manual del Jugador (2014) | común |  | — |
 | `scholars-pack` | Scholar's Pack | SRD 5.1 | común |  | — |
 | `scroll-case` | Scroll Case | SRD 5.1 | común |  | — |
 | `sealing-wax` | Sealing Wax | SRD 5.1 | común |  | — |
@@ -1088,21 +1261,26 @@ Total: 1085 objetos.
 | `signal-whistle` | Signal Whistle | SRD 5.1 | común |  | — |
 | `signet-ring` | Signet Ring | SRD 5.1 | común |  | — |
 | `silk-rope-50-ft` | Silk Rope (50 ft.) | SRD 5.1 | común |  | — |
+| `sled` | Trineo (Sled) | Manual del Jugador (2014) | común |  | — |
 | `sledgehammer` | Sledgehammer | SRD 5.1 | común |  | — |
 | `sling-bullet` | Sling Bullet | SRD 5.1 | común |  | — |
 | `small-knife` | Small Knife | SRD 5.1 | común |  | — |
 | `smiths-tools` | Smith's Tools | SRD 5.1 | común |  | — |
 | `soap` | Soap | SRD 5.1 | común |  | — |
 | `spellbook` | Spellbook | SRD 5.1 | común |  | — |
+| `sprig-of-mistletoe` | Sprig of Mistletoe | SRD 5.1 | común |  | — |
 | `spyglass` | Spyglass | SRD 5.1 | común |  | — |
+| `stabling` | Estabulado por un día (Stabling) | Manual del Jugador (2014) | común |  | — |
 | `steel-mirror` | Steel Mirror | SRD 5.1 | común |  | — |
 | `stick-of-incense` | Stick of Incense | SRD 5.1 | común |  | — |
 | `string-10-ft` | String, 10 ft. | SRD 5.1 | común |  | — |
 | `tankard` | Tankard | SRD 5.1 | común |  | — |
 | `thieves-tools` | Thieves' Tools | SRD 5.1 | común |  | — |
+| `three-dragon-ante-set` | Apuesta de los tres dragones (Three-Dragon Ante Set) | Manual del Jugador (2014) | común |  | — |
 | `tinderbox` | Tinderbox | SRD 5.1 | común |  | — |
 | `tinkers-tools` | Tinker's Tools | SRD 5.1 | común |  | — |
 | `torch` | Torch | SRD 5.1 | común |  | — |
+| `totem` | Totem | SRD 5.1 | común |  | — |
 | `travelers-clothes` | Traveler's Clothes | SRD 5.1 | común |  | — |
 | `trinket` | Trinket | SRD 5.1 | común |  | — |
 | `truth-serum` | Truth Serum | SRD 5.1 | común |  | — |
@@ -1110,7 +1288,12 @@ Total: 1085 objetos.
 | `vestments` | Vestments | SRD 5.1 | común |  | — |
 | `vial` | Vial | SRD 5.1 | común |  | — |
 | `viol` | Viol | SRD 5.1 | común |  | — |
+| `wagon` | Carro (Wagon) | Manual del Jugador (2014) | común |  | — |
+| `wand` | Wand | SRD 5.1 | común |  | — |
+| `warhorse` | Caballo de guerra (Warhorse) | Manual del Jugador (2014) | común |  | — |
+| `warship` | Navío de guerra (Warship) | Manual del Jugador (2014) | común |  | — |
 | `waterskin` | Waterskin | SRD 5.1 | común |  | — |
 | `weavers-tools` | Weaver's Tools | SRD 5.1 | común |  | — |
 | `whetstone` | Whetstone | SRD 5.1 | común |  | — |
 | `woodcarvers-tools` | Woodcarver's Tools | SRD 5.1 | común |  | — |
+| `yew-wand` | Yew Wand | SRD 5.1 | común |  | — |

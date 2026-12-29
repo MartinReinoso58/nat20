@@ -52,7 +52,7 @@ def test_a_magic_initiate_token_parses_its_list_ability_cantrips_and_spell() -> 
 @pytest.mark.parametrize(
     ("tokens", "message"),
     [
-        (("magic-initiate:bard:cha:vicious-mockery,light:bless",), "cleric, druid or wizard"),
+        (("magic-initiate:paladin:cha:vicious-mockery,light:bless",), "warlock or wizard"),
         (("magic-initiate:cleric:str:guidance,light:bless",), "Intelligence, Wisdom or Charisma"),
         (("magic-initiate:cleric:wis:guidance:bless",), "two different cantrips"),
         (("magic-initiate:cleric:wis:guidance,guidance:bless",), "two different cantrips"),
@@ -247,3 +247,38 @@ def test_magic_initiate_reaches_the_party_spec() -> None:
     }
     assert member.slotless_casts == ("guiding-bolt",)
     assert member.feats == ("magic-initiate",)
+
+
+def test_magic_initiate_lists_by_edition() -> None:
+    """PHB 2014 offers six class lists with the class's ability; SRD 5.2 only
+    the Cleric, Druid and Wizard lists. Every spell must be on the list."""
+    from dnd5e_srd_data.loader import BundledAssetLoader
+
+    from dnd5e_engine import derive_sheet, make_build_spec
+
+    def sheet(edition: str, token: str) -> Any:
+        if edition == "2014":
+            spec = make_build_spec(
+                species_slug="variant-human",
+                class_slug="fighter",
+                level=1,
+                selected_choices=("species-feat:magic-initiate", token),
+            )
+        else:
+            spec = make_build_spec(
+                species_slug="human",
+                class_slug="fighter",
+                level=1,
+                background_slug="acolyte",
+                selected_choices=(token,),
+            )
+        return derive_sheet(spec, loader=BundledAssetLoader(edition=edition))
+
+    bard = "magic-initiate:bard:cha:vicious-mockery,light:healing-word"
+    assert sheet("2014", bard).spell_abilities["healing-word"] == "cha"
+    with pytest.raises(ValueError, match="casts with cha"):
+        sheet("2014", "magic-initiate:bard:int:vicious-mockery,light:healing-word")
+    with pytest.raises(ValueError, match="cleric, druid or wizard"):
+        sheet("2024", bard)
+    with pytest.raises(ValueError, match="not on the wizard spell list"):
+        sheet("2014", "magic-initiate:wizard:int:fire-bolt,light:cure-wounds")

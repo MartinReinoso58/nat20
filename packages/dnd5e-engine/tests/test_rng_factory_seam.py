@@ -132,6 +132,8 @@ def test_only_the_test_support_module_exposes_the_seam() -> None:
     assert "rng_factory" not in dnd5e_engine.__all__
     src = Path(dnd5e_engine.__file__).parent
     users = sorted(
-        str(p.relative_to(src)) for p in src.rglob("*.py") if "rng_factory" in p.read_text()
+        str(p.relative_to(src))
+        for p in src.rglob("*.py")
+        if "rng_factory" in p.read_text(encoding="utf-8")
     )
     assert users == ["orchestrator.py", "testing.py"]

@@ -1,0 +1,73 @@
+{
+  "ability_options": {
+    "cap": 0,
+    "options": [],
+    "points": 0
+  },
+  "description": "Habilidades: Naturaleza, Supervivencia.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Dote Iniciado de Strixhaven (Flosmarcitus). Si ten\u00e9s Lanzamiento de conjuros o Magia del pacto, sum\u00e1s a tu lista de clase (niveles 1 a 5): curar heridas, infligir heridas; restablecimiento menor, marchitar y florecer; revivir, toque vamp\u00edrico; marchitar, custodia contra la muerte; caparaz\u00f3n antivida, restablecimiento mayor.\n\nEquipo: una botella de tinta negra, una pluma, un libro para identificar plantas, una olla de hierro, unos \u00fatiles de herborista, un uniforme escolar y una bolsa con 15 piezas de oro.\n\nNo sube caracter\u00edsticas; da la dote indicada.",
+  "entry_kind": "background",
+  "languages": [],
+  "name": "Estudiante de Flosmarcitus (Witherbloom Student)",
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Strixhaven: un plan de estudios ca\u00f3tico",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Strixhaven: un plan de estudios ca\u00f3tico.",
+    "requires_user_decision": false
+  },
+  "skill_proficiencies": [
+    "nat",
+    "sur"
+  ],
+  "slug": "witherbloom-student",
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "ink-bottle",
+      "name": "una botella de tinta negra",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "ink-pen",
+      "name": "una pluma",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un libro para identificar plantas",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "iron-pot",
+      "name": "una olla de hierro",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "herbalism-kit",
+      "name": "unos \u00fatiles de herborista",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un uniforme escolar",
+      "type": "text"
+    }
+  ],
+  "starting_feat_slug": "strixhaven-initiate-witherbloom",
+  "tool_proficiencies": [
+    "herb"
+  ],
+  "wealth": "15"
+}

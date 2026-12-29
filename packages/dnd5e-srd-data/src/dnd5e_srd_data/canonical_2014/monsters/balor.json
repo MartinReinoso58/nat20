@@ -573,7 +573,9 @@
     }
   ],
   "alignment": "Chaotic Evil",
-  "condition_immunities": [],
+  "condition_immunities": [
+    "poisoned"
+  ],
   "cr": 19.0,
   "creature_size": "huge",
   "creature_type": "fiend",

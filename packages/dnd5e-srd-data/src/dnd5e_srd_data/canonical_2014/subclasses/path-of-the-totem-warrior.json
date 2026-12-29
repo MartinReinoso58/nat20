@@ -3,7 +3,134 @@
   "class_identifier": "barbarian",
   "description": "B\u00e1rbaro guiado por un esp\u00edritu animal.",
   "entry_kind": "subclass",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-spirit-eagle"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-spirit-wolf"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-spirit-bear"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-spirit-elk"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-spirit-tiger"
+        }
+      ],
+      "restriction_subtype": "esp\u00edritu t\u00f3tem",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 3,
+          "replacement": false
+        }
+      ]
+    },
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-aspect-eagle"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-aspect-wolf"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-aspect-bear"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-aspect-elk"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-aspect-tiger"
+        }
+      ],
+      "restriction_subtype": "aspecto de la bestia",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 6,
+          "replacement": false
+        }
+      ]
+    },
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-attunement-eagle"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-attunement-wolf"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-attunement-bear"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-attunement-elk"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "totem-attunement-tiger"
+        }
+      ],
+      "restriction_subtype": "sinton\u00eda tot\u00e9mica",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 14,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 3,

@@ -47,7 +47,7 @@
             "include_base": true,
             "parts": [
               {
-                "bonus": "",
+                "bonus": "@mod - 1",
                 "custom": {
                   "enabled": false,
                   "formula": ""

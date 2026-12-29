@@ -55,6 +55,24 @@ def raza(
     )
 
 
+# Las marcas de dragón son variantes o subrazas del Manual del Jugador: hablan
+# lo mismo que su raza. Hallazgo reemplaza todos los rasgos y trae el suyo.
+IDIOMAS_BASE = {
+    "half-elf": ["common", "elvish"],
+    "elf": ["common", "elvish"],
+    "halfling": ["common", "halfling"],
+    "gnome": ["common", "gnomish"],
+    "dwarf": ["common", "dwarvish"],
+}
+MARCA_IDIOMAS = {"finding": ["common", "goblin"]}
+
+ARMAS_ENANAS = [
+    "weapon:sim:handaxe",
+    "weapon:sim:lighthammer",
+    "weapon:mar:battleaxe",
+    "weapon:mar:warhammer",
+]
+
 LR1 = uses("1")
 PB = uses("@prof")
 
@@ -436,7 +454,7 @@ RAZAS: list[Raza] = [
             (
                 "innate-spellcasting",
                 "Lanzamiento innato",
-                "Rociada venenosa; animal mensajero (solo serpientes) a voluntad; sugestión desde nivel 3, 1/desc. largo (CAR).",
+                "Rociada venenosa; encantar animal (solo serpientes) a voluntad; sugestión desde nivel 3, 1/desc. largo (CAR).",
             ),
             (
                 "magic-resistance",
@@ -459,6 +477,26 @@ RAZAS: list[Raza] = [
     *[
         raza(slug, name, MOTM, desc, rasgos, rasgo_uses=ru, **kw)
         for slug, name, desc, rasgos, ru, kw in [
+            (
+                "aarakocra-motm",
+                "Aarakocra (Mordenkainen)",
+                "Pueblo alado del Plano Elemental del Aire.",
+                [
+                    ("talons", "Garras", "Ataque sin armas 1d6 + FUE cortante."),
+                    (
+                        "wind-caller",
+                        "Llamada al viento",
+                        "Desde nivel 3, ráfaga de viento sin componentes materiales, 1/desc. largo (o con espacio de nivel 2+); aptitud INT, SAB o CAR.",
+                    ),
+                    (
+                        "flight",
+                        "Volar",
+                        "Velocidad de vuelo igual a la de caminar; sin armadura media ni pesada.",
+                    ),
+                ],
+                {"wind-caller": LR1},
+                {"extra_movement": {"fly": 30}},
+            ),
             (
                 "aasimar-motm",
                 "Aasimar (Mordenkainen)",
@@ -489,7 +527,7 @@ RAZAS: list[Raza] = [
                 "Bugbear (Mordenkainen)",
                 "Goblinoide feérico y sigiloso.",
                 [
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     (
                         "long-limbed",
                         "Extremidades largas",
@@ -508,7 +546,7 @@ RAZAS: list[Raza] = [
                     ),
                 ],
                 {},
-                {"darkvision": 60, "trait_grants": ["skills:ste"]},
+                {"creature_subtype": "goblinoid", "darkvision": 60, "trait_grants": ["skills:ste"]},
             ),
             (
                 "centaur-motm",
@@ -523,7 +561,7 @@ RAZAS: list[Raza] = [
                     (
                         "equine-build",
                         "Cuerpo equino",
-                        "Cuenta como una talla más para cargar; trepar cuesta 4 pies por pie.",
+                        "Cuenta como una talla más para cargar; trepar cuesta 5 pies por pie.",
                     ),
                     ("hooves", "Cascos", "Ataque sin armas de 1d6 + FUE contundente."),
                     (
@@ -542,8 +580,8 @@ RAZAS: list[Raza] = [
                 [
                     (
                         "changeling-instincts",
-                        "Instintos de cambiante",
-                        "Competencia en dos de Engaño, Perspicacia, Intimidación y Persuasión.",
+                        "Instintos de replicante",
+                        "Competencia en dos de Engaño, Interpretación, Intimidación, Perspicacia y Persuasión.",
                     ),
                     ("shapechanger", "Cambiaformas", "Acción: cambia de aspecto y voz."),
                 ],
@@ -572,7 +610,7 @@ RAZAS: list[Raza] = [
                     ),
                 ],
                 {"svirfneblin-camouflage": PB},
-                {"size": "small", "darkvision": 120},
+                {"creature_subtype": "gnome", "size": "small", "darkvision": 120},
             ),
             (
                 "duergar-motm",
@@ -592,11 +630,11 @@ RAZAS: list[Raza] = [
                     (
                         "psionic-fortitude",
                         "Fortaleza psiónica",
-                        "Ventaja contra encantado y aturdido.",
+                        "Ventaja contra hechizado y aturdido.",
                     ),
                 ],
                 {},
-                {"darkvision": 120, "trait_grants": ["dr:poison"]},
+                {"creature_subtype": "dwarf", "darkvision": 120, "trait_grants": ["dr:poison"]},
             ),
             (
                 "eladrin-motm",
@@ -609,11 +647,11 @@ RAZAS: list[Raza] = [
                         "Acción adicional: teletransporte 30 pies; efecto según estación desde nivel 3; BC usos por desc. largo.",
                     ),
                     ("keen-senses", "Sentidos agudos", "Competencia en Percepción."),
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     ("trance", "Trance", "Descanso largo en 4 horas de trance."),
                 ],
                 {"fey-step": PB},
-                {"darkvision": 60, "trait_grants": ["skills:prc"]},
+                {"creature_subtype": "elf", "darkvision": 60, "trait_grants": ["skills:prc"]},
             ),
             (
                 "fairy-motm",
@@ -695,12 +733,12 @@ RAZAS: list[Raza] = [
                     (
                         "earth-walk",
                         "Andar por la tierra",
-                        "Ignora terreno difícil de tierra o piedra.",
+                        "Al caminar por suelo o piso, el terreno difícil no cuesta movimiento extra.",
                     ),
                     (
                         "merge-with-stone",
                         "Fundirse con la piedra",
-                        "Látigo de espinas; acción adicional: pasar sin rastro BC veces; desde 5, pasar sin rastro.",
+                        "Custodia de cuchillas (también como acción adicional, BC veces por desc. largo); desde 5, pasar sin rastro.",
                     ),
                 ],
                 {"merge-with-stone": PB},
@@ -715,7 +753,7 @@ RAZAS: list[Raza] = [
                     (
                         "reach-to-the-blaze",
                         "Alcanzar la llama",
-                        "Producir llama; desde 3 manos ardientes, desde 5 llamas espirales.",
+                        "Crear llama; desde 3 manos ardientes, desde 5 hoja de fuego.",
                     ),
                 ],
                 {},
@@ -770,7 +808,7 @@ RAZAS: list[Raza] = [
                     (
                         "mental-discipline",
                         "Disciplina mental",
-                        "Ventaja contra asustado y encantado.",
+                        "Ventaja contra asustado y hechizado.",
                     ),
                     ("psychic-resilience", "Resiliencia psíquica", "Resistencia al daño psíquico."),
                 ],
@@ -782,7 +820,7 @@ RAZAS: list[Raza] = [
                 "Goblin (Mordenkainen)",
                 "Goblinoide feérico y escurridizo.",
                 [
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     (
                         "fury-of-the-small",
                         "Furia de los pequeños",
@@ -795,7 +833,7 @@ RAZAS: list[Raza] = [
                     ),
                 ],
                 {"fury-of-the-small": PB},
-                {"size": "small", "darkvision": 60},
+                {"creature_subtype": "goblinoid", "size": "small", "darkvision": 60},
             ),
             (
                 "goliath-motm",
@@ -824,7 +862,7 @@ RAZAS: list[Raza] = [
             (
                 "harengon-motm",
                 "Harengon (Mordenkainen)",
-                "Conejo humanoide feérico.",
+                "Conejo humanoide de origen feérico.",
                 [
                     ("hare-trigger", "Gatillo de liebre", "Suma el BC a la iniciativa."),
                     ("leporine-senses", "Sentidos de liebre", "Competencia en Percepción."),
@@ -840,14 +878,14 @@ RAZAS: list[Raza] = [
                     ),
                 ],
                 {"rabbit-hop": PB},
-                {"creature_type": "fey", "trait_grants": ["skills:prc"]},
+                {"trait_grants": ["skills:prc"]},
             ),
             (
                 "hobgoblin-motm",
                 "Hobgoblin (Mordenkainen)",
                 "Goblinoide feérico y disciplinado.",
                 [
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     (
                         "fey-gift",
                         "Don feérico",
@@ -860,7 +898,7 @@ RAZAS: list[Raza] = [
                     ),
                 ],
                 {"fey-gift": PB, "fortune-from-the-many": PB},
-                {"darkvision": 60},
+                {"creature_subtype": "goblinoid", "darkvision": 60},
             ),
             (
                 "kenku-motm",
@@ -906,7 +944,7 @@ RAZAS: list[Raza] = [
                 "Lizardfolk (Mordenkainen)",
                 "Reptil práctico.",
                 [
-                    ("bite", "Mordisco", "Ataque sin armas 1d6 + FUE perforante."),
+                    ("bite", "Mordisco", "Ataque sin armas 1d6 + FUE cortante."),
                     ("hold-breath", "Aguantar la respiración", "Hasta 15 minutos."),
                     (
                         "hungry-jaws",
@@ -942,7 +980,7 @@ RAZAS: list[Raza] = [
                     (
                         "labyrinthine-recall",
                         "Memoria laberíntica",
-                        "Siempre sabe el norte; ventaja para orientarse.",
+                        "Siempre sabe el norte; ventaja para orientarse o rastrear.",
                     ),
                 ],
                 {},
@@ -1000,12 +1038,13 @@ RAZAS: list[Raza] = [
                         "Respira aire y agua; resistencia al frío.",
                     ),
                     ("friend-of-the-sea", "Amigo del mar", "Ideas simples a bestias que nadan."),
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     ("keen-senses", "Sentidos agudos", "Competencia en Percepción."),
                     ("trance", "Trance", "Descanso largo en 4 horas."),
                 ],
                 {},
                 {
+                    "creature_subtype": "elf",
                     "darkvision": 60,
                     "trait_grants": ["dr:cold", "skills:prc"],
                     "extra_movement": {"swim": 30},
@@ -1026,11 +1065,15 @@ RAZAS: list[Raza] = [
                         "Resistencia necrótica",
                         "Resistencia al daño necrótico.",
                     ),
-                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra encantado."),
+                    ("fey-ancestry", "Ascendencia feérica", "Ventaja contra hechizado."),
                     ("trance", "Trance", "Descanso largo en 4 horas."),
                 ],
                 {"blessing-of-the-raven-queen": PB},
-                {"darkvision": 60, "trait_grants": ["dr:necrotic", "skills:prc"]},
+                {
+                    "creature_subtype": "elf",
+                    "darkvision": 60,
+                    "trait_grants": ["dr:necrotic", "skills:prc"],
+                },
             ),
             (
                 "shifter-motm",
@@ -1106,7 +1149,7 @@ RAZAS: list[Raza] = [
                     (
                         "control-air-and-water",
                         "Control de aire y agua",
-                        "Niebla; desde 3 ráfaga de viento, desde 5 muro de agua; 1/desc. largo cada uno.",
+                        "Nube de oscurecimiento; desde 3 ráfaga de viento, desde 5 caminar sobre las aguas; 1/desc. largo cada uno.",
                     ),
                     (
                         "emissary-of-the-sea",
@@ -1140,7 +1183,7 @@ RAZAS: list[Raza] = [
                     (
                         "serpentine-spellcasting",
                         "Lanzamiento serpentino",
-                        "Rociada venenosa, animal mensajero (serpientes) a voluntad; desde 3 sugestión 1/desc. largo.",
+                        "Rociada venenosa, encantar animal (serpientes) a voluntad; desde 3 sugestión 1/desc. largo.",
                     ),
                 ],
                 {},
@@ -1158,7 +1201,7 @@ RAZAS: list[Raza] = [
             ("change-appearance", "Cambiar apariencia", "Acción: cambia de aspecto y voz."),
             (
                 "changeling-instincts",
-                "Instintos de cambiante",
+                "Instintos de replicante",
                 "Dos de Engaño, Perspicacia, Intimidación y Persuasión.",
             ),
         ],
@@ -1278,6 +1321,71 @@ RAZAS: list[Raza] = [
         trait_grants=["dr:poison"],
         creature_subtype="warforged",
     ),
+    # Trasgoides y orcos de Khorvaire: los trasgoides repiten los rasgos de Volo;
+    # el orco cambia Amenazador por dos habilidades y no pierde Inteligencia.
+    raza(
+        "bugbear-eberron",
+        "Bugbear (Eberron)",
+        ERLW,
+        "Goblinoide grande y sigiloso de Darguun.",
+        [],
+        reuse=(
+            "bugbear-volo-long-limbed",
+            "bugbear-volo-powerful-build",
+            "bugbear-volo-sneaky",
+            "bugbear-volo-surprise-attack",
+        ),
+        darkvision=60,
+        asi={"str": 2, "dex": 1},
+        languages=["common", "goblin"],
+        trait_grants=["skills:ste"],
+        creature_subtype="goblinoid",
+    ),
+    raza(
+        "goblin-eberron",
+        "Goblin (Eberron)",
+        ERLW,
+        "Goblinoide pequeño y escurridizo de Darguun y las grandes ciudades.",
+        [],
+        reuse=("goblin-volo-fury-of-the-small", "goblin-volo-nimble-escape"),
+        size="small",
+        darkvision=60,
+        asi={"dex": 2, "con": 1},
+        languages=["common", "goblin"],
+        creature_subtype="goblinoid",
+    ),
+    raza(
+        "hobgoblin-eberron",
+        "Hobgoblin (Eberron)",
+        ERLW,
+        "Goblinoide disciplinado de Darguun.",
+        [],
+        reuse=("hobgoblin-volo-martial-training", "hobgoblin-volo-saving-face"),
+        darkvision=60,
+        asi={"con": 2, "int": 1},
+        languages=["common", "goblin"],
+        trait_grants=["armor:lgt"],
+        creature_subtype="goblinoid",
+    ),
+    raza(
+        "orc-eberron",
+        "Orc (Eberron)",
+        ERLW,
+        "Orco de la Marca Sombría y los confines de Khorvaire, de emociones y fe intensas.",
+        [
+            (
+                "primal-intuition",
+                "Intuición primitiva",
+                "Competencia en dos de Trato con animales, Perspicacia, Intimidación, Medicina, "
+                "Naturaleza, Percepción y Supervivencia.",
+            ),
+        ],
+        reuse=("orc-volo-aggressive", "orc-volo-powerful-build"),
+        darkvision=60,
+        asi={"str": 2, "con": 1},
+        languages=["common", "orc"],
+        creature_subtype="orc",
+    ),
     # Marcas de dragón (Eberron): variantes de raza con su intuición (+1d4 a
     # dos habilidades) y conjuros de la marca 1/descanso largo.
     *[
@@ -1297,7 +1405,8 @@ RAZAS: list[Raza] = [
             asi_tope=1,
             darkvision=vision,
             walk=paso,
-            languages=["common"],
+            languages=MARCA_IDIOMAS.get(marca, IDIOMAS_BASE.get(sub, ["common"])),
+            size="small" if sub in ("halfling", "gnome") else "medium",
             trait_grants=grants,
             creature_subtype=sub,
         )
@@ -1327,7 +1436,7 @@ RAZAS: list[Raza] = [
                 0,
                 60,
                 30,
-                ["skills:itm"],
+                [],
                 "half-orc",
             ),
             (
@@ -1335,8 +1444,9 @@ RAZAS: list[Raza] = [
                 "Mark of Handling Human",
                 "humano",
                 "+1d4 a Trato con animales y Naturaleza.",
-                "Amistad con los animales y hablar con los animales; desde nivel 3 afecta a "
-                "monstruosidades de Inteligencia 3 o menos.",
+                "Encantar animal y hablar con los animales, sin componentes materiales; desde "
+                "nivel 3 esos dos conjuros también valen con monstruosidades. La criatura "
+                "elegida, bestia o monstruosidad, con Inteligencia 3 o menos.",
                 (),
                 {"wis": 2},
                 1,
@@ -1377,8 +1487,8 @@ RAZAS: list[Raza] = [
                 "making",
                 "Mark of Making Human",
                 "humano",
-                "+1d4 a Arcanos y a una herramienta de artesano.",
-                "Truco remendar; arma mágica una vez por descanso largo.",
+                "+1d4 a Arcanos y a herramientas de artesano; competencia con un tipo de ellas.",
+                "Truco reparar; arma mágica una vez por descanso largo.",
                 (),
                 {"int": 2},
                 1,
@@ -1448,7 +1558,7 @@ RAZAS: list[Raza] = [
                 "storm",
                 "Mark of Storm Half-Elf",
                 "semielfo",
-                "+1d4 a Acrobacias y a vehículos acuáticos.",
+                "+1d4 a Acrobacias y a herramientas de navegante.",
                 "Resistencia al relámpago; truco ráfaga; desde nivel 3 ráfaga de viento.",
                 ("fey-ancestry",),
                 {"cha": 2, "dex": 1},
@@ -1464,12 +1574,12 @@ RAZAS: list[Raza] = [
                 "enano",
                 "+1d4 a Investigación y a herramientas de ladrón y cerrajero.",
                 "Alarma y armadura de mago; desde nivel 3 cerradura arcana.",
-                ("dwarven-resilience",),
+                ("dwarven-resilience", "stonecunning"),
                 {"con": 2, "int": 1},
                 0,
                 60,
                 25,
-                ["dr:poison"],
+                ["dr:poison", *ARMAS_ENANAS],
                 "dwarf",
             ),
         ]
@@ -1485,7 +1595,7 @@ RAZAS: list[Raza] = [
             (
                 "duergar-resilience",
                 "Resiliencia duergar",
-                "Ventaja contra ilusiones, encantado y paralizado.",
+                "Ventaja contra ilusiones, hechizado y paralizado.",
             ),
             (
                 "duergar-magic",
@@ -1499,7 +1609,7 @@ RAZAS: list[Raza] = [
         darkvision=120,
         asi={"con": 2, "str": 1},
         languages=["common", "dwarvish", "undercommon"],
-        trait_grants=["dr:poison"],
+        trait_grants=["dr:poison", *ARMAS_ENANAS],
         creature_subtype="dwarf",
     ),
     raza(
@@ -1577,7 +1687,9 @@ RAZAS: list[Raza] = [
             SCAG,
             "Variante de tiefling.",
             [("variant", "Variante", texto)],
-            reuse=("hellish-resistance",),
+            reuse=("hellish-resistance", "infernal-legacy")
+            if var in ("feral", "hellfire")
+            else ("hellish-resistance",),
             darkvision=60,
             asi=asi,
             languages=["common", "infernal"],
@@ -1633,10 +1745,6 @@ RAZAS: list[Raza] = [
         languages=["common"],
     ),
 ]
-
-for _r in RAZAS:
-    if _r.trait_grants and any(g.startswith("di:") or g.startswith("ci:") for g in _r.trait_grants):
-        _r.trait_grants = [g for g in _r.trait_grants if g.startswith(("dr:", "skills:", "armor:"))]
 
 
 def main() -> None:

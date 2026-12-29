@@ -21,6 +21,56 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "tool:art:brewer",
+              "tool:art:mason",
+              "tool:art:smith"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "equ0mountain-dwa",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim:handaxe",
+          "weapon:sim:lighthammer",
+          "weapon:mar:battleaxe",
+          "weapon:mar:warhammer",
+          "armor:lgt",
+          "armor:med"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijmountain-dwar",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {

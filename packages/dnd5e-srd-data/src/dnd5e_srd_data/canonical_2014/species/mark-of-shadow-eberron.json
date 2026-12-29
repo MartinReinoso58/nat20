@@ -21,6 +21,25 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:prc"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijmark-of-shado",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {
@@ -58,7 +77,8 @@
     }
   ],
   "languages": [
-    "common"
+    "common",
+    "elvish"
   ],
   "movement": {
     "burrow": null,
