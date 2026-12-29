@@ -706,7 +706,7 @@
   "damage_vulnerabilities": [],
   "description": "",
   "hp": 26,
-  "hp_dice": "4d8 + 4",
+  "hp_dice": "4d8 + 8",
   "lair_actions": [],
   "languages": [
     "Dwarvish",

@@ -567,7 +567,7 @@
     "fly": 0,
     "hover": false,
     "swim": 0,
-    "walk": 40
+    "walk": 30
   },
   "name": "Wereboar",
   "proficiency_bonus": 2,
@@ -834,6 +834,17 @@
       "name": "Relentless",
       "recharge": null,
       "slug": "relentless",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Camina 30 pies en forma humanoide y en forma h\u00edbrida, y 40 pies en forma de jabal\u00ed.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Velocidad seg\u00fan la forma",
+      "recharge": null,
+      "slug": "velocidad-segun-la-forma",
       "uses_per_day": null
     }
   ],

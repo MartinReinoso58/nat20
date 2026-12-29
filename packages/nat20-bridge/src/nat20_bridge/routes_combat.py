@@ -36,6 +36,7 @@ from dnd5e_engine import (
 )
 from dnd5e_engine.activities.conjuration import uses_summon_roll_data
 from dnd5e_engine.events import CombatantJoined
+from dnd5e_engine.lib_loader import is_2014
 from dnd5e_engine.orchestrator import IntentRejectedError
 from dnd5e_engine.specs import Side
 from fastapi import APIRouter, HTTPException
@@ -196,6 +197,9 @@ def _build_encounter_specs(
             hp_current=monster.hp,
             hp_max=monster.hp,
             ac=monster.ac or 10,
+            # 2014: cada ataque suma su característica y competencia, como en
+            # el perfil. 2024 conserva el modelo de siempre (+0; BACKLOG.md).
+            attack_bonus=None if is_2014() else 0,
             dexterity=monster.ability_scores.dex,
             zone_id=cell_id(column, first_row + i),
             monster_template_slug=slug,

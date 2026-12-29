@@ -3116,6 +3116,13 @@ def _resolve_monster_cast(
     if area is not None and aim is not None:
         target_list = _place_monster_area(live, current, spell.slug, area[1], aim)
         cover_origin = aim.origin
+    context_kwargs = _monster_context_kwargs(
+        live, current, target_list, payload, origin_cell=cover_origin
+    )
+    if current.entity_id not in live.transforms and current.entity_id not in live.summons:
+        # A template monster's own spells already roll at its spellcasting
+        # ability; its stat-block numbers govern weapon attacks only.
+        context_kwargs["stat_block_magnitudes"] = None
     actx = build_activity_context(
         current,
         target_list,
@@ -3127,7 +3134,7 @@ def _resolve_monster_cast(
         concentration=spell.concentration,
         source_passive_effects=list(spell.passive_effects),
         spell_book=_build_cast_spell_book(spell.activities),
-        **_monster_context_kwargs(live, current, target_list, payload, origin_cell=cover_origin),
+        **context_kwargs,
     )
     for child_activity in spell.activities:
         resolve_activity(child_activity, actx)
@@ -8613,7 +8620,11 @@ def _build_foe_combatants(
                 hp_current=foe.hp_current,
                 hp_max=foe.hp_max,
                 ac=foe.ac,
-                attack_bonus=foe.attack_bonus,
+                # ``None`` = the template's own numbers (``_stat_block_magnitudes_of``);
+                # with no template there are none to read.
+                attack_bonus=(
+                    0 if foe.attack_bonus is None and not template_kw else foe.attack_bonus
+                ),
                 damage_dice=foe.damage_dice,
                 damage_type=foe.damage_type,
                 behavior_profile=foe.behavior_profile,
@@ -12914,11 +12925,19 @@ def _stat_block_magnitudes_of(live: _LiveCombat, current: Combatant) -> StatBloc
     form's physical ones; Wild Shape keeps its own INT / WIS / CHA) and the
     form's Proficiency Bonus, which its stat-block attacks use. A summon's are
     the ones fixed when it was seated, its summoner's to-hit and damage bonus
-    included. ``None`` for any other creature."""
+    included. A template monster whose host asked for its stat block's numbers
+    (``EncounterMemberSpec.attack_bonus`` ``None``) reads its own six scores and
+    Proficiency Bonus. ``None`` for any other creature."""
     transform = live.transforms.get(current.entity_id)
     if transform is None:
         summon = live.summons.get(current.entity_id)
-        return summon.magnitudes if summon is not None else None
+        if summon is not None:
+            return summon.magnitudes
+        if current.entity_type != "Monster" or current.attack_bonus is not None:
+            return None
+        form_proficiency_bonus = proficiency_bonus_of(current)
+    else:
+        form_proficiency_bonus = transform.form_proficiency_bonus
     return StatBlockMagnitudes(
         ability_scores={
             "str": current.strength,
@@ -12928,7 +12947,7 @@ def _stat_block_magnitudes_of(live: _LiveCombat, current: Combatant) -> StatBloc
             "wis": current.wisdom,
             "cha": current.charisma,
         },
-        proficiency_bonus=transform.form_proficiency_bonus,
+        proficiency_bonus=form_proficiency_bonus,
     )
 
 

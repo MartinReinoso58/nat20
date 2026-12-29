@@ -141,7 +141,11 @@
   "creature_size": "medium",
   "creature_type": "humanoid",
   "damage_immunities": [],
-  "damage_resistances": [],
+  "damage_resistances": [
+    "bludgeoning",
+    "piercing",
+    "slashing"
+  ],
   "damage_vulnerabilities": [],
   "description": "",
   "hp": 99,
@@ -234,6 +238,17 @@
       "name": "Magic Resistance",
       "recharge": null,
       "slug": "magic-resistance",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Recibe la mitad del da\u00f1o de cualquier conjuro. Mientras mantiene activa su piel p\u00e9trea, tambi\u00e9n recibe la mitad del da\u00f1o contundente, cortante y perforante de los ataques no m\u00e1gicos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Resistencia al da\u00f1o de conjuros",
+      "recharge": null,
+      "slug": "resistencia-a-conjuros",
       "uses_per_day": null
     }
   ],

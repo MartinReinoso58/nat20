@@ -115,7 +115,7 @@
           },
           "applied_effects": [],
           "attack": {
-            "ability": "",
+            "ability": "dex",
             "bonus": "",
             "critical": {
               "threshold": null
@@ -365,7 +365,7 @@
             "on_save": "half",
             "parts": [
               {
-                "bonus": "-1",
+                "bonus": "5",
                 "custom": {
                   "enabled": false,
                   "formula": ""
