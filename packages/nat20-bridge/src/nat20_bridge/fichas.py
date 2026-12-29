@@ -355,8 +355,10 @@ def _traits(doc: Any) -> tuple[list[str], list[tuple[int, list[str]]]]:
         if entry.class_restriction not in ("", "primary"):
             continue
         grants += list(entry.configuration.get("grants", ()))
+        maestria = entry.configuration.get("mode") == "mastery"
         for ch in entry.configuration.get("choices", ()):
-            choices.append((int(ch.get("count", 1)), list(ch.get("pool", ()))))
+            pool = ["mastery"] if maestria else list(ch.get("pool", ()))
+            choices.append((int(ch.get("count", 1)), pool))
     return grants, choices
 
 
@@ -398,7 +400,9 @@ def _competencias(grants: list[str]) -> dict[str, list[str]]:
 def _elecciones(choices: list[tuple[int, list[str]]]) -> list[str]:
     textos = []
     for n, pool in choices:
-        if any(p.startswith("weapon:") for p in pool):
+        if pool == ["mastery"]:
+            textos.append(f"maestría con {n} armas a elección")
+        elif any(p.startswith("weapon:") for p in pool):
             cosa = "arma o herramienta" if "tool:*" in pool else "armas marciales"
             textos.append(f"{n} {cosa} a elección")
         elif any(p.startswith("skills:") for p in pool):
