@@ -179,7 +179,10 @@ def test_elecciones_de_trasfondo_2014(c2014: TestClient) -> None:
     assert cazador["trasfondo:hab:0"]["motor"] is True
     # Mismo id que antes: la herramienta ya guardada sigue elegida.
     assert "herr:thief" in {o["valor"] for o in cazador["trasfondo:0:herr"]["opciones"]}
-    assert len(_elecciones(c2014, "human", "house-agent")["trasfondo:casa"]["opciones"]) == 13
+    casas = _elecciones(c2014, "human", "house-agent")["trasfondo:casa"]["opciones"]
+    assert len(casas) == 13
+    lyrandar = next(o for o in casas if "Lyrandar" in o["nombre"])
+    assert "Vehículos aéreos" in lyrandar["nombre"]
     gremio = _elecciones(c2014, "human", "guild-artisan")["trasfondo:0:herr"]
     valores = {o["valor"] for o in gremio["opciones"]}
     assert {"herr:navg", "herr:art:smith", "idioma:elvish"} <= valores

@@ -97,13 +97,13 @@ def test_non_literal_sense_value_skipped():
     assert "system.attributes.senses.darkvision" in out.skipped_keys
 
 
-def test_ci_and_languages_trait_grants_skipped():
+def test_ci_trait_grants_apply_and_languages_are_skipped():
     out = interpret_passive_stats(
         changes=[],
-        trait_grants=["ci:poison", "languages:standard:dwarvish"],
+        trait_grants=["ci:poisoned", "languages:standard:dwarvish"],
         species_senses=None,
     )
-    assert "ci:poison" in out.skipped_keys
+    assert out.condition_immunities == ("poisoned",)
     assert "languages:standard:dwarvish" in out.skipped_keys
     assert out.resistances == ()
 

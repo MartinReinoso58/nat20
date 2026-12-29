@@ -51,6 +51,7 @@
           "name": "Lyrandar",
           "tools": [
             "tool:navg",
+            "tool:vehicle:air",
             "tool:vehicle:water"
           ]
         },

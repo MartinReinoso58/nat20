@@ -68,7 +68,7 @@ CASAS = {
     "Ghallanda": ["art:brewer", "art:cook"],
     "Jorasco": ["art:alchemist", "herb"],
     "Kundarak": ["thief", "art:tinker"],
-    "Lyrandar": ["navg", "vehicle:water"],
+    "Lyrandar": ["navg", "vehicle:air", "vehicle:water"],
     "Medani": ["disg", "thief"],
     "Orien": ["game:*", "vehicle:land"],
     "Phiarlan": ["disg", "music:*"],

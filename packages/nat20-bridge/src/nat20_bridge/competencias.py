@@ -92,6 +92,7 @@ OTRAS = {
     "navg": "Herramientas de navegante",
     "pois": "Útiles de envenenador",
     "thief": "Herramientas de ladrón",
+    "vehicle:air": "Vehículos aéreos",
     "vehicle:land": "Vehículos terrestres",
     "vehicle:water": "Vehículos acuáticos",
 }
