@@ -265,7 +265,9 @@ def acciones_de_monstruo(slug: str, loader: AssetLoader) -> list[dict[str, Any]]
                 if calculo in _CAR:
                     dc = 8 + pb + mods[calculo]
                 elif act.save.dc.formula:
-                    dc = _fija(act.save.dc.formula, mods, pb, None)
+                    # Sin característica indicada, @mod es el de Fuerza (como
+                    # el motor con una ficha de monstruo).
+                    dc = _fija(act.save.dc.formula, mods, pb, "str")
                 else:
                     dc = 8 + pb + max(mods.values())
                 out.append(

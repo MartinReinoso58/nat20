@@ -367,6 +367,7 @@ def test_un_area_no_delata_a_los_ocultos(mesa: tuple[Mundo, TestClient, TestClie
         ("2014", "cat", "Garras", 0, None),
         ("2024", "violet-fungus", "Toque putrefacto", 2, None),
         ("2024", "adult-blue-dragon", "Aliento de relámpago", None, 19),
+        ("2024", "rust-monster", "Antenas", None, 11),
     ],
 )
 def test_bono_y_cd_de_monstruos_como_el_motor(
