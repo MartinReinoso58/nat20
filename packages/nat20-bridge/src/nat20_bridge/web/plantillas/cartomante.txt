@@ -1,0 +1,162 @@
+Nombre: El Cartomante
+Autor: Ejemplo de Nat20
+Reglas: 2014
+
+CÓMO SE USA ESTE ARCHIVO
+Cada cosa empieza con su título en MAYÚSCULAS y dos puntos: CLASE, SUBCLASE,
+RAZA, TRASFONDO, DOTE, CONJURO, TRUCO, OBJETO, ARMA, ARMADURA o MONSTRUO.
+Abajo van sus datos, uno por renglón, y después la descripción con tus palabras.
+Los rasgos de una clase o de una raza van justo debajo de ella, como RASGO.
+Lo que no necesites, borralo. Este ejemplo trae una cosa de cada tipo.
+
+
+CLASE: Cartomante
+Dado de golpe: d8
+Característica principal: Carisma
+Salvaciones: Destreza, Carisma
+Armaduras: ligeras
+Armas: sencillas, estoque
+Herramientas: naipes
+Habilidades: 3 entre Engaño, Historia, Juego de manos, Percepción, Perspicacia, Persuasión
+Conjuros: completo con Carisma
+Cuántos conjuros: como Bardo
+Lista de conjuros: propia
+Nivel de subclase: 3
+Mejoras de característica: 4, 8, 12, 16, 19
+Descripción: Lee el destino en una baraja encantada y lanza sus cartas como si fueran cuchillos.
+
+RASGO nivel 1: Baraja del destino
+Usos: Carisma por descanso largo
+Como acción adicional sacás una carta. Hasta el final de tu próximo turno sumás 1d6 a una prueba, un ataque o una salvación.
+
+RASGO nivel 2: Mano rápida
+Podés usar Juego de manos como acción adicional.
+
+RASGO nivel 5: Ataque adicional
+
+RASGO nivel 9: Leer la suerte
+Usos: 1 por descanso corto
+Al terminar un descanso hacés al director de juego una pregunta de sí o no sobre lo que viene.
+
+
+SUBCLASE: Baraja de Espadas
+De la clase: Cartomante
+Descripción: Los que eligen el filo antes que la adivinación.
+
+RASGO nivel 3: Carta afilada
+Tus cartas cuentan como dagas mágicas cuando las lanzás.
+
+RASGO nivel 7: Lluvia de naipes
+Usos: competencia por descanso largo
+Como acción, cada criatura a 10 pies recibe el daño de una carta.
+
+
+TRUCO: Carta cortante
+Escuela: evocación
+Lanzamiento: 1 acción
+Alcance: 60 pies
+Componentes: S, M (un naipe)
+Duración: instantánea
+Clases: Cartomante
+Ataque: a distancia, 1d8 cortante
+Lanzás una carta que corta como una navaja.
+
+CONJURO: Castillo de naipes
+Nivel: 1
+Escuela: conjuración
+Lanzamiento: 1 acción
+Alcance: 60 pies
+Componentes: V, S, M (una baraja)
+Duración: instantánea
+Clases: Cartomante, Mago
+Salvación: Destreza, 3d6 cortante, mitad
+Área: cubo de 15 pies
+A niveles superiores: +1d6
+Un remolino de cartas llena el lugar.
+
+CONJURO: Carta de la estrella
+Nivel: 1
+Escuela: evocación
+Lanzamiento: 1 acción
+Alcance: toque
+Duración: instantánea
+Clases: Cartomante, Clérigo
+Cura: 1d8
+A niveles superiores: +1d8
+La carta brilla y cierra las heridas.
+
+
+RAZA: Naipe viviente
+Tamaño: mediano
+Tipo: constructo
+Velocidad: 30 pies
+Visión en la oscuridad: 60 pies
+Características: +2 Carisma, +1 a elección
+Idiomas: común, 1 a elección
+Habilidades: Juego de manos
+Resistencias: psíquico
+Una figura de baraja que un día bajó del papel.
+
+RASGO: De canto
+Podés pasar por cualquier rendija por la que entre una carta.
+
+
+TRASFONDO: Tahúr de taberna
+Habilidades: Engaño, Juego de manos
+Herramientas: naipes
+Idiomas: 1 a elección
+Creciste entre mesas de juego.
+
+RASGO: Siempre hay una partida
+En cualquier pueblo encontrás dónde jugar, y con eso cama y comida.
+
+
+DOTE: As en la manga
+Requisito: Destreza 13
+Nivel mínimo: 4
+Una vez por descanso largo podés cambiar el resultado de un d20 tuyo por un 15.
+
+
+ARMA: Estoque del arlequín
+Base: estoque
+Bono: +1
+Daño extra: 1d4 psíquico
+Rareza: raro
+Sintonía: sí
+La empuñadura cambia de palo cada amanecer.
+
+OBJETO: Capa de la sota
+Rareza: poco común
+Sintonía: sí
+CA: +1
+Bono a salvaciones: +1
+Una capa con el dibujo de una sota que guiña el ojo.
+
+
+MONSTRUO: Comodín
+Tamaño: mediano
+Tipo: feérico
+Alineamiento: caótico neutral
+CA: 14
+PG: 33 (6d8+6)
+Velocidad: 40 pies
+Características: Fue 8, Des 18, Con 12, Int 12, Sab 10, Car 16
+Desafío: 2
+Salvaciones: Destreza +6
+Habilidades: Sigilo +6, Engaño +5
+Inmunidad a estados: hechizado
+Visión en la oscuridad: 60 pies
+Idiomas: común, silvano
+Se ríe de todo, también de los golpes.
+
+RASGO: Escurridizo
+Puede esconderse como acción adicional.
+
+ACCIÓN: Naipe filoso
+Ataque: a distancia +6, alcance 30 pies, 2d6+4 cortante
+
+ACCIÓN: Carcajada
+Recarga: 5-6
+Salvación: Sabiduría CD 13, 4d6 psíquico, mitad
+Área: esfera de 10 pies
+Una risa que retumba adentro de la cabeza.

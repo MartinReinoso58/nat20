@@ -78,7 +78,8 @@ function pintarEnemigosLab() {
   const res = el("div", { class: "resultados" });
   let q = "";
   const pintarRes = () => {
-    const lista = filtrarYOrdenar(L.monstruos, q.trim(), null, 60);
+    const base = q.trim() ? L.monstruos : [...L.monstruos].sort((x, y) => normal(x.nombre).localeCompare(normal(y.nombre), "es"));
+    const lista = filtrarYOrdenar(base, q.trim(), null, 5000);
     res.replaceChildren(...lista.map((m) => el("div", { class: "resultado" },
       el("span", {}, m.nombre, " ", el("small", { text: `VD ${m.vd} · PG ${m.pg} · CA ${m.ca}` })),
       el("button", { type: "button", class: "boton chico", text: "Agregar", onclick: () => {

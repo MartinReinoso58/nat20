@@ -15,9 +15,14 @@ Los datos viven en ``listas_conjuros.json`` (los genera
 from __future__ import annotations
 
 import json
+from collections.abc import Iterable, Mapping
 from functools import cache
 from importlib.resources import files
 from typing import Any
+
+#: Lo que suma el contenido propio (modo homebrew), por edición: listas de
+#: conjuros y cantidades de clases propias. Lo pone ``configurar_listas_propias``.
+_PROPIAS: dict[str, dict[str, dict[str, Any]]] = {}
 
 
 @cache
@@ -27,10 +32,34 @@ def _datos() -> dict[str, Any]:
     return datos
 
 
-def listas_conjuros(edicion: str) -> dict[str, frozenset[str]]:
-    """Clase -> conjuros de su lista, en esa edición."""
+def configurar_listas_propias(
+    edicion: str,
+    *,
+    listas: Mapping[str, Iterable[str]] | None = None,
+    cantidades: Mapping[str, Mapping[str, Any]] | None = None,
+) -> None:
+    """Reemplaza lo que el contenido propio suma a esa edición. Las listas se
+    agregan a las oficiales (un conjuro propio puede ser de la lista del mago) y
+    nunca les sacan nada; las cantidades solo valen para clases que el corpus
+    no tiene."""
+    _PROPIAS[str(edicion)] = {
+        "listas": {clase: frozenset(slugs) for clase, slugs in (listas or {}).items()},
+        "cantidades": {clase: dict(tabla) for clase, tabla in (cantidades or {}).items()},
+    }
+
+
+def listas_conjuros_oficiales(edicion: str) -> dict[str, frozenset[str]]:
+    """Clase -> conjuros de su lista según los libros, sin contenido propio."""
     listas = _datos().get(str(edicion), {}).get("listas", {})
     return {clase: frozenset(slugs) for clase, slugs in listas.items()}
+
+
+def listas_conjuros(edicion: str) -> dict[str, frozenset[str]]:
+    """Clase -> conjuros de su lista, en esa edición, con el contenido propio."""
+    out = listas_conjuros_oficiales(edicion)
+    for clase, slugs in _PROPIAS.get(str(edicion), {}).get("listas", {}).items():
+        out[clase] = out.get(clase, frozenset()) | slugs
+    return out
 
 
 def clases_del_conjuro(edicion: str, slug: str) -> tuple[str, ...]:
@@ -41,7 +70,13 @@ def clases_del_conjuro(edicion: str, slug: str) -> tuple[str, ...]:
 def cantidades_conjuros(edicion: str) -> dict[str, dict[str, Any]]:
     """Clase o subclase lanzadora -> tabla de trucos y conjuros (ver arriba)."""
     datos: dict[str, dict[str, Any]] = _datos().get(str(edicion), {}).get("cantidades", {})
-    return datos
+    return {**_PROPIAS.get(str(edicion), {}).get("cantidades", {}), **datos}
 
 
-__all__ = ["cantidades_conjuros", "clases_del_conjuro", "listas_conjuros"]
+__all__ = [
+    "cantidades_conjuros",
+    "clases_del_conjuro",
+    "configurar_listas_propias",
+    "listas_conjuros",
+    "listas_conjuros_oficiales",
+]

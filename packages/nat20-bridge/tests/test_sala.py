@@ -424,9 +424,17 @@ time.sleep(60)
 
 @pytest.fixture
 def panel(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[TestClient]:
-    programa = tmp_path / "falso"
-    programa.write_text(f"#!{sys.executable}\n{FALSO}", encoding="utf-8")
-    programa.chmod(0o755)
+    # Windows no ejecuta scripts con "#!": ahí el programa falso es un .cmd
+    # que llama a Python con el script.
+    script = tmp_path / "falso.py"
+    script.write_text(FALSO, encoding="utf-8")
+    if sys.platform == "win32":
+        programa = tmp_path / "falso.cmd"
+        programa.write_text(f'@"{sys.executable}" "{script}" %*\r\n', encoding="utf-8")
+    else:
+        programa = tmp_path / "falso"
+        programa.write_text(f"#!{sys.executable}\n{FALSO}", encoding="utf-8")
+        programa.chmod(0o755)
     monkeypatch.setattr(sala_tunel, "conseguir_programa", lambda _: _con_carpeta(programa, _))
     app = create_app(BridgeState(homebrew_path=tmp_path / "homebrew.json"))
     with TestClient(app, base_url="http://127.0.0.1:8020") as c:

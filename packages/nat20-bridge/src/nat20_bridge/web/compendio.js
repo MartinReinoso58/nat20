@@ -175,7 +175,7 @@ function pintarListaCompendio(sec, slug) {
   if (conf) {
     const [, , clave, titulo] = conf;
     hijos = agrupar(lista, clave).flatMap(([k, l]) => [
-      el("h4", { class: "comp-grupo", text: `${titulo ? titulo(k, l) : k} (${l.length})` }), ...l.slice(0, 300).map(item)]);
+      el("h4", { class: "comp-grupo", text: `${titulo ? titulo(k, l) : k} (${l.length})` }), ...l.map(item)]);
   } else if (s.familias) {
     // Razas: las de una misma familia (Elfo, Enano...) van juntas y se despliegan.
     const grupos = agrupar(lista, familiaDe).sort((a, b) => normal(a[0]).localeCompare(normal(b[0]), "es"));
@@ -241,7 +241,8 @@ async function vistaBuscar(ruta) {
   }
   const vista = document.getElementById("vista");
   const campo = document.querySelector(".buscador-general input");
-  if (campo && campo.value !== q) campo.value = q;
+  // Mientras se escribe, el campo manda: no se pisa con la dirección (llega tarde).
+  if (campo && campo.value !== q && document.activeElement !== campo) campo.value = q;
   const n = normal(q.trim());
   const grupos = n.length < 2 ? [] : Object.entries(SECCIONES).map(([sec, s]) => {
     const lista = s.lista().filter((o) => normal(o.nombre).includes(n))
