@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import dataclasses
+import os
 import random
+import re
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Literal
@@ -25,6 +27,7 @@ from dnd5e_srd_data.loader import (
 )
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
@@ -48,6 +51,9 @@ from nat20_bridge.routes_propio import build_propio_router
 from nat20_bridge.sala_host import instalar_sala
 from nat20_bridge.sheet import derive_sheet
 from nat20_bridge.state import BridgeState, ajustes_en_uso
+
+#: Páginas de esta misma PC: localhost, 127.0.0.1 o [::1], en cualquier puerto.
+ORIGEN_LOCAL = re.compile(r"https?://(localhost|127\.0\.0\.1|\[::1\])(:\d{1,5})?")
 
 
 def _do_roll(req: _RollRequest) -> dict[str, Any]:
@@ -204,13 +210,38 @@ def _poner_listas_propias(store: HomebrewStore, modos: ModosStore) -> None:
         configurar_listas_propias(edicion, **propios)
 
 
+def _solo_esta_pc(app: FastAPI) -> None:
+    # Solo páginas de esta misma PC (la interfaz, la extensión de SillyTavern
+    # en localhost) pueden usar Nat20 desde el navegador. Una página cualquiera
+    # de internet no puede leer ni borrar personajes. Para sumar otro origen:
+    # NAT20_ORIGENES="http://mi-pc:8000,http://otra:9000".
+    extra = [o.strip() for o in os.environ.get("NAT20_ORIGENES", "").split(",") if o.strip()]
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=extra,
+        allow_origin_regex=ORIGEN_LOCAL.pattern,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
+
+    @app.middleware("http")
+    async def _solo_origenes_locales(request: Request, call_next: Any) -> Any:
+        # El navegador manda «Origin» en los pedidos de otra página; si no es
+        # de esta PC, no se atiende (aunque CORS no lo frene, como un formulario).
+        origen = request.headers.get("origin")
+        if (
+            origen
+            and origen != "null"
+            and not ORIGEN_LOCAL.fullmatch(origen)
+            and origen not in extra
+        ):
+            return JSONResponse({"detail": "Pedido de otra página: no permitido."}, status_code=403)
+        return await call_next(request)
+
+
 def create_app(state: BridgeState) -> FastAPI:
     app = FastAPI(title="nat20-bridge", version=__version__)
-    # The ST extension fetches cross-origin from the SillyTavern page; the
-    # bridge binds loopback so permissive CORS is acceptable here.
-    app.add_middleware(
-        CORSMiddleware, allow_origins=["*"], allow_methods=["*"], allow_headers=["*"]
-    )
+    _solo_esta_pc(app)
 
     @app.middleware("http")
     async def _edicion_de_los_nombres(request: Request, call_next: Any) -> Any:

@@ -122,6 +122,7 @@ function armarSala() {
   const dados = el("input", { type: "text", id: "dados", placeholder: "Otros dados: 2d6+3", maxlength: 60, "aria-label": "Dados" });
   const texto = el("input", { type: "text", placeholder: "Escribí un mensaje…", maxlength: 1000, "aria-label": "Mensaje" });
   vista.replaceChildren(el("div", { class: "sala" },
+    el("section", { class: "panel-sala", id: "mapa" }),
     el("div", {},
       el("section", { class: "panel-sala" }, el("h2", { text: "La mesa" }), el("div", { class: "gente", id: "gente" })),
       el("section", { class: "panel-sala", id: "mi-pj" }),
@@ -163,6 +164,7 @@ function pintarSala(hayNuevas) {
   if (!escribiendo("mi-pj")) pintarMiPersonaje();
   if (!escribiendo("notas")) pintarNotas();
   if (hayNuevas) pintarRegistro();
+  if (typeof pintarMapa === "function") pintarMapa(e);
 }
 
 function persona(g) {
@@ -286,6 +288,9 @@ function pintarRegistro() {
     const hora = el("span", { class: "hora", text: new Date(f.hora).toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit" }) });
     const quien = el("strong", { text: f.personaje ? `${f.personaje} (${f.nombre})` : f.nombre });
     if (f.tipo === "chat") return el("p", {}, hora, quien, `: ${f.texto}`);
+    if (f.tipo === "mapa") return el("p", { class: "aviso-mapa" }, hora, f.texto);
+    if (f.tipo === "accion") return el("div", { class: "accion-mapa" }, el("p", {}, hora, el("strong", { text: f.texto })),
+      el("ul", {}, (f.lineas || []).map((l) => el("li", { text: l }))));
     const partes = f.detalle.map((d) => ("fijo" in d ? signo(d.fijo)
       : `${d.signo < 0 ? "-" : ""}${d.dado} [${d.caras.join(", ")}]${d.modo ? ` ${d.modo}, descarta ${d.descartado}` : ""}`)).join(" ");
     return el("p", { class: `tirada${f.secreta ? " secreta" : ""}` }, hora, quien, f.motivo ? ` ${f.motivo}: ` : ": ",
