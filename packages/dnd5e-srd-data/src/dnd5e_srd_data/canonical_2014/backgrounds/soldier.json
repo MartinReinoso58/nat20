@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Atletismo, Intimidaci\u00f3n.\n\nRasgo: Rango militar: los soldados leales a tu antigua organizaci\u00f3n reconocen tu autoridad.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Atletismo, Intimidaci\u00f3n.\n\nRasgo: Rango militar: los soldados leales a tu antigua organizaci\u00f3n reconocen tu autoridad.\n\nEquipo: una insignia de tu rango, un trofeo de un enemigo ca\u00eddo, un juego de dados o una baraja, una muda de ropa com\u00fan y una bolsa con 10 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Soldier (Soldado)",
@@ -27,11 +27,36 @@
     "itm"
   ],
   "slug": "soldier",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "una insignia de tu rango",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un trofeo de un enemigo ca\u00eddo",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un juego de dados o una baraja",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "common-clothes",
+      "name": "una muda de ropa com\u00fan",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "game:*",
     "vehicle:land"
   ],
-  "wealth": ""
+  "wealth": "10"
 }

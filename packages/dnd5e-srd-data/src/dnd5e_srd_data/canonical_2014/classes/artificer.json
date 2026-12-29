@@ -18,7 +18,9 @@
         "grants": [
           "armor:lgt",
           "armor:med",
-          "armor:shl"
+          "armor:shl",
+          "tool:thief",
+          "tool:art:tinker"
         ],
         "mode": "default"
       },
@@ -30,7 +32,7 @@
       "value": {}
     },
     {
-      "class_restriction": "",
+      "class_restriction": "primary",
       "configuration": {
         "allowReplacements": false,
         "choices": [],
@@ -47,7 +49,7 @@
       "value": {}
     },
     {
-      "class_restriction": "",
+      "class_restriction": "primary",
       "configuration": {
         "allowReplacements": false,
         "choices": [],
@@ -65,7 +67,7 @@
       "value": {}
     },
     {
-      "class_restriction": "",
+      "class_restriction": "primary",
       "configuration": {
         "allowReplacements": false,
         "choices": [
@@ -80,12 +82,15 @@
               "skills:prc",
               "skills:slt"
             ]
+          },
+          {
+            "count": 1,
+            "pool": [
+              "tool:art:*"
+            ]
           }
         ],
-        "grants": [
-          "tool:thief",
-          "tool:art:tinker"
-        ],
+        "grants": [],
         "mode": "default"
       },
       "hint": "",
@@ -218,7 +223,154 @@
   ],
   "description": "Inventor que canaliza la magia a trav\u00e9s de objetos.",
   "entry_kind": "class",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-resistant-armor"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-arcane-propulsion-armor"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-armor-of-magical-strength"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-boots-of-the-winding-path"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-enhanced-arcane-focus"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-enhanced-defense"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-enhanced-weapon"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-helm-of-awareness"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-homunculus-servant"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-mind-sharpener"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-radiant-weapon"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-repeating-shot"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-repulsion-shield"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-returning-weapon"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-spell-refueling-ring"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-replicate-magic-item"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-replicate-magic-item-2"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-replicate-magic-item-3"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "infusion-replicate-magic-item-4"
+        }
+      ],
+      "restriction_subtype": "infusion",
+      "schedule": [
+        {
+          "count": 4,
+          "level": 2,
+          "replacement": false
+        },
+        {
+          "count": 2,
+          "level": 6,
+          "replacement": false
+        },
+        {
+          "count": 2,
+          "level": 10,
+          "replacement": false
+        },
+        {
+          "count": 2,
+          "level": 14,
+          "replacement": false
+        },
+        {
+          "count": 2,
+          "level": 18,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 1,

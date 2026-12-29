@@ -63,6 +63,7 @@ def build_party_member(
         subclass_slug=build_spec.subclass_slug,
         extra_subclass_slugs=build_spec.extra_subclass_slugs,
         species_slug=build_spec.species_slug,
+        creature_size=sheet.size,
         base_speed=sheet.base_speed if instance.base_speed is None else instance.base_speed,
         equipment=build_spec.equipment,
         attuned_items=build_spec.attuned_items,

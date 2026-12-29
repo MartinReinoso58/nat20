@@ -1,7 +1,7 @@
 {
   "activities": [],
   "advancement": [],
-  "description": "Encantar animal y hablar con los animales; desde nivel 3 afecta a monstruosidades de Inteligencia 3 o menos.",
+  "description": "Encantar animal y hablar con los animales, sin componentes materiales; desde nivel 3 esos dos conjuros tambi\u00e9n valen con monstruosidades. La criatura elegida, bestia o monstruosidad, con Inteligencia 3 o menos.",
   "entry_kind": "feature",
   "feature_type": "species_trait",
   "foundry_id": "",

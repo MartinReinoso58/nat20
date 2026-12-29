@@ -21,6 +21,40 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "skills:ste"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijowlin-scc",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "sm",
+          "med"
+        ]
+      },
+      "hint": "",
+      "id": "tamowlin-scc",
+      "level": 0,
+      "title": "",
+      "type": "Size",
+      "value": {}
     }
   ],
   "creature_type": {

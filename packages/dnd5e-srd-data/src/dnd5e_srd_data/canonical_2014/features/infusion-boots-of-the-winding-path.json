@@ -1,0 +1,27 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Unas botas (sinton\u00eda): con una acci\u00f3n adicional, vuelves por teletransporte a un espacio a 15 pies que ocupaste en este turno.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "",
+  "name": "Botas del camino sinuoso (Boots of the Winding Path)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "infusion-boots-of-the-winding-path",
+  "source_slug": "artificer",
+  "uses": null
+}

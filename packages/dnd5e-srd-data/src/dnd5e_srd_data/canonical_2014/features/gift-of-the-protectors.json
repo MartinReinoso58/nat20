@@ -1,0 +1,37 @@
+{
+  "activities": [],
+  "advancement": [],
+  "description": "Tu Libro de las sombras guarda tantos nombres como tu bonificador de competencia; el primero que cae a 0 puntos de golpe sin morir queda en 1. Una vez por descanso largo.",
+  "entry_kind": "feature",
+  "feature_type": "class_feature",
+  "foundry_id": "",
+  "name": "Regalo de los protectores (Gift of the Protectors)",
+  "passive_effects": [],
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Caldero de Tasha para todo",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Caldero de Tasha para todo.",
+    "requires_user_decision": false
+  },
+  "slug": "gift-of-the-protectors",
+  "source_slug": "warlock",
+  "uses": {
+    "max": "1",
+    "recovery": [
+      {
+        "formula": "",
+        "period": "lr",
+        "type": "recoverAll"
+      }
+    ],
+    "spent": 0
+  }
+}

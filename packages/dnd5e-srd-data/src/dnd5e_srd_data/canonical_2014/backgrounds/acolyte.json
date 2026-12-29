@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Perspicacia, Religi\u00f3n.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Refugio de los fieles: tu templo y los de tu fe te dan techo, curaci\u00f3n y apoyo.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Perspicacia, Religi\u00f3n.\n\nIdiomas: 2 a elecci\u00f3n.\n\nRasgo: Refugio de los fieles: tu templo y los de tu fe te dan techo, curaci\u00f3n y apoyo.\n\nEquipo: un s\u00edmbolo sagrado que te dieron al ordenarte, un devocionario o una rueda de oraciones, 5 varas de incienso, unas vestiduras, una muda de ropa com\u00fan y una bolsa con 15 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Acolyte (Ac\u00f3lito)",
@@ -27,8 +27,39 @@
     "rel"
   ],
   "slug": "acolyte",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "un s\u00edmbolo sagrado que te dieron al ordenarte",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un devocionario o una rueda de oraciones",
+      "type": "text"
+    },
+    {
+      "count": 5,
+      "key": "stick-of-incense",
+      "name": "5 varas de incienso",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "vestments",
+      "name": "unas vestiduras",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "common-clothes",
+      "name": "una muda de ropa com\u00fan",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [],
-  "wealth": ""
+  "wealth": "15"
 }

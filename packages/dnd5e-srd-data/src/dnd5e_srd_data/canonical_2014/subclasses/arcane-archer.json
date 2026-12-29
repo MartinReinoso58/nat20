@@ -3,7 +3,88 @@
   "class_identifier": "fighter",
   "description": "Guerrero de flechas m\u00e1gicas.",
   "entry_kind": "subclass",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "arcane-shot-banishing-arrow"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "arcane-shot-beguiling-arrow"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "arcane-shot-bursting-arrow"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "arcane-shot-enfeebling-arrow"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "arcane-shot-grasping-arrow"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "arcane-shot-piercing-arrow"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "arcane-shot-seeking-arrow"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "arcane-shot-shadow-arrow"
+        }
+      ],
+      "restriction_subtype": "arcaneShot",
+      "schedule": [
+        {
+          "count": 2,
+          "level": 3,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 7,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 10,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 15,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 18,
+          "replacement": false
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 3,

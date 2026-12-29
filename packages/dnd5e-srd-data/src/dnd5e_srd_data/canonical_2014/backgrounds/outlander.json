@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Atletismo, Supervivencia.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Errante: record\u00e1s mapas y terrenos y encontr\u00e1s comida y agua para cinco personas cada d\u00eda.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Atletismo, Supervivencia.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Errante: record\u00e1s mapas y terrenos y encontr\u00e1s comida y agua para cinco personas cada d\u00eda.\n\nEquipo: un bast\u00f3n, una trampa para cazar, un trofeo de un animal que mataste, una muda de ropa de viaje y una bolsa con 10 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Outlander (Forastero)",
@@ -27,10 +27,35 @@
     "sur"
   ],
   "slug": "outlander",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "quarterstaff",
+      "name": "un bast\u00f3n",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "hunting-trap",
+      "name": "una trampa para cazar",
+      "type": "linked"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un trofeo de un animal que mataste",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "travelers-clothes",
+      "name": "una muda de ropa de viaje",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "music:*"
   ],
-  "wealth": ""
+  "wealth": "10"
 }

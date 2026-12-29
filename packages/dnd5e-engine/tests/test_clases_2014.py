@@ -489,9 +489,10 @@ SUBCLASES = sorted(
 )
 
 
-def test_hay_109_subclases_2014() -> None:
-    # 107 + Dracoguardián y Camino del Dragón Ascendente (Fizban).
-    assert len(SUBCLASES) == 109
+def test_hay_111_subclases_2014() -> None:
+    # 107 + Dracoguardián y Camino del Dragón Ascendente (Fizban) + Dominio de
+    # la Muerte y Rompejuramentos (Guía del Dungeon Master).
+    assert len(SUBCLASES) == 111
 
 
 @pytest.mark.parametrize(("clase", "sub"), SUBCLASES)

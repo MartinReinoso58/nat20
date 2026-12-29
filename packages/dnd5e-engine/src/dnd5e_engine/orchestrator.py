@@ -233,6 +233,7 @@ from dnd5e_engine.rules.conditions import (
 from dnd5e_engine.rules.defenses import PhysicalDefenses, physical_defenses_2014
 from dnd5e_engine.rules.dice import ability_modifier, proficiency_bonus
 from dnd5e_engine.rules.effects import filter_changes_by_bucket
+from dnd5e_engine.rules.sheet_2014 import species_initiative_bonus
 from dnd5e_engine.rules.uses import UsesRollData, evaluate_uses_formula
 from dnd5e_engine.spatial import GridTopology, SpatialTopology, cell_id, parse_cell
 from dnd5e_engine.specs import (
@@ -8391,11 +8392,13 @@ def _roll_save_bonus_2014(live: _LiveCombat, c: Combatant | None) -> int:
 
 def _concentration_sources(concentrator: Combatant | None) -> AdvantageSources:
     """Ventaja o desventaja en la salvación de concentración. PHB 2014: Lanzador
-    de guerra (``war-caster``) da ventaja; el agotamiento 3 da desventaja en
+    de guerra (``war-caster``) y la invocación Mente sobrenatural
+    (``eldritch-mind``) dan ventaja; el agotamiento 3 da desventaja en
     las salvaciones (``project_passive_save_modifiers``)."""
     if concentrator is None or not is_2014():
         return AdvantageSources()
-    adv: tuple[AdvantageSource, ...] = ("trait",) if "war-caster" in concentrator.feats else ()
+    steady = "war-caster" in concentrator.feats or "eldritch-mind" in concentrator.chosen_features
+    adv: tuple[AdvantageSource, ...] = ("trait",) if steady else ()
     save_proj = _save_projection(concentrator)
     dis: tuple[AdvantageSource, ...] = (
         ("condition:target",) if "CON" in save_proj.get("passive_save_dis", []) else ()
@@ -8885,7 +8888,7 @@ def _build_pc_combatants(
                 subclass_slug=pc.subclass_slug,
                 extra_subclass_slugs=tuple(pc.extra_subclass_slugs),
                 species_slug=pc.species_slug,
-                creature_size=_species_size(pc.species_slug),
+                creature_size=pc.creature_size or _species_size(pc.species_slug),
                 save_proficiencies=list(pc.save_proficiencies),
                 skill_proficiencies=list(pc.skill_proficiencies),
                 skill_expertise=list(pc.skill_expertise),
@@ -9361,10 +9364,15 @@ def _initiative_bonus(spec: PartyMemberSpec | EncounterMemberSpec) -> int:
     """SRD 5.2 Alert: "When you roll Initiative, you can add your Proficiency
     Bonus to the roll." Only an engine-rolled Initiative reaches here: a host
     that rolls its own adds the bonus itself."""
+    bonus = 0
     if isinstance(spec, PartyMemberSpec) and _ALERT in spec.feats:
         # PHB 2014 Alerta: +5 a la iniciativa (2024: + bonificador por competencia).
-        return 5 if is_2014() else proficiency_bonus(spec.character_level)
-    return 0
+        bonus = 5 if is_2014() else proficiency_bonus(spec.character_level)
+    if isinstance(spec, PartyMemberSpec) and is_2014():
+        bonus += species_initiative_bonus(
+            spec.species_slug, proficiency_bonus(spec.character_level)
+        )
+    return bonus
 
 
 def _initiative_dexterity(spec: PartyMemberSpec | EncounterMemberSpec) -> int:
@@ -9885,6 +9893,7 @@ _CHANNEL_OPTIONS_2014: Final[dict[str, tuple[str, str, int, bool]]] = {
     "oath-of-the-crown-turn-the-tide": ("oath-of-the-crown", "paladin", 3, True),
     "oath-of-conquest-conquering-presence": ("oath-of-conquest", "paladin", 3, False),
     "oath-of-the-watchers-abjure-the-extraplanar": ("oath-of-the-watchers", "paladin", 3, False),
+    "oathbreaker-dreadful-aspect": ("oathbreaker", "paladin", 3, False),
 }
 # Tipos de criatura que expulsa cada opción.
 _TURN_KINDS_2014: Final[dict[str, frozenset[str]]] = {
@@ -10170,6 +10179,11 @@ def _channel_option_2014(
     elif option == "order-domain-orders-demand":
         _channel_save_all(
             live, current, _hostiles_within(live, current, 30), "wis", option, "charmed", rounds=1
+        )
+    elif option == "oathbreaker-dreadful-aspect":
+        # Solo repite la salvación a más de 30 pies del paladín (queda descrito).
+        _channel_save_all(
+            live, current, _hostiles_within(live, current, 30), "wis", option, "frightened"
         )
     elif option == "oath-of-conquest-conquering-presence":
         _channel_save_all(
@@ -16200,6 +16214,7 @@ def _pending_smite_2014(live: _LiveCombat, attacker: Combatant) -> PendingSmite 
 # relámpago: el motor usa frío salvo que ``chosen_traits`` diga
 # ``divine-strike:<tipo>``.
 _DIVINE_STRIKE_2014: Final[dict[str, str | None]] = {
+    "death-domain": "necrotic",
     "life-domain": "radiant",
     "nature-domain": "cold",
     "tempest-domain": "thunder",
@@ -16210,6 +16225,9 @@ _DIVINE_STRIKE_2014: Final[dict[str, str | None]] = {
     "twilight-domain": "radiant",
 }
 _DIVINE_STRIKE_LEVEL: Final = 8
+# TCE Golpes benditos (opcional, clérigo 8): 1d8 radiante en vez de Golpe divino
+# o Lanzamiento potente. El motor lo suma a los ataques con arma.
+_BLESSED_STRIKES_2014: Final = "blessed-strikes-tce"
 _DIVINE_STRIKE_UPGRADE: Final = 14
 # PHB 2014 Lanzamiento potente (clérigo 8): +SAB al daño de los trucos.
 _POTENT_SPELLCASTING_2014: Final = frozenset(
@@ -16446,6 +16464,7 @@ def _divine_strike_2014(
       radiante o ``chosen_traits`` ``divine-fury:necrotic``;
     * Golpes temibles (Errante feérico 3): 1d4 psíquico, 1d6 en 11;
     * Enjambre reunido (Guardián del enjambre 3): 1d6 perforante;
+    * Golpes benditos (opcional de Tasha, clérigo 8): 1d8 radiante;
     * Ira del genio (brujo del Genio 1): +BC del tipo de su genio
       (``chosen_traits`` ``genie:dao|djinni|efreeti|marid``)."""
     if not is_2014() or c.divine_strike_spent_this_turn or live.current_actor_id != c.entity_id:
@@ -16469,6 +16488,8 @@ def _divine_strike_2014(
         kind = _GENIE_TYPES_2014.get(_chosen_suffix(c, "genie") or "")
         if kind is not None:
             return str(proficiency_bonus_of(c)), kind, False
+    if _BLESSED_STRIKES_2014 in c.chosen_features:
+        return "1d8", "radiant", True
     domain = next((s for s in sorted(c.subclass_slugs) if s in _DIVINE_STRIKE_2014), None)
     if domain is None:
         return None
@@ -16505,6 +16526,7 @@ def _spell_damage_bonus_2014(
     if (
         spell.level == 0
         and spellcasting_ability == "wis"
+        and _BLESSED_STRIKES_2014 not in c.chosen_features
         and _subclass_class_level(c, _POTENT_SPELLCASTING_2014, "cleric")
         >= _POTENT_SPELLCASTING_LEVEL
     ):

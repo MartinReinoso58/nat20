@@ -4,10 +4,20 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Perspicacia, Persuasi\u00f3n.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Membres\u00eda del gremio: el gremio te aloja y te respalda. Variante: Mercader gremial.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Perspicacia, Persuasi\u00f3n.\n\nIdiomas: 1 a elecci\u00f3n.\n\nRasgo: Membres\u00eda del gremio: el gremio te aloja y te respalda. Variante: Mercader gremial.\n\nEl artesano es competente con unas herramientas de artesano. El mercader gremial puede cambiarlas por herramientas de navegante o un idioma m\u00e1s, y empezar con una mula y una carreta en lugar de las herramientas.\n\nEquipo: unas herramientas de artesano a tu elecci\u00f3n, una carta de presentaci\u00f3n de tu gremio, una muda de ropa de viaje y una bolsa con 15 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Guild Artisan (Artesano gremial)",
+  "proficiency_choices": [
+    {
+      "count": 1,
+      "pool": [
+        "tool:art:*",
+        "tool:navg",
+        "languages:*"
+      ]
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",
@@ -27,10 +37,27 @@
     "per"
   ],
   "slug": "guild-artisan",
-  "starting_equipment": [],
-  "starting_feat_slug": "",
-  "tool_proficiencies": [
-    "art:*"
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "unas herramientas de artesano a tu elecci\u00f3n",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "una carta de presentaci\u00f3n de tu gremio",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "travelers-clothes",
+      "name": "una muda de ropa de viaje",
+      "type": "linked"
+    }
   ],
-  "wealth": ""
+  "starting_feat_slug": "",
+  "tool_proficiencies": [],
+  "wealth": "15"
 }

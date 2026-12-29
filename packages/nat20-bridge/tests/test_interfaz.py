@@ -122,6 +122,79 @@ def test_humano_variante_sabio_idiomas_y_habilidad(c2014: TestClient) -> None:
     assert r["competencias"]["idiomas"] == ["Común"]
 
 
+def _elecciones(c: TestClient, raza: str, trasfondo: str | None = None) -> dict[str, dict]:
+    body = {"species_slug": raza, "classes": {"wizard": 1}, "background_slug": trasfondo}
+    r = c.post("/v1/interfaz/elecciones", json=body).json()
+    ids = [e["id"] for e in r["elecciones"]]
+    assert len(ids) == len(set(ids))
+    return {e["id"]: e for e in r["elecciones"]} | {"competencias": r["competencias"]}
+
+
+def test_elecciones_de_raza_2014_que_van_al_motor(c2014: TestClient) -> None:
+    liebren = _elecciones(c2014, "harengon-motm")["especie:tamano"]
+    assert [o["valor"] for o in liebren["opciones"]] == ["size:medium", "size:small"]
+    assert "especie:tamano" not in _elecciones(c2014, "human")
+    casos = {
+        "harengon-motm": "especie:tamano",
+        "custom-lineage-tce": "especie:variable",
+        "hobgoblin-eberron": ":arma",
+        "githyanki-motm": ":arma",
+    }
+    for raza, fin in casos.items():
+        e = next(e for k, e in _elecciones(c2014, raza).items() if k.endswith(fin))
+        assert e["motor"] is True
+        # El motor acepta cada opción que se ofrece.
+        for o in e["opciones"]:
+            build = {
+                "species_slug": raza,
+                "classes": {"wizard": 1},
+                "selected_choices": [o["valor"]],
+            }
+            r = c2014.post("/v1/interfaz/hoja", json={"build": build})
+            assert r.status_code == 200, (raza, o, r.text)
+
+
+def test_herramientas_e_idiomas_de_raza_2014(c2014: TestClient) -> None:
+    for raza, n in {
+        "mountain-dwarf": 3,
+        "duergar-scag": 3,
+        "satyr-moot": 10,
+        "mark-of-making-eberron": 17,
+    }.items():
+        herr = [e for k, e in _elecciones(c2014, raza).items() if k.endswith(":herr")]
+        assert [len(e["opciones"]) for e in herr] == [n], raza
+    for marca in ("finding", "healing", "hospitality", "scribing", "shadow", "warding"):
+        assert "especie:extra:idioma" not in _elecciones(c2014, f"mark-of-{marca}-eberron")
+    for marca in ("handling", "making", "passage", "sentinel", "detection", "storm"):
+        assert "especie:extra:idioma" in _elecciones(c2014, f"mark-of-{marca}-eberron")
+    extra = _elecciones(c2014, "mark-of-storm-eberron")["competencias"]["conjuros_extra"]
+    assert "fog-cloud" in extra
+    assert len(extra) == 9
+
+
+def test_elecciones_de_trasfondo_2014(c2014: TestClient) -> None:
+    cazador = _elecciones(c2014, "human", "urban-bounty-hunter")
+    assert cazador["trasfondo:hab:0"]["cantidad"] == 2
+    assert len(cazador["trasfondo:hab:0"]["opciones"]) == 4
+    assert cazador["trasfondo:hab:0"]["motor"] is True
+    # Mismo id que antes: la herramienta ya guardada sigue elegida.
+    assert "herr:thief" in {o["valor"] for o in cazador["trasfondo:0:herr"]["opciones"]}
+    casas = _elecciones(c2014, "human", "house-agent")["trasfondo:casa"]["opciones"]
+    assert len(casas) == 13
+    lyrandar = next(o for o in casas if "Lyrandar" in o["nombre"])
+    assert "navegante, vehículos aéreos y vehículos acuáticos" in lyrandar["nombre"]
+    gremio = _elecciones(c2014, "human", "guild-artisan")["trasfondo:0:herr"]
+    valores = {o["valor"] for o in gremio["opciones"]}
+    assert {"herr:navg", "herr:art:smith", "idioma:elvish"} <= valores
+    assert "idioma:common" not in valores
+    ficha = c2014.get("/v1/interfaz/ficha/trasfondo/cloistered-scholar").json()
+    assert ficha["habilidades"][0] == "Historia"
+    assert "Naturaleza" in ficha["habilidades"][1]
+    assert "10 piezas de oro" in ficha["descripcion"]
+    tamano = c2014.get("/v1/interfaz/ficha/especie/harengon-motm").json()["tamano"]
+    assert tamano == "Mediano o Pequeño, a elección"
+
+
 def test_hoja_iniciativa_armaduras_y_conjuros(c2014: TestClient) -> None:
     body = {
         "build": {
@@ -347,3 +420,33 @@ def test_armadura_sin_competencia_en_la_hoja(tmp_path: Path) -> None:
     )
     build = {"species_slug": "human", "classes": {"wizard": 1}, "equipment": ["plate-armor"]}
     assert c.post("/v1/interfaz/hoja", json={"build": build}).json()["member"]["untrained_armor"]
+
+
+def test_subclases_2014_con_sus_elecciones_y_conjuros(c2014: TestClient) -> None:
+    """Las maniobras, el terreno… se eligen al crear, y la hoja suma los
+    conjuros que da la subclase."""
+    build = {
+        "species_slug": "human",
+        "classes": {"druid": 5, "fighter": 7},
+        "subclass_slug": "circle-of-the-land",
+        "extra_subclass_slugs": ["battle-master"],
+        "ability_scores": {"str": 13, "wis": 15},
+        "selected_choices": ["circle-of-the-land-swamp", "maneuver-trip-attack"],
+    }
+    elecciones = c2014.post("/v1/interfaz/elecciones", json=build).json()["elecciones"]
+    cantidades = {e["titulo"].rsplit(": ", 1)[-1]: e["cantidad"] for e in elecciones}
+    assert cantidades["terreno"] == 1
+    assert cantidades["maniobras"] == 5
+    r = c2014.post("/v1/interfaz/hoja", json={"build": build})
+    assert r.status_code == 200, r.text
+    assert set(r.json()["conjuros_de_dotes"]) == {
+        "acid-arrow",
+        "darkness",
+        "water-walk",
+        "stinking-cloud",
+    }
+    ficha = c2014.get("/v1/interfaz/ficha/opcion/maneuver-trip-attack").json()
+    assert ficha["nombre"] == "Derribo"
+    datos = dict(c2014.get("/v1/interfaz/ficha/conjuro/fireball").json()["datos"])
+    assert "Dominio de la Luz" in datos["Lo dan"]
+    assert "Genio" in datos["Lo suman a su lista"]

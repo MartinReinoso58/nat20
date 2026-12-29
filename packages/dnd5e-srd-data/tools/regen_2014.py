@@ -583,6 +583,10 @@ def main() -> int:
     from tools.contenido_2014 import correcciones_srd
 
     correcciones_srd.aplicar(CANONICAL_2014)
+    # El terreno del Círculo de la Tierra (subclase del SRD) se elige.
+    from tools.contenido_2014 import opciones_subclase
+
+    opciones_subclase.main()
 
     (ROOT / "audit" / "non_srd_excluded_2014.json").write_text(
         json.dumps(excluded, indent=2, sort_keys=True), encoding="utf-8"

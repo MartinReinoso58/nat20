@@ -8,6 +8,7 @@ y cuántos trucos y conjuros conoce o prepara por nivel, en 2014 y 2024.
   la Espada, Fizban, Strixhaven), la lista ampliada de Tasha y la del
   artífice: cargadas a mano desde los libros (solo a qué clase pertenece cada
   conjuro, un dato de juego).
+* Conjuros que da cada subclase 2014: ``contenido_2014/conjuros_subclase.py``.
 
 Ejecutar desde ``packages/dnd5e-srd-data``::
 
@@ -24,6 +25,8 @@ from __future__ import annotations
 import json
 import sys
 from pathlib import Path
+
+from tools.contenido_2014.conjuros_subclase import CONJUROS_SUBCLASE_2014
 
 SALIDA = Path(__file__).resolve().parents[1] / "src" / "dnd5e_srd_data" / "listas_conjuros.json"
 
@@ -710,6 +713,7 @@ def ajustar() -> None:
     datos = json.loads(SALIDA.read_text(encoding="utf-8"))
     listas = {c: set(s) for c, s in datos["2014"]["listas"].items()}
     datos["2014"]["listas"] = {c: sorted(s) for c, s in _completar_2014(listas).items()}
+    datos["2014"]["subclases"] = CONJUROS_SUBCLASE_2014
     _escribir(datos)
 
 
@@ -748,6 +752,7 @@ def generar(db: Path) -> dict[str, object]:
     salida["2014"] = {
         "listas": {c: sorted(s) for c, s in sorted(listas.items())},
         "cantidades": cantidades,
+        "subclases": CONJUROS_SUBCLASE_2014,
     }
     # ---- 2024
     listas24 = _listas_srd(db, "2024", {"floating-disk": "tensers-floating-disk"})

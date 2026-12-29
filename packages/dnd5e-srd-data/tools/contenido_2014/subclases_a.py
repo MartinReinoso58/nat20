@@ -11,6 +11,7 @@ from __future__ import annotations
 from tools.contenido_2014.base import escribir, sc, uses
 
 PHB = "Manual del Jugador (2014)"
+DMG = "Guía del Dungeon Master (2014)"
 SCAG = "Guía del Aventurero de la Costa de la Espada"
 XGE = "Guía de Xanathar para todo"
 TCE = "Caldero de Tasha para todo"
@@ -41,20 +42,20 @@ SUBCLASES = [
                 3,
                 "totem-spirit",
                 "Espíritu tótem",
-                "Oso: resistencia a todo salvo psíquico en furia. Águila: sin oportunidad en contra y Correr como adicional en furia. Lobo: aliados con ventaja contra enemigos a 5 pies de ti en furia.",
+                "Oso: resistencia a todo salvo psíquico en furia. Águila: sin oportunidad en contra y Correr como adicional en furia. Lobo: aliados con ventaja contra enemigos a 5 pies de ti en furia. Alce: +15 pies de velocidad en furia. Tigre: saltos más largos en furia.",
             ),
             (
                 6,
                 "aspect-of-the-beast",
                 "Aspecto de la bestia",
-                "Oso: carga doble y ventaja en FUE para empujar o levantar. Águila: ve a 1 milla. Lobo: rastrea a paso rápido y sigilo a paso normal.",
+                "Oso: carga doble y ventaja en FUE para empujar o levantar. Águila: ve a 1 milla. Lobo: rastrea a paso rápido y sigilo a paso normal. Alce: viaje a doble ritmo. Tigre: dos competencias.",
             ),
             (10, "spirit-walker", "Caminante espiritual", "Ritual: comunión con la naturaleza."),
             (
                 14,
                 "totemic-attunement",
                 "Sintonía totémica",
-                "Oso: enemigos a 5 pies con desventaja contra otros. Águila: vuelo en furia. Lobo: derribar como adicional al impactar (Grande o menor).",
+                "Oso: enemigos a 5 pies con desventaja contra otros. Águila: vuelo en furia. Lobo: derribar como adicional al impactar (Grande o menor). Alce: atravesar a una criatura, FUE o derribada y 1d12 + FUE. Tigre: ataque adicional tras avanzar 20 pies.",
             ),
         ],
     ),
@@ -879,7 +880,7 @@ SUBCLASES = [
                 6,
                 "protective-bond",
                 "Vínculo protector",
-                "Reacción: un vinculado se teletransporta junto a otro y recibe su daño con resistencia.",
+                "Reacción: un vinculado se teletransporta junto a otro y recibe todo su daño.",
             ),
             (8, "potent-spellcasting", "Lanzamiento potente", "+SAB al daño de trucos de clérigo."),
             (
@@ -942,6 +943,51 @@ SUBCLASES = [
             ),
         ],
         {"steps-of-night": PB},
+    ),
+    sc(
+        "death-domain",
+        "Death Domain (Dominio de la Muerte)",
+        "cleric",
+        DMG,
+        "Clérigo de la muerte y los muertos vivientes; pensado para villanos, requiere permiso del DM.",
+        [
+            (
+                1,
+                "bonus-proficiency",
+                "Bonus Proficiency (Competencia adicional)",
+                "Competencia con armas marciales.",
+            ),
+            (
+                1,
+                "reaper",
+                "Reaper (Segador)",
+                "Un truco de nigromancia de cualquier lista; tus trucos de nigromancia de un objetivo alcanzan a dos criaturas a 5 pies entre sí.",
+            ),
+            (
+                2,
+                "touch-of-death",
+                "Touch of Death (Canalizar: toque de la muerte)",
+                "Al impactar cuerpo a cuerpo: + 5 + el doble de tu nivel de clérigo de daño necrótico.",
+            ),
+            (
+                6,
+                "inescapable-destruction",
+                "Inescapable Destruction (Destrucción inevitable)",
+                "El daño necrótico de tus conjuros de clérigo y de Canalizar divinidad ignora la resistencia.",
+            ),
+            (
+                8,
+                "divine-strike",
+                "Divine Strike (Golpe divino)",
+                "Una vez por turno al impactar con un arma: +1d8 necrótico (2d8 en nivel 14).",
+            ),
+            (
+                17,
+                "improved-reaper",
+                "Improved Reaper (Segador mejorado)",
+                "Tus conjuros de nigromancia de nivel 1 a 5 de un objetivo alcanzan a dos criaturas a 5 pies entre sí.",
+            ),
+        ],
     ),
     # ── Druida (2, 6, 10, 14) ───────────────────────────────────────────────
     sc(
@@ -1618,6 +1664,40 @@ SUBCLASES = [
             ),
         ],
         {"exalted-champion": LR1},
+    ),
+    sc(
+        "oathbreaker",
+        "Oathbreaker (Rompejuramentos)",
+        "paladin",
+        DMG,
+        "Paladín malvado que rompió sus votos; pensado para villanos, requiere permiso del DM.",
+        [
+            (
+                3,
+                "channel-divinity",
+                "Channel Divinity (Canalizar divinidad)",
+                "Controlar muertos vivientes (acción, uno a 30 pies, salvación de SAB o te obedece 24 horas) o Aspecto aterrador (acción, a 30 pies, salvación de SAB o asustados 1 minuto).",
+            ),
+            (
+                7,
+                "aura-of-hate",
+                "Aura of Hate (Aura de odio)",
+                "Tú, los infernales y los muertos vivientes a 10 pies (30 en nivel 18) suman tu CAR al daño con armas cuerpo a cuerpo.",
+            ),
+            (
+                15,
+                "supernatural-resistance",
+                "Supernatural Resistance (Resistencia sobrenatural)",
+                "Resistencia a contundente, cortante y perforante de armas no mágicas.",
+            ),
+            (
+                20,
+                "dread-lord",
+                "Dread Lord (Señor del pavor)",
+                "Acción, 1 minuto: aura de penumbra de 30 pies; 4d10 psíquico a los enemigos asustados, desventaja contra ti y tus elegidos, y adicional para atacar por 3d10 + CAR necrótico; 1/desc. largo.",
+            ),
+        ],
+        {"dread-lord": LR1},
     ),
     sc(
         "oath-of-conquest",
