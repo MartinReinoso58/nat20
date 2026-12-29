@@ -282,7 +282,7 @@ function selectorConFicha(tipo, lista, actual, alElegir, ayuda) {
       onclick: () => { elegido = o.slug; pintarLista(); mostrarFicha(o.slug); alElegir(o.slug); },
     }, el("span", { text: o.nombre }),
     o.libro && libros.length > 1 && F.orden !== "libro" && !normal(o.nombre).includes(normal(libroCorto(o.libro))) ? el("small", { class: "ayuda", text: ` ${libroCorto(o.libro)}` }) : "",
-    o.subclases && o.subclases.length ? el("small", { class: "ayuda", text: ` · ${o.subclases.length} subclases` }) : "");
+    o.subclases && o.subclases.length ? el("small", { class: "ayuda", text: ` · ${o.subclases.length} ${o.subclases.length === 1 ? "subclase" : "subclases"}` }) : "");
     if (F.orden === "libro" && libros.length > 1) {
       // Por libro: un título por libro, el Manual primero.
       const grupos = agrupar(filas, (o) => ordenLibro(o.libro));
