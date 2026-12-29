@@ -47,6 +47,27 @@ def _num(texto: Any) -> int | None:
         return None
 
 
+_TOKEN = re.compile(r"@abilities\.(str|dex|con|int|wis|cha)\.mod|@mod|@prof")
+
+
+def _fija(texto: Any, mods: dict[str, int], pb: int, car: str | None) -> int:
+    """Una fórmula sin dados de la ficha («@abilities.dex.mod + 2», «@prof»,
+    «8 + @prof»), como la resuelve el motor. Vacía vale 0."""
+    t = str(texto or "").strip()
+    if not t:
+        return 0
+
+    def valor(m: re.Match[str]) -> str:
+        if m.group(1):
+            return str(mods.get(m.group(1), 0))
+        return str(pb) if m.group(0) == "@prof" else str(mods.get(car or "", 0))
+
+    limpio = _TOKEN.sub(valor, t).replace(" ", "")
+    if not re.fullmatch(r"[+-]?\d+([+-]\d+)*", limpio):
+        return _num(t) or 0
+    return sum(int(x) for x in re.findall(r"[+-]?\d+", limpio))
+
+
 def _con_signo(n: int) -> str:
     return f"+{n}" if n > 0 else (str(n) if n < 0 else "")
 
@@ -227,7 +248,10 @@ def acciones_de_monstruo(slug: str, loader: AssetLoader) -> list[dict[str, Any]]
                         "nombre": nombre,
                         "grupo": "Acciones",
                         "tipo": "ataque",
-                        "bono": mod + pb + (_num(act.attack.bonus) or 0),
+                        # Como el motor: «flat» es la fórmula sola; si no,
+                        # característica + competencia + la fórmula.
+                        "bono": _fija(act.attack.bonus, mods, pb, car)
+                        + (0 if act.attack.flat else mod + pb),
                         "danio": formula,
                         "tipo_danio": tipo,
                         "alcance": _pies(act.range, 5) or 5,
@@ -237,7 +261,13 @@ def acciones_de_monstruo(slug: str, loader: AssetLoader) -> list[dict[str, Any]]
                 break
             if kind == "save":
                 formula, tipo = formula_de(act.damage.parts, 0)
-                dc = _num(act.save.dc.formula) or 8 + pb + max(mods.values())
+                calculo = str(act.save.dc.calculation or "")
+                if calculo in _CAR:
+                    dc = 8 + pb + mods[calculo]
+                elif act.save.dc.formula:
+                    dc = _fija(act.save.dc.formula, mods, pb, None)
+                else:
+                    dc = 8 + pb + max(mods.values())
                 out.append(
                     {
                         "id": f"monstruo:{a.slug}",
