@@ -79,7 +79,7 @@ def _bajar(url: str, destino: Path, avance: Callable[[int], None]) -> None:
                     ultimo = hecho * 100 // total
                     avance(ultimo)
         if hecho < total:
-            raise http.client.IncompleteRead(b"", total - hecho)  # noqa: TRY301
+            raise http.client.IncompleteRead(b"", total - hecho)
     except (OSError, http.client.HTTPException):
         # Windows completa sus certificados a medida que los pide un programa
         # suyo, y Python no los pide: su curl llega donde Python no. Revisa el
