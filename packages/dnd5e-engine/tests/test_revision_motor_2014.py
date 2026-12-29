@@ -13,6 +13,8 @@ from dnd5e_engine.activities.apply import apply_damage
 from dnd5e_engine.death_saves import roll_death_save
 from dnd5e_engine.events import (
     AttackRolled,
+    CastFailed,
+    CheckRolled,
     ConcentrationCheck,
     DamageApplied,
     Death,
@@ -20,13 +22,16 @@ from dnd5e_engine.events import (
 )
 from dnd5e_engine.lib_loader import set_lib_loader_for_tests
 from dnd5e_engine.orchestrator import (
+    IntentRejectedError,
     _build_hydration_payload,
     _emit,
     _end_what_incapacitation_ends,
     _LiveCombat,
     _maybe_roll_death_save,
     _roll_simple_save,
+    push_combatant,
 )
+from dnd5e_engine.rest import HitDicePool, resolve_long_rest, resolve_short_rest
 from dnd5e_engine.rules.defenses import _ADAMANTINE_SLUGS, _SILVERED_SLUGS
 from dnd5e_engine.spatial import cell_id
 from dnd5e_engine.types.effects import ActiveEffect, ActiveEffectChange
@@ -469,3 +474,245 @@ def test_el_maldito_recibe_critico_con_19_tambien_de_conjuros() -> None:
         if r.natural == 19:
             vistos.add(r.is_crit)
     assert vistos == {True}
+
+
+# ── contrahechizo ───────────────────────────────────────────────────────────
+
+
+def _duelo(slot: int, *, cs_slot: int = 3, seed: int = 9, int_reactor: int = 18) -> _LiveCombat:
+    mago = {"class_slug": "wizard", "character_level": 11, "intelligence": 18}
+    handle, live = start(
+        [
+            pc(
+                "char:reactor",
+                initiative=20,
+                spells_known=["counterspell"],
+                spell_slots={3: 1, 5: 1},
+                **(mago | {"intelligence": int_reactor}),
+            ),
+            pc(initiative=19, zone_id=cell_id(0, 1), spells_known=["fireball"],
+               spell_slots={3: 1, 5: 1}, **mago),
+        ],
+        seed=seed,
+    )  # fmt: skip
+    act(
+        handle,
+        "char:reactor",
+        intent_type="ready",
+        reaction_trigger="cast_spell",
+        spell_id="counterspell",
+        slot_level=cs_slot,
+    )
+    act(handle, HERO, intent_type="cast_spell", spell_id="fireball", target_id=FOE, slot_level=slot)
+    return live
+
+
+def test_contrahechizo_anula_sin_tirar_y_se_gastan_los_dos_espacios() -> None:
+    live = _duelo(3)
+    assert [e.reason for e in events(live, CastFailed)] == ["countered"]
+    assert events(live, CheckRolled) == []
+    assert live.spell_slots_by_entity["char:reactor"][3] == 0
+    assert live.spell_slots_by_entity[HERO][3] == 0
+    assert not combatant(live, "char:reactor").reaction_available
+
+
+def test_contrahechizo_por_encima_del_espacio_tira_contra_10_mas_nivel() -> None:
+    vistos = set()
+    for seed in range(20):
+        live = _duelo(5, seed=seed)
+        prueba = events(live, CheckRolled)[0]
+        assert (prueba.dc, prueba.modifier) == (15, 4)
+        assert bool(events(live, CastFailed)) == prueba.succeeded
+        vistos.add(prueba.succeeded)
+    assert vistos == {True, False}
+    assert events(_duelo(5, cs_slot=5), CheckRolled) == []
+
+
+# ── acciones ────────────────────────────────────────────────────────────────
+
+
+def test_esconderse_cuesta_la_accion_y_va_contra_la_percepcion_pasiva() -> None:
+    handle, live = start(
+        [pc(dexterity=16)], seed=2, encounter=[foe(monster_template_slug="goblin")]
+    )
+    with pytest.raises(IntentRejectedError):
+        act(handle, HERO, intent_type="hide")  # a la vista
+    assert combatant(live).action_available
+    live.topology._default_lighting = "dim"
+    act(handle, HERO, intent_type="hide")
+    assert events(live, CheckRolled)[0].dc == 9  # goblin: Percepción pasiva 9
+    assert not combatant(live).action_available
+
+
+def _dos_armas(arma: str, equipo: list[str]) -> int:
+    handle, live = start([pc(equipment=equipo)], seed=2)
+    act(handle, HERO, intent_type="attack", weapon_id=equipo[0], target_id=FOE)
+    if live.initiative[live.current_turn_index].entity_id == HERO:
+        act(handle, HERO, intent_type="attack", weapon_id=arma, target_id=FOE)
+    return len([e for e in events(live, AttackRolled) if e.attacker_id == HERO])
+
+
+def test_dos_armas_iguales_y_nunca_a_distancia() -> None:
+    assert _dos_armas("shortsword", ["shortsword", "shortsword"]) == 2
+    assert _dos_armas("shortsword", ["shortsword"]) == 1
+    assert _dos_armas("hand-crossbow", ["shortsword", "hand-crossbow"]) == 1
+
+
+def _disparos(**kw: Any) -> int:
+    handle, live = start(
+        [
+            pc(
+                class_slug="fighter",
+                character_level=5,
+                equipment=["light-crossbow"],
+                weapon_proficiencies=["simple_ranged"],
+                **kw,
+            )
+        ],
+        seed=2,
+    )
+    for _ in range(2):
+        act(handle, HERO, intent_type="attack", weapon_id="light-crossbow", target_id=FOE)
+    return len(events(live, AttackRolled))
+
+
+def test_experto_en_ballestas_ignora_la_recarga() -> None:
+    assert _disparos() == 1
+    assert _disparos(feats=["crossbow-expert"]) == 2
+
+
+def test_la_recarga_es_por_accion() -> None:
+    handle, live = start(
+        [pc(class_slug="fighter", character_level=5, equipment=["light-crossbow"])], seed=2
+    )
+    act(handle, HERO, intent_type="attack", weapon_id="light-crossbow", target_id=FOE)
+    act(handle, HERO, intent_type="use_feature", feature_id="action-surge")
+    for i, c in enumerate(live.initiative):
+        if c.entity_id == HERO:
+            live.initiative[i] = c.model_copy(update={"attacks_remaining": 0})
+    act(handle, HERO, intent_type="attack", weapon_id="light-crossbow", target_id=FOE)
+    assert len(events(live, AttackRolled)) == 2
+
+
+def test_el_agotamiento_da_desventaja_en_la_iniciativa() -> None:
+    def media(nivel: int) -> float:
+        total = 0
+        for seed in range(300):
+            _, live = start([pc(initiative=None, exhaustion_level=nivel)], seed=seed)
+            total += combatant(live).initiative
+        return total / 300
+
+    assert media(0) - media(1) > 2
+
+
+# ── movimiento y agarres ────────────────────────────────────────────────────
+
+
+def _estado(who: str, *names: str) -> ActiveEffect:
+    return ActiveEffect(
+        id=f"effect:{names[0]}", name=names[0], origin="x", target_id=who, statuses=set(names)
+    )
+
+
+def _mover(col: int, row: int = 0, **kw: Any) -> _LiveCombat:
+    handle, live = start(kw.pop("party", [pc()]), seed=1, encounter=[foe(zone_id=cell_id(9, 9))],
+                         **kw)  # fmt: skip
+    act(handle, HERO, intent_type="move", target_zone_id=cell_id(col, row))
+    return live
+
+
+def test_arrastrarse_cuesta_el_doble() -> None:
+    live = _mover(3, active_effects=[_estado(HERO, "prone")])
+    assert combatant(live).movement_remaining == 0
+    live = _mover(4, active_effects=[_estado(HERO, "prone")])
+    assert live.actor_zone[HERO] == cell_id(0, 0)
+
+
+def test_cruzar_a_un_aliado_es_terreno_dificil() -> None:
+    aliados = [pc(f"char:a{i}", zone_id=cell_id(1, i), initiative=2) for i in range(2)]
+    live = _mover(2, party=[pc(), *aliados])
+    assert combatant(live).movement_remaining == 15
+
+
+def _agarrar(slug: str, seed: int = 0) -> tuple[Any, _LiveCombat]:
+    for s in range(seed, 60):
+        handle, live = start(
+            [pc(strength=20, species_slug="human", class_slug="fighter", character_level=5,
+                skill_proficiencies=["athletics"])],
+            seed=s,
+            encounter=[foe(monster_template_slug=slug)],
+        )  # fmt: skip
+        act(handle, HERO, intent_type="grapple", target_id=FOE)
+        if any(c.condition == "grappled" for c in combatant(live, FOE).conditions):
+            return handle, live
+    raise AssertionError("no agarró nunca")
+
+
+def test_no_se_agarra_ni_empuja_a_alguien_dos_tamanos_mayor() -> None:
+    for accion in ("grapple", "shove"):
+        handle, live = start(
+            [pc(species_slug="human")],
+            seed=1,
+            encounter=[foe(monster_template_slug="adult-red-dragon")],
+        )
+        with pytest.raises(IntentRejectedError):
+            act(handle, HERO, intent_type=accion, target_id=FOE)
+        assert combatant(live).action_available
+
+
+def test_al_moverse_arrastra_a_media_velocidad() -> None:
+    handle, live = _agarrar("orc")
+    act(handle, HERO, intent_type="move", target_zone_id=cell_id(0, 3))
+    assert live.actor_zone[HERO] == cell_id(0, 3)
+    assert combatant(live).movement_remaining == 0
+    assert live.topology.distance_ft(live.actor_zone[FOE], cell_id(0, 3)) == 5
+    assert any(c.condition == "grappled" for c in combatant(live, FOE).conditions)
+
+
+def test_separarlos_termina_el_agarre() -> None:
+    _, live = _agarrar("orc")
+    push_combatant(live, FOE, cell_id(0, 0), 10)
+    assert not any(c.condition == "grappled" for c in combatant(live, FOE).conditions)
+
+
+# ── descansos ───────────────────────────────────────────────────────────────
+
+
+def test_descansos_2014() -> None:
+    pool = HitDicePool(hit_die_size=6, dice_remaining=4, dice_total=5)
+    corto = resolve_short_rest(pool, 4, -5, rng=random.Random(1))
+    assert 0 in corto.rolls
+    assert min(corto.rolls) == 0
+    largo = resolve_long_rest(pool, 0, 30, exhaustion_level=2)
+    assert (largo.healed, largo.hp_current, largo.exhaustion_level) == (0, 0, 2)
+    assert resolve_long_rest(pool, 1, 30).hp_current == 30
+
+
+# ── fuente de magia ─────────────────────────────────────────────────────────
+
+
+def _hechicero(nivel: int, activity: str, slot: int) -> _LiveCombat:
+    handle, live = start(
+        [pc(class_slug="sorcerer", character_level=nivel, spell_slots={1: 2, 4: 0})], seed=1
+    )
+    if activity == "qAphJay1yKd7VWxH":
+        live.custom_counters_by_entity.setdefault(HERO, {})["feature_use:font-of-magic"] = {
+            "spent": 3
+        }
+    act(
+        handle,
+        HERO,
+        intent_type="use_feature",
+        feature_id="font-of-magic",
+        activity_id=activity,
+        slot_level=slot,
+    )
+    return live
+
+
+def test_fuente_de_magia_2014() -> None:
+    creado = _hechicero(6, "rYDgagyWjp6f3jtO", 4)
+    assert creado.spell_slots_by_entity[HERO][4] == 1
+    convertido = _hechicero(6, "qAphJay1yKd7VWxH", 1)
+    assert convertido.spell_slots_by_entity[HERO][1] == 1
+    assert not combatant(convertido).bonus_action_available

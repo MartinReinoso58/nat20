@@ -53,7 +53,7 @@ import itertools
 import logging
 import random
 import re
-from collections import deque
+from collections import Counter, deque
 from collections.abc import AsyncIterator, Callable, Collection, Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from typing import Any, Final, Literal, cast
@@ -1985,6 +1985,116 @@ def _record_savage_attacker_spent(
         _update_combatant(live, caster.entity_id, savage_attacker_spent_this_turn=True)
 
 
+_SIZE_RANK: Final[Mapping[str, int]] = {
+    "tiny": 0,
+    "small": 1,
+    "medium": 2,
+    "large": 3,
+    "huge": 4,
+    "gargantuan": 5,
+}
+
+
+def _size_rank(live: _LiveCombat, c: Combatant) -> int:
+    """El tamaño como número (Mediano si no se sabe). Poder del gigante
+    (caballero rúnico) lo sube a Grande."""
+    rank = _SIZE_RANK.get(c.creature_size or "medium", 2)
+    if any(e.id == _GIANTS_MIGHT_ID for e in live.active_effects.get(c.entity_id, ())):
+        return max(rank, 3)
+    return rank
+
+
+def _grappled_victims(live: _LiveCombat, grappler_id: str) -> list[Combatant]:
+    return [
+        c
+        for c in live.initiative
+        if c.entity_id != grappler_id
+        and _condition_source_entity(live, c, "grappled") == grappler_id
+    ]
+
+
+def _mover_grid(live: _LiveCombat, mover: Combatant) -> GridTopology:
+    """La grilla con lo que le cuesta cada paso a ``mover``. PHB 2014: cruzar el
+    espacio de otra criatura, arrastrarse derribado y llevar a alguien agarrado
+    (salvo que sea dos o más tamaños menor). En 2024, la grilla tal cual."""
+    if not is_2014():
+        return live.topology
+    victims = _grappled_victims(live, mover.entity_id)
+    own_rank = _size_rank(live, mover)
+    return live.topology.for_mover(
+        occupied=_occupied_cells(live, exclude=(mover.entity_id, *(v.entity_id for v in victims))),
+        crawling="prone" in _condition_names(mover),
+        dragging=any(_size_rank(live, v) > own_rank - 2 for v in victims),
+    )
+
+
+def _drag_grappled_2014(live: _LiveCombat, mover_id: str, left_cell: str) -> None:
+    """PHB 2014: quien agarra lleva consigo a la criatura agarrada. Tras cada
+    paso, la víctima que quedó más lejos ocupa la casilla que se dejó libre (o
+    la libre más cercana); si no hay lugar, el agarre termina."""
+    if not is_2014():
+        return
+    grid = live.topology
+    cell = live.actor_zone[mover_id]
+    for victim in _grappled_victims(live, mover_id):
+        victim_cell = live.actor_zone.get(victim.entity_id)
+        if victim_cell is None:
+            continue
+        before = grid.distance_ft(left_cell, victim_cell) or 0
+        if (grid.distance_ft(cell, victim_cell) or 0) <= max(5, before):
+            continue
+        taken = _occupied_cells(live, exclude=(victim.entity_id,))
+        near = [left_cell, *grid.reachable_cells(cell, grid.cell_size_ft * 2)]
+        free = next(
+            (c for c in near if c not in taken and grid.within_range(c, cell, 5) and c != cell),
+            None,
+        )
+        if free is None:
+            _end_grapple_on(live, victim)
+            continue
+        live.actor_zone[victim.entity_id] = free
+        _emit(
+            live,
+            CombatantMoved(
+                actor_id=victim.entity_id,
+                from_zone=victim_cell,
+                to_zone=free,
+                distance_ft=grid.distance_ft(victim_cell, free) or 0,
+                forced=True,
+            ),
+        )
+
+
+def _end_grapple_on(live: _LiveCombat, victim: Combatant) -> None:
+    grappled = next((ac for ac in victim.conditions if ac.condition == "grappled"), None)
+    if grappled is None:
+        return
+    _release_one_grapple_effect(live, victim.entity_id, grappled.source_effect_id)
+    _emit(live, ConditionRemoved(target_id=victim.entity_id, condition="grappled"))
+
+
+def _end_separated_grapples_2014(live: _LiveCombat, event: CombatantMoved) -> None:
+    """PHB 2014 Agarrado: termina si un efecto saca a la criatura del alcance de
+    quien la agarra (o a este del de su víctima)."""
+    if not is_2014() or not event.forced:
+        return
+    moved = _find_combatant(live, event.actor_id)
+    if moved is None:
+        return
+    pairs = [(v, event.actor_id) for v in _grappled_victims(live, event.actor_id)]
+    grappler = _condition_source_entity(live, moved, "grappled")
+    if grappler is not None:
+        pairs.append((moved, grappler))
+    for victim, holder in pairs:
+        other = live.actor_zone.get(victim.entity_id if holder == event.actor_id else holder)
+        if other is None:
+            continue
+        before = live.topology.distance_ft(event.from_zone, other) or 0
+        after = live.topology.distance_ft(event.to_zone, other) or 0
+        if after > max(5, before):
+            _end_grapple_on(live, victim)
+
+
 def _path_total_distance(topology: SpatialTopology, path: Sequence[str]) -> int | None:
     """Sum a shortest-path's edge distances; ``None`` if any step is missing.
 
@@ -2108,7 +2218,7 @@ def _plan_closing_route(
     """
     mover_id = mover.entity_id
     start = live.actor_zone[mover_id]
-    grid = live.topology
+    grid = _mover_grid(live, mover)
     enemy_cells = _occupied_cells(live, exclude=_allied_ids(live, mover_id))
     occupied = _occupied_cells(live, exclude=(mover_id,))
     movement = mover.movement_remaining
@@ -2184,7 +2294,7 @@ def _take_walk_step(live: _LiveCombat, mover_id: str, next_cell: str) -> bool:
     from_cell = live.actor_zone.get(mover_id)
     if mover is None or from_cell is None:
         return False
-    step_distance = live.topology.edge_distance(from_cell, next_cell)
+    step_distance = _mover_grid(live, mover).edge_distance(from_cell, next_cell)
     if step_distance is None or mover.movement_remaining < step_distance:
         return False
     if _fire_opportunity_attacks_on_step(
@@ -2196,6 +2306,7 @@ def _take_walk_step(live: _LiveCombat, mover_id: str, next_cell: str) -> bool:
         return False
     _update_combatant(live, mover_id, movement_remaining=mover.movement_remaining - step_distance)
     live.actor_zone[mover_id] = next_cell
+    _drag_grappled_2014(live, mover_id, from_cell)
     _emit(
         live,
         ActorMoved(
@@ -2337,8 +2448,27 @@ def _attack_out_of_range_failure(
     return AttackFailed(actor_id=actor_id, target_id=intent.target_id, reason="out_of_range")
 
 
+def _loading_does_not_apply_2014(current: Combatant, weapon: Weapon, funding: str) -> bool:
+    """PHB 2014 Recarga: un disparo por acción, acción adicional o reacción, así
+    que el tope solo cuenta dentro de una misma acción de Atacar. Experto en
+    ballestas lo ignora con las ballestas en las que es competente."""
+    if not is_2014():
+        return False
+    if (
+        "crossbow-expert" in current.feats
+        and "crossbow" in weapon.slug
+        and _is_proficient_with_weapon(current, weapon)
+    ):
+        return True
+    return funding != "action" or current.attacks_remaining <= 0
+
+
 def _loading_weapon_already_fired_failure(
-    current: Combatant, actor_id: str, intent: PlayerIntent, weapon: Weapon | None
+    current: Combatant,
+    actor_id: str,
+    intent: PlayerIntent,
+    weapon: Weapon | None,
+    funding: str = "action",
 ) -> CombatEvent | None:
     """SRD 5.2 Loading — "You can fire only one piece of ammunition from a
     Loading weapon when you use an action, a Bonus Action, or a Reaction to
@@ -2355,6 +2485,7 @@ def _loading_weapon_already_fired_failure(
         or weapon is None
         or WeaponProperty.LOADING not in weapon.properties
         or not current.loading_weapon_fired_this_turn
+        or _loading_does_not_apply_2014(current, weapon, funding)
     ):
         return None
     return AttackFailed(
@@ -3077,6 +3208,15 @@ def _monster_context_kwargs(
     }
 
 
+def _spend_monster_cast_use(
+    live: _LiveCombat, current: Combatant, action: Any, activity: CastActivity
+) -> None:
+    entry = live.monster_action_uses_by_entity.get(current.entity_id, {}).get(action.slug)
+    key = f"{action.slug}:{activity.id}"
+    if entry is not None and key in entry.uses_remaining:
+        entry.uses_remaining[key] = max(0, entry.uses_remaining[key] - 1)
+
+
 def _resolve_monster_cast(
     live: _LiveCombat,
     current: Combatant,
@@ -3115,6 +3255,14 @@ def _resolve_monster_cast(
     cover_origin: str | None = None
     slot_level = activity.spell.level if activity.spell.level is not None else spell.level
     spellcasting_ability = activity.spell.ability or current.spellcasting_ability
+
+    if is_2014() and _counterspell_2014(live, current.entity_id, slot_level):
+        _emit(
+            live,
+            CastFailed(actor_id=current.entity_id, spell_id=spell.slug, reason="countered"),
+        )
+        _spend_monster_cast_use(live, current, action, activity)
+        return
 
     payload = _build_hydration_payload(live, caster=current)
     pre_event_count = len(live.event_log)
@@ -3159,10 +3307,7 @@ def _resolve_monster_cast(
     # at-will spell) is a no-op; guarded rather than asserted since
     # ``_monster_cast_candidate`` already filtered to a use-bearing or
     # unlimited activity, but this stays defensive against a future caller.
-    entry = live.monster_action_uses_by_entity.get(current.entity_id, {}).get(action.slug)
-    key = f"{action.slug}:{activity.id}"
-    if entry is not None and key in entry.uses_remaining:
-        entry.uses_remaining[key] = max(0, entry.uses_remaining[key] - 1)
+    _spend_monster_cast_use(live, current, action, activity)
 
     # The PC path's fold; ``concentration_max_rounds`` stays on the default
     # here — the same recorded follow-up as the mundane monster-attack site.
@@ -4202,6 +4347,22 @@ def _reject_invalid_help_target(live: _LiveCombat, actor_id: str, intent: Player
         )
 
 
+def _reject_too_big_2014(live: _LiveCombat, actor_id: str, intent: PlayerIntent) -> None:
+    """PHB 2014: solo se agarra o empuja a una criatura como mucho un tamaño
+    mayor. Se rechaza antes de gastar nada."""
+    if not is_2014() or intent.target_id is None:
+        return
+    actor = _find_combatant(live, actor_id)
+    target = _find_combatant(live, intent.target_id)
+    if actor is None or target is None or target.creature_size is None:
+        return
+    if _size_rank(live, target) > _size_rank(live, actor) + 1:
+        raise IntentRejectedError(
+            "target_invalid",
+            f"target {intent.target_id!r} is more than one size larger than {actor_id!r}",
+        )
+
+
 def _reject_invalid_grapple_target(live: _LiveCombat, actor_id: str, intent: PlayerIntent) -> None:
     """Raise ``IntentRejectedError("out_of_range")`` for an out-of-reach /
     dead / missing Grapple target; a no-op for every other intent type.
@@ -4214,6 +4375,8 @@ def _reject_invalid_grapple_target(live: _LiveCombat, actor_id: str, intent: Pla
     keep ``submit_player_intent``'s cyclomatic complexity under the lint
     ceiling (mirrors ``_reject_invalid_help_target`` / ``_set_dodging``).
     """
+    if intent.intent_type == "grapple":
+        _reject_too_big_2014(live, actor_id, intent)
     if intent.intent_type == "grapple" and _help_target_invalid(live, actor_id, intent):
         raise IntentRejectedError(
             "out_of_range",
@@ -4231,6 +4394,8 @@ def _reject_invalid_shove_target(live: _LiveCombat, actor_id: str, intent: Playe
     as Grapple does. Split out purely to keep
     ``submit_player_intent``'s cyclomatic complexity under the lint ceiling
     (mirrors ``_reject_invalid_grapple_target``)."""
+    if intent.intent_type == "shove":
+        _reject_too_big_2014(live, actor_id, intent)
     if intent.intent_type == "shove" and _help_target_invalid(live, actor_id, intent):
         raise IntentRejectedError(
             "target_invalid",
@@ -5111,6 +5276,64 @@ def _handle_drop_concentration(live: _LiveCombat, current: Combatant, intent: Pl
     _drop_concentration(live, current.entity_id)
 
 
+def _passive_perception_of(live: _LiveCombat, c: Combatant) -> int:
+    """PHB 2014: 10 + Percepción, -5 con desventaja en las pruebas; Observador
+    suma 5."""
+    total = 10 + check_modifier(c, "wis", "perception").total
+    if _condition_check_sources(live, c).disadvantage:
+        total -= 5
+    return total + (5 if "observant" in c.feats else 0)
+
+
+def _hide_2014(live: _LiveCombat, current: Combatant, intent: PlayerIntent) -> None:
+    """PHB 2014 Esconderse: cuesta la acción (o la adicional con Acción astuta).
+    Sigilo contra la Percepción pasiva más alta de los enemigos que no estén
+    incapacitados. Se puede intentar si nadie te ve con claridad: con alguna
+    cobertura, oscurecimiento o poca luz, o fuera de la vista de todos. El resto
+    lo decide el DM, así que no hay CD fija ni cobertura mínima."""
+    actor_id = current.entity_id
+    if not intent.use_bonus_action and not (
+        current.action_available or _extra_action_funds(current, "hide")
+    ):
+        raise IntentRejectedError(
+            "no_action_economy", f"actor_id={actor_id!r} has no Action remaining for Hide"
+        )
+    allies = _allied_ids(live, actor_id)
+    watchers = [
+        c
+        for c in live.initiative
+        if c.entity_id not in allies
+        and c.entity_id not in live.dead_ids
+        and c.is_alive
+        and not conditions_block_actions(_condition_names(c))
+    ]
+    cell = live.actor_zone.get(actor_id)
+    concealed = cell is not None and (
+        live.topology.cover_on_cell(cell) != "none"
+        or live.topology.obscurement_on_cell(cell) != "none"
+        or live.topology.light_on_cell(cell) != "bright"
+    )
+    if not concealed and any(_combatant_can_see(live, c, current) for c in watchers):
+        raise IntentRejectedError(
+            "target_invalid", f"actor_id={actor_id!r} is clearly visible to an enemy"
+        )
+    _update_combatant(
+        live,
+        actor_id,
+        **(
+            {"bonus_action_available": False}
+            if intent.use_bonus_action
+            else _action_payment(current, "hide")
+        ),
+    )
+    _emit(live, IntentSubmitted(actor_id=actor_id, intent_type="hide"))
+    dc = max((_passive_perception_of(live, c) for c in watchers), default=0)
+    if _roll_contest_check(live, current, (("dex", "stealth"),), dc) < dc:
+        return
+    if _emit_condition_applied(live, current, "invisible"):
+        live.hidden_entities.add(actor_id)
+
+
 def _handle_hide(live: _LiveCombat, current: Combatant, intent: PlayerIntent) -> None:
     """SRD 5.2 §Actions in Combat — Hide.
 
@@ -5166,6 +5389,9 @@ def _handle_hide(live: _LiveCombat, current: Combatant, intent: PlayerIntent) ->
     actor_id = current.entity_id
     if intent.use_bonus_action:
         _require_cunning_action(current, "Hide")
+    if is_2014():
+        _hide_2014(live, current, intent)
+        return
     if current.hide_attempted_this_turn:
         raise IntentRejectedError(
             "no_action_economy",
@@ -5599,6 +5825,10 @@ def _emit(live: _LiveCombat, event: CombatEvent, *, dealer_id: str | None = None
 
     if isinstance(event, HealingApplied):
         _emit_apply_healing(live, event)
+        return
+
+    if isinstance(event, CombatantMoved):
+        _end_separated_grapples_2014(live, event)
         return
 
     if isinstance(event, TempHpApplied):
@@ -8595,6 +8825,7 @@ def _build_pc_combatants(
                 slotless_casts=tuple(pc.slotless_casts),
                 worn_armor=worn_armor,
                 shield_equipped=shield_equipped,
+                single_weapons=tuple(s for s, n in Counter(pc.equipment).items() if n == 1),
                 subclass_slug=pc.subclass_slug,
                 extra_subclass_slugs=tuple(pc.extra_subclass_slugs),
                 species_slug=pc.species_slug,
@@ -9051,6 +9282,9 @@ def _resolve_initiative(
     if spec.initiative is not None:
         return spec.initiative
     disadvantage = (spec.is_surprised and not is_2014()) or spec.entity_id in seeded_incapacitated
+    if is_2014() and getattr(spec, "exhaustion_level", 0) >= 1:
+        # PHB 2014: es una prueba de Destreza; el agotamiento 1 le da desventaja.
+        disadvantage = True
     sources = AdvantageSources(disadvantage=("condition:attacker",) if disadvantage else ())
     modifier = ability_modifier(_initiative_dexterity(spec)) + _initiative_bonus(spec)
     return roll_d20_test(rng, modifier, sources).total
@@ -11251,9 +11485,11 @@ def _resolve_feature_invocation(
             is_2014()
             and feature_id == _WILD_SHAPE_FEATURE
             and _MOON_CIRCLE_2014 in caster.subclass_slugs
-        ),
+        )
+        # PHB 2014: convertir un espacio en puntos también es acción adicional.
+        or (is_2014() and (feature_id, selected.id) == _FONT_OF_MAGIC_CONVERT),
         is_free_action=(activation == "special" and selected.kind in _FREE_SPECIAL_ACTIVITY_KINDS)
-        or (feature_id, selected.id) == _FONT_OF_MAGIC_CONVERT
+        or ((feature_id, selected.id) == _FONT_OF_MAGIC_CONVERT and not is_2014())
         # PHB 2014 Golpe aturdidor: parte del impacto, no gasta acción alguna.
         or (is_2014() and (feature_id, selected.id) in (_STUNNING_STRIKE_2014, _DIVINE_SMITE_2014)),
         use_cap=_feature_use_cap(feature, _uses_roll_data(caster, scale_values)),
@@ -11803,7 +12039,8 @@ def _handle_move(live: _LiveCombat, current: Combatant, intent: PlayerIntent) ->
     # Enemy spaces are impassable; an ally's space, a summon's included, may
     # be passed through.
     enemy_cells = _occupied_cells(live, exclude=_allied_ids(live, actor_id))
-    path = live.topology.shortest_path(start_zone, destination, avoid=enemy_cells)
+    grid = _mover_grid(live, current)
+    path = grid.shortest_path(start_zone, destination, avoid=enemy_cells)
     if not path:
         # Adjacency alone doesn't guarantee a legal step — a wall crossing the
         # segment or a diagonal cutting a blocked corner yields None from
@@ -11820,7 +12057,7 @@ def _handle_move(live: _LiveCombat, current: Combatant, intent: PlayerIntent) ->
         return
     # "To enter a square, you must have enough movement left to pay for
     # entering" — the whole route is priced up front so a rejection is atomic.
-    total_cost = _path_total_distance(live.topology, path)
+    total_cost = _path_total_distance(grid, path)
     if total_cost is None or current.movement_remaining < total_cost:
         _emit(live, MoveFailed(actor_id=actor_id, reason="insufficient_movement"))
         return
@@ -11836,7 +12073,7 @@ def _handle_move(live: _LiveCombat, current: Combatant, intent: PlayerIntent) ->
     # attack lands between the two events.
     run_start, run_ft, position = start_zone, 0, start_zone
     for next_cell in path[1:]:
-        step_distance = live.topology.edge_distance(position, next_cell)
+        step_distance = grid.edge_distance(position, next_cell)
         if step_distance is None:  # pragma: no cover - route is legal by construction
             break
         if run_ft and _opportunity_attackers(
@@ -11860,6 +12097,7 @@ def _handle_move(live: _LiveCombat, current: Combatant, intent: PlayerIntent) ->
             live, actor_id, movement_remaining=mover.movement_remaining - step_distance
         )
         live.actor_zone[actor_id] = next_cell
+        _drag_grappled_2014(live, actor_id, position)
         position = next_cell
         run_ft += step_distance
     # A summon dropped to 0 HP on the way has left the order, and its
@@ -13585,9 +13823,15 @@ def _consume_attack_budget(live: _LiveCombat, actor_id: str, current: Combatant)
                     **_action_payment(c, "attack"),
                     "attacks_remaining": _attacks_per_action(live, c) - 1,
                 }
+            if is_2014() and (not c.attack_action_engaged or c.attacks_remaining <= 0):
+                # Una acción de Atacar nueva: la recarga vuelve a permitir un disparo.
+                update["loading_weapon_fired_this_turn"] = False
             live.initiative[idx] = c.model_copy(update=update)
             break
     return _current_actor(live)
+
+
+_MELEE_WEAPON_CATEGORIES: Final = frozenset({"simple_melee", "martial_melee"})
 
 
 def _is_offhand_attack_swing(
@@ -13624,6 +13868,17 @@ def _is_offhand_attack_swing(
     once-per-turn cap still apply unchanged."""
     if weapon is None or WeaponProperty.LIGHT not in weapon.properties:
         return False
+    if is_2014():
+        # PHB 2014: las dos armas son ligeras y cuerpo a cuerpo; pueden ser
+        # iguales si lleva dos (``single_weapons``: las que lleva una sola vez).
+        if weapon.weapon_category not in _MELEE_WEAPON_CATEGORIES:
+            return False
+        other_weapon = (
+            intent.weapon_id != current.light_weapon_swing_slug
+            or weapon.slug not in current.single_weapons
+        )
+    else:
+        other_weapon = intent.weapon_id != current.light_weapon_swing_slug
     window_open = _twf_window_open(current) or (
         weapon.mastery == "nick" and _offhand_window_open(current)
     )
@@ -13631,7 +13886,7 @@ def _is_offhand_attack_swing(
         intent.intent_type == "attack"
         and current.attack_action_engaged
         and window_open
-        and intent.weapon_id != current.light_weapon_swing_slug
+        and other_weapon
         and (current.attacks_remaining <= 0 or intent.use_bonus_action)
     )
 
@@ -13684,7 +13939,10 @@ AttackFunding = Literal[
 ]
 # PHB 2014 Maestro de armas de asta: armas con las que se puede golpear con el
 # extremo opuesto (1d4 contundente) como acción adicional.
-_POLEARMS_2014: Final = frozenset({"glaive", "halberd", "quarterstaff"})
+# Incluye la lanza por las erratas del PHB.
+_POLEARMS_2014: Final = frozenset({"glaive", "halberd", "quarterstaff", "spear"})
+# Las que dan el ataque de oportunidad al entrar en el alcance: también la pica.
+_REACH_POLEARMS_2014: Final = _POLEARMS_2014 | {"pike"}
 
 _UNARMED_STRIKE: Final = "unarmed-strike"
 # Monk's Focus: the Flurry of Blows activity (Foundry id), and the Monk 10
@@ -13723,6 +13981,8 @@ def _font_of_magic_slot_cost(caster: Combatant, slot_level: int | None) -> int |
     when the Creating Spell Slots table lacks the level or ``caster``'s
     Sorcerer level is below its minimum."""
     cost, min_level = _FONT_OF_MAGIC_SLOTS.get(slot_level or 0, (0, 0))
+    if is_2014():
+        min_level = 2  # PHB 2014: sin nivel mínimo por espacio, solo el coste
     if not cost or _class_levels(caster).get("sorcerer", 0) < min_level:
         return None
     return cost
@@ -15274,63 +15534,13 @@ def _drain_counterspell_reaction(
     """
     if intent.intent_type != "cast_spell" or not intent.spell_id:
         return False
-
-    caster_zone = live.actor_zone.get(actor_id)
-
-    def _eligible(reactor: Combatant, pending: _PendingReaction) -> bool:
-        spell = get_lib_loader().get_spell(pending.spell_id or "counterspell")
-        if spell is None:
-            return False
-        level = pending.slot_level if pending.slot_level is not None else spell.level
-        if spell.level > 0 and not _cast_payable(live, reactor, spell, level):
-            return False
-        range_ft = spell.range.value
-        reactor_zone = live.actor_zone.get(reactor.entity_id)
-        if range_ft is None or reactor_zone is None or caster_zone is None:
-            return True  # no geometry ⇒ no penalty (engine-wide convention)
-        return _in_range_with_los(live.topology, reactor_zone, caster_zone, int(range_ft))
-
-    popped = _pop_pending_reaction(
-        live, "cast_spell", triggering_actor_id=actor_id, eligible=_eligible
-    )
-    if popped is None:
+    if is_2014():
+        return _countered_player_cast_2014(live, current, actor_id, intent)
+    fired = _fire_counterspell(live, actor_id, needs_save=True)
+    if fired is None:
         return False
-    reactor = _find_combatant(live, popped.owner_id)
-    if reactor is None:
-        return False
-    # The spell lookup here duplicates ``_eligible``'s (identical
-    # ``pending.spell_id or "counterspell"`` / ``popped.spell_id or
-    # "counterspell"`` expression): ``_eligible`` runs once per CANDIDATE
-    # during the scan inside ``_pop_pending_reaction`` — the armed entry is
-    # not known yet, so its spell can't be pre-fetched — and this second
-    # lookup is against ``popped``, the one entry the scan actually selected.
-    counterspell = get_lib_loader().get_spell(popped.spell_id or "counterspell")
-    if counterspell is None:
-        return False
-    save_activity = next((a for a in counterspell.activities if isinstance(a, SaveActivity)), None)
-    if save_activity is None:
-        return False
-
-    # Counterspell is paid for (a slot, or its slotless cast) whether or not
-    # it succeeds — only the INTERRUPTED spell's slot is preserved, below.
-    for idx, c in enumerate(live.initiative):
-        if c.entity_id == reactor.entity_id:
-            live.initiative[idx] = c.model_copy(update={"reaction_available": False})
-            break
-    cs_level = popped.slot_level if popped.slot_level is not None else counterspell.level
-    if counterspell.level > 0:
-        _pay_for_cast(live, reactor, counterspell, cs_level)
-
-    _emit(
-        live,
-        ReactionTriggered(
-            actor_id=reactor.entity_id,
-            reaction_name=popped.spell_id or "counterspell",
-            trigger_event_uuid="",
-        ),
-    )
-    _emit_spell_cast(live, reactor.entity_id, counterspell, cs_level)
-
+    reactor, counterspell, cs_level, save_activity = fired
+    assert save_activity is not None  # ``needs_save``
     reactor_spellcasting_ability = _spellcasting_ability_for(reactor, counterspell.slug)
     payload = _build_hydration_payload(live, caster=reactor)
     actx = build_activity_context(
@@ -15384,6 +15594,133 @@ def _drain_counterspell_reaction(
             reason="countered",
         ),
     )
+    _end_turn_and_advance(live, actor_id)
+    return True
+
+
+def _fire_counterspell(
+    live: _LiveCombat, actor_id: str, *, needs_save: bool
+) -> tuple[Combatant, Spell, int, SaveActivity | None] | None:
+    """Pop the readied Counterspell that ``actor_id``'s cast triggers, pay for
+    it and announce it. ``None`` when nobody eligible has one readied.
+    ``needs_save``: the 2024 spell, which resolves through its own save."""
+    caster_zone = live.actor_zone.get(actor_id)
+
+    def _eligible(reactor: Combatant, pending: _PendingReaction) -> bool:
+        spell = get_lib_loader().get_spell(pending.spell_id or "counterspell")
+        if spell is None:
+            return False
+        level = pending.slot_level if pending.slot_level is not None else spell.level
+        if spell.level > 0 and not _cast_payable(live, reactor, spell, level):
+            return False
+        range_ft = spell.range.value
+        reactor_zone = live.actor_zone.get(reactor.entity_id)
+        if range_ft is None or reactor_zone is None or caster_zone is None:
+            return True  # no geometry ⇒ no penalty (engine-wide convention)
+        return _in_range_with_los(live.topology, reactor_zone, caster_zone, int(range_ft))
+
+    popped = _pop_pending_reaction(
+        live, "cast_spell", triggering_actor_id=actor_id, eligible=_eligible
+    )
+    if popped is None:
+        return None
+    reactor = _find_combatant(live, popped.owner_id)
+    if reactor is None:
+        return None
+    # The spell lookup here duplicates ``_eligible``'s (identical
+    # ``pending.spell_id or "counterspell"`` / ``popped.spell_id or
+    # "counterspell"`` expression): ``_eligible`` runs once per CANDIDATE
+    # during the scan inside ``_pop_pending_reaction`` — the armed entry is
+    # not known yet, so its spell can't be pre-fetched — and this second
+    # lookup is against ``popped``, the one entry the scan actually selected.
+    counterspell = get_lib_loader().get_spell(popped.spell_id or "counterspell")
+    if counterspell is None:
+        return None
+    save_activity = next((a for a in counterspell.activities if isinstance(a, SaveActivity)), None)
+    if needs_save and save_activity is None:
+        return None
+
+    # Counterspell is paid for (a slot, or its slotless cast) whether or not
+    # it succeeds — only the INTERRUPTED spell's slot is preserved, below.
+    for idx, c in enumerate(live.initiative):
+        if c.entity_id == reactor.entity_id:
+            live.initiative[idx] = c.model_copy(update={"reaction_available": False})
+            break
+    cs_level = popped.slot_level if popped.slot_level is not None else counterspell.level
+    if counterspell.level > 0:
+        _pay_for_cast(live, reactor, counterspell, cs_level)
+
+    _emit(
+        live,
+        ReactionTriggered(
+            actor_id=reactor.entity_id,
+            reaction_name=popped.spell_id or "counterspell",
+            trigger_event_uuid="",
+        ),
+    )
+    _emit_spell_cast(live, reactor.entity_id, counterspell, cs_level)
+    return reactor, counterspell, cs_level, save_activity
+
+
+def _counterspell_2014(live: _LiveCombat, caster_id: str, spell_level: int) -> bool:
+    """PHB 2014 Contrahechizo: anula sin tirar un conjuro de nivel igual o menor
+    que el espacio gastado (3 como mínimo); por encima, prueba de la aptitud
+    mágica contra CD 10 + nivel del conjuro. ``True`` si lo anuló."""
+    fired = _fire_counterspell(live, caster_id, needs_save=False)
+    if fired is None:
+        return False
+    reactor, counterspell, cs_level, _ = fired
+    if spell_level <= cs_level:
+        return True
+    ability = cast(
+        Ability,
+        _spellcasting_ability_for(reactor, counterspell.slug)
+        or reactor.spellcasting_ability
+        or "int",
+    )
+    modifier = check_modifier(reactor, ability).total
+    if _IMPROVED_ABJURATION_2014 in _granted_feature_slugs(reactor):
+        modifier += proficiency_bonus_of(reactor)
+    roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, reactor))
+    dc = 10 + spell_level
+    _emit(
+        live,
+        CheckRolled(
+            actor_id=reactor.entity_id,
+            ability=ability,
+            skill=None,
+            dc=dc,
+            roll_total=roll.total,
+            succeeded=roll.total >= dc,
+            advantage=roll.mode,
+            natural=roll.kept,
+            modifier=roll.modifier,
+            sources=list(roll.sources),
+        ),
+    )
+    return roll.total >= dc
+
+
+# Escuela de Abjuración 10: suma la competencia a la prueba de Contrahechizo.
+_IMPROVED_ABJURATION_2014: Final = "school-of-abjuration-improved-abjuration"
+
+
+def _countered_player_cast_2014(
+    live: _LiveCombat, current: Combatant, actor_id: str, intent: PlayerIntent
+) -> bool:
+    """El lanzamiento de un personaje contra un Contrahechizo preparado. En
+    2014 el espacio del conjuro anulado se gasta igual (en 2024, no)."""
+    spell = get_lib_loader().get_spell(intent.spell_id or "")
+    if spell is None:
+        return False
+    slot_level = intent.slot_level if intent.slot_level is not None else spell.level
+    if spell.level > 0 and not _cast_payable(live, current, spell, slot_level):
+        return False  # el lanzamiento va a fallar solo: no hay qué anular
+    if not _counterspell_2014(live, actor_id, slot_level):
+        return False
+    if spell.level > 0:
+        _pay_for_cast(live, current, spell, slot_level)
+    _emit(live, CastFailed(actor_id=actor_id, spell_id=spell.slug, reason="countered"))
     _end_turn_and_advance(live, actor_id)
     return True
 
@@ -16359,7 +16696,9 @@ async def submit_player_intent(
     pre_resolution_gates: tuple[Callable[[], CombatEvent | None], ...] = (
         lambda: _spell_out_of_range_failure(live, actor_id, intent, cast_spell_for_timing),
         lambda: _attack_out_of_range_failure(live, actor_id, intent),
-        lambda: _loading_weapon_already_fired_failure(current, actor_id, intent, attack_weapon),
+        lambda: _loading_weapon_already_fired_failure(
+            current, actor_id, intent, attack_weapon, funding
+        ),
         lambda: _charmed_target_failure(live, actor_id, current, intent),
         lambda: _cast_target_invalid_failure(current, actor_id, intent),
         lambda: _area_target_failure(live, current, actor_id, intent, feature_invocation),
@@ -16773,6 +17112,7 @@ async def submit_player_intent(
             and funding != "light_offhand"
             and fetched_weapon is not None
             and WeaponProperty.LIGHT in fetched_weapon.properties
+            and (not is_2014() or fetched_weapon.weapon_category in _MELEE_WEAPON_CATEGORIES)
         ):
             current = _record_light_weapon_swing(live, actor_id, current, fetched_weapon.slug)
 
@@ -16786,6 +17126,7 @@ async def submit_player_intent(
             intent.intent_type == "attack"
             and fetched_weapon is not None
             and WeaponProperty.LOADING in fetched_weapon.properties
+            and (not is_2014() or funding == "action")
         ):
             current = _record_loading_weapon_fired(live, actor_id, current)
 
@@ -16920,7 +17261,7 @@ def _enters_polearm_reach_2014(
         is_2014()
         and "polearm-master" in reactor.feats
         and attack.weapon is not None
-        and attack.weapon.slug.split("-")[0] in _POLEARMS_2014
+        and attack.weapon.slug.split("-")[0] in _REACH_POLEARMS_2014
         and not live.topology.within_range(reactor_cell, from_cell, attack.reach_ft)
         and _in_range_with_los(live.topology, reactor_cell, to_cell, attack.reach_ft)
     )

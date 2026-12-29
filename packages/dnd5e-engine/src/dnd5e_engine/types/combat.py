@@ -309,6 +309,9 @@ class Combatant(BaseModel):
     # any further off-hand swing. Reset to False at the actor's own
     # TurnStarted.
     offhand_attack_spent: bool = False
+    # Armas que el personaje lleva una sola vez en su equipo (2014: para pelear
+    # con dos armas iguales hacen falta dos). Vacío si el anfitrión no dio equipo.
+    single_weapons: tuple[str, ...] = ()
     # SRD §Actions in Combat — Dodge. True for the remainder of
     # this turn and "until the start of your next turn": while active, any
     # attack roll made against this combatant has Disadvantage if the
