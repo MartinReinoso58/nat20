@@ -349,4 +349,5 @@ def test_laboratorio_dice_que_personaje_falla(motor, crear, malo):
     r = motor.post("/v1/laboratorio/simular", json=pedido)
     assert r.status_code == 422, r.text
     assert "Torrick" in r.json()["detail"]
-    assert "unknown" not in r.text and "more than one" not in r.text
+    assert "unknown" not in r.text
+    assert "more than one" not in r.text
