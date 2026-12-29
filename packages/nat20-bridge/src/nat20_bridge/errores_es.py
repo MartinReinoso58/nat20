@@ -102,6 +102,11 @@ def _requisitos(texto: str) -> str:
 _M = re.Match[str]
 _Q = r"['\"]([^'\"]+)['\"]"
 _REGLAS: tuple[tuple[str, Callable[[_M], str]], ...] = (
+    (
+        rf"{_Q} is a summoned creature",
+        lambda m: f"«{_n('monsters', m[1])}» solo entra al combate con el conjuro que la invoca.",
+    ),
+    (rf"unknown monster: {_Q}", lambda m: f"No existe el monstruo «{m[1]}» en estas reglas."),
     (rf"unknown species: {_Q}", lambda m: f"No existe la raza «{m[1]}» en estas reglas."),
     (rf"unknown class: {_Q}", lambda m: f"No existe la clase «{m[1]}» en estas reglas."),
     (rf"unknown subclass: {_Q}", lambda m: f"No existe la subclase «{m[1]}» en estas reglas."),
