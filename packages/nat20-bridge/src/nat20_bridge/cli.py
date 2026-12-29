@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import socket
+import sys
 import threading
 import time
 import urllib.request
@@ -11,7 +13,7 @@ from pathlib import Path
 
 import uvicorn
 
-from nat20_bridge.app import create_app
+from nat20_bridge.app import create_app, huella
 from nat20_bridge.state import DEFAULT_MAX_COMBATS, BridgeState
 
 
@@ -29,6 +31,34 @@ def _en_uso(host: str, port: int) -> bool:
     with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
         sock.settimeout(0.5)
         return sock.connect_ex((host, port)) == 0
+
+
+def _cerrar_si_es_viejo(url: str, data_dir: Path) -> bool:
+    """Si en el puerto hay un Nat20 de otra versión (quedó abierto de antes de
+    actualizar), lo cierra para arrancar el nuevo. True si quedó libre."""
+    try:
+        with urllib.request.urlopen(url + "v1/health", timeout=3) as r:
+            otra = json.loads(r.read()).get("huella")
+    except (OSError, ValueError):
+        return False
+    if otra == huella():
+        return False
+    sys.stderr.write("Hay un Nat20 de otra versión abierto: lo cierro para abrir el nuevo.\n")
+    try:
+        clave = (data_dir / ".clave-apagar").read_text(encoding="utf-8").strip()
+        pedido = urllib.request.Request(
+            url + "v1/apagar", method="POST", headers={"x-nat20-clave": clave}
+        )
+        urllib.request.urlopen(pedido, timeout=3).close()
+    except OSError:
+        sys.stderr.write("No pude cerrarlo: cerrá la ventana negra de Nat20 y abrilo de nuevo.\n")
+        return False
+    host, puerto = url.split("//")[1].rstrip("/").split(":")
+    for _ in range(40):
+        if not _en_uso(host, int(puerto)):
+            return True
+        time.sleep(0.25)
+    return False
 
 
 def _abrir_cuando_este(url: str) -> None:
@@ -71,8 +101,10 @@ def main() -> None:
     )
     args = parser.parse_args()
     url = f"http://{'127.0.0.1' if args.host in ('0.0.0.0', '') else args.host}:{args.port}/"
-    if args.abrir and _en_uso(args.host, args.port):
-        webbrowser.open(url)
+    if _en_uso(args.host, args.port) and not _cerrar_si_es_viejo(url, args.data_dir):
+        # Ya hay un Nat20 de esta misma versión abierto: solo mostrarlo.
+        if args.abrir:
+            webbrowser.open(url)
         return
     if args.abrir:
         threading.Thread(target=_abrir_cuando_este, args=(url,), daemon=True).start()
@@ -83,4 +115,6 @@ def main() -> None:
         default_edition=args.edicion,
     )
     app = create_app(state)
-    uvicorn.run(app, host=args.host, port=args.port)  # pragma: no cover
+    # Sin registro de cada pedido: en Windows, un clic en la ventana negra la
+    # pausa, y con el registro prendido el servidor se queda esperando.
+    uvicorn.run(app, host=args.host, port=args.port, access_log=False)  # pragma: no cover

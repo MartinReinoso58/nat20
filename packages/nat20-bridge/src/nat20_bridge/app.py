@@ -1,9 +1,14 @@
 from __future__ import annotations
 
+import contextlib
 import dataclasses
+import hashlib
 import os
 import random
 import re
+import secrets
+import signal
+import threading
 from importlib.metadata import version
 from pathlib import Path
 from typing import Any, Literal
@@ -239,6 +244,51 @@ def _solo_esta_pc(app: FastAPI) -> None:
         return await call_next(request)
 
 
+def huella() -> str:
+    """Una marca de esta versión de Nat20 (código y páginas): si al abrir ya
+    hay otro Nat20 corriendo con otra marca, es uno viejo."""
+    global _HUELLA
+    if _HUELLA is None:
+        h = hashlib.sha256()
+        raiz = Path(__file__).parent
+        for archivo in sorted(raiz.rglob("*")):
+            if archivo.is_file() and archivo.suffix in {".py", ".js", ".html", ".css", ".json"}:
+                h.update(str(archivo.relative_to(raiz)).encode())
+                h.update(archivo.read_bytes())
+        _HUELLA = h.hexdigest()[:16]
+    return _HUELLA
+
+
+_HUELLA: str | None = None
+
+
+def _ruta_apagar(app: FastAPI, state: BridgeState) -> None:
+    """Para que un Nat20 nuevo cierre a uno viejo que quedó abierto. Pide la
+    clave que se escribe al arrancar en la carpeta de datos: solo la conoce
+    quien puede leer esa carpeta en esta PC."""
+
+    @app.middleware("http")
+    async def _sin_cache_vieja(request: Request, call_next: Any) -> Any:
+        # Que el navegador pregunte siempre si la página cambió: tras instalar
+        # una versión nueva no tiene que quedar mostrando la vieja.
+        respuesta = await call_next(request)
+        if not request.url.path.startswith("/v1/"):
+            respuesta.headers.setdefault("Cache-Control", "no-cache")
+        return respuesta
+
+    clave = secrets.token_urlsafe(24)
+    with contextlib.suppress(OSError):
+        state.data_dir.mkdir(parents=True, exist_ok=True)
+        (state.data_dir / ".clave-apagar").write_text(clave, encoding="utf-8")
+
+    @app.post("/v1/apagar")
+    def apagar(request: Request) -> dict[str, bool]:
+        if not secrets.compare_digest(request.headers.get("x-nat20-clave", ""), clave):
+            raise HTTPException(status_code=403, detail="Clave incorrecta.")
+        threading.Timer(0.3, lambda: os.kill(os.getpid(), signal.SIGTERM)).start()
+        return {"ok": True}
+
+
 def create_app(state: BridgeState) -> FastAPI:
     app = FastAPI(title="nat20-bridge", version=__version__)
     _solo_esta_pc(app)
@@ -279,7 +329,10 @@ def create_app(state: BridgeState) -> FastAPI:
             "bridge": __version__,
             "engine": version("dnd5e-engine"),
             "data": version("dnd5e-srd-data"),
+            "huella": huella(),
         }
+
+    _ruta_apagar(app, state)
 
     @app.post("/v1/party/validate")
     def party_validate(req: PartyValidateRequest) -> dict[str, Any]:
