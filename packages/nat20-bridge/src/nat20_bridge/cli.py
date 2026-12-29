@@ -13,6 +13,7 @@ from pathlib import Path
 
 import uvicorn
 
+from nat20_bridge import app as app_mod
 from nat20_bridge.app import create_app, huella
 from nat20_bridge.state import DEFAULT_MAX_COMBATS, BridgeState
 
@@ -117,4 +118,13 @@ def main() -> None:
     app = create_app(state)
     # Sin registro de cada pedido: en Windows, un clic en la ventana negra la
     # pausa, y con el registro prendido el servidor se queda esperando.
-    uvicorn.run(app, host=args.host, port=args.port, access_log=False)  # pragma: no cover
+    _servir(app, args.host, args.port)
+
+
+def _servir(app: object, host: str, port: int) -> None:  # pragma: no cover
+    """Arranca el servidor y lo deja a mano para que /v1/apagar lo cierre con
+    el apagado normal (en Windows, un corte a la fuerza termina con error y la
+    ventana negra queda mostrando «Algo salió mal»)."""
+    servidor = uvicorn.Server(uvicorn.Config(app, host=host, port=port, access_log=False))  # type: ignore[arg-type]
+    app_mod.SERVIDOR = servidor
+    servidor.run()

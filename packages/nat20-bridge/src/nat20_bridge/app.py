@@ -261,6 +261,16 @@ def huella() -> str:
 
 _HUELLA: str | None = None
 
+#: El servidor en marcha (lo pone ``cli``): para cerrarlo con su apagado normal.
+SERVIDOR: Any = None
+
+
+def _cerrar() -> None:
+    if SERVIDOR is not None:
+        SERVIDOR.should_exit = True  # termina con código 0, también en Windows
+    else:
+        os.kill(os.getpid(), signal.SIGTERM)
+
 
 def _ruta_apagar(app: FastAPI, state: BridgeState) -> None:
     """Para que un Nat20 nuevo cierre a uno viejo que quedó abierto. Pide la
@@ -285,7 +295,7 @@ def _ruta_apagar(app: FastAPI, state: BridgeState) -> None:
     def apagar(request: Request) -> dict[str, bool]:
         if not secrets.compare_digest(request.headers.get("x-nat20-clave", ""), clave):
             raise HTTPException(status_code=403, detail="Clave incorrecta.")
-        threading.Timer(0.3, lambda: os.kill(os.getpid(), signal.SIGTERM)).start()
+        threading.Timer(0.3, _cerrar).start()
         return {"ok": True}
 
 
