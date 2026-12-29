@@ -12,11 +12,13 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import http.client
 import platform
 import re
 import shutil
 import subprocess  # nosec B404
 import threading
+import time
 import urllib.request
 from collections import deque
 from collections.abc import Callable, Iterable
@@ -76,7 +78,9 @@ def _bajar(url: str, destino: Path, avance: Callable[[int], None]) -> None:
                 if total and hecho * 100 // total != ultimo:
                     ultimo = hecho * 100 // total
                     avance(ultimo)
-    except OSError:
+        if hecho < total:
+            raise OSError(f"descarga cortada: {hecho} de {total} bytes")
+    except (OSError, http.client.HTTPException):
         # Windows completa sus certificados a medida que los pide un programa
         # suyo, y Python no los pide: su curl llega donde Python no. Revisa el
         # certificado igual, y después se compara la huella del archivo.
@@ -106,7 +110,7 @@ def conseguir_programa(carpeta: Path, avance: Callable[[int], None] = lambda _: 
     parcial = destino.with_suffix(".parcial")
     try:
         _bajar(_BASE + archivo, parcial, avance)
-    except (OSError, subprocess.SubprocessError) as exc:
+    except (OSError, http.client.HTTPException, subprocess.SubprocessError) as exc:
         parcial.unlink(missing_ok=True)
         _anotar(carpeta, [f"No se pudo bajar: {exc!r}"])
         raise TunelError(
@@ -117,8 +121,20 @@ def conseguir_programa(carpeta: Path, avance: Callable[[int], None] = lambda _: 
         parcial.unlink(missing_ok=True)
         raise TunelError("El programa bajado no es el original, así que no lo usé.")
     parcial.chmod(0o755)
-    parcial.replace(destino)
+    _acomodar(parcial, destino)
     return destino
+
+
+def _acomodar(parcial: Path, destino: Path) -> None:
+    """Renombra; en Windows el antivirus puede tener el archivo tomado un rato."""
+    for _ in range(20):
+        try:
+            parcial.replace(destino)
+        except PermissionError:
+            time.sleep(0.5)
+        else:
+            return
+    parcial.replace(destino)
 
 
 class Tunel:

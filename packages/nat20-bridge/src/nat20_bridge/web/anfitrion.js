@@ -22,7 +22,11 @@ async function api(metodo, ruta, cuerpo) {
   if (cuerpo !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(cuerpo); }
   const r = await fetch(ruta, opts);
   const datos = await r.json().catch(() => null);
-  if (!r.ok) throw new Error(datos && typeof datos.detail === "string" ? datos.detail : "Algo salió mal.");
+  if (!r.ok) {
+    const e = new Error(datos && typeof datos.detail === "string" ? datos.detail : "Algo salió mal.");
+    e.status = r.status;
+    throw e;
+  }
   return datos;
 }
 
@@ -138,7 +142,12 @@ function partidaAbierta(c) {
 async function mirar() {
   clearTimeout(timer);
   try { R = await api("GET", "/v1/sala"); pintar(false); }
-  catch { if (!R) vista.textContent = "No pude hablar con Nat20. Abrilo de nuevo desde el ícono."; }
+  catch (e) {
+    // Con un Nat20 viejo todavía andando, la página es nueva pero el panel no existe.
+    if (!R) vista.textContent = e.status === 404
+      ? "Quedó abierta una versión anterior de Nat20. Cerrá su ventana negra y abrilo de nuevo desde el ícono."
+      : "No pude hablar con Nat20. Abrilo de nuevo desde el ícono.";
+  }
   timer = setTimeout(mirar, 2000);
 }
 mirar();

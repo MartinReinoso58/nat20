@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import asyncio
+import http.client
+import io
 import json
 import sys
 import time
 from collections.abc import Callable, Iterator
 from pathlib import Path
-from typing import Any
+from typing import Any, ClassVar
 
 import httpx
 import pytest
@@ -578,3 +580,40 @@ def test_descarga_con_curl_si_python_no_puede(
     assert pedidos[0][-1] == "https://x/y"
     assert "--insecure" not in pedidos[0]
     assert "-k" not in pedidos[0]
+
+
+@pytest.mark.parametrize("falla", ["cortada", "http"])
+def test_descarga_cortada_usa_curl(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, falla: str
+) -> None:
+    class Respuesta(io.BytesIO):
+        headers: ClassVar = {"Content-Length": "100"}
+
+        def read(self, n: int | None = -1) -> bytes:
+            if falla == "http":
+                raise http.client.IncompleteRead(b"")
+            return super().read(n)
+
+    pedidos: list[list[str]] = []
+    monkeypatch.setattr(sala_tunel.urllib.request, "urlopen", lambda *_, **__: Respuesta(b"poco"))
+    monkeypatch.setattr(sala_tunel.shutil, "which", lambda _: "curl")
+    monkeypatch.setattr(sala_tunel.subprocess, "run", lambda a, **_: pedidos.append(a))
+    sala_tunel._bajar("https://x/y", tmp_path / "y", lambda _: None)
+    assert len(pedidos) == 1
+
+
+def test_archivo_tomado_por_el_antivirus(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    a, b = tmp_path / "a", tmp_path / "b"
+    a.write_text("x", encoding="utf-8")
+    original, veces = Path.replace, []
+
+    def tomado(self: Path, destino: Path) -> Path:
+        veces.append(1)
+        if len(veces) < 3:
+            raise PermissionError
+        return original(self, destino)
+
+    monkeypatch.setattr(Path, "replace", tomado)
+    monkeypatch.setattr(sala_tunel.time, "sleep", lambda _: None)
+    sala_tunel._acomodar(a, b)
+    assert b.exists()
