@@ -92,6 +92,7 @@ from dnd5e_engine.activities.actor_stats import (
 )
 from dnd5e_engine.activities.apply import _apply_modifiers
 from dnd5e_engine.activities.attack import (
+    NEXT_MELEE_ADVANTAGE_2014,
     STRENGTH_ONLY,
     _is_monk_weapon,
     attacker_advantage_flags,
@@ -4282,6 +4283,10 @@ def _effective_speed(c: Combatant, live: _LiveCombat | None = None) -> int:
     if live is not None and live.slow_marks.get(c.entity_id):
         speed = max(0, speed - 10)
     if live is not None and any(
+        eff.flags.get("speed_half_2014") for eff in live.active_effects.get(c.entity_id, ())
+    ):
+        speed //= 2
+    if live is not None and any(
         eff.flags.get("surprised_2014") or eff.flags.get("speed_zero_2014")
         for eff in live.active_effects.get(c.entity_id, ())
     ):
@@ -5296,6 +5301,10 @@ def _handle_drop_concentration(live: _LiveCombat, current: Combatant, intent: Pl
     _drop_concentration(live, current.entity_id)
 
 
+def _reactions_blocked_2014(live: _LiveCombat, entity_id: str) -> bool:
+    return any(e.flags.get(_NO_REACTIONS_2014) for e in live.active_effects.get(entity_id, ()))
+
+
 def _passive_perception_of(live: _LiveCombat, c: Combatant) -> int:
     """PHB 2014: 10 + Percepción, -5 con desventaja en las pruebas; Observador
     suma 5."""
@@ -5898,7 +5907,7 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
                 update={
                     "action_available": True,
                     "bonus_action_available": True,
-                    "reaction_available": True,
+                    "reaction_available": not _reactions_blocked_2014(live, c.entity_id),
                     # SRD §Movement — the budget refreshes to the actor's
                     # EFFECTIVE Speed (Speed-0 conditions, Exhaustion) at the
                     # start of their turn. Per-MOVE-intent decrement is the
@@ -5932,6 +5941,7 @@ def _emit_apply_turn_started(live: _LiveCombat, event: TurnStarted) -> None:
                     # SRD 5.2 Flurry of Blows — strikes still owed lapse at
                     # the actor's own turn start.
                     "flurry_strikes_remaining": 0,
+                    "flurry_struck_this_turn": False,
                     "martial_arts_attack_taken": False,
                     "melee_hits_this_turn": (),
                     "smite_hits_this_turn": (),
@@ -8324,6 +8334,7 @@ def _tick_durations_at_turn_end(live: _LiveCombat, actor_id: str) -> None:
             to_expire.append((target_id, eff.id, eff.origin))
 
     for target_id, effect_id, origin in to_expire:
+        blocked = _reactions_blocked_2014(live, target_id)
         _emit(
             live,
             EffectExpired(
@@ -8333,6 +8344,8 @@ def _tick_durations_at_turn_end(live: _LiveCombat, actor_id: str) -> None:
                 reason="duration",
             ),
         )
+        if blocked and not _reactions_blocked_2014(live, target_id):
+            _update_combatant(live, target_id, reaction_available=True)
 
 
 #: SRD 5.2 §Duration — "a round represents about 6 seconds in the game world".
@@ -9654,7 +9667,12 @@ def _class_save_dc(current: Combatant, ability: str) -> int:
 
 
 def _roll_simple_save(
-    live: _LiveCombat, target: Combatant, ability: Ability, dc: int
+    live: _LiveCombat,
+    target: Combatant,
+    ability: Ability,
+    dc: int,
+    *,
+    disadvantage: bool = False,
 ) -> SaveRolled:
     """Una salvación con las reglas comunes (condiciones que fallan o dan
     desventaja, Resistencia legendaria) y su ``SaveRolled``."""
@@ -9665,7 +9683,9 @@ def _roll_simple_save(
     else:
         modifier = save_modifier(target, ability).total + d20_test_penalty(target.conditions)
         dis: tuple[AdvantageSource, ...] = (
-            ("condition:target",) if upper in save_proj.get("passive_save_dis", []) else ()
+            ("condition:target",)
+            if disadvantage or upper in save_proj.get("passive_save_dis", [])
+            else ()
         )
         roll = roll_d20_test(live.rng, modifier, AdvantageSources(disadvantage=dis))
         total = roll.total + _roll_save_bonus_2014(live, target)
@@ -9721,15 +9741,21 @@ def _turn_creatures_2014(
     kinds: frozenset[str],
     ability: str,
     threshold: float | None = None,
+    *,
+    only: str | None = None,
+    banish_cr: float | None = None,
 ) -> None:
     """Expulsar (2014): cada criatura de esos tipos a 30 pies salva SAB contra
     la CD de ``ability``; si falla queda expulsada 1 minuto o hasta recibir
-    daño (asustada de ti), o destruida si su VD no pasa ``threshold``."""
+    daño (asustada de ti), o destruida si su VD no pasa ``threshold``. ``only``
+    limita el efecto a esa criatura; con ``banish_cr``, si su VD no lo pasa
+    queda además desterrada 1 minuto."""
     actor_id = current.entity_id
     dc = _class_save_dc(current, ability)
     for target in list(live.initiative):
         if (
             target.entity_id == actor_id
+            or (only is not None and target.entity_id != only)
             or (target.creature_type or "") not in kinds
             or live.tracked_hp.get(target.entity_id, 0) <= 0
             or not _within_ft(live, actor_id, target.entity_id, 30)
@@ -9749,6 +9775,18 @@ def _turn_creatures_2014(
                     is_overkill=False,
                     source_id=_DESTROY_UNDEAD_2014,
                 ),
+            )
+            continue
+        if banish_cr is not None and cr is not None and cr <= banish_cr:
+            # Desterrada: el motor lo modela como incapacitada, igual que el
+            # Golpe desterrador; el daño no la trae de vuelta.
+            _channel_condition_2014(
+                live,
+                current,
+                target,
+                "arcana-domain-arcane-abjuration",
+                "incapacitated",
+                flags={"banished_2014": True},
             )
             continue
         _emit(
@@ -9818,6 +9856,15 @@ _TURN_KINDS_2014: Final[dict[str, frozenset[str]]] = {
         {"aberration", "celestial", "elemental", "fey", "fiend"}
     ),
 }
+# Opciones que eligen una criatura y a cuántos pies puede estar.
+_CHANNEL_RANGE_2014: Final[dict[str, int]] = {
+    "arcana-domain-arcane-abjuration": 30,
+    "oath-of-the-ancients-natures-wrath": 10,
+    "oath-of-vengeance-abjure-enemy": 60,
+    "oath-of-vengeance-vow-of-enmity": 10,
+}
+# TCE/SCAG Abjuración arcana: (nivel de clérigo, VD máximo desterrado).
+_ARCANE_BANISH_CR: Final = ((17, 4.0), (14, 3.0), (11, 2.0), (8, 1.0), (5, 0.5))
 _VOW_OF_ENMITY_ID: Final = "effect:vow-of-enmity"
 _ONE_MINUTE_ROUNDS: Final = 10
 
@@ -9841,6 +9888,68 @@ def _hostiles_within(live: _LiveCombat, current: Combatant, feet: int) -> list[C
 def _intent_targets(live: _LiveCombat, intent: PlayerIntent) -> list[Combatant]:
     ids = intent.target_ids or ((intent.target_id,) if intent.target_id else ())
     return [c for c in (_find_combatant(live, i) for i in ids) if c is not None]
+
+
+def _channel_target_2014(
+    live: _LiveCombat, current: Combatant, intent: PlayerIntent, option: str
+) -> tuple[Combatant | None, CastFailedReason | None]:
+    """La criatura elegida para una opción de un solo objetivo, o por qué no
+    vale. Abjuración arcana sin objetivo elige la más cercana de sus tipos."""
+    feet = _CHANNEL_RANGE_2014.get(option)
+    if feet is None:
+        return None, None
+    kinds = _TURN_KINDS_2014.get(option)
+    target = next(iter(_intent_targets(live, intent)), None)
+    if target is None and kinds is not None:
+        near = [
+            c for c in _hostiles_within(live, current, feet) if (c.creature_type or "") in kinds
+        ]
+        cell = live.actor_zone.get(current.entity_id, "")
+        target = min(
+            near,
+            key=lambda c: live.topology.distance_ft(cell, live.actor_zone[c.entity_id]) or 0,
+            default=None,
+        )
+    if target is None:
+        return None, "target_invalid"
+    if kinds is not None and (target.creature_type or "") not in kinds:
+        return None, "target_invalid"
+    if not _within_ft(live, current.entity_id, target.entity_id, feet):
+        return None, "out_of_range"
+    if not _combatant_can_see(live, current, target):
+        return None, "target_invalid"
+    return target, None
+
+
+def _abjure_enemy_2014(live: _LiveCombat, current: Combatant, target: Combatant) -> None:
+    """Abjurar enemigo: SAB (infernales y muertos vivientes, con desventaja) o
+    asustado y sin velocidad; quien supera queda a media velocidad. 1 minuto o
+    hasta recibir daño."""
+    option = "oath-of-vengeance-abjure-enemy"
+    save = _roll_simple_save(
+        live,
+        target,
+        "wis",
+        _class_save_dc(current, _channel_ability(current)),
+        disadvantage=(target.creature_type or "") in ("fiend", "undead"),
+    )
+    if not save.succeeded:
+        flags = {"ends_on_damage": True, "speed_zero_2014": True}
+        _channel_condition_2014(live, current, target, option, "frightened", flags=flags)
+        return
+    _emit(
+        live,
+        EffectApplied(
+            effect=ActiveEffect(
+                id=f"effect:channel:{option}:slowed",
+                name=option,
+                origin=f"channel:{option}:{current.entity_id}",
+                target_id=target.entity_id,
+                duration=ActiveEffectDuration(rounds=_ONE_MINUTE_ROUNDS),
+                flags={"ends_on_damage": True, "speed_half_2014": True},
+            )
+        ),
+    )
 
 
 def _channel_condition_2014(
@@ -9989,10 +10098,24 @@ def _self_effect_2014(
 
 
 def _channel_option_2014(
-    live: _LiveCombat, current: Combatant, intent: PlayerIntent, option: str
+    live: _LiveCombat,
+    current: Combatant,
+    option: str,
+    chosen: Combatant | None,
 ) -> None:
-    """Resuelve una opción de Canalizar divinidad de subclase (2014)."""
-    if option in _TURN_KINDS_2014:
+    """Resuelve una opción de Canalizar divinidad de subclase (2014).
+    ``chosen``: la criatura elegida en las opciones de un solo objetivo."""
+    if option == "arcana-domain-arcane-abjuration" and chosen is not None:
+        level = _class_levels(current).get("cleric", 0)
+        _turn_creatures_2014(
+            live,
+            current,
+            _TURN_KINDS_2014[option],
+            "wis",
+            only=chosen.entity_id,
+            banish_cr=next((cr for lvl, cr in _ARCANE_BANISH_CR if level >= lvl), None),
+        )
+    elif option in _TURN_KINDS_2014:
         _turn_creatures_2014(live, current, _TURN_KINDS_2014[option], _channel_ability(current))
     elif option == "light-domain-radiance-of-the-dawn":
         _radiance_of_the_dawn_2014(live, current)
@@ -10019,37 +10142,24 @@ def _channel_option_2014(
             "frightened",
             repeat="wis",
         )
-    elif option == "oath-of-the-ancients-natures-wrath":
-        for target in _intent_targets(live, intent)[:1]:
-            ability: Ability = "str" if target.strength >= target.dexterity else "dex"
-            _channel_save_all(
-                live, current, [target], ability, option, "restrained", repeat=ability
-            )
-    elif option == "oath-of-vengeance-abjure-enemy":
-        for target in _intent_targets(live, intent)[:1]:
-            _channel_save_all(
-                live,
-                current,
-                [target],
-                "wis",
-                option,
-                "frightened",
-                flags={"ends_on_damage": True, "speed_zero_2014": True},
-            )
-    elif option == "oath-of-vengeance-vow-of-enmity":
-        for target in _intent_targets(live, intent)[:1]:
-            _emit(
-                live,
-                EffectApplied(
-                    effect=ActiveEffect(
-                        id=_VOW_OF_ENMITY_ID,
-                        name="Vow of Enmity",
-                        origin=f"channel:{option}:{current.entity_id}",
-                        target_id=target.entity_id,
-                        duration=ActiveEffectDuration(rounds=_ONE_MINUTE_ROUNDS),
-                    )
-                ),
-            )
+    elif option == "oath-of-the-ancients-natures-wrath" and chosen is not None:
+        ability: Ability = "str" if chosen.strength >= chosen.dexterity else "dex"
+        _channel_save_all(live, current, [chosen], ability, option, "restrained", repeat=ability)
+    elif option == "oath-of-vengeance-abjure-enemy" and chosen is not None:
+        _abjure_enemy_2014(live, current, chosen)
+    elif option == "oath-of-vengeance-vow-of-enmity" and chosen is not None:
+        _emit(
+            live,
+            EffectApplied(
+                effect=ActiveEffect(
+                    id=_VOW_OF_ENMITY_ID,
+                    name="Vow of Enmity",
+                    origin=f"channel:{option}:{current.entity_id}",
+                    target_id=chosen.entity_id,
+                    duration=ActiveEffectDuration(rounds=_ONE_MINUTE_ROUNDS),
+                )
+            ),
+        )
     elif option == "oath-of-the-crown-turn-the-tide":
         _turn_the_tide_2014(live, current)
     elif option == "channel-divinity-sacred-weapon":
@@ -10116,7 +10226,7 @@ def _handle_subclass_feature_2014(
         _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_uses_remaining"))
         return True
     if needs_target and not target:
-        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_target"))
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="target_invalid"))
         return True
     _increment_feature_use(live, actor_id, option, 1)
     _update_combatant(live, actor_id, bonus_action_available=False)
@@ -10204,6 +10314,8 @@ _MONK_OPTIONS_2014: Final[dict[str, tuple[str, int, str, int, int]]] = {
     "sharpen-the-blade": ("way-of-the-kensei", 11, "bonus", 1, 2),
     "shadow-step": ("way-of-shadow", 6, "bonus", 0, 0),
 }
+_MONK_TOUCH_2014: Final = frozenset({"touch-of-the-long-death", "hand-of-healing", "hand-of-harm"})
+_FLURRY_OF_HEALING_2014: Final = "flurry-of-healing-and-harm"
 # ``_self_effect_2014`` lo nombra ``effect:channel:<opción>``.
 _HAND_OF_HARM_TURN_ID: Final = "effect:channel:hand-of-harm-turn"
 
@@ -10215,7 +10327,7 @@ def _monk_die_2014(current: Combatant) -> str:
 
 
 def _monk_option_payment(
-    live: _LiveCombat, current: Combatant, intent: PlayerIntent, economy: str
+    live: _LiveCombat, current: Combatant, economy: str
 ) -> dict[str, Any] | None:
     """El pago de economía de acción de la opción, o ``None`` si no alcanza."""
     if economy == "action":
@@ -10228,6 +10340,26 @@ def _monk_option_payment(
     ):
         return None
     return {}
+
+
+def _mercy_flurry_payment_2014(
+    live: _LiveCombat, current: Combatant, option: str
+) -> dict[str, Any] | None:
+    """TCE Ráfaga de sanación y daño (Misericordia 11): durante una Ráfaga de
+    golpes, Mano sanadora reemplaza uno de sus golpes y Mano dañina acompaña a
+    un golpe ya dado, las dos sin ki. ``None`` si no corresponde."""
+    if _FLURRY_OF_HEALING_2014 not in _granted_feature_slugs(current):
+        return None
+    left = current.flurry_strikes_remaining
+    if option == "hand-of-healing" and left > 0:
+        return {"flurry_strikes_remaining": left - 1}
+    if (
+        option == "hand-of-harm"
+        and current.flurry_struck_this_turn
+        and _monk_option_payment(live, current, "free") is not None
+    ):
+        return {}
+    return None
 
 
 def _handle_monk_tradition_2014(
@@ -10261,14 +10393,23 @@ def _handle_monk_tradition_2014(
         "hand-of-healing",
         "hand-of-harm",
     )
-    payment = _monk_option_payment(live, current, intent, economy)
-    failure: str | None = None
+    flurry_payment = _mercy_flurry_payment_2014(live, current, option)
+    if flurry_payment is not None:
+        cost = 0
+    payment = (
+        flurry_payment
+        if flurry_payment is not None
+        else _monk_option_payment(live, current, economy)
+    )
+    failure: CastFailedReason | None = None
     if payment is None:
         failure = "no_action_economy"
     elif _ki_available(live, current) < cost:
         failure = "no_uses_remaining"
     elif needs_target and not targets:
-        failure = "no_target"
+        failure = "target_invalid"
+    elif option in _MONK_TOUCH_2014 and not _within_ft(live, actor_id, targets[0].entity_id, 5):
+        failure = "out_of_range"
     if failure is not None:
         _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason=failure))
         return True
@@ -10353,9 +10494,24 @@ def _monk_option_effect_2014(
             live,
             current,
             option,
-            changes=[ActiveEffectChange(key="flags.advantage.attack", mode="override", value=True)],
+            flags={NEXT_MELEE_ADVANTAGE_2014: True},
             duration=ActiveEffectDuration(turns=1),
         )
+
+
+def _spend_next_melee_advantage_2014(live: _LiveCombat, attacker_id: str) -> None:
+    """Paso de sombra: la ventaja es solo para el primer ataque cuerpo a cuerpo."""
+    for effect in list(live.active_effects.get(attacker_id, ())):
+        if effect.flags.get(NEXT_MELEE_ADVANTAGE_2014):
+            _emit(
+                live,
+                EffectExpired(
+                    effect_id=effect.id,
+                    target_id=attacker_id,
+                    origin=effect.origin,
+                    reason="remove_ieffect",
+                ),
+            )
 
 
 def _radiant_sun_bolt_2014(
@@ -10424,6 +10580,10 @@ def _handle_channel_divinity_2014(
     if pool is None or _pool_remaining(live, current, pool) < 1:
         _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason="no_uses_remaining"))
         return True
+    chosen, invalid = _channel_target_2014(live, current, intent, option)
+    if invalid is not None:
+        _emit(live, CastFailed(actor_id=actor_id, spell_id="", reason=invalid))
+        return True
     _increment_feature_use(live, actor_id, pool, 1)
     _update_combatant(live, actor_id, **payment)
     _emit(live, IntentSubmitted(actor_id=actor_id, intent_type="use_feature"))
@@ -10432,7 +10592,7 @@ def _handle_channel_divinity_2014(
     elif option == _PRESERVE_LIFE_2014:
         _preserve_life_2014(live, current, intent)
     else:
-        _channel_option_2014(live, current, intent, option)
+        _channel_option_2014(live, current, option, chosen)
     if not bonus_action:
         _end_action(live, actor_id, intent)
     return True
@@ -10537,6 +10697,7 @@ def _record_melee_weapon_hits(
         getattr(a, "kind", "") == "attack" and is_melee_attack(a, weapon, None) for a in activities
     ):
         return
+    _spend_next_melee_advantage_2014(live, current.entity_id)
     hits = tuple(
         e.target_id
         for e in live.event_log[pre_event_count:]
@@ -14441,7 +14602,10 @@ def _consume_intent_budget(
         return _consume_offhand_attack_budget(live, actor_id, current, weapon)
     if funding == "flurry":
         _update_combatant(
-            live, actor_id, flurry_strikes_remaining=current.flurry_strikes_remaining - 1
+            live,
+            actor_id,
+            flurry_strikes_remaining=current.flurry_strikes_remaining - 1,
+            flurry_struck_this_turn=True,
         )
     else:
         _update_combatant(live, actor_id, bonus_action_available=False)
@@ -15978,6 +16142,8 @@ def _superiority_dice(c: Combatant) -> tuple[int, str] | None:
     return (extra, "1d6") if extra else None
 
 
+# Efecto que no deja recuperar la reacción mientras dura (Mano abierta).
+_NO_REACTIONS_2014: Final = "no_reactions_2014"
 _OPEN_HAND_2014: Final = frozenset({"open-hand-prone", "open-hand-push", "open-hand-reactions"})
 
 
@@ -16012,6 +16178,21 @@ def _open_hand_2014(live: _LiveCombat, monk: Combatant, target: Combatant, name:
             push_combatant(live, target.entity_id, origin_cell=cell, distance_ft=15)
     else:
         _update_combatant(live, target.entity_id, reaction_available=False)
+        _emit(
+            live,
+            EffectApplied(
+                effect=ActiveEffect(
+                    id="effect:open-hand-reactions",
+                    name="Open Hand Technique",
+                    origin=f"maneuver:{name}:{monk.entity_id}",
+                    target_id=target.entity_id,
+                    flags={
+                        "until_end_of_next_turn_of": monk.entity_id,
+                        _NO_REACTIONS_2014: True,
+                    },
+                )
+            ),
+        )
 
 
 def _assassinate_crit_2014(

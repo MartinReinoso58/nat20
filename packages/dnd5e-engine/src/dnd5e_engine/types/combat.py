@@ -424,6 +424,8 @@ class Combatant(BaseModel):
     # golpe aturdidor." Un id por cada impacto cuerpo a cuerpo con arma de este
     # turno todavía sin usar. Solo modo 2014; se vacía en el TurnStarted propio.
     melee_hits_this_turn: tuple[str, ...] = ()
+    # 2014: ya dio este turno un golpe de su Ráfaga de golpes.
+    flurry_struck_this_turn: bool = False
     # PHB 2014 Golpe divino: lo mismo para el paladín (un uso por impacto
     # cuerpo a cuerpo con arma, independiente de Golpe aturdidor).
     smite_hits_this_turn: tuple[str, ...] = ()

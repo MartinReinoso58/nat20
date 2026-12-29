@@ -153,6 +153,10 @@ _DAMAGE_TYPES: Final = frozenset(
 )
 
 
+# Marca de un efecto 2014 que da ventaja solo en el próximo ataque cuerpo a
+# cuerpo (Paso de sombra); el combate lo gasta después de la tirada.
+NEXT_MELEE_ADVANTAGE_2014: Final = "next_melee_advantage_2014"
+
 # Marca de un bono de daño que exige atacar con Fuerza (``2[strength]``).
 STRENGTH_ONLY: Final = "strength"
 
@@ -275,6 +279,10 @@ def resolve_attack(
     # changes (both present cancel to normal). These both feed the d20 mode below (F2b) and gate the
     # SRD §Sneak Attack trigger.
     attacker_has_advantage, attacker_has_disadvantage = attacker_advantage_flags(ctx)
+    next_melee_advantage = any(
+        eff.flags.get(NEXT_MELEE_ADVANTAGE_2014) and eff.target_id == ctx.caster.entity_id
+        for eff in ctx.active_effects
+    )
     # SRD 5.2 Heavy — ability-score-invariant per attack (see docstring);
     # computed once, outside the per-target loop, like the flag half above.
     heavy_disadvantage = _weapon_heavy_disadvantage(weapon, ctx.caster) or (
@@ -297,7 +305,8 @@ def resolve_attack(
             weapon,
             distance_ft=distance_ft,
             target_conditions=ctx.target_conditions.get(target.entity_id, []),
-            attacker_has_advantage=attacker_has_advantage,
+            attacker_has_advantage=attacker_has_advantage
+            or (next_melee_advantage and is_melee_attack(activity, weapon, distance_ft)),
             attacker_has_disadvantage=attacker_has_disadvantage,
             heavy_disadvantage=heavy_disadvantage,
             ranged_without_weapon=weapon is None and activity.attack.type.value == "ranged",
