@@ -250,3 +250,18 @@ def test_las_invocadas_no_se_ofrecen_y_avisan_en_espanol(lab: TestClient) -> Non
     body = {"personajes": [GUERRERO], "monstruos": [{"slug": "aberrant-spirit"}], "veces": 1}
     r = lab.post("/v1/laboratorio/simular", json=body)
     assert r.status_code == 422 and "conjuro que la invoca" in r.json()["detail"]
+
+
+def test_grupo_caido_sin_muertos_cuenta_como_derrota(lab: TestClient) -> None:
+    maga = {
+        **MAGA,
+        "datos": {**MAGA["datos"], "build": {**MAGA["datos"]["build"], "classes": {"wizard": 1}}},
+    }
+    body = {
+        "personajes": [maga],
+        "monstruos": [{"slug": "ogre", "cantidad": 3}],
+        "veces": 10,
+        "semilla": 2,
+    }
+    res = lab.post("/v1/laboratorio/simular", json=body).json()
+    assert res["derrotas"] == 100 and res["sin_terminar"] == 0
