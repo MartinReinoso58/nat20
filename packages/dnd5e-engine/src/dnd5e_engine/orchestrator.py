@@ -4026,6 +4026,9 @@ class _LiveCombat:
     # emits precedes the next ``TurnStarted``. While it is set no turn is
     # running: the pointer names the next creature to open.
     departed_actor_id: str | None = None
+    # Opción del anfitrión (``start_combat(manual_turn_end=True)``): el turno
+    # de quien juega con intents termina solo con ``pass``.
+    manual_turn_end: bool = False
     # C18 §Monster action economy — one-shot guard for "only one of these
     # actions can be taken at a time": every ``(round, ended_actor_id,
     # monster_id)`` window that has already spent a legendary action.
@@ -9366,6 +9369,7 @@ async def start_combat(
     rng_seed: int,
     scene_location_id: str = "loc:unknown",
     active_effects: Sequence[ActiveEffect] = (),
+    manual_turn_end: bool = False,
 ) -> StartCombatResult:
     """Open a combat, materialize runtime state, kick off the initiative loop.
 
@@ -9379,6 +9383,11 @@ async def start_combat(
     An ``encounter`` member seated with ``side="party"`` fights with the
     party (it joins ``party_ids``); at least one member must fight on the
     encounter side, else ``ValueError``.
+
+    ``manual_turn_end`` (off by default): an Action no longer ends its actor's
+    turn; the turn stays open, for the movement and Bonus Action still owed,
+    until a ``pass`` intent. A second Action is still refused. Monster turns
+    are unaffected.
     """
     if not party:
         raise ValueError("start_combat: party must be non-empty")
@@ -9464,6 +9473,7 @@ async def start_combat(
         topology=topology,
         rng=rng,
         event_queue=asyncio.Queue(),
+        manual_turn_end=manual_turn_end,
         scene_location_id=scene_location_id,
         scene_sunlight=grid_scene.sunlight,
         actor_zone=actor_zone,
@@ -11949,6 +11959,19 @@ def _end_action(live: _LiveCombat, actor_id: str, intent: PlayerIntent) -> None:
     actor = _find_combatant(live, actor_id)
     if intent.intent_type != "pass" and actor is not None and actor.extra_actions_remaining > 0:
         _maybe_roll_death_save(live)
+        return
+    if intent.intent_type == "pass":
+        _end_turn_and_advance(live, actor_id)
+        return
+    _finish_action(live, actor_id)
+
+
+def _finish_action(live: _LiveCombat, actor_id: str) -> None:
+    """Lo que sigue a una acción que por defecto cierra el turno. Con
+    ``manual_turn_end`` el turno queda abierto (para el movimiento, la acción
+    adicional o las interacciones que falten) hasta que llegue ``pass``."""
+    if live.manual_turn_end:
+        _keep_turn(live)
         return
     _end_turn_and_advance(live, actor_id)
 
@@ -14814,7 +14837,7 @@ def _reject_over_count_targets(
                 reason="target_invalid",
             ),
         )
-        _end_turn_and_advance(live, actor_id)
+        _finish_action(live, actor_id)
         return True
     return False
 
@@ -14856,7 +14879,7 @@ def _apply_pre_slot_cast_gates(
                 reason="ritual_in_combat",
             ),
         )
-        _end_turn_and_advance(live, actor_id)
+        _finish_action(live, actor_id)
         return True
     if _drain_counterspell_reaction(live, current, actor_id, intent):
         return True
@@ -14903,7 +14926,7 @@ def _consume_spell_slot(
                 reason="no_slot",
             ),
         )
-        _end_turn_and_advance(live, actor_id)
+        _finish_action(live, actor_id)
         return True
     # Consume the slot — or the spell's slotless cast (``_pay_for_cast``). The
     # typed PC resolver does not touch ``_counter_state``, so this subtract is
@@ -14917,7 +14940,7 @@ def _consume_spell_slot(
                 reason="no_slot",
             ),
         )
-        _end_turn_and_advance(live, actor_id)
+        _finish_action(live, actor_id)
         return True
     return False
 
@@ -15791,7 +15814,7 @@ def _drain_counterspell_reaction(
             reason="countered",
         ),
     )
-    _end_turn_and_advance(live, actor_id)
+    _finish_action(live, actor_id)
     return True
 
 
@@ -15918,7 +15941,7 @@ def _countered_player_cast_2014(
     if spell.level > 0:
         _pay_for_cast(live, current, spell, slot_level)
     _emit(live, CastFailed(actor_id=actor_id, spell_id=spell.slug, reason="countered"))
-    _end_turn_and_advance(live, actor_id)
+    _finish_action(live, actor_id)
     return True
 
 

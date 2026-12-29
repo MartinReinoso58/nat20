@@ -814,3 +814,35 @@ def test_armadura_y_escudo_sin_competencia() -> None:
     assert _roll_simple_save(live, combatant(live), "wis", 10).advantage == "normal"
     act(handle, HERO, intent_type="attack", weapon_id="longsword", target_id=FOE)
     assert events(live, AttackRolled)[0].advantage == "disadvantage"
+
+
+# ── fin de turno a mano ─────────────────────────────────────────────────────
+
+
+@pytest.mark.parametrize("manual", [False, True])
+def test_con_fin_de_turno_a_mano_la_accion_no_cierra_el_turno(manual: bool) -> None:
+    handle, live = start([pc(spells_known=["fire-bolt"], equipment=["club"])], seed=2)
+    live.manual_turn_end = manual
+    golpe = {"intent_type": "attack", "weapon_id": "club", "target_id": FOE}
+    act(handle, HERO, intent_type="cast_spell", spell_id="fire-bolt", target_id=FOE)
+
+    def turno() -> str:
+        return live.initiative[live.current_turn_index].entity_id
+
+    assert turno() == (HERO if manual else FOE)
+    if not manual:
+        return
+    with pytest.raises(IntentRejectedError):
+        act(handle, HERO, **golpe)  # ya gastó la acción
+    act(handle, HERO, intent_type="move", target_zone_id=cell_id(0, 2))
+    assert live.actor_zone[HERO] == cell_id(0, 2)
+    act(handle, HERO, intent_type="pass")
+    assert turno() == FOE
+
+
+def test_start_combat_acepta_la_opcion() -> None:
+    import inspect
+
+    from dnd5e_engine import start_combat
+
+    assert inspect.signature(start_combat).parameters["manual_turn_end"].default is False
