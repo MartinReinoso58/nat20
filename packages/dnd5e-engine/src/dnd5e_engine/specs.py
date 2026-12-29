@@ -232,6 +232,9 @@ class PartyMemberSpec(BaseModel):
     skill_proficiencies: tuple[str, ...] = ()
     skill_expertise: tuple[str, ...] = ()
     weapon_proficiencies: tuple[str, ...] = ()
+    # PHB 2014: armadura o escudo sin competencia (desventaja con Fuerza y
+    # Destreza, y no puede lanzar conjuros). Lo calcula ``derive_sheet``.
+    untrained_armor: bool = False
 
     @model_validator(mode="after")
     def _check_classes(self) -> PartyMemberSpec:

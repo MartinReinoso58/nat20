@@ -1707,7 +1707,25 @@ def _fear_source_in_sight(live: _LiveCombat, combatant: Combatant) -> bool:
     return _combatant_can_see(live, combatant, source)
 
 
-def _condition_check_sources(live: _LiveCombat, actor: Combatant) -> AdvantageSources:
+def _untrained_armor_affects_2014(c: Combatant, ability: str | None) -> bool:
+    """PHB 2014: con una armadura o un escudo sin competencia hay desventaja en
+    toda prueba, salvación o ataque que use Fuerza o Destreza."""
+    return is_2014() and c.untrained_armor and ability in ("str", "dex")
+
+
+def _save_projection(c: Combatant) -> dict[str, list[str]]:
+    """Lo que las condiciones (y, en 2014, la armadura sin competencia) hacen a
+    las salvaciones de ``c``."""
+    proj = project_passive_save_modifiers(_condition_names(c))
+    if _untrained_armor_affects_2014(c, "str"):
+        listed = proj["passive_save_dis"]
+        proj["passive_save_dis"] = [*listed, *(a for a in ("STR", "DEX") if a not in listed)]
+    return proj
+
+
+def _condition_check_sources(
+    live: _LiveCombat, actor: Combatant, ability: str | None = None
+) -> AdvantageSources:
     """The condition rows on an ability check the engine rolls outside an
     activity (Hide's Stealth, escaping a grapple): SRD 5.2 Poisoned, "You have
     Disadvantage on attack rolls and ability checks", and Frightened, while
@@ -1717,6 +1735,8 @@ def _condition_check_sources(live: _LiveCombat, actor: Combatant) -> AdvantageSo
         _condition_names(actor), fear_source_in_sight=_fear_source_in_sight(live, actor)
     ):
         return AdvantageSources(disadvantage=("condition:attacker",))
+    if _untrained_armor_affects_2014(actor, ability):
+        return AdvantageSources(disadvantage=("trait",))
     return AdvantageSources()
 
 
@@ -4842,7 +4862,7 @@ def _roll_unarmed_option_save(
     target_id = target.entity_id
     dc = _unarmed_option_dc(attacker)
     ability = _resolve_grapple_save_ability(target)
-    save_proj = project_passive_save_modifiers(_condition_names(target))
+    save_proj = _save_projection(target)
     ability_upper = ability.upper()
     if ability_upper in save_proj.get("passive_save_auto_fail", []):
         roll_total, succeeded = 0, False
@@ -4888,7 +4908,7 @@ def _roll_contest_check(
     del rival, si ya se tiró)."""
     ability, skill = max(options, key=lambda o: check_modifier(actor, o[0], o[1]).total)
     modifier = check_modifier(actor, ability, skill).total + d20_test_penalty(actor.conditions)
-    roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, actor))
+    roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, actor, ability))
     _emit(
         live,
         CheckRolled(
@@ -5091,7 +5111,7 @@ def _handle_escape_grapple(live: _LiveCombat, current: Combatant, intent: Player
     # already threads this (mirroring ``_run_end_of_turn_saves``); the
     # escape check must too.
     modifier += d20_test_penalty(current.conditions)
-    roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, current))
+    roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, current, ability))
     succeeded = roll.total >= dc
     _emit(
         live,
@@ -5445,7 +5465,7 @@ def _handle_hide(live: _LiveCombat, current: Combatant, intent: PlayerIntent) ->
     modifier = check_modifier(current, "dex", "stealth").total + d20_test_penalty(
         current.conditions
     )
-    roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, current))
+    roll = roll_d20_test(live.rng, modifier, _condition_check_sources(live, current, "dex"))
     dc = 15
     succeeded = roll.total >= dc
     _emit(
@@ -7187,7 +7207,7 @@ def _project_target_modifiers(
     # Con los marcadores del agotamiento 2014 (``exhaustion-N``).
     cond_names = _condition_names(c)
     damage_proj = project_passive_damage_modifiers(cond_names)
-    save_proj = project_passive_save_modifiers(cond_names)
+    save_proj = _save_projection(c)
     check_proj = project_passive_check_modifiers(
         cond_names, fear_source_in_sight=_fear_source_in_sight(live, c)
     )
@@ -8341,7 +8361,7 @@ def _concentration_sources(concentrator: Combatant | None) -> AdvantageSources:
     if concentrator is None or not is_2014():
         return AdvantageSources()
     adv: tuple[AdvantageSource, ...] = ("trait",) if "war-caster" in concentrator.feats else ()
-    save_proj = project_passive_save_modifiers(_condition_names(concentrator))
+    save_proj = _save_projection(concentrator)
     dis: tuple[AdvantageSource, ...] = (
         ("condition:target",) if "CON" in save_proj.get("passive_save_dis", []) else ()
     )
@@ -8565,7 +8585,7 @@ def _run_end_of_turn_saves(live: _LiveCombat, actor_id: str) -> None:
             # disadvantage projection the activity save path gets, plus the
             # Exhaustion D20-Test penalty. An unconditioned target projects
             # nothing, so the seeded stream is unmoved.
-            save_proj = project_passive_save_modifiers(_condition_names(target)) if target else {}
+            save_proj = _save_projection(target) if target else {}
             ability_upper = ability.upper()
             if ability_upper in save_proj.get("passive_save_auto_fail", []):
                 # SRD 5.2 Paralyzed / Stunned / Petrified / Unconscious —
@@ -8824,6 +8844,7 @@ def _build_pc_combatants(
                 spell_abilities=dict(pc.spell_abilities),
                 slotless_casts=tuple(pc.slotless_casts),
                 worn_armor=worn_armor,
+                untrained_armor=pc.untrained_armor,
                 shield_equipped=shield_equipped,
                 single_weapons=tuple(s for s, n in Counter(pc.equipment).items() if n == 1),
                 subclass_slug=pc.subclass_slug,
@@ -9282,8 +9303,11 @@ def _resolve_initiative(
     if spec.initiative is not None:
         return spec.initiative
     disadvantage = (spec.is_surprised and not is_2014()) or spec.entity_id in seeded_incapacitated
-    if is_2014() and getattr(spec, "exhaustion_level", 0) >= 1:
-        # PHB 2014: es una prueba de Destreza; el agotamiento 1 le da desventaja.
+    if is_2014() and (
+        getattr(spec, "exhaustion_level", 0) >= 1 or getattr(spec, "untrained_armor", False)
+    ):
+        # PHB 2014: es una prueba de Destreza; el agotamiento 1 y la armadura
+        # sin competencia le dan desventaja.
         disadvantage = True
     sources = AdvantageSources(disadvantage=("condition:attacker",) if disadvantage else ())
     modifier = ability_modifier(_initiative_dexterity(spec)) + _initiative_bonus(spec)
@@ -9634,7 +9658,7 @@ def _roll_simple_save(
 ) -> SaveRolled:
     """Una salvación con las reglas comunes (condiciones que fallan o dan
     desventaja, Resistencia legendaria) y su ``SaveRolled``."""
-    save_proj = project_passive_save_modifiers(_condition_names(target))
+    save_proj = _save_projection(target)
     upper = ability.upper()
     if upper in save_proj.get("passive_save_auto_fail", []):
         total, ok, mode, natural, mod, sources = 0, False, "normal", None, 0, []
@@ -10340,7 +10364,12 @@ def _radiant_sun_bolt_2014(
     """Ataque de conjuro a distancia (DES + competencia) de dado de Artes
     marciales + DES radiante; el 20 natural duplica el dado."""
     dex = ability_modifier_of(current, "dex")
-    roll = roll_d20_test(live.rng, dex + proficiency_bonus_of(current), AdvantageSources())
+    dis: tuple[AdvantageSource, ...] = (
+        ("trait",) if _untrained_armor_affects_2014(current, "dex") else ()
+    )
+    roll = roll_d20_test(
+        live.rng, dex + proficiency_bonus_of(current), AdvantageSources(disadvantage=dis)
+    )
     crit = roll.kept == 20
     hit = crit or (roll.kept != 1 and roll.total >= (target.ac or 10))
     _emit(
@@ -12986,6 +13015,7 @@ def _physical_stat_fields(form: Monster) -> dict[str, Any]:
             else {"physical_resistances_nonmagical_only": False}
         ),
         "creature_size": str(form.creature_size.value),
+        "untrained_armor": False,
         "trait_mechanics": [a.mechanic for a in form.special_abilities if a.mechanic is not None],
     }
 
@@ -13374,7 +13404,10 @@ def _raging_cast_failure(
     """``CastFailed(reason="no_spellcasting")`` for a cast or a readied spell
     while raging — SRD 5.2 Rage: "No Concentration or Spells. You can't
     maintain Concentration, and you can't cast spells." ``None`` otherwise."""
-    if _rage_effect(live, current.entity_id) is None:
+    if _rage_effect(live, current.entity_id) is None and not (
+        # PHB 2014: con armadura sin competencia no se pueden lanzar conjuros.
+        is_2014() and current.untrained_armor
+    ):
         return None
     if intent.intent_type == "cast_spell" or (intent.intent_type == "ready" and intent.spell_id):
         return CastFailed(

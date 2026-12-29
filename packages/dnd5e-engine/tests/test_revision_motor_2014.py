@@ -10,6 +10,7 @@ import pytest
 from dnd5e_srd_data.loader import BundledAssetLoader
 
 from dnd5e_engine.activities.apply import apply_damage
+from dnd5e_engine.build_spec import derive_sheet, make_build_spec
 from dnd5e_engine.death_saves import roll_death_save
 from dnd5e_engine.events import (
     AttackRolled,
@@ -716,3 +717,100 @@ def test_fuente_de_magia_2014() -> None:
     convertido = _hechicero(6, "qAphJay1yKd7VWxH", 1)
     assert convertido.spell_slots_by_entity[HERO][1] == 1
     assert not combatant(convertido).bonus_action_available
+
+
+# ── hoja de personaje ───────────────────────────────────────────────────────
+
+
+def _hoja(clases: dict[str, int], especie: str = "human", *, edition: str = "2014", **kw: Any):  # type: ignore[no-untyped-def]
+    puntos = {
+        "strength": 8,
+        "dexterity": 14,
+        "constitution": 18,
+        "intelligence": 14,
+        "wisdom": 12,
+        "charisma": 14,
+    } | kw.pop("puntos", {})
+    return derive_sheet(
+        make_build_spec(classes=clases, species_slug=especie, ability_scores=puntos, **kw),
+        loader=BundledAssetLoader(edition=edition),
+    )
+
+
+def test_movimiento_del_monje_y_del_barbaro() -> None:
+    assert [_hoja({"monk": n}).base_speed for n in (1, 2, 6, 10, 14, 18)] == [
+        30, 40, 45, 50, 55, 60,
+    ]  # fmt: skip
+    assert _hoja({"monk": 6}, equipment=("shield",)).base_speed == 30
+    fuerte = {"puntos": {"strength": 15}}
+    assert _hoja({"barbarian": 5}, **fuerte).base_speed == 40
+    assert _hoja({"barbarian": 5}, equipment=("plate-armor",), **fuerte).base_speed == 30
+
+
+def test_el_enano_no_se_frena_con_armadura_pesada() -> None:
+    assert _hoja({"fighter": 1}, "hill-dwarf", equipment=("plate-armor",)).base_speed == 25
+    assert _hoja({"fighter": 1}, equipment=("plate-armor",)).base_speed == 20
+
+
+def test_campeon_primigenio_y_pureza_de_cuerpo() -> None:
+    base, alto = _hoja({"barbarian": 19}), _hoja({"barbarian": 20})
+    assert alto.ability_scores.strength == base.ability_scores.strength + 4
+    assert alto.ability_scores.constitution == 23
+    assert "poison" in _hoja({"monk": 10}).damage_immunities
+    assert "poisoned" in _hoja({"monk": 10}).condition_immunities
+    assert "poison" not in _hoja({"monk": 9}).damage_immunities
+
+
+def test_una_sola_defensa_sin_armadura() -> None:
+    assert _hoja({"monk": 1, "barbarian": 1}).ac == 13
+    assert _hoja({"barbarian": 1, "monk": 1}).ac == 16
+
+
+def test_sintonizacion_del_artifice() -> None:
+    objetos = (
+        "cloak-of-protection",
+        "ring-of-protection",
+        "boots-of-elvenkind",
+        "headband-of-intellect",
+        "gloves-of-missile-snaring",
+    )
+    lib = BundledAssetLoader(edition="2014")
+    piden = tuple(s for s in objetos if (i := lib.get_item(s)) and i.requires_attunement)
+    assert len(piden) == 4
+    kw: dict[str, Any] = {"equipment": piden, "attuned_items": piden}
+    assert _hoja({"artificer": 10}, **kw).ac
+    with pytest.raises(ValueError, match="no more than 3"):
+        _hoja({"artificer": 9}, **kw)
+
+
+def test_competencias_de_subclase_y_dote() -> None:
+    guerra = _hoja({"cleric": 1}, subclass_slug="war-domain", equipment=("plate-armor", "shield"))
+    assert not guerra.untrained_armor
+    assert "martial_melee" in guerra.weapon_proficiencies
+    assert not _hoja({"wizard": 1}, equipment=("elven-chain",)).untrained_armor
+
+
+def test_armadura_y_escudo_sin_competencia() -> None:
+    mago = _hoja({"wizard": 1}, equipment=("shield",))
+    assert (mago.ac, mago.untrained_armor) == (14, True)
+    nuevo = _hoja({"wizard": 1}, "human", edition="2024", equipment=("shield",))
+    assert (nuevo.ac, nuevo.untrained_armor) == (12, False)
+
+    handle, live = start(
+        [
+            pc(
+                class_slug="wizard",
+                equipment=["longsword", "plate-armor"],
+                spells_known=["fire-bolt"],
+                untrained_armor=True,
+            )
+        ],
+        seed=3,
+    )
+    act(handle, HERO, intent_type="cast_spell", spell_id="fire-bolt", target_id=FOE)
+    assert [e.reason for e in events(live, CastFailed)] == ["no_spellcasting"]
+    assert combatant(live).action_available
+    assert _roll_simple_save(live, combatant(live), "dex", 10).advantage == "disadvantage"
+    assert _roll_simple_save(live, combatant(live), "wis", 10).advantage == "normal"
+    act(handle, HERO, intent_type="attack", weapon_id="longsword", target_id=FOE)
+    assert events(live, AttackRolled)[0].advantage == "disadvantage"

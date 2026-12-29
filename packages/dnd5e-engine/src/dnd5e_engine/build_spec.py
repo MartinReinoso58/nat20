@@ -8,9 +8,9 @@ from __future__ import annotations
 
 import logging
 import re
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
-from typing import Any, Final, cast
+from typing import Any, Final, TypedDict, cast
 
 from dnd5e_srd_data.listas_conjuros import listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
@@ -29,6 +29,7 @@ from dnd5e_engine.activities.passive_stats import (
     interpret_passive_stats,
 )
 from dnd5e_engine.events import Ability
+from dnd5e_engine.rules import sheet_2014
 from dnd5e_engine.rules.character import (
     ABILITY_NAME_BY_CODE,
     AbilityName,
@@ -379,6 +380,9 @@ class DerivedSheet(BaseModel):
     skill_expertise: frozenset[Skill]
     weapon_proficiencies: frozenset[str]
     armor_training: frozenset[ArmorTraining]
+    # PHB 2014: lleva puesta una armadura o un escudo sin competencia. Siempre
+    # ``False`` en 2024.
+    untrained_armor: bool
     passive_perception: int
     jack_of_all_trades: bool
     reliable_talent: bool
@@ -1205,13 +1209,32 @@ class _Worn:
     shield_bonus: int
 
 
+_DWARVES_2014: Final = frozenset(
+    {"hill-dwarf", "mountain-dwarf", "duergar-scag", "mark-of-warding-eberron"}
+)
+
+
+class _Wearing(TypedDict):
+    body_category: str | None
+    shield: bool
+
+
+def _is_2014(loader: AssetLoader) -> bool:
+    return getattr(loader, "edition", "2024") == "2014"
+
+
 def _attuned(
-    spec: CharacterBuildSpec, loader: AssetLoader, changes: Sequence[PassiveEffectChange]
+    spec: CharacterBuildSpec,
+    loader: AssetLoader,
+    changes: Sequence[PassiveEffectChange],
+    features: Sequence[str],
 ) -> frozenset[str]:
     attuned = spec.attuned_items
     if len(set(attuned)) != len(attuned):
         raise ValueError(f"attuned_items repeats an item: {sorted(attuned)}")
     limit = attunement_limit(changes)
+    if _is_2014(loader):
+        limit = sheet_2014.attunement_limit(features, limit)
     if len(attuned) > limit:
         raise ValueError(
             f"attuned_items has {len(attuned)} items; SRD 5.2 allows no more than {limit}"
@@ -1232,12 +1255,15 @@ def _worn(
     loader: AssetLoader,
     training: frozenset[ArmorTraining],
     changes: Sequence[PassiveEffectChange],
+    features: Sequence[str] = (),
 ) -> _Worn:
     """Worn body armor and wielded Shield. SRD 5.2: "A creature can wear only one
     suit of armor at a time and wield only one Shield at a time"; "You gain the
     Armor Class benefit of a Shield only if you have training with it". A magic
-    bonus counts once the item is attuned, when it requires attunement."""
-    attuned = _attuned(spec, loader, changes)
+    bonus counts once the item is attuned, when it requires attunement. PHB
+    2014: el escudo suma igual sin competencia; el castigo es otro
+    (``DerivedSheet.untrained_armor``)."""
+    attuned = _attuned(spec, loader, changes, features)
     body: list[Armor] = []
     shields: list[Armor] = []
     for slug in spec.equipment:
@@ -1255,7 +1281,8 @@ def _worn(
 
     worn_body = body[0] if body else None
     shield = shields[0] if shields else None
-    shield_bonus = shield.base_ac + bonus(shield) if shield and "shield" in training else 0
+    shield_counts = "shield" in training or _is_2014(loader)
+    shield_bonus = shield.base_ac + bonus(shield) if shield and shield_counts else 0
     return _Worn(worn_body, bonus(worn_body) if worn_body else 0, shield, shield_bonus)
 
 
@@ -1264,7 +1291,10 @@ def _ac_mode(
     changes: Sequence[PassiveEffectChange],
     modifiers: Mapping[AbilityName, int],
     worn: _Worn,
+    classes_2014: Sequence[str] | None = None,
 ) -> AcCalcMode:
+    """``classes_2014``: las clases en orden, solo en modo 2014 (donde vale una
+    única Defensa sin armadura)."""
     wearing, shielded = worn.body is not None, worn.shield is not None
     if explicit is not None:
         if not ac_mode_eligible(explicit, wearing_armor=wearing, wielding_shield=shielded):
@@ -1273,9 +1303,12 @@ def _ac_mode(
                 f"({[a.slug for a in (worn.body, worn.shield) if a]})"
             )
         return explicit
+    offered: Collection[AcCalcMode] = ac_modes_from_changes(changes)
+    if classes_2014 is not None:
+        offered = sheet_2014.first_unarmored_defense(list(offered), classes_2014)
     eligible = sorted(
         mode
-        for mode in ac_modes_from_changes(changes)
+        for mode in offered
         if ac_mode_eligible(mode, wearing_armor=wearing, wielding_shield=shielded)
     )
     return max(
@@ -1329,6 +1362,9 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     ]
     _check_repeats(feats, loader)
     scores = _half_feat_increases_2014(scores, feats, choices, loader)
+    in_2014 = _is_2014(loader)
+    if in_2014:
+        scores = sheet_2014.primal_champion(scores, features)
     scores = _item_ability_scores(scores, item_changes)
     spell_abilities, slotless_casts = _magic_initiate_spells(choices.magic_initiate, feats, loader)
     slotless_casts += _strixhaven_initiate_spells(
@@ -1349,8 +1385,14 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         ]
     )
     training = grants.armor | armor_training_from_changes(changes)
-    worn = _worn(spec, loader, training, changes)
-    mode = _ac_mode(spec.ac_calc_mode, changes, modifiers, worn)
+    weapons = grants.weapons | weapon_proficiencies_from_changes(changes)
+    if in_2014:
+        training |= sheet_2014.armor_training([*features, *feats])
+        weapons |= sheet_2014.weapon_proficiencies(features)
+    worn = _worn(spec, loader, training, changes, features)
+    mode = _ac_mode(
+        spec.ac_calc_mode, changes, modifiers, worn, list(spec.classes) if in_2014 else None
+    )
     skills, expertise = _skills(grants, background, choices)
     jack = has_flag(changes, "flags.dnd5e.jackOfAllTrades")
     # Disciplined Survivor (Monk 14): "Your physical and mental discipline
@@ -1373,6 +1415,16 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
             "derive_sheet: skipped non-allowlisted passive keys",
             extra={"skipped_keys": passive.skipped_keys},
         )
+    wearing: _Wearing = {
+        "body_category": worn.body.armor_category.value if worn.body else None,
+        "shield": worn.shield is not None,
+    }
+    speed_penalty = armor_speed_penalty(worn.body, scores["strength"])
+    if in_2014 and species.slug in _DWARVES_2014:
+        speed_penalty = 0  # PHB 2014: la armadura pesada no frena a los enanos.
+    immune_damage, immune_conditions = (
+        sheet_2014.poison_immunities(features) if in_2014 else ((), ())
+    )
     return DerivedSheet(
         ability_scores=AbilityScores(**scores),
         ability_modifiers=modifiers,
@@ -1380,7 +1432,12 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         base_speed=(
             walk
             + passive.walk_speed_bonus
-            - armor_speed_penalty(worn.body, scores["strength"])
+            - speed_penalty
+            + (
+                sheet_2014.walk_speed_adjustment(features, spec.classes, **wearing)
+                if in_2014
+                else 0
+            )
             + _feat_speed_bonus(feats)
         ),
         movement_modes=_movement_modes(species, passive.movement_modes, worn.body),
@@ -1394,13 +1451,19 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
                 ]
             )
         ),
-        damage_immunities=passive.immunities,
-        condition_immunities=passive.condition_immunities,
+        damage_immunities=tuple(dict.fromkeys([*passive.immunities, *immune_damage])),
+        condition_immunities=tuple(
+            dict.fromkeys([*passive.condition_immunities, *immune_conditions])
+        ),
         save_proficiencies=save_proficiencies | _resilient_saves_2014(feats, choices, loader),
         skill_proficiencies=skills,
         skill_expertise=expertise,
-        weapon_proficiencies=grants.weapons | weapon_proficiencies_from_changes(changes),
+        weapon_proficiencies=weapons,
         armor_training=training,
+        untrained_armor=in_2014
+        and sheet_2014.wears_untrained(
+            training, body_slug=worn.body.slug if worn.body else None, **wearing
+        ),
         passive_perception=passive_perception(
             scores["wisdom"],
             "perception" in skills,

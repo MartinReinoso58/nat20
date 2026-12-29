@@ -233,7 +233,7 @@ _PROBES: dict[str, tuple[Any, str]] = {
     # C27: Poisoned / Frightened reach the two checks the engine rolls outside
     # an activity — Hide's Stealth and escaping a grapple.
     "rolls the check at Disadvantage (C27)": (
-        lambda: _src("orchestrator.py").count("_condition_check_sources(live, current)") == 2,
+        lambda: _src("orchestrator.py").count("_condition_check_sources(live, current, ") == 2,
         "rolls the check at Disadvantage (C27)",
     ),
     # C16b (Hide Task 4): a dark cell satisfies "Heavily Obscured" via the

@@ -238,6 +238,9 @@ class Combatant(BaseModel):
     # (armor and Shields listed there are worn). Martial Arts needs neither.
     worn_armor: WornArmor | None = None
     shield_equipped: bool = False
+    # PHB 2014: lleva una armadura o un escudo sin competencia
+    # (``DerivedSheet.untrained_armor``). Sin efecto en 2024.
+    untrained_armor: bool = False
     # SRD §Subclasses — subclass slug for PCs (e.g. "berserker"). Copied from
     # ``PartyMemberSpec.subclass_slug`` at start_combat so subclass-feature
     # activities can gate on it. ``None`` for monsters / NPCs /

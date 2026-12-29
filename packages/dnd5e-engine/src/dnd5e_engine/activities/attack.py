@@ -277,7 +277,10 @@ def resolve_attack(
     attacker_has_advantage, attacker_has_disadvantage = attacker_advantage_flags(ctx)
     # SRD 5.2 Heavy — ability-score-invariant per attack (see docstring);
     # computed once, outside the per-target loop, like the flag half above.
-    heavy_disadvantage = _weapon_heavy_disadvantage(weapon, ctx.caster)
+    heavy_disadvantage = _weapon_heavy_disadvantage(weapon, ctx.caster) or (
+        # PHB 2014: armadura sin competencia, en ataques con Fuerza o Destreza.
+        is_2014() and ctx.caster.untrained_armor and governing_ability in ("str", "dex")
+    )
 
     # SRD 5.2 §Weapon Mastery — Cleave: "You can make this
     # extra attack only once per turn." ``ctx.cleave_available`` already

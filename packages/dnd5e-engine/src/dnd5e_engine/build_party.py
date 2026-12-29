@@ -78,6 +78,7 @@ def build_party_member(
         skill_proficiencies=tuple(sorted(sheet.skill_proficiencies)),
         skill_expertise=tuple(sorted(sheet.skill_expertise)),
         weapon_proficiencies=tuple(sorted(sheet.weapon_proficiencies)),
+        untrained_armor=sheet.untrained_armor,
     )
     if instance.attack_bonus is not None:
         # model_copy marks the field as set (pydantic 2.13), which keeps the C15
