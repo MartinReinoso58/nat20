@@ -105,7 +105,7 @@
     ]
   },
   "rarity": "rare",
-  "requires_attunement": false,
+  "requires_attunement": true,
   "review": {
     "known_divergence": null,
     "requires_user_decision": false

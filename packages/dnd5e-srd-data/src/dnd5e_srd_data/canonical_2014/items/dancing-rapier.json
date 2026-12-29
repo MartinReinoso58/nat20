@@ -110,7 +110,7 @@
   "cost_gp": 40000.0,
   "damage_parts": [
     {
-      "damage_type": "slashing",
+      "damage_type": "piercing",
       "dice": "1d8"
     }
   ],

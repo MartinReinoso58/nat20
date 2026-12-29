@@ -3799,6 +3799,9 @@ class _LiveCombat:
     # exhalation". The creatures whose Attack action under way already holds
     # an exhalation; cleared when a new Attack action starts.
     exhalations: set[str] = field(default_factory=set)
+    # Eberron, Cimitarra doble: quién hizo con ella su último ataque de la acción
+    # de Atacar (le queda el golpe de la acción adicional).
+    double_scimitar_swings: set[str] = field(default_factory=set)
     # SRD 5.2 §Weapon Mastery — Sap: *"If you hit a creature
     # with this weapon, that creature has Disadvantage on its next attack
     # roll before the start of your next turn."* Keyed SAPPED-entity
@@ -9237,6 +9240,9 @@ def _attack_action_is_spent(live: _LiveCombat, current: Combatant) -> bool:
         and not (
             is_2014() and "crossbow-expert" in current.feats and current.bonus_action_available
         )
+        and not (
+            current.entity_id in live.double_scimitar_swings and current.bonus_action_available
+        )
     )
 
 
@@ -11448,6 +11454,7 @@ def _purge_entity_state(live: _LiveCombat, entity_id: str) -> None:
     live.hidden_entities.discard(entity_id)
     live.rage_bonus_extensions.discard(entity_id)
     live.exhalations.discard(entity_id)
+    live.double_scimitar_swings.discard(entity_id)
     by_identity: tuple[dict[tuple[str, str, str], Any], ...] = (
         live.conditions_by_effect,
         live.repeat_save_on_turn_end,
@@ -13539,6 +13546,7 @@ AttackFunding = Literal[
     "martial_arts_bonus",
     "construct_bonus",
     "polearm_bonus",
+    "double_scimitar_bonus",
     "frenzy_bonus",
     "war_priest_bonus",
     "crossbow_bonus",
@@ -13837,6 +13845,30 @@ def _polearm_bonus_swing(current: Combatant, intent: PlayerIntent, weapon: Weapo
     )
 
 
+_DOUBLE_SCIMITAR: Final = "double-bladed-scimitar"
+
+
+def _double_scimitar_swing(current: Combatant, intent: PlayerIntent, weapon: Weapon | None) -> bool:
+    """Eberron, Cimitarra doble: después de Atacar con ella, otro golpe con la
+    misma arma como acción adicional (``use_bonus_action``), que hace 1d4."""
+    return (
+        intent.intent_type == "attack"
+        and intent.use_bonus_action
+        and current.attack_action_engaged
+        and weapon is not None
+        and weapon.slug == _DOUBLE_SCIMITAR
+    )
+
+
+def _bonus_swing_weapon(weapon: Weapon | None, funding: AttackFunding) -> Weapon | None:
+    """El arma con la que se resuelve un golpe pagado como ``funding``."""
+    if weapon is None or funding != "double_scimitar_bonus":
+        return weapon
+    return weapon.model_copy(
+        update={"damage_parts": [p.model_copy(update={"dice": "1d4"}) for p in weapon.damage_parts]}
+    )
+
+
 def _frenzy_swing(
     current: Combatant, intent: PlayerIntent, weapon: Weapon | None, *, raging: bool
 ) -> bool:
@@ -13923,6 +13955,8 @@ def _classify_attack_funding(
         return "construct_bonus"
     if _polearm_bonus_swing(current, intent, weapon):
         return "polearm_bonus"
+    if _double_scimitar_swing(current, intent, weapon):
+        return "double_scimitar_bonus"
     if _frenzy_swing(current, intent, weapon, raging=raging):
         return "frenzy_bonus"
     if war_priest and _war_priest_swing(current, intent, weapon):
@@ -13955,6 +13989,7 @@ def _intent_economy_failure(
             "martial_arts_bonus",
             "construct_bonus",
             "polearm_bonus",
+            "double_scimitar_bonus",
             "frenzy_bonus",
             "war_priest_bonus",
             "crossbow_bonus",
@@ -14004,6 +14039,10 @@ def _consume_intent_budget(
             refreshed = _current_actor(live)
         if _replaces_an_attack(intent):
             live.exhalations.add(actor_id)
+        if weapon is not None and weapon.slug == _DOUBLE_SCIMITAR:
+            live.double_scimitar_swings.add(actor_id)
+        else:
+            live.double_scimitar_swings.discard(actor_id)
         return refreshed
     if funding == "light_offhand":
         return _consume_offhand_attack_budget(live, actor_id, current, weapon)
@@ -16566,7 +16605,7 @@ async def submit_player_intent(
         )
         _set_item_uses_value(live, current, intent, actx)
         for activity in activities:
-            resolve_activity(activity, actx, weapon=fetched_weapon)
+            resolve_activity(activity, actx, weapon=_bonus_swing_weapon(fetched_weapon, funding))
 
         # SRD 5.2 Bardic Inspiration — a die rolled this resolution is spent.
         _expend_granted_die(live, current, actx)

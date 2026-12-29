@@ -5,7 +5,25 @@
   "description": "Resistencia a necr\u00f3tico; una vez por d\u00eda, al caer a 0 PG quedas en 1.",
   "item_kind": "magic_item",
   "name": "Lifewell Tattoo (Tatuaje de reserva de vida)",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.dr.value",
+          "mode": 2,
+          "priority": null,
+          "value": "necrotic"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "11397bdb9a755dec",
+      "name": "Lifewell Tattoo (Tatuaje de reserva de vida)",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-12-14",
     "ingest_version": "contenido-2014-manual-v1",

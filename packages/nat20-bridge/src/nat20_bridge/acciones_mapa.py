@@ -13,7 +13,7 @@ from typing import Any
 
 from dnd5e_srd_data.loader import AssetLoader
 
-from nat20_bridge.compendio import nombre_accion
+from nat20_bridge.compendio import nombre_accion, numeros_de_ataque_2014
 from nat20_bridge.fichas import nombre as nombre_es
 from nat20_bridge.mapa import forma_de
 
@@ -199,45 +199,6 @@ def _de_actividades(
     return None
 
 
-def _con_mods(formula: str, mod: int, mods: dict[str, int]) -> str:
-    """La fórmula con ``@mod`` y ``@abilities.<car>.mod`` ya en números y las
-    constantes sumadas: ``"2d4 + @mod -3"`` con +5 es ``"2d4+2"``."""
-    texto = re.sub(r"@abilities\.(\w+)\.mod", lambda m: str(mods.get(m[1], 0)), formula)
-    texto = texto.replace("@mod", str(mod)).replace(" ", "").replace("+-", "-").replace("--", "+")
-    dados, fijo = "", 0
-    for signo, termino in re.findall(r"([+-]?)(\d+d\d+|\d+)", texto):
-        if "d" in termino:
-            dados += (signo or "+" if dados else "") + termino
-        else:
-            fijo += -int(termino) if signo == "-" else int(termino)
-    return f"{dados}{_con_signo(fijo)}" if dados else str(fijo)
-
-
-def _ataque_2014(act: Any, mod: int, mods: dict[str, int], pb: int) -> tuple[int, str]:
-    """Bonificador y daño de un ataque del perfil, con la misma cuenta que el
-    motor: un ataque fijo no suma nada más, y el modificador va al primer dado
-    de daño si ninguna parte ya lo trae."""
-    fijo = int(_con_mods(act.attack.bonus or "0", mod, mods))
-    partes = [
-        p.custom.formula
-        if p.custom.enabled
-        else f"{p.number}d{p.denomination}" + (f"+{p.bonus}" if p.bonus else "")
-        for p in act.damage.parts
-        if p.custom.enabled or (p.number and p.denomination)
-    ]
-    primera = act.damage.parts[0] if act.damage.parts else None
-    if (
-        primera is not None
-        and not primera.custom.enabled
-        and act.damage.include_base
-        and primera.number
-        and not any("@mod" in p for p in partes)
-    ):
-        partes[0] += "+@mod"
-    danio = "+".join(_con_mods(p, mod, mods) for p in partes)
-    return fijo + (0 if act.attack.flat else mod + pb), danio
-
-
 def acciones_de_monstruo(slug: str, loader: AssetLoader) -> list[dict[str, Any]]:
     m = loader.get_monster(slug)
     if m is None:
@@ -251,19 +212,19 @@ def acciones_de_monstruo(slug: str, loader: AssetLoader) -> list[dict[str, Any]]
             kind = str(getattr(act, "kind", ""))
             if kind == "attack":
                 tipo_ataque = act.attack.type.value or "melee"
-                edicion_2014 = getattr(loader, "edition", "2024") == "2014"
                 car = act.attack.ability or (
                     "dex"
                     if tipo_ataque == "ranged"
-                    else ("str" if edicion_2014 or mods["str"] >= mods["dex"] else "dex")
+                    else ("str" if mods["str"] >= mods["dex"] else "dex")
                 )
                 mod = mods.get(car, 0)
                 formula, tipo = formula_de(act.damage.parts, 0)
                 if formula and act.damage.include_base:
                     formula = re.sub(r"^(\d+d\d+)", rf"\g<1>{_con_signo(mod)}", formula)
                 bono = mod + pb + (_num(act.attack.bonus) or 0)
-                if edicion_2014:
-                    bono, formula = _ataque_2014(act, mod, mods, pb)
+                if getattr(loader, "edition", "2024") == "2014":
+                    bono, partes = numeros_de_ataque_2014(act, mods, pb)
+                    formula = "+".join(partes)
                 out.append(
                     {
                         "id": f"monstruo:{a.slug}",

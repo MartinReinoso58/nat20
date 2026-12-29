@@ -32,6 +32,8 @@ _CLAVES = {
     "system.bonuses.rsak.attack": "ataque de conjuro",
     "system.bonuses.spell.dc": "CD de conjuros",
     "system.traits.dr.value": "resistencia",
+    "system.traits.di.value": "inmunidad",
+    "system.traits.ci.value": "inmunidad al estado",
     "system.attributes.senses.darkvision": "visión en la oscuridad",
 }
 

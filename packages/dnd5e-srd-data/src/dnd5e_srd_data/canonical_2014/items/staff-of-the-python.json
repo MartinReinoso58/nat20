@@ -168,8 +168,8 @@
       "range": {
         "override": false,
         "special": "",
-        "units": "self",
-        "value": null
+        "units": "ft",
+        "value": "5"
       },
       "sort": 100000,
       "target": {
@@ -211,7 +211,12 @@
   ],
   "attunement_constraint": "by a cleric, druid, or warlock",
   "cost_gp": 400.0,
-  "damage_parts": [],
+  "damage_parts": [
+    {
+      "damage_type": "bludgeoning",
+      "dice": "1d6"
+    }
+  ],
   "description": "(Requires attunement by a cleric, druid, or warlock)\n\nYou can use an action to speak this staff's command word and throw the staff on the ground within 10 feet of you. The staff becomes a Giant Constrictor Snake under your control and acts on its own initiative count. By using a bonus action to speak the command word again, you return the staff to its normal form in a space formerly occupied by the snake.\n\nOn your turn, you can mentally command the snake if it is within 60 feet of you and you aren't incapacitated. You decide what action the snake takes and where it moves during its next turn, or you can issue it a general command, such as to attack your enemies or guard a location.\n\nIf the snake is reduced to 0 hit points, it dies and reverts to its staff form. The staff then shatters and is destroyed. If the snake reverts to staff form before losing all its hit points, it regains all of them.",
   "item_kind": "weapon",
   "magical": true,
@@ -219,7 +224,9 @@
   "mastery": null,
   "name": "Staff of the Python",
   "passive_effects": [],
-  "properties": [],
+  "properties": [
+    "versatile"
+  ],
   "provenance": {
     "ingest_date": "2026-05-30",
     "ingest_version": "foundry-translator-v1",
@@ -244,7 +251,10 @@
   },
   "slug": "staff-of-the-python",
   "uses": null,
-  "versatile_damage": null,
+  "versatile_damage": {
+    "damage_type": "bludgeoning",
+    "dice": "1d8"
+  },
   "weapon_category": "simple_melee",
   "weight": 4.0
 }

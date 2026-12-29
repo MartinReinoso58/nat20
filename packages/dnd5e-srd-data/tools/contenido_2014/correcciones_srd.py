@@ -13,11 +13,80 @@ pueden aplicar solas con ``python -m tools.contenido_2014.correcciones_srd``.
 from __future__ import annotations
 
 import json
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[2]
 CANONICAL_2014 = ROOT / "src" / "dnd5e_srd_data" / "canonical_2014"
+
+#: Quita la clave del documento.
+QUITAR = object()
+
+_EFECTOS_LIBRES = {"description": "", "disabled": False, "duration": None, "statuses": []}
+
+
+def _efecto(ident: str, nombre: str, *cambios: tuple[str, int, str]) -> dict[str, Any]:
+    """Efecto pasivo mientras se lleva puesto (y sintonizado, si lo pide)."""
+    return {
+        "passive_effects": [
+            {
+                **_EFECTOS_LIBRES,
+                "id": ident,
+                "name": nombre,
+                "transfer": True,
+                "changes": [
+                    {"key": clave, "mode": modo, "priority": None, "value": valor}
+                    for clave, modo, valor in cambios
+                ],
+            }
+        ]
+    }
+
+
+def _texto(de: str, a: str) -> Callable[[str], str]:
+    return lambda actual: actual.replace(de, a)
+
+
+def _extra_con_20(viejo: str, nuevo: str) -> dict[str, Any]:
+    """Guía del DM: el daño extra con un 20 es una cantidad fija, no dados."""
+    return {
+        "description": _texto(f"an extra {viejo} ", f"an extra {nuevo} "),
+        "activities": {"attack": {"damage": {"critical": {"bonus": nuevo}}}},
+    }
+
+
+def _bases(patron: str) -> list[str]:
+    return sorted(p.stem for p in (CANONICAL_2014 / "items").glob(f"{patron}.json"))
+
+
+_RD, _ID, _IC = "system.traits.dr.value", "system.traits.di.value", "system.traits.ci.value"
+_SALVACIONES = "system.bonuses.abilities.save"
+
+#: Un canalizador es equipo de aventurero; Foundry lo guarda como armadura.
+_CANALIZADOR = {
+    "item_kind": "item",
+    **dict.fromkeys(
+        (
+            "armor_category",
+            "base_ac",
+            "dex_bonus_max",
+            "stealth_disadvantage",
+            "strength_min",
+            "magical_bonus",
+            "magical",
+        ),
+        QUITAR,
+    ),
+}
+
+#: Bastones mágicos: también son un bastón (1d6 contundente, versátil 1d8).
+_BASTON = {
+    "damage_parts": [{"damage_type": "bludgeoning", "dice": "1d6"}],
+    "versatile_damage": {"damage_type": "bludgeoning", "dice": "1d8"},
+    "properties": ["versatile"],
+    "activities": {"attack": {"range": {"units": "ft", "value": "5"}}},
+}
 
 
 def _ataque(bono: str = "", *, car: str | None = None, dano: str | None = None) -> dict[str, Any]:
@@ -61,8 +130,9 @@ def _forma_animal(texto: str) -> dict[str, Any]:
 
 
 #: (carpeta, slug) -> cambios. Un dict anidado cambia solo esas claves. En una
-#: lista, una clave entera es la posición, un texto es el ``slug`` del elemento
-#: y ``"+"`` agrega los elementos cuyo ``slug`` todavía no está.
+#: lista, una clave entera es la posición, un texto es el ``slug`` (o el
+#: ``kind``, en las actividades) del elemento y ``"+"`` agrega los elementos
+#: cuyo ``slug`` todavía no está.
 CORRECCIONES: dict[tuple[str, str], dict[str, Any]] = {
     # Manual de Monstruos 2014
     ("monsters", "will-o-wisp"): {"movement": {"walk": 0, "fly": 50, "hover": True}},
@@ -193,7 +263,71 @@ CORRECCIONES: dict[tuple[str, str], dict[str, Any]] = {
     ("items", "mirror-of-life-trapping"): {"rarity": "very_rare"},
     ("items", "periapt-of-wound-closure"): {"rarity": "uncommon"},
     ("items", "rod-of-absorption"): {"rarity": "very_rare"},
-    ("items", "staff-of-healing"): {"rarity": "rare"},
+    ("items", "staff-of-healing"): {"rarity": "rare", **_BASTON},
+    **{
+        ("items", f"staff-of-{s}"): _BASTON
+        for s in ("fire", "frost", "swarming-insects", "the-python")
+    },
+    ("items", "arrow-catching-shield"): {"requires_attunement": True},
+    **{("items", s): _extra_con_20("2d6", "7") for s in _bases("vicious-*")},
+    **{("items", s): _extra_con_20("3d6", "10") for s in _bases("*-of-life-stealing")},
+    **{("items", s): _extra_con_20("4d6", "14") for s in _bases("*sword-of-sharpness")},
+    ("items", "scimitar-of-sharpness"): _extra_con_20("4d6", "14"),
+    ("items", "vicious-mace"): {
+        **_extra_con_20("2d6", "7"),
+        "damage_parts": [{"damage_type": "bludgeoning", "dice": "1d6"}],
+    },
+    ("items", "vicious-blowgun"): {
+        **_extra_con_20("2d6", "7"),
+        "damage_parts": [{"damage_type": "piercing", "dice": "1"}],
+    },
+    ("items", "dancing-rapier"): {"damage_parts": {0: {"damage_type": "piercing"}}},
+    ("items", "dwarven-thrower"): {"properties": ["thrown", "versatile"]},
+    # Exige llevar un cinturón de fuerza de gigante (FUE 21 o más) y los
+    # guanteletes de ogro. Con solo la sintonía no da nada, y la hoja no puede
+    # comprobar los otros dos objetos: el +4 queda descrito, sin aplicarse solo.
+    ("items", "hammer-of-thunderbolts"): {
+        "passive_effects": {0: {"disabled": True}},
+        "attunement_constraint": (
+            "llevando puestos un cinturón de fuerza de gigante y los guanteletes de poder de ogro"
+        ),
+    },
+    # Efectos que el texto promete y el corpus no traía en datos.
+    ("items", "headband-of-intellect"): _efecto(
+        "nat20diademaintl", "Headband of Intellect", ("system.abilities.int.value", 4, "19")
+    ),
+    **{
+        ("items", s): _efecto("nat20marcaescarc", "Frost Brand", (_RD, 2, "fire"))
+        for s in _bases("frost-brand-*")
+    },
+    ("items", "brooch-of-shielding"): _efecto(
+        "nat20brochescudo", "Brooch of Shielding", (_RD, 2, "force")
+    ),
+    ("items", "periapt-of-proof-against-poison"): _efecto(
+        "nat20periaptoven",
+        "Periapt of Proof against Poison",
+        (_ID, 2, "poison"),
+        (_IC, 2, "poisoned"),
+    ),
+    **{
+        ("items", s): _efecto("nat20espadasuert", "Luck Blade", (_SALVACIONES, 2, "+1"))
+        for s in _bases("luck-blade-*")
+    },
+    ("items", "robe-of-stars"): _efecto(
+        "nat20tunicaestre", "Robe of Stars", (_SALVACIONES, 2, "+1")
+    ),
+    ("items", "ring-of-fire-elemental-command"): _efecto(
+        "nat20anillofuego", "Ring of Fire Elemental Command", (_RD, 2, "fire")
+    ),
+    # Manual del Jugador 2014
+    **{
+        ("items", s): _CANALIZADOR
+        for s in ("crystal", "orb", "rod", "sprig-of-mistletoe", "totem", "wand", "yew-wand")
+    },
+    ("items", "hooded-lantern"): {"cost_gp": 5.0},
+    ("items", "lamp"): {"weight": 1.0},
+    ("items", "crossbow-bolt"): {"cost_gp": 0.05},
+    ("items", "potion-of-healing"): {"weight": 0.5},
     # Manual del Jugador 2014: Proyectil mágico crea tres dardos (uno más por
     # cada nivel de espacio por encima del 1) y Rayo abrasador tres rayos (uno
     # más por cada nivel por encima del 2). El corpus traía un solo dardo y
@@ -216,7 +350,9 @@ def _merge_lista(lista: list[Any], cambios: dict[Any, Any]) -> bool:
             lista.extend(nuevos)
             changed |= bool(nuevos)
         elif isinstance(clave, str):
-            changed |= _merge(next(item for item in lista if item["slug"] == clave), valor)
+            changed |= _merge(
+                next(x for x in lista if clave in (x.get("slug"), x.get("kind"))), valor
+            )
         else:
             changed |= _merge(lista[clave], valor)
     return changed
@@ -225,6 +361,12 @@ def _merge_lista(lista: list[Any], cambios: dict[Any, Any]) -> bool:
 def _merge(target: dict[str, Any], changes: dict[str, Any]) -> bool:
     changed = False
     for key, value in changes.items():
+        if value is QUITAR:
+            changed |= key in target
+            target.pop(key, None)
+            continue
+        if callable(value):
+            value = value(target[key])
         if isinstance(value, dict) and isinstance(target.get(key), dict):
             changed |= _merge(target[key], value)
         elif isinstance(value, dict) and isinstance(target.get(key), list):
