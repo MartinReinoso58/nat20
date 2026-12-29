@@ -68,8 +68,21 @@ function nombrePropio() {
 function nueva() {
   const n = el("input", { maxlength: 60, required: true, placeholder: "Nombre de la campaña", "aria-label": "Nombre de la campaña" });
   const e = el("select", { "aria-label": "Reglas" }, el("option", { value: "2014", text: "Reglas 2014" }), el("option", { value: "2024", text: "Reglas 2024" }));
-  return el("form", { class: "caja-host", onsubmit: hacer(() => api("POST", "/v1/sala/campanas", { nombre: n.value, edicion: e.value })) },
-    el("h2", { text: "Campaña nueva" }), el("div", { class: "fila-host" }, n, e, el("button", { class: "boton", text: "Crear" })));
+  const primera = !R.campanas.length;
+  // Crear ya abre la partida: el link es lo que se vino a buscar.
+  return el("form", { class: "caja-host", onsubmit: hacer(async (ev) => {
+    const boton = ev.target.querySelector("button");
+    boton.disabled = true;
+    try {
+      const antes = new Set(R.campanas.map((c) => c.id));
+      R = await api("POST", "/v1/sala/campanas", { nombre: n.value, edicion: e.value });
+      pintar(true);  // si abrir falla, la campaña ya creada queda a la vista
+      return await api("POST", "/v1/sala/abrir", { campana: R.campanas.find((c) => !antes.has(c.id)).id });
+    } finally { boton.disabled = false; }
+  }) },
+    el("h2", { text: primera ? "Empezá tu primera partida" : "Campaña nueva" }),
+    el("p", { class: "ayuda", text: "Ponele un nombre y tocá el botón. Después aparece el link para mandarles a tus amigos." }),
+    el("div", { class: "fila-host" }, n, e, el("button", { class: "boton", text: "Crear y abrir partida" })));
 }
 
 function gente(c) {

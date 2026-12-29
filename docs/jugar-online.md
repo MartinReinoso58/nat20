@@ -4,7 +4,8 @@ Una persona hostea desde su computadora y las demás entran por internet desde
 el navegador. Son hasta **8 personas por campaña**, contando a quien hostea.
 
 1. Abrir Nat20 y entrar a `http://127.0.0.1:8020/anfitrion.html`.
-2. Elegir un nombre, crear una campaña (reglas 2014 o 2024) y tocar **Abrir partida**.
+2. Elegir un nombre de usuario, ponerle nombre a la campaña y tocar **Crear y abrir partida**.
+   Las veces siguientes, **Abrir partida** en esa campaña.
    La primera vez baja un programa de 56 MB.
 3. **Copiar link** y mandarlo a los amigos. Cada uno crea su usuario y contraseña.
 4. **Entrar a la partida** para jugar también.
