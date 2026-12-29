@@ -699,6 +699,18 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "cleansing-touch"
+    },
+    {
+      "level": 3,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "harness-divine-power-paladin-tce"
+    },
+    {
+      "level": 4,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "martial-versatility-paladin-tce"
     }
   ],
   "hit_die": "d10",

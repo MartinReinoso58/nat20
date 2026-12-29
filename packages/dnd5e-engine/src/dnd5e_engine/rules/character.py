@@ -77,14 +77,16 @@ def leveled_feature_levels(
     that source's OWN level. SRD 5.2 Multiclassing: "When you gain a new level
     in a class, you get its features for that level" — and a feature's own
     ``@scale`` values read at that level. Source order is kept; ``None`` is
-    skipped."""
+    skipped. An ``optional`` grant (Tasha's optional class features) is never
+    owned by level alone: the build picks it (``CharacterBuildSpec.selected_choices``)."""
     levels: dict[str, int] = {}
     for source, level in sources:
         if source is None:
             continue
         for grant in source.granted_features:
-            if grant.ref_type == "feature" and grant.level <= level and grant.slug not in levels:
-                levels[grant.slug] = level
+            if grant.optional or grant.ref_type != "feature" or grant.level > level:
+                continue
+            levels.setdefault(grant.slug, level)
     return levels
 
 

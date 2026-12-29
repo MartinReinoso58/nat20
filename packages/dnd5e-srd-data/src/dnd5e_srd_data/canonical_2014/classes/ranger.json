@@ -727,6 +727,54 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "foe-slayer"
+    },
+    {
+      "level": 1,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "deft-explorer-tce"
+    },
+    {
+      "level": 6,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "deft-explorer-roving-tce"
+    },
+    {
+      "level": 10,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "deft-explorer-tireless-tce"
+    },
+    {
+      "level": 1,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "favored-foe-tce"
+    },
+    {
+      "level": 2,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "spellcasting-focus-ranger-tce"
+    },
+    {
+      "level": 3,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "primal-awareness-tce"
+    },
+    {
+      "level": 4,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "martial-versatility-ranger-tce"
+    },
+    {
+      "level": 10,
+      "optional": true,
+      "ref_type": "feature",
+      "slug": "natures-veil-tce"
     }
   ],
   "hit_die": "d10",

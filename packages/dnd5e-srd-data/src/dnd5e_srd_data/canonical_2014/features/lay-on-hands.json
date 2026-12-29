@@ -5,7 +5,7 @@
         "condition": "",
         "override": false,
         "reaction_conditions": [],
-        "type": "bonus",
+        "type": "action",
         "value": null
       },
       "applied_effects": [],
@@ -108,7 +108,7 @@
         "condition": "",
         "override": false,
         "reaction_conditions": [],
-        "type": "bonus",
+        "type": "action",
         "value": null
       },
       "applied_effects": [],

@@ -509,9 +509,12 @@ def _background_feats(background: Background | None, loader: AssetLoader) -> lis
 
 
 def _skills(
-    grants: ProficiencyGrants, background: Background | None, choices: ParsedChoices
+    grants: ProficiencyGrants,
+    background: Background | None,
+    choices: ParsedChoices,
+    from_features: frozenset[Skill] = frozenset(),
 ) -> tuple[frozenset[Skill], frozenset[Skill]]:
-    skills = set(grants.skills) | set(choices.skills)
+    skills = set(grants.skills) | set(choices.skills) | from_features
     if background is not None:
         skills |= {
             SKILL_CODE_TO_SLUG[c] for c in background.skill_proficiencies if c in SKILL_CODE_TO_SLUG
@@ -524,7 +527,8 @@ def _skills(
 
 def _choice_options(level_sources: Sequence[_LeveledSource]) -> dict[str, str]:
     """Every option of every feature-choice pool the build has reached (a pool
-    opens at its first schedule level with a non-zero count) → its ref type."""
+    opens at its first schedule level with a non-zero count) and every optional
+    grant at or below its source's level → its ref type."""
     options: dict[str, str] = {}
     for source, level in level_sources:
         if source is None:
@@ -533,6 +537,9 @@ def _choice_options(level_sources: Sequence[_LeveledSource]) -> dict[str, str]:
             if any(step.count > 0 and step.level <= level for step in choice.schedule):
                 for option in choice.pool:
                     options.setdefault(option.slug, option.ref_type)
+        for grant in source.granted_features:
+            if grant.optional and grant.level <= level:
+                options.setdefault(grant.slug, grant.ref_type)
     return options
 
 
@@ -1343,6 +1350,8 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     picked_features, picked_feats = _split_picks(choices.picks, _choice_options(level_sources))
     traits = _trait_choices(choices.traits, species, level_sources)
     features = list(dict.fromkeys([*leveled_feature_slugs(level_sources), *picked_features]))
+    if _is_2014(loader):
+        features = sheet_2014.without_replaced(features, picked_features)
     item_changes = _equipped_item_changes(spec, loader)
     changes = [*_always_on_changes(features, loader), *item_changes]
     used_asi_slots: set[tuple[str, int]] = set()
@@ -1393,7 +1402,12 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
     mode = _ac_mode(
         spec.ac_calc_mode, changes, modifiers, worn, list(spec.classes) if in_2014 else None
     )
-    skills, expertise = _skills(grants, background, choices)
+    skills, expertise = _skills(
+        grants,
+        background,
+        choices,
+        sheet_2014.skill_proficiencies(features) if in_2014 else frozenset(),
+    )
     jack = has_flag(changes, "flags.dnd5e.jackOfAllTrades")
     # Disciplined Survivor (Monk 14): "Your physical and mental discipline
     # grant you proficiency in all saving throws."

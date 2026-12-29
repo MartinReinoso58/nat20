@@ -452,8 +452,15 @@ def ficha_especie(loader: AssetLoader, slug: str) -> dict[str, Any] | None:
 
 
 def _rasgos_por_nivel(loader: AssetLoader, doc: Any) -> list[dict[str, Any]]:
-    filas = [_rasgo(loader, g.slug, g.level) for g in doc.granted_features]
-    out = [r for r in filas if r]
+    out = []
+    for g in doc.granted_features:
+        fila = _rasgo(loader, g.slug, g.level)
+        if fila is None:
+            continue
+        if g.optional:  # Tasha: solo los tiene quien los elige.
+            fila["nombre"] += " · opcional"
+            fila["opcional"] = True
+        out.append(fila)
     out.sort(key=lambda r: r["nivel"])
     return out
 

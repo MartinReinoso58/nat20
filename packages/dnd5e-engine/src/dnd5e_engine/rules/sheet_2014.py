@@ -12,6 +12,7 @@ from collections.abc import Collection, Mapping, Sequence
 from typing import Final
 
 from dnd5e_engine.rules.character import AcCalcMode, ArmorTraining
+from dnd5e_engine.rules.skills import Skill
 
 # Competencia con armaduras por rasgo o dote.
 _ARMOR_TRAINING: Final[dict[str, tuple[ArmorTraining, ...]]] = {
@@ -44,6 +45,21 @@ _WEAPON_PROFICIENCIES: Final[dict[str, tuple[str, ...]]] = {
     "war-domain-bonus-proficiencies": _MARTIAL,
 }
 
+# Competencia con habilidades por rasgo o invocación.
+_SKILL_PROFICIENCIES: Final[dict[str, tuple[Skill, ...]]] = {
+    "beguiling-influence": ("deception", "persuasion"),
+}
+
+# Rasgos opcionales de Tasha que ocupan el lugar de otro: quien lo elige pierde
+# los rasgos cuyo nombre interno termina así.
+_REPLACED_BY_OPTIONAL: Final[dict[str, tuple[str, ...]]] = {
+    "blessed-strikes-tce": ("divine-strike", "potent-spellcasting"),
+    "deft-explorer-tce": ("natural-explorer",),
+    "favored-foe-tce": ("favored-enemy",),
+    "natures-veil-tce": ("hide-in-plain-sight",),
+    "primal-awareness-tce": ("primeval-awareness",),
+}
+
 # Quien la lleva cuenta como competente aunque no lo sea (Cota élfica).
 _ALWAYS_PROFICIENT_ARMOR: Final = frozenset({"elven-chain"})
 
@@ -69,6 +85,16 @@ def armor_training(sources: Collection[str]) -> frozenset[ArmorTraining]:
 
 def weapon_proficiencies(sources: Collection[str]) -> frozenset[str]:
     return frozenset(w for s in sources for w in _WEAPON_PROFICIENCIES.get(s, ()))
+
+
+def skill_proficiencies(sources: Collection[str]) -> frozenset[Skill]:
+    return frozenset(k for s in sources for k in _SKILL_PROFICIENCIES.get(s, ()))
+
+
+def without_replaced(features: Sequence[str], picked: Collection[str]) -> list[str]:
+    """``features`` sin los que reemplazan los rasgos opcionales elegidos."""
+    gone = tuple(end for slug in picked for end in _REPLACED_BY_OPTIONAL.get(slug, ()))
+    return [f for f in features if not (gone and f.endswith(gone))]
 
 
 def wears_untrained(
