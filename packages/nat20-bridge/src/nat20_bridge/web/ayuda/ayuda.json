@@ -232,6 +232,25 @@
       ]
     },
     {
+      "id": "archivo",
+      "titulo": "Cargar contenido desde un archivo",
+      "intro": "Una clase, raza, conjuro, objeto o monstruo escrito en un archivo queda cargado cada cosa en su sección.",
+      "pasos": [
+        {
+          "titulo": "Bajar el ejemplo",
+          "texto": "En Contenido propio, el enlace «bajá el ejemplo del Cartomante» trae un archivo de texto con una cosa de cada tipo. Copialo y cambiale lo que quieras.",
+          "marca": "a[download]",
+          "imagen": "archivo-1.png"
+        },
+        {
+          "titulo": "Elegir el archivo",
+          "texto": "Tocá «Elegir archivo» o arrastralo encima. Sirven .txt, .md, Word (.docx) y los .json que guarda Nat20. Antes de guardar vas a ver qué trae y qué está mal, con el número de renglón. Recién al tocar «Cargar» queda guardado.",
+          "marca": ".archivo-zona",
+          "imagen": "archivo-2.png"
+        }
+      ]
+    },
+    {
       "id": "online",
       "titulo": "Jugar online",
       "intro": "Uno abre la partida en su compu y los amigos entran por un link, hasta 8 personas.",
@@ -241,6 +260,43 @@
           "texto": "Tocá «Jugar online» en el menú y seguí los pasos. Te da un link para mandar a tus amigos. Tu compu tiene que quedar prendida mientras juegan.",
           "marca": ".nav-online",
           "imagen": "online-1.png"
+        }
+      ]
+    },
+    {
+      "id": "mapa",
+      "titulo": "Combate con mapa",
+      "intro": "Dentro de una partida (Jugar online, con o sin internet) hay un mapa para pelear por turnos. El máster lo arma y cada uno mueve y actúa con su ficha.",
+      "pasos": [
+        {
+          "titulo": "Herramientas",
+          "texto": "«Mover» elige una ficha y la lleva a otra casilla (también se arrastra). «Marcar zona» pinta un área. El máster además tiene «Paredes», «Borrar pared» y «Empezar combate», que tira la iniciativa de todas las fichas. En tu turno aparece «Terminar turno».",
+          "marca": ".mapa-herramientas",
+          "imagen": "mapa-1.png"
+        },
+        {
+          "titulo": "El mapa",
+          "texto": "Cada ficha muestra su vida abajo; la del turno tiene un aro dorado. Lo que tus fichas no ven queda a oscuras, y no ves a los enemigos que están detrás de una pared. Las puertas se abren tocándolas cuando estás al lado.",
+          "marca": ".mapa-lienzo",
+          "imagen": "mapa-2.png"
+        },
+        {
+          "titulo": "Botonera de tu ficha",
+          "texto": "Tocá tu ficha y aparecen sus botones: armas y conjuros, con lo que tira cada uno. Tocá uno y después al enemigo (o el lugar, si es un área como Bola de fuego). Nat20 tira los dados, compara con la CA o la salvación y resta los puntos de golpe. Todo queda escrito en el chat.",
+          "marca": "#mapa-lado .botonera",
+          "imagen": "mapa-3.png"
+        },
+        {
+          "titulo": "Paredes (máster)",
+          "texto": "Elegí el tipo y tocá esquinas de casillas: cada toque sigue la pared, clic derecho o Esc la termina. La pared invisible frena la vista y el paso pero los jugadores no la ven; el vidrio deja ver y no pasar; el velo deja pasar y no ver.",
+          "marca": "#mapa-lado .mapa-bloque:has(.opcion-radio)",
+          "imagen": "mapa-4.png"
+        },
+        {
+          "titulo": "Clima, imagen y fichas (máster)",
+          "texto": "Subí la imagen del mapa, ajustá cuántas casillas tiene, poné personajes y monstruos (buscalos por nombre) y elegí el clima: lluvia, tormenta, granizo, nieve, ceniza, niebla o nublado. Con niebla o ceniza se ve menos lejos; podés cambiar hasta cuántos pies.",
+          "marca": "#mapa-lado .mapa-bloque:has(select[aria-label=Clima])",
+          "imagen": "mapa-5.png"
         }
       ]
     }
