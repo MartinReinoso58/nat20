@@ -431,6 +431,7 @@ class Sala:
             "retrato": self._huella(p["retrato"])[:12] if p.get("retrato") else "",
             **datos,
         }
+        self.mapa.renombrar(uid, str(p["nombre"])[:60])
         self.store.guardar()
         self.cambio()
 
@@ -505,7 +506,8 @@ class Sala:
         return [
             f
             for f in self.campana["registro"][-200:]
-            if f["id"] > desde and (master or f["uid"] == uid or not f.get("secreta"))
+            if f["id"] > desde
+            and (master or ((f["uid"] == uid or not f.get("secreta")) and not f.get("solo_master")))
         ]
 
     def estado(self, uid: str, registro_desde: int = 0) -> dict[str, Any]:

@@ -357,6 +357,12 @@ class MapaSala:
         self._sacar(fid)
         self._guardar()
 
+    def renombrar(self, uid: str, nombre: str) -> None:
+        """Cambió de personaje: su ficha toma el nombre nuevo."""
+        for f in (self.sala.campana.get("mapa") or {}).get("fichas", {}).values():
+            if f["tipo"] == "pj" and f.get("de") == uid:
+                f["nombre"] = nombre
+
     def quitar_de(self, uid: str) -> None:
         """Se levantó de la mesa o lo sacaron: su personaje sale del mapa."""
         if "mapa" not in self.sala.campana:
@@ -806,13 +812,40 @@ class MapaSala:
             blancos = self._blancos_elegidos(uid, f, accion, objetivos)
         hojas = await self._hojas_para_salvar(accion, blancos)
         lineas = self._resolver(accion, blancos, hojas)
-        en_area = f" ({len(blancos)} en el área)" if accion.get("area") else ""
+        # Lo que les pasa a las fichas ocultas lo ve solo el máster.
+        a_la_vista = [g for g in blancos if not g.get("oculto")]
+        publicas = [li for g, li in zip(blancos, lineas, strict=False) if not g.get("oculto")]
+        if not blancos:
+            publicas = lineas
+        ocultas = [li for g, li in zip(blancos, lineas, strict=False) if g.get("oculto")]
+        en_area = f" ({len(a_la_vista)} en el área)" if accion.get("area") else ""
         texto = f"{f['nombre']} usa {accion['nombre']}{en_area}."
+        campana = self.sala.campana
+        # Si quien actúa está oculto, todo queda entre el máster y nadie más.
+        secreta = bool(f.get("oculto"))
         self.sala.store.anotar(
-            self.sala.campana, uid, "accion", texto=texto, lineas=lineas, personaje=f["nombre"]
+            campana,
+            uid,
+            "accion",
+            texto=texto,
+            lineas=publicas,
+            personaje=f["nombre"],
+            secreta=secreta,
         )
+        if ocultas:
+            self.sala.store.anotar(
+                campana,
+                uid,
+                "accion",
+                texto=f"{f['nombre']} usa {accion['nombre']} (fichas ocultas).",
+                lineas=ocultas,
+                personaje=f["nombre"],
+                secreta=True,
+                solo_master=True,
+            )
         self._guardar()
-        return {"texto": texto, "lineas": lineas, "zona": zona_id}
+        ve_todo = self.sala.es_master(uid)
+        return {"texto": texto, "lineas": lineas if ve_todo else publicas, "zona": zona_id}
 
     def _blancos_area(
         self, uid: str, f: dict[str, Any], accion: dict[str, Any], punto: dict[str, float] | None

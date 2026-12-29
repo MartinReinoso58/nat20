@@ -329,3 +329,30 @@ def test_alcances_y_proyectil(mesa: tuple[Mundo, TestClient, TestClient, str]) -
     assert len(r.json()["lineas"]) == 1  # el mismo blanco repetido cuenta una vez
     pg = next(f for f in _mapa(dm)["fichas"] if f["id"] == gob)["pg"]
     assert 200 - 15 <= pg <= 200 - 6  # tres dardos de 1d4+1
+
+
+def test_un_area_no_delata_a_los_ocultos(mesa: tuple[Mundo, TestClient, TestClient, str]) -> None:
+    _m, dm, jug, uid = mesa
+    mago = PJ | {
+        "nombre": "Zoe",
+        "datos": {
+            "build": {**PJ["datos"]["build"], "classes": {"wizard": 5}},
+            "conjuros": ["fireball"],
+        },
+    }  # type: ignore[index]
+    fid = dm.post("/sala/mapa/fichas", json={"tipo": "pj", "de": uid, "x": 0, "y": 0}).json()["id"]
+    jug.put("/sala/mesa", json={"pid": jug.post("/v1/personajes", json=mago).json()["id"]})
+    assert next(f for f in _mapa(dm)["fichas"] if f["id"] == fid)["nombre"] == "Zoe"
+    dm.post(
+        "/sala/mapa/fichas",
+        json={"tipo": "otro", "nombre": "Emboscada", "x": 10, "y": 10, "oculto": True},
+    )
+    dm.post("/sala/mapa/fichas", json={"tipo": "monstruo", "slug": "goblin", "x": 11, "y": 10})
+    r = jug.post(
+        f"/sala/mapa/fichas/{fid}/actuar",
+        json={"accion": "conjuro:fireball", "punto": {"x": 11, "y": 10.5}},
+    )
+    assert r.status_code == 200, r.text
+    assert "Emboscada" not in str(r.json())
+    assert "Emboscada" not in str(_estado(jug)["registro"])
+    assert "Emboscada" in str(_estado(dm)["registro"])
