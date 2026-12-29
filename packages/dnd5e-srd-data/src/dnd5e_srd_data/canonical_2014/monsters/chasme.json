@@ -1,0 +1,278 @@
+{
+  "ability_scores": {
+    "cha": 10,
+    "con": 12,
+    "dex": 15,
+    "int": 11,
+    "str": 15,
+    "wis": 14
+  },
+  "ac": 15,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 4,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "piercing"
+                ]
+              },
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 7,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "necrotic"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]]. Los puntos de golpe m\u00e1ximos del objetivo bajan tanto como el da\u00f1o necr\u00f3tico recibido, y muere si llegan a 0. La p\u00e9rdida dura hasta que termine un descanso largo o reciba un efecto como restablecimiento mayor.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Proboscis",
+      "recharge": null,
+      "slug": "proboscis",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Chaotic Evil",
+  "condition_immunities": [
+    "poisoned"
+  ],
+  "cr": 6.0,
+  "creature_size": "large",
+  "creature_type": "fiend",
+  "damage_immunities": [
+    "poison"
+  ],
+  "damage_resistances": [
+    "cold",
+    "fire",
+    "lightning"
+  ],
+  "damage_vulnerabilities": [],
+  "description": "Demonio con forma de mosca enorme y rostro casi humano. Su zumbido duerme a los mortales y su trompa les roba la vida.",
+  "hp": 84,
+  "hp_dice": "13d10 + 13",
+  "lair_actions": [],
+  "languages": [
+    "abisal",
+    "telepat\u00eda 120 pies"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 60,
+    "hover": false,
+    "swim": null,
+    "walk": 20
+  },
+  "name": "Chasme",
+  "proficiency_bonus": 3,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": 5,
+    "int": null,
+    "str": null,
+    "wis": 5
+  },
+  "senses": {
+    "blindsight": 10,
+    "darkvision": 120,
+    "passive_perception": 15,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 5,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "chasme",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Cada criatura que no sea un demonio y empiece su turno a 30 pies o menos debe superar una salvaci\u00f3n de Constituci\u00f3n CD 12 o caer\u00e1 inconsciente durante 10 minutos. Quien no pueda o\u00edrlo la supera sin tirar. Se despierta si sufre da\u00f1o o si alguien gasta una acci\u00f3n en rociarla con agua bendita. Quien la supera o despierta es inmune durante 24 horas.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Drone",
+      "recharge": null,
+      "slug": "drone",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las salvaciones contra conjuros y otros efectos m\u00e1gicos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "magic_resistance",
+      "name": "Magic Resistance",
+      "recharge": null,
+      "slug": "magic-resistance",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Trepa por superficies dif\u00edciles, incluso boca abajo por el techo, sin hacer pruebas.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "spider_climb",
+      "name": "Spider Climb",
+      "recharge": null,
+      "slug": "spider-climb",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

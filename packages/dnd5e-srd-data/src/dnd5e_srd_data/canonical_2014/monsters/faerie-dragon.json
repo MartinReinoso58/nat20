@@ -1,0 +1,275 @@
+{
+  "ability_scores": {
+    "cha": 16,
+    "con": 13,
+    "dex": 20,
+    "int": 14,
+    "str": 3,
+    "wis": 12
+  },
+  "ac": 15,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "dex",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": false,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": true,
+                  "formula": "1"
+                },
+                "denomination": null,
+                "number": null,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "piercing"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Bite",
+      "recharge": null,
+      "slug": "bite",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Sopla gas sobre una criatura a 5 pies o menos, que debe superar una salvaci\u00f3n de Sabidur\u00eda CD 11 o pasar\u00e1 1 minuto sin poder reaccionar. Mientras dure, tira 1d6 al empezar cada turno. Con 1 a 4 gasta todo su movimiento en una direcci\u00f3n al azar y no act\u00faa. Con 5 o 6 no se mueve y solo puede repetir la salvaci\u00f3n, que termina el efecto si la supera.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Euphoria Breath",
+      "recharge": "5-6",
+      "slug": "euphoria-breath",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Chaotic Good",
+  "condition_immunities": [],
+  "cr": 1.0,
+  "creature_size": "tiny",
+  "creature_type": "dragon",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Drag\u00f3n del tama\u00f1o de un gato con alas de mariposa, bromista y curioso. El color de sus escamas cambia con la edad y con \u00e9l llegan nuevos conjuros.",
+  "hp": 14,
+  "hp_dice": "4d4 + 4",
+  "lair_actions": [],
+  "languages": [
+    "drac\u00f3nico",
+    "silvano"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 60,
+    "hover": false,
+    "swim": null,
+    "walk": 10
+  },
+  "name": "Faerie Dragon",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 60,
+    "passive_perception": 13,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": 4,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": 3,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": 7,
+    "survival": null
+  },
+  "slug": "faerie-dragon",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Con una acci\u00f3n adicional se vuelve invisible, junto con lo que lleve, mientras mantenga la concentraci\u00f3n o hasta que ataque.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Superior Invisibility",
+      "recharge": null,
+      "slug": "superior-invisibility",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Se comunica con la mente con cualquier otro drag\u00f3n fe\u00e9rico a 60 pies o menos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Limited Telepathy",
+      "recharge": null,
+      "slug": "limited-telepathy",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Tiene ventaja en las salvaciones contra conjuros y otros efectos m\u00e1gicos.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": "magic_resistance",
+      "name": "Magic Resistance",
+      "recharge": null,
+      "slug": "magic-resistance",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Lanza con Carisma (CD 13) sin componentes materiales. Cada color conserva los conjuros de los anteriores y puede usar cada uno una vez al d\u00eda. Rojo (hasta 5 a\u00f1os): ilusi\u00f3n menor, luces danzantes y mano de mago. Naranja (6 a 10): rociada de color. Amarillo (11 a 20): imagen m\u00faltiple. Verde (21 a 30): sugesti\u00f3n. Azul (31 a 40): imagen mayor. A\u00f1il (41 a 50): terreno alucin\u00f3geno. Violeta (51 o m\u00e1s): polimorfar. Del verde en adelante su desaf\u00edo es 2.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Innate Spellcasting",
+      "recharge": null,
+      "slug": "innate-spellcasting",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

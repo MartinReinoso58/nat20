@@ -1,0 +1,626 @@
+## Garra reptante = crawling-claw | Crawling Claw
+D Mano cortada de un asesino, reanimada con magia negra para cumplir órdenes simples.
+!turnimm
+A Claw|Garra : +3 m5 1d4+1 bludgeoning/slashing :: El daño es contundente o cortante, a su elección.
+
+## Dao = dao | Dao
+D Genio de la tierra, codicioso y vanidoso, que comercia con gemas y con esclavos. Atraviesa la roca como si nadara.
+!earthglide
+T Elemental Demise|Fallecimiento elemental :: Al morir se deshace en polvo de cristal y solo queda el equipo que llevaba.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 14, +6 al golpe con conjuros) sin componentes materiales. A voluntad: detectar el bien y el mal, detectar magia y moldear la piedra. Tres veces al día cada uno: don de lenguas, mover la tierra y pasamuros. Una vez al día cada uno: asesino fantasmal, conjurar elemental (solo de tierra), desplazamiento entre planos, forma gaseosa, invisibilidad y muro de piedra.
+T Sure-Footed|Paso firme :: Tiene ventaja en las salvaciones de Fuerza y Destreza contra los efectos que lo derribarían.
+* or Maul 2 / Fist 2
+A Maul|Maza a dos manos : +10 m5 4d6+6 bludgeoning :: Si el objetivo es una criatura Enorme o más pequeña, debe superar una salvación de Fuerza CD 18 o quedará derribada.
+A Fist|Puño : +10 m5 2d8+6 bludgeoning
+
+## Marid = marid | Marid
+D Genio del agua, el más poderoso y orgulloso de los genios. Le gustan los halagos y las buenas historias.
+!amph
+T Elemental Demise|Fallecimiento elemental :: Al morir estalla en agua y espuma y solo queda el equipo que llevaba.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 16, +8 al golpe con conjuros) sin componentes materiales. A voluntad: crear o destruir agua, detectar el bien y el mal, detectar magia, nube de oscurecimiento y purificar comida y bebida. Tres veces al día cada uno: caminar sobre el agua, don de lenguas y respirar bajo el agua. Una vez al día cada uno: conjurar elemental (solo de agua), controlar agua, desplazamiento entre planos, forma gaseosa e invisibilidad.
+* Trident 2
+A Trident|Tridente : +10 mr5/20/60 2d6+6 piercing v2d8+6
+S Water Jet|Chorro de agua : dex16 line60x5 6d6 bludgeoning half :: Quien falla, si es Enorme o más pequeño, es además empujado 20 pies y queda derribado.
+
+## Guerrero githyanki = githyanki-warrior | Githyanki Warrior
+D Saqueador del Plano Astral que cabalga entre mundos por orden de su reina liche. Odia a los azotamentes y también a los githzerai.
+T Innate Spellcasting (Psionics)|Lanzamiento innato de conjuros (psiónica) :: Lanza con Inteligencia y sin componentes. A voluntad: mano de mago (la mano es invisible). Tres veces al día cada uno: indetectable (solo él mismo), paso brumoso y salto.
+* Greatsword 2
+A Greatsword|Espadón : +4 m5 2d6+2 slashing, 2d6 psychic
+
+## Caballero githyanki = githyanki-knight | Githyanki Knight
+D Guerrero de élite githyanki que ha ganado una espada de plata, capaz de cortar el hilo que une alma y cuerpo en el Plano Astral.
+T Innate Spellcasting (Psionics)|Lanzamiento innato de conjuros (psiónica) :: Lanza con Inteligencia (CD 13, +5 al golpe con conjuros) y sin componentes. A voluntad: mano de mago (la mano es invisible). Tres veces al día cada uno: don de lenguas, indetectable (solo él mismo), paso brumoso y salto. Una vez al día cada uno: desplazamiento entre planos y telequinesis.
+* Silver Greatsword 2
+A Silver Greatsword|Espadón de plata : +9 m5 2d6+6 slashing, 3d6 psychic :: Es un arma mágica. Con un crítico contra alguien en cuerpo astral, puede cortar su cordón de plata en lugar de causar daño.
+
+## Monje githzerai = githzerai-monk | Githzerai Monk
+D Asceta que vive en los monasterios del Limbo y mantiene a raya el caos con pura disciplina mental.
+T Innate Spellcasting (Psionics)|Lanzamiento innato de conjuros (psiónica) :: Lanza con Sabiduría y sin componentes. A voluntad: mano de mago (la mano es invisible). Tres veces al día cada uno: caída de pluma, escudo, salto y ver invisibilidad.
+T Psychic Defense|Defensa psíquica :: Sin armadura ni escudo suma su modificador por Sabiduría a la CA (ya está contado).
+* Unarmed Strike 2
+A Unarmed Strike|Ataque sin armas : +4 m5 1d8+2 bludgeoning, 2d8 psychic :: Cuenta como ataque con arma mágica.
+
+## Zerth githzerai = githzerai-zerth | Githzerai Zerth
+D Maestro githzerai que ha llevado la disciplina de su pueblo al límite. Guía a los suyos y pelea con el cuerpo y con la mente.
+T Innate Spellcasting (Psionics)|Lanzamiento innato de conjuros (psiónica) :: Lanza con Sabiduría (CD 14, +6 al golpe con conjuros) y sin componentes. A voluntad: mano de mago (la mano es invisible). Tres veces al día cada uno: caída de pluma, escudo, salto y ver invisibilidad. Una vez al día cada uno: asesino fantasmal y desplazamiento entre planos.
+T Psychic Defense|Defensa psíquica :: Sin armadura ni escudo suma su modificador por Sabiduría a la CA (ya está contado).
+* Unarmed Strike 2
+A Unarmed Strike|Ataque sin armas : +7 m5 2d6+4 bludgeoning, 3d8 psychic :: Cuenta como ataque con arma mágica.
+
+## Líder de manada gnoll = gnoll-pack-lord | Gnoll Pack Lord
+D Gnoll más fuerte que los demás, que dirige a la manada y la empuja a seguir matando.
+!rampage
+* any 2 Glaive/Longbow :: Hace dos ataques, con su guja o con su arco largo, y usa Incitar a la rabia si puede.
+A Glaive|Guja : +5 m10 1d10+3 slashing
+A Longbow|Arco largo : +4 r150/600 1d8+2 piercing
+A Bite|Mordisco : +5 m5 1d4+3 piercing
+N Incite Rampage|Incitar a la rabia (5-6) :: Una criatura con el rasgo Rabia que vea a 30 pies o menos y que pueda oírlo usa su reacción para hacer un ataque cuerpo a cuerpo.
+
+## Gnoll colmillo de Yeenoghu = gnoll-fang-of-yeenoghu | Gnoll Fang of Yeenoghu
+D Gnoll tocado por el señor demoníaco de la matanza. Donde come su manada, las hienas se transforman en nuevos gnolls.
+!rampage
+* Bite 1, Claw 2
+A Bite|Mordisco : +5 m5 1d6+3 piercing & con12 2d6 poison none :: El objetivo debe superar una salvación de Constitución CD 12 o recibirá además 7 (2d6) de daño de veneno.
+A Claw|Garra : +5 m5 1d8+3 slashing
+
+## Jefe goblin = goblin-boss | Goblin Boss
+D El goblin más astuto o el más matón de la banda. Manda a gritos y no duda en usar a los suyos como escudo.
+!nimble
+* Scimitar 2 :: El segundo ataque tiene desventaja.
+A Scimitar|Cimitarra : +4 m5 1d6+2 slashing
+A Javelin|Jabalina : +2 mr5/30/120 1d6 piercing @str
+R Redirect Attack|Redirigir ataque :: Cuando una criatura que ve lo elige como objetivo de un ataque, cambia de lugar con otro goblin a 5 pies o menos, que pasa a ser el objetivo.
+
+## Grell = grell | Grell
+D Cerebro flotante con pico y largos tentáculos, que caza en silencio y se lleva a su presa por el aire.
+* Tentacles 1, Beak 1
+A Tentacles|Tentáculos : +4 m10 1d10+2 piercing :: El objetivo debe superar una salvación de Constitución CD 11 o quedará envenenado y paralizado durante 1 minuto, y puede repetirla al final de cada uno de sus turnos. Además queda agarrado (CD 15 para escapar) y, si es Mediano o más pequeño, apresado. Mientras sujeta a alguien, el grell tiene ventaja contra él, lo arrastra al moverse y no puede usar los tentáculos con otro.
+A Beak|Pico : +4 m5 2d4+2 piercing
+
+## Grick alfa = grick-alpha | Grick Alpha
+D Grick muy viejo y enorme, bien alimentado, que domina a los demás de su guarida.
+T Stone Camouflage|Camuflarse en la piedra :: Tiene ventaja en las pruebas de Destreza (Sigilo) para esconderse en terreno rocoso.
+* Tail 1, Tentacles 1 :: Si acierta con los tentáculos, puede hacer un ataque de pico contra el mismo objetivo.
+A Tail|Cola : +7 m10 2d6+4 bludgeoning
+A Tentacles|Tentáculos : +7 m10 4d8+4 slashing
+A Beak|Pico : +7 m10 2d8+4 piercing
+
+## Capitán hobgoblin = hobgoblin-captain | Hobgoblin Captain
+D Oficial de una legión hobgoblin, duro y ambicioso, que hace pelear mejor a quienes lo rodean.
+T Martial Advantage|Ventaja marcial :: Una vez por turno, al acertar con un arma a una criatura que tenga a 5 pies o menos a un aliado suyo no incapacitado, causa 10 (3d6) de daño adicional.
+* Greatsword 2
+A Greatsword|Espadón : +4 m5 2d6+2 slashing
+A Javelin|Jabalina : +4 mr5/30/120 1d6+2 piercing
+N Leadership|Liderazgo (sr) :: Durante 1 minuto, cuando una criatura no hostil que vea a 30 pies o menos haga una tirada de ataque o una salvación, puede darle un d4 para sumarlo si lo oye y lo entiende. Solo se aprovecha un dado de liderazgo a la vez. Termina si queda incapacitado.
+
+## Señor de la guerra hobgoblin = hobgoblin-warlord | Hobgoblin Warlord
+D General de una legión entera, estratega frío que mide a cada soldado por su utilidad en la batalla.
+T Martial Advantage|Ventaja marcial :: Una vez por turno, al acertar con un arma a una criatura que tenga a 5 pies o menos a un aliado suyo no incapacitado, causa 14 (4d6) de daño adicional.
+* Longsword 2, Shield Bash 1 :: Son tres ataques cuerpo a cuerpo cualesquiera. En su lugar puede hacer dos ataques a distancia con sus jabalinas.
+A Longsword|Espada larga : +9 m5 1d8+3 slashing v1d10+3
+A Shield Bash|Golpe con escudo : +9 m5 1d4+3 bludgeoning :: Si el objetivo es una criatura Grande o más pequeña, debe superar una salvación de Fuerza CD 14 o quedará derribada.
+A Javelin|Jabalina : +9 mr5/30/120 1d6+3 piercing
+N Leadership|Liderazgo (sr) :: Durante 1 minuto, cuando una criatura no hostil que vea a 30 pies o menos haga una tirada de ataque o una salvación, puede darle un d4 para sumarlo si lo oye y lo entiende. Solo se aprovecha un dado de liderazgo a la vez. Termina si queda incapacitado.
+R Parry|Parada :: Suma 3 a su CA contra un ataque cuerpo a cuerpo que iba a acertarle. Tiene que ver al atacante y empuñar un arma cuerpo a cuerpo.
+
+## Hombre chacal = jackalwere | Jackalwere
+D Chacal al que un señor demoníaco dio palabra y forma humana. Engaña a los viajeros para dormirlos y entregarlos a las lamias.
+T Shapechanger|Cambiaformas :: Con una acción toma siempre la misma forma humana de tamaño Mediano, un aspecto híbrido o su forma verdadera de chacal Pequeño. Aparte del tamaño, su perfil no cambia. El equipo no se transforma y al morir recupera su forma verdadera.
+!hearsmell
+!pack
+A Bite (Jackal or Hybrid Form Only)|Mordisco (solo en forma de chacal o híbrida) : +4 m5 1d4+2 piercing
+A Scimitar (Human or Hybrid Form Only)|Cimitarra (solo en forma humana o híbrida) : +4 m5 1d6+2 slashing
+N Sleep Gaze|Mirada somnífera :: Una criatura que vea a 30 pies o menos debe superar una salvación de Sabiduría CD 10 o caerá inconsciente durante 10 minutos o hasta que alguien gaste una acción en despertarla. Quien la supera es inmune a la mirada de este hombre chacal durante 24 horas. No afecta a muertos vivientes ni a quienes no puedan ser hechizados.
+
+## Chamán hombre lagarto = lizardfolk-shaman | Lizardfolk Shaman
+D Guía espiritual de la tribu, que habla con las fuerzas del pantano y puede tomar la forma de un cocodrilo.
+!hold15
+T Spellcasting (Lizardfolk Form Only)|Lanzamiento de conjuros (solo en forma de hombre lagarto) :: Es un lanzador de nivel 5 que usa Sabiduría (CD 12, +4 al golpe con conjuros). Conjuros de druida preparados. Trucos: crear llama, látigo de espinas y saber druídico. Nivel 1 (4 espacios): enmarañar y nube de oscurecimiento. Nivel 2 (3 espacios): calentar metal y crecimiento espinoso. Nivel 3 (2 espacios): conjurar animales (solo reptiles) y crecimiento vegetal.
+* Bite 1, Claws 1 :: Solo en forma de hombre lagarto.
+A Bite|Mordisco : +4 m5 1d6+2 piercing :: En forma de cocodrilo causa 7 (1d10 + 2) de daño perforante y, si el objetivo es Grande o más pequeño, queda agarrado (CD 12 para escapar) y apresado. Mientras lo sujeta no puede morder a otro, y lo suelta si vuelve a su forma verdadera.
+A Claws|Garras : +4 m5 1d4+2 slashing :: Solo en forma de hombre lagarto.
+N Change Shape|Cambiar de forma (sr) :: Se convierte en un cocodrilo durante 1 hora como máximo y puede volver a su forma con una acción adicional. Aparte del tamaño, su perfil no cambia. El equipo no se transforma y al morir recupera su forma verdadera.
+
+## Rey/reina lagarto = lizard-king-queen | Lizard King/Queen
+D Hombre lagarto marcado por el señor demoníaco Sess'inek, más grande, más listo y mucho más cruel que los de su tribu.
+!hold15
+T Skewer|Ensartar :: Una vez por turno, al acertar un ataque cuerpo a cuerpo con su tridente, causa 10 (3d6) de daño adicional y gana esa misma cantidad de puntos de golpe temporales.
+* Bite 1, Trident 1 :: Puede cambiar el tridente por las garras, o hacer dos ataques cuerpo a cuerpo con el tridente.
+A Bite|Mordisco : +5 m5 1d6+3 piercing
+A Claws|Garras : +5 m5 1d4+3 slashing
+A Trident|Tridente : +5 mr5/20/60 1d6+3 piercing v1d8+3
+
+## Horror acorazado = helmed-horror | Helmed Horror
+D Armadura animada con magia muy superior a la común. Razona, elige tácticas y cumple sus órdenes con astucia.
+!mr
+T Spell Immunity|Inmunidad a conjuros :: Es inmune a tres conjuros que eligió quien lo creó. Lo habitual es bola de fuego, calentar metal y relámpago.
+* Longsword 2
+A Longsword|Espada larga : +6 m5 1d8+4 slashing v1d10+4
+
+## Horror ganchudo = hook-horror | Hook Horror
+D Cazador de las cavernas con cabeza de buitre, caparazón de insecto y dos grandes ganchos en lugar de manos. Se orienta y se comunica golpeando la piedra.
+T Echolocation|Ecolocalización :: No puede usar su vista ciega si está ensordecido.
+T Keen Hearing|Oído agudo :: Tiene ventaja en las pruebas de Sabiduría (Percepción) que dependan del oído.
+* Hook 2
+A Hook|Garfio : +6 m10 2d6+4 piercing
+
+## Kenku = kenku | Kenku
+D Humanoide con aspecto de cuervo que perdió el vuelo y la voz propia por una maldición. Habla repitiendo sonidos que ha oído y suele vivir del robo.
+T Ambusher|Emboscador :: En el primer asalto de un combate tiene ventaja en los ataques contra las criaturas a las que haya sorprendido.
+T Mimicry|Imitación :: Repite cualquier sonido que haya oído, incluidas las voces. Quien lo oiga nota el engaño si supera una prueba de Sabiduría (Perspicacia) CD 14.
+A Shortsword|Espada corta : +5 m5 1d6+3 piercing
+A Shortbow|Arco corto : +5 r80/320 1d6+3 piercing
+
+## Kobold alado = winged-kobold | Winged Kobold
+D Kobold nacido con alas, también llamado urd. Prefiere quedarse arriba y soltar piedras sobre los enemigos.
+!sun
+!pack
+A Dagger|Daga : +5 m5 1d4+3 piercing
+A Dropped Rock|Dejar caer roca : +5 r30 1d6+3 bludgeoning :: Solo puede elegir a un objetivo que esté justo debajo de él, así que tiene que estar volando.
+
+## Kuo-toa = kuo-toa | Kuo-toa
+D Hombre pez de la Infraoscuridad, enloquecido por siglos de esclavitud. Adora a dioses que su propia fe termina por hacer reales.
+!amph
+!otherworldly
+!slippery
+!sun
+A Spear|Lanza : +3 mr5/20/60 1d6+1 piercing v1d8+1
+A Bite|Mordisco : +3 m5 1d4+1 piercing
+N Net|Red :: Ataque con arma a distancia: +3 al golpe, distancia 5/15 pies, contra una criatura Grande o más pequeña. Si acierta, el objetivo queda apresado. Alguien a su alcance puede gastar una acción en una prueba de Fuerza CD 10 para liberarlo. También se libera si la red (CA 10) recibe 5 de daño cortante, que la destruye.
+R Sticky Shield|Escudo pegajoso :: Cuando un ataque con arma cuerpo a cuerpo lo falla, puede atrapar el arma con su escudo. El atacante debe superar una salvación de Fuerza CD 11 o el arma se queda pegada. Si no la suelta, está agarrado mientras siga así. El arma no se puede usar, y se despega con una acción y una prueba de Fuerza CD 11.
+
+## Látigo kuo-toa = kuo-toa-whip | Kuo-toa Whip
+D Fanático kuo-toa que mantiene la disciplina religiosa de su pueblo a base de castigos y de fe.
+!amph
+!otherworldly
+!slippery
+!sun
+T Spellcasting|Lanzamiento de conjuros :: Es un lanzador de nivel 2 que usa Sabiduría (CD 12, +4 al golpe con conjuros). Conjuros de clérigo preparados. Trucos: llama sagrada y taumaturgia. Nivel 1 (3 espacios): escudo de fe y perdición.
+* Bite 1, Pincer Staff 1
+A Bite|Mordisco : +4 m5 1d4+2 piercing
+A Pincer Staff|Bastón tenaza : +4 m10 1d6+2 piercing :: Si el objetivo es una criatura Mediana o más pequeña, queda agarrada (CD 14 para escapar). Mientras la sujeta no puede usar el bastón tenaza con otra.
+
+## Arcipreste kuo-toa = kuo-toa-archpriest | Kuo-toa Archpriest
+D Sumo sacerdote kuo-toa, tan poderoso como la fe delirante de su comunidad.
+!amph
+!otherworldly
+!slippery
+!sun
+T Spellcasting|Lanzamiento de conjuros :: Es un lanzador de nivel 10 que usa Sabiduría (CD 14, +6 al golpe con conjuros). Conjuros de clérigo preparados. Trucos: guía, llama sagrada y taumaturgia. Nivel 1 (4 espacios): detectar magia, escudo de fe y santuario. Nivel 2 (3 espacios): arma espiritual e inmovilizar persona. Nivel 3 (3 espacios): don de lenguas y espíritus guardianes. Nivel 4 (3 espacios): adivinación y controlar agua. Nivel 5 (2 espacios): curar heridas en masa y escudriñar.
+* Scepter 2 :: Puede cambiar uno por un ataque sin armas.
+A Scepter|Cetro : +6 m5 1d6+3 bludgeoning, 4d6 lightning
+A Unarmed Strike|Ataque sin armas : +6 m5 1d4+3 bludgeoning
+
+## Aguja marchita = needle-blight | Needle Blight
+D Planta maligna con forma humana encorvada, que dispara agujas de pino capaces de atravesar una armadura.
+A Claws|Garras : +3 m5 2d4+1 piercing
+A Needles|Agujas : +3 r30/60 2d6+1 piercing
+
+## Enredadera marchita = vine-blight | Vine Blight
+D Maraña de lianas con vida y malas intenciones, que espera entre la maleza y arrastra a quien pasa.
+!false :: Mientras no se mueve no se distingue de un montón de enredaderas.
+A Constrict|Constreñir : +4 m10 2d6+2 bludgeoning :: Si el objetivo es Grande o más pequeño, queda agarrado (CD 12 para escapar) y apresado. Mientras lo sujeta no puede constreñir a otro.
+N Entangling Plants|Maraña de plantas (5-6) :: Brotan raíces y lianas en 15 pies a la redonda y duran 1 minuto. La zona es terreno difícil para quien no sea una planta. Al aparecer, cada criatura que elija dentro debe superar una salvación de Fuerza CD 12 o quedará apresada. Con una acción y una prueba de Fuerza CD 12 se puede liberar a alguien.
+
+## Rama marchita = twig-blight | Twig Blight
+D Arbusto seco que anda y araña, nacido de un árbol regado con la sangre de un vampiro.
+!false :: Mientras no se mueve no se distingue de un arbusto muerto.
+A Claws|Garras : +3 m5 1d4+1 piercing
+
+## Mephit de barro = mud-mephit | Mud Mephit
+D Duendecillo elemental de tierra y agua, quejoso y pegajoso.
+T Death Burst|Explotar al morir :: Al morir revienta en barro espeso. Cada criatura Mediana o más pequeña a 5 pies o menos debe superar una salvación de Destreza CD 11 o quedará apresada hasta el final de su próximo turno.
+!false :: Mientras no se mueve no se distingue de un montículo de barro.
+A Fists|Puños : +3 m5 1d6+1 bludgeoning
+N Mud Breath|Aliento de barro (6) :: Escupe barro sobre una criatura a 5 pies o menos. Si es Mediana o más pequeña, debe superar una salvación de Destreza CD 11 o quedará apresada durante 1 minuto. Repite la salvación al final de cada uno de sus turnos.
+
+## Mephit de humo = smoke-mephit | Smoke Mephit
+D Duendecillo elemental de aire y fuego, perezoso y burlón, que siempre deja una estela de humo.
+T Death Burst|Explotar al morir :: Al morir deja una nube de humo de 5 pies de radio que oscurece mucho la zona. Dura 1 minuto o hasta que la disperse el viento.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Una vez al día lanza luces danzantes sin componentes materiales. Usa Carisma.
+A Claws|Garras : +4 m5 1d4+2 slashing
+N Cinder Breath|Aliento de ascuas (6) :: Sopla ceniza ardiente en un cono de 15 pies. Cada criatura en la zona debe superar una salvación de Destreza CD 10 o quedará cegada hasta el final del próximo turno del mephit.
+
+## Brote micónido = myconid-sprout | Myconid Sprout
+D Cría de los hombres hongo, un pueblo pacífico de la Infraoscuridad que se entiende por medio de esporas.
+!distress
+!sunsick
+A Fist|Puño : +1 m5 1d4-1 bludgeoning, 1d4 poison
+N Rapport Spores|Esporas de la comprensión (3/d) :: Suelta esporas en 10 pies a la redonda, que doblan las esquinas. Las criaturas con Inteligencia 2 o más que no sean muertos vivientes, autómatas ni elementales pueden hablar entre sí con la mente a 30 pies o menos, durante 1 hora.
+
+## Micónido adulto = myconid-adult | Myconid Adult
+D Hombre hongo ya crecido, que trabaja y medita con su círculo. Prefiere calmar a un intruso antes que pelear.
+!distress
+!sunsick
+A Fist|Puño : +2 m5 2d4 bludgeoning, 2d4 poison
+N Pacifying Spores|Esporas pacificadoras (3/d) :: Una criatura que vea a 5 pies o menos debe superar una salvación de Constitución CD 11 o quedará aturdida durante 1 minuto. Repite la salvación al final de cada uno de sus turnos.
+N Rapport Spores|Esporas de la comprensión :: Suelta esporas en 20 pies a la redonda, que doblan las esquinas. Las criaturas con Inteligencia 2 o más que no sean muertos vivientes, autómatas ni elementales pueden hablar entre sí con la mente a 30 pies o menos, durante 1 hora.
+
+## Soberano micónido = myconid-sovereign | Myconid Sovereign
+D El mayor de los hombres hongo de su círculo. Cuida de los demás y levanta a los muertos cubriéndolos de esporas.
+!distress
+!sunsick
+* Fist 1 :: Antes de ese ataque usa sus esporas alucinógenas o sus esporas pacificadoras.
+A Fist|Puño : +3 m5 3d4+1 bludgeoning, 3d4 poison
+N Animating Spores|Esporas reanimadoras (3/d) :: Elige el cadáver de un humanoide o de una bestia Grande o más pequeña a 5 pies o menos. En 24 horas se levanta como siervo espora y dura 1d4 + 1 semanas o hasta que lo destruyan. Un mismo cuerpo no se puede reanimar así dos veces.
+N Hallucination Spores|Esporas alucinógenas :: Una criatura que vea a 5 pies o menos debe superar una salvación de Constitución CD 12 o quedará envenenada e incapacitada durante 1 minuto. Repite la salvación al final de cada uno de sus turnos.
+N Pacifying Spores|Esporas pacificadoras :: Una criatura que vea a 5 pies o menos debe superar una salvación de Constitución CD 12 o quedará aturdida durante 1 minuto. Repite la salvación al final de cada uno de sus turnos.
+N Rapport Spores|Esporas de la comprensión :: Suelta esporas en 30 pies a la redonda, que doblan las esquinas. Las criaturas con Inteligencia 2 o más que no sean muertos vivientes, autómatas ni elementales pueden hablar entre sí con la mente a 30 pies o menos, durante 1 hora.
+
+## Siervo espora quaggoth = quaggoth-spore-servant | Quaggoth Spore Servant
+D Cadáver de un quaggoth cubierto de hongos que obedece a los micónidos que lo reanimaron. Está ciego más allá de los 30 pies de su vista ciega.
+* Claw 2
+A Claw|Garra : +5 m5 1d6+3 slashing
+
+## Monodron = monodron | Monodron
+D El modron más simple: una esfera con patas y alas que cumple una sola orden a la vez.
+!axiomatic
+!disintegrate
+A Dagger|Daga : +3 m5 1d4+1 piercing @dex
+A Javelin|Jabalina : +2 mr5/30/120 1d6 piercing @str
+
+## Duodron = duodron | Duodron
+D Modron con forma de bloque que supervisa a los monodrones y puede hacer dos tareas a la vez.
+!axiomatic
+!disintegrate
+* or Fist 2 / Javelin 2
+A Fist|Puño : +2 m5 1d4 bludgeoning
+A Javelin|Jabalina : +3 mr5/30/120 1d6+1 piercing @dex
+
+## Tridron = tridron | Tridron
+D Modron con forma de pirámide invertida que dirige a los de rango inferior en el campo de batalla.
+!axiomatic
+!disintegrate
+* or Fist 3 / Javelin 3
+A Fist|Puño : +3 m5 1d4+1 bludgeoning
+A Javelin|Jabalina : +3 mr5/30/120 1d6+1 piercing
+
+## Cuadron = quadrone | Quadrone
+D Modron con forma de cubo alado que hace de oficial y de arquero, y repara lo que esté fuera de orden.
+!axiomatic
+!disintegrate
+* or Shortbow 4 / Fist 2 :: Hace dos ataques de puño o cuatro con su arco corto.
+A Fist|Puño : +3 m5 1d4+1 bludgeoning
+A Shortbow|Arco corto : +4 r80/320 1d6+2 piercing
+
+## Pentadron = pentadrone | Pentadrone
+D Modron con forma de estrella de cinco brazos, capaz de improvisar cuando algo inesperado amenaza el orden.
+!axiomatic
+!disintegrate
+* Arm 5
+A Arm|Brazo : +4 m5 1d6+2 bludgeoning
+N Paralysis Gas|Gas paralizante (5-6) :: Sopla gas en un cono de 30 pies. Cada criatura en la zona debe superar una salvación de Constitución CD 11 o quedará paralizada durante 1 minuto. Repite la salvación al final de cada uno de sus turnos.
+
+## Mole sombría = umber-hulk | Umber Hulk
+D Mole acorazada que perfora la roca y sale de las paredes para devorar lo que encuentra. Mirarla a los ojos nubla la razón.
+T Confusing Gaze|Mirada desconcertante :: Si una criatura empieza su turno a 30 pies o menos y puede ver sus ojos, la mole, si no está incapacitada, puede obligarla a una salvación de Carisma CD 15. Si falla, no puede reaccionar hasta el comienzo de su próximo turno y tira 1d8. Con 1 a 4 no hace nada. Con 5 o 6 solo se mueve, todo lo que puede y en una dirección al azar. Con 7 u 8 ataca cuerpo a cuerpo a una criatura al azar a su alcance. Quien no esté sorprendido puede apartar la vista para no salvar, y entonces no la ve hasta su próximo turno.
+T Tunneler|Excavadora :: Excava la roca sólida a la mitad de su velocidad de excavar y deja un túnel de 5 pies de ancho y 8 de alto.
+* Claw 2, Mandibles 1
+A Claw|Garra : +8 m5 1d8+5 slashing
+A Mandibles|Mandíbulas : +8 m5 2d8+5 slashing
+
+## Naga ósea = bone-naga | Bone Naga
+D Esqueleto de una naga, reanimado por los yuan-ti para que no pudiera renacer. Conserva parte de su magia.
+T Spellcasting|Lanzamiento de conjuros :: Es una lanzadora de nivel 5 (CD 12, +4 al golpe con conjuros) y solo necesita componentes verbales. Si fue una naga guardiana usa Sabiduría y conjuros de clérigo. Trucos: llama sagrada, reparar y taumaturgia. Nivel 1 (4 espacios): escudo de fe y orden imperiosa. Nivel 2 (3 espacios): calmar emociones e inmovilizar persona. Nivel 3 (2 espacios): imponer maldición. Si fue una naga espiritual usa Inteligencia y conjuros de mago. Trucos: ilusión menor, mano de mago y rayo de escarcha. Nivel 1 (4 espacios): dormir y hechizar persona. Nivel 2 (3 espacios): detectar pensamientos e inmovilizar persona. Nivel 3 (2 espacios): relámpago.
+A Bite|Mordisco : +5 m10 2d6+3 piercing, 3d6 poison
+
+## Nótico = nothic | Nothic
+D Lo que queda de un mago que buscó secretos prohibidos: un cuerpo encorvado con un solo ojo enorme que ve lo oculto.
+!keensight
+* Claw 2
+A Claw|Garra : +4 m5 1d6+3 slashing @str
+S Rotting Gaze|Mirada putrescente : con12 one30 3d6 necrotic none
+N Weird Insight|Intuición sobrecogedora :: Elige a una criatura que vea a 30 pies o menos y enfrenta su Sabiduría (Perspicacia) al Carisma (Engaño) del objetivo. Si gana, descubre por magia un dato o un secreto suyo. Quien no pueda ser hechizado gana sin tirar.
+
+## Semiogro = half-ogre | Half-Ogre
+D Hijo de un ogro y de un humanoide, enorme y bruto, que suele terminar de matón o de soldado.
+A Battleaxe|Hacha de guerra : +5 m5 2d8+3 slashing v2d10+3
+A Javelin|Jabalina : +5 mr5/30/120 2d6+3 piercing
+
+## Caudillo orco = orc-war-chief | Orc War Chief
+D El orco más fuerte y temido de la tribu. Su dios le da furia extra y su grito lanza a los demás a la carga.
+!aggressive
+T Gruumsh's Fury|Furia de Gruumsh :: Causa 4 (1d8) de daño adicional al acertar con un arma (ya está contado en sus ataques).
+* or Greataxe 2 / Spear 2
+A Greataxe|Hacha a dos manos : +6 m5 1d12+4 slashing, 1d8 slashing
+A Spear|Lanza : +6 mr5/20/60 1d6+4 piercing, 1d8 piercing :: Si la usa a dos manos cuerpo a cuerpo, causa en total 13 (2d8 + 4) de daño perforante.
+N Battle Cry|Grito de guerra (1/d) :: Las criaturas que elija a 30 pies o menos, que puedan oírlo y que no estén ya bajo un grito igual tienen ventaja en las tiradas de ataque hasta el comienzo de su próximo turno. Después puede hacer un ataque con su acción adicional.
+
+## Orog = orog | Orog
+D Orco tocado por la diosa Luthic, más listo y mejor armado, que sirve de tropa de choque.
+!aggressive
+* Greataxe 2
+A Greataxe|Hacha a dos manos : +6 m5 1d12+4 slashing
+A Javelin|Jabalina : +6 mr5/30/120 1d6+4 piercing
+
+## Orco ojo de Gruumsh = orc-eye-of-gruumsh | Orc Eye of Gruumsh
+D Orco que se arrancó un ojo en honor a su dios. Interpreta presagios y acompaña a la tribu en la guerra.
+!aggressive
+T Gruumsh's Fury|Furia de Gruumsh :: Causa 4 (1d8) de daño adicional al acertar con un arma (ya está contado en su ataque).
+T Spellcasting|Lanzamiento de conjuros :: Es un lanzador de nivel 3 que usa Sabiduría (CD 11, +3 al golpe con conjuros). Conjuros de clérigo preparados. Trucos: guía, resistencia y taumaturgia. Nivel 1 (4 espacios): bendición y orden imperiosa. Nivel 2 (2 espacios): arma espiritual (lanza) y augurio.
+A Spear|Lanza : +5 mr5/20/60 1d6+3 piercing, 1d8 piercing :: Si la usa a dos manos cuerpo a cuerpo, causa en total 12 (2d8 + 3) de daño perforante.
+
+## Jefe osgo = bugbear-chief | Bugbear Chief
+D El más grande y peor humorado de la cuadrilla de osgos, que manda a golpes y reparte el botín a su gusto.
+T Brute|Bruto :: Sus armas cuerpo a cuerpo causan un dado de daño más (ya está contado en sus ataques).
+T Heart of Hruggek|Corazón de Hruggek :: Tiene ventaja en las salvaciones para no ser asustado, aturdido, dormido, envenenado, hechizado ni paralizado.
+T Surprise Attack|Ataque por sorpresa :: Si sorprende a una criatura y le acierta en el primer asalto del combate, causa 7 (2d6) de daño adicional.
+* Morningstar 2
+A Morningstar|Lucero del alba : +5 m5 2d8+3 piercing
+A Javelin|Jabalina : +5 mr5/30/120 2d6+3 piercing R1d6+3 :: Lanzada causa 6 (1d6 + 3) de daño perforante.
+
+## Peryton = peryton | Peryton
+D Bestia con cabeza de ciervo, cuerpo de ave y sombra humana. Arranca corazones porque los necesita para reproducirse.
+T Dive Attack|Ataque en picado :: Si vuela y baja en picado al menos 30 pies en línea recta hacia un objetivo, el ataque con arma cuerpo a cuerpo que acierte a continuación causa 9 (2d8) de daño adicional.
+!flyby
+!sightsmell
+* Gore 1, Talons 1
+A Gore|Cornada : +5 m5 1d8+3 piercing
+A Talons|Garras : +5 m5 2d4+3 piercing
+
+## Pixie = pixie | Pixie
+D Hada diminuta con alas de libélula, tímida y curiosa, que se hace invisible para mirar a los extraños sin que la vean.
+!mr
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 12) y solo necesita su polvo de pixie como componente. A voluntad: saber druídico. Una vez al día cada uno: confusión, detectar el bien y el mal, detectar pensamientos, disipar magia, dormir, enmarañar, fuerza fantasmal, luces danzantes, polimorfar y volar.
+N Superior Invisibility|Invisibilidad superior :: Se vuelve invisible, junto con lo que lleve, mientras mantenga la concentración.
+
+## Quaggoth = quaggoth | Quaggoth
+D Humanoide parecido a un oso blanco, salvaje y esclavizado a menudo por los drow. Cuanto más herido está, más peligroso es.
+T Wounded Fury|Furioso si está herido :: Con 10 puntos de golpe o menos tiene ventaja en las tiradas de ataque y causa 7 (2d6) de daño adicional cuando acierta cuerpo a cuerpo.
+* Claw 2
+A Claw|Garra : +5 m5 1d6+3 slashing
+
+## Redivivo = revenant | Revenant
+D Alma de alguien asesinado que vuelve en un cadáver para vengarse. No descansa hasta matar a su asesino o hasta que se le acaba el tiempo.
+RG 10 :: Recupera 10 puntos de golpe al empezar su turno, salvo que haya recibido daño de fuego o radiante desde su turno anterior. Su cuerpo solo se destruye si empieza el turno con 0 puntos de golpe y no se regenera.
+T Rejuvenation|Rejuvenecimiento :: Si destruyen su cuerpo, el alma busca otro cadáver del mismo plano y 24 horas después se levanta en él con todos sus puntos de golpe. Mientras no tiene cuerpo, un conjuro de deseo puede enviarla al más allá para siempre.
+!turnimm
+T Vengeful Tracker|Rastreador vengativo :: Sabe a qué distancia y en qué dirección está la criatura de la que busca vengarse, aunque esté en otro plano, y nota si muere.
+* Fist 2
+A Fist|Puño : +7 m5 2d6+4 bludgeoning :: Contra alguien de quien juró vengarse causa 14 (4d6) de daño contundente adicional. En lugar de hacer daño puede agarrar a un objetivo Grande o más pequeño (CD 14 para escapar).
+N Vengeful Glare|Mirada vengativa :: Una criatura que vea a 30 pies o menos y de la que haya jurado vengarse debe superar una salvación de Sabiduría CD 15 o quedará paralizada hasta que el redivivo la dañe o hasta el final del próximo turno de este. Después estará asustada durante 1 minuto. Repite la salvación al final de cada uno de sus turnos, con desventaja si ve al redivivo.
+
+## Remorhaz joven = young-remorhaz | Young Remorhaz
+D Cría de un ciempiés gigante de las tierras heladas, cuyo cuerpo arde por dentro y derrite la nieve a su paso.
+T Heated Body|Cuerpo abrasador :: Quien lo toca o le acierta cuerpo a cuerpo desde 5 pies o menos recibe 7 (2d6) de daño de fuego.
+A Bite|Mordisco : +6 m5 3d10+4 piercing, 2d6 fire
+
+## Sacerdotisa sahuagin = sahuagin-priestess | Sahuagin Priestess
+D Servidora del dios tiburón Sekolah, que guía la fe de los sahuagin y decide sus sacrificios.
+!bloodfrenzy
+!limamph
+!shark
+T Spellcasting|Lanzamiento de conjuros :: Es una lanzadora de nivel 6 que usa Sabiduría (CD 12, +4 al golpe con conjuros). Conjuros de clérigo preparados. Trucos: guía y taumaturgia. Nivel 1 (4 espacios): bendición, detectar magia y saeta guía. Nivel 2 (3 espacios): arma espiritual (tridente) e inmovilizar persona. Nivel 3 (3 espacios): don de lenguas y palabra de curación en masa.
+* Bite 1, Claws 1
+A Bite|Mordisco : +3 m5 1d4+1 piercing
+A Claws|Garras : +3 m5 1d4+1 slashing
+
+## Barón sahuagin = sahuagin-baron | Sahuagin Baron
+D Señor de un territorio submarino, el doble de grande que los demás y a veces con cuatro brazos. Manda mientras nadie logre matarlo.
+!bloodfrenzy
+!limamph
+!shark
+* Bite 1, Claws 2 :: Puede cambiar las garras por su tridente.
+A Bite|Mordisco : +7 m5 2d4+4 piercing
+A Claws|Garras : +7 m5 2d6+4 slashing
+A Trident|Tridente : +7 mr5/20/60 2d6+4 piercing v2d8+4
+
+## Semiliche = demilich | Demilich
+D Cráneo de un liche que dejó de alimentarse de almas. Duerme entre polvo y joyas, y al despertar su aullido mata a quien lo oye.
+G legact 3
+G legres 3
+T Avoidance|Evitar :: Cuando un efecto le permite salvar para recibir la mitad del daño, no recibe nada si supera la salvación y solo la mitad si la falla.
+!turnimm
+N Howl|Aullido (5-6) :: Cada criatura a 30 pies o menos que lo oiga debe hacer una salvación de Constitución CD 15. Quien falla baja a 0 puntos de golpe. Quien la supera queda asustado hasta el final de su próximo turno.
+S Life Drain|Consumir vida : con19 one10 6d6 necrotic none :: Elige hasta tres criaturas que vea a 10 pies o menos. Recupera tantos puntos de golpe como el daño total causado.
+L Flight|Volar :: Vuela hasta la mitad de su velocidad de vuelo.
+L Cloud of Dust|Nube de polvo :: Levanta un remolino con su polvo. Cada criatura a 10 pies o menos, aunque esté tras una esquina, debe superar una salvación de Constitución CD 15 o quedará cegada hasta el final del próximo turno del semiliche. Quien la supera es inmune hasta el final de ese turno.
+L Energy Drain|Drenar energía (2) :: Cada criatura a 30 pies o menos debe superar una salvación de Constitución CD 15 o sus puntos de golpe máximos bajan 10 (3d6). Muere si llegan a 0. Se recuperan con restablecimiento mayor o magia parecida.
+L Vile Curse|Maldición infame (3) :: Una criatura que vea a 30 pies o menos debe superar una salvación de Sabiduría CD 15 o quedará maldita, con desventaja en las tiradas de ataque y en las salvaciones. Repite la salvación al final de cada uno de sus turnos.
+
+## Slaad rojo = red-slaad | Red Slaad
+D Sapo gigantesco nacido del caos del Limbo. Con sus garras deja huevos bajo la piel de sus víctimas.
+!mr
+RG 10 :: Recupera 10 puntos de golpe al empezar su turno si le queda al menos 1.
+* Bite 1, Claw 2
+A Bite|Mordisco : +6 m5 2d4+3 piercing
+A Claw|Garra : +6 m5 1d8+3 slashing :: Si el objetivo es un humanoide, debe superar una salvación de Constitución CD 14 o quedará infectado con un huevo de slaad. Solo puede llevar uno. A los tres meses el huevo se convierte en renacuajo. Durante las 24 horas anteriores al nacimiento, el huésped tiene la velocidad a la mitad y desventaja en ataques, pruebas y salvaciones. Después la cría se abre paso y lo mata en 1 asalto. Curar la enfermedad antes destruye el huevo.
+
+## Renacuajo slaad = slaad-tadpole | Slaad Tadpole
+D Cría que nace del pecho de un huésped. En unas horas se convierte en un slaad adulto.
+!mr
+A Bite|Mordisco : +4 m5 1d4+2 piercing @str
+
+## Slaad azul = blue-slaad | Blue Slaad
+D Slaad enorme con garfios de hueso en las manos, que transmite una plaga capaz de convertir a sus víctimas en slaads.
+!mr
+RG 10 :: Recupera 10 puntos de golpe al empezar su turno si le queda al menos 1.
+* Bite 1, Claw 2
+A Bite|Mordisco : +8 m5 2d6+5 piercing @dex
+A Claw|Garra : +8 m5 2d6+5 slashing @dex :: Si el objetivo es un humanoide, debe superar una salvación de Constitución CD 15 o contraerá la plaga del caos. Mientras la tenga no recupera puntos de golpe, y su máximo baja 10 (3d6) cada 24 horas. Si llega a 0 se transforma en un slaad rojo, o en uno verde si podía lanzar conjuros de nivel 3 o más. Solo un deseo revierte ese cambio.
+
+## Slaad verde = green-slaad | Green Slaad
+D Slaad inteligente que domina la magia y se mueve entre la gente con forma humana mientras prepara su siguiente transformación.
+!slaadshape
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 12) sin componentes materiales. A voluntad: detectar magia, detectar pensamientos y mano de mago. Dos veces al día cada uno: invisibilidad (solo él mismo) y terror. Una vez al día: bola de fuego.
+!mr
+RG 10 :: Recupera 10 puntos de golpe al empezar su turno si le queda al menos 1.
+* Bite 1, Claw 2 :: Puede cambiar las garras por su bastón. En lugar de todo esto puede usar dos veces Arrojar llama.
+A Bite|Mordisco : +7 m5 2d6+4 piercing :: Solo en forma de slaad.
+A Claw|Garra : +7 m5 1d6+4 slashing :: Solo en forma de slaad.
+A Staff|Bastón : +7 m5 2d6+4 bludgeoning
+A Hurl Flame|Arrojar llama : +4 r60 3d6 fire @cha spell :: Prende los objetos inflamables que nadie lleve encima.
+
+## Slaad gris = gray-slaad | Gray Slaad
+D Slaad verde que completó un largo ritual. Sirve a los slaads de la muerte y recorre el multiverso con forma humana.
+!slaadshape
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 14) sin componentes materiales. A voluntad: detectar magia, detectar pensamientos, imagen mayor, invisibilidad (solo él mismo) y mano de mago. Dos veces al día cada uno: bola de fuego, don de lenguas, terror y volar. Una vez al día: desplazamiento entre planos (solo él mismo).
+!mr
+!mw
+RG 10 :: Recupera 10 puntos de golpe al empezar su turno si le queda al menos 1.
+* Bite 1, Claw 2 :: Puede cambiar las garras por su espadón.
+A Bite|Mordisco : +7 m5 1d6+3 piercing :: Solo en forma de slaad.
+A Claw|Garra : +7 m5 1d10+3 slashing :: Solo en forma de slaad.
+A Greatsword|Espadón : +7 m5 2d6+3 slashing
+
+## Slaad de la muerte = death-slaad | Death Slaad
+D Slaad corrompido por la energía del Plano Negativo. Disfruta causando daño y organiza ataques para multiplicar a su especie.
+!slaadshape
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 15, +7 al golpe con conjuros) sin componentes materiales. A voluntad: detectar magia, detectar pensamientos, imagen mayor, invisibilidad (solo él mismo) y mano de mago. Dos veces al día cada uno: bola de fuego, don de lenguas, terror y volar. Una vez al día cada uno: desplazamiento entre planos y nube aniquiladora.
+!mr
+!mw
+RG 10 :: Recupera 10 puntos de golpe al empezar su turno si le queda al menos 1.
+* Bite 1, Claw 2 :: Puede cambiar las garras por su espadón.
+A Bite|Mordisco : +9 m5 1d8+5 piercing, 2d6 necrotic :: Solo en forma de slaad.
+A Claw|Garra : +9 m5 1d10+5 slashing, 2d6 necrotic :: Solo en forma de slaad.
+A Greatsword|Espadón : +9 m5 2d6+5 slashing, 2d6 necrotic
+
+## Thri-kreen = thri-kreen | Thri-kreen
+D Hombre insecto de cuatro brazos que recorre desiertos y sabanas. No duerme y ve a los demás sobre todo como aliados o como comida.
+T Chameleon Carapace|Caparazón camaleónico :: Cambia el color y la textura de su caparazón para imitar el entorno, y por eso tiene ventaja en las pruebas de Destreza (Sigilo) para esconderse.
+T Standing Leap|Saltar sin carrera :: Salta hasta 30 pies de largo y 15 de alto, tome o no carrera.
+* Bite 1, Claws 1
+A Bite|Mordisco : +3 m5 1d6+1 piercing :: El objetivo debe superar una salvación de Constitución CD 11 o quedará envenenado durante 1 minuto. Si falla por 5 o más, también queda paralizado mientras dure el veneno. Repite la salvación al final de cada uno de sus turnos.
+A Claws|Garras : +3 m5 2d4+1 slashing
+
+## Yeti = yeti | Yeti
+D Cazador de las cumbres nevadas, de pelaje blanco y ojos helados. Su aullido se confunde con el viento.
+!fearfire
+!smell
+!snow
+* Claw 2 :: También puede usar su Mirada escalofriante.
+A Claw|Garra : +6 m5 1d6+4 slashing, 1d6 cold
+S Chilling Gaze|Mirada escalofriante : con13 one30 3d6 cold none :: El objetivo tiene que poder ver al yeti. Si falla queda además paralizado durante 1 minuto, salvo que sea inmune al frío, y repite la salvación al final de cada uno de sus turnos. Quien la supera o se libra es inmune durante 1 hora a la mirada de todos los yetis, menos la de los abominables.
+
+## Yeti abominable = abominable-yeti | Abominable Yeti
+D Yeti tres veces más alto que una persona, solitario y feroz, que congela a su presa con la mirada y con el aliento.
+!fearfire
+!smell
+!snow
+* Claw 2 :: También puede usar su Mirada escalofriante.
+A Claw|Garra : +11 m5 2d6+7 slashing, 2d6 cold
+S Chilling Gaze|Mirada escalofriante : con18 one30 6d6 cold none :: El objetivo tiene que poder ver al yeti. Si falla queda además paralizado durante 1 minuto, salvo que sea inmune al frío, y repite la salvación al final de cada uno de sus turnos. Quien la supera o se libra es inmune a la mirada de este yeti durante 1 hora.
+S Cold Breath|Aliento gélido (6) : con18 cone30 10d8 cold half
+
+## Abominación yuan-ti = yuan-ti-abomination | Yuan-ti Abomination
+D Serpiente enorme con torso y brazos humanos, la casta más alta de los yuan-ti y la más cercana a sus dioses.
+T Shapechanger|Cambiaformas :: Con una acción se convierte en una serpiente Grande o vuelve a su forma verdadera. Su perfil no cambia, el equipo no se transforma y al morir conserva la forma que tenga.
+T Innate Spellcasting (Abomination Form Only)|Lanzamiento innato de conjuros (solo en forma de abominación) :: Lanza con Carisma (CD 15) sin componentes materiales. A voluntad: encantar animal (solo serpientes). Tres veces al día: sugestión. Una vez al día: terror.
+!mr
+* Bite 1, Constrict 1, Scimitar 1 :: Solo en forma de abominación. Son tres ataques cuerpo a cuerpo con un mordisco y un constreñir como máximo. En su lugar puede hacer dos ataques a distancia.
+A Bite|Mordisco : +7 m5 1d6+4 piercing, 3d6 poison
+A Constrict|Constreñir : +7 m10 2d6+4 bludgeoning :: El objetivo queda agarrado (CD 14 para escapar) y apresado. Mientras lo sujeta no puede constreñir a otro.
+A Scimitar|Cimitarra : +7 m5 2d6+4 slashing :: Solo en forma de abominación.
+A Longbow|Arco largo : +6 r150/600 2d8+3 piercing, 3d6 poison :: Solo en forma de abominación.
+
+## Corrupto yuan-ti = yuan-ti-malison | Yuan-ti Malison
+D Mezcla de humano y serpiente, la casta media de los yuan-ti. Hace de sacerdote, de guerrero y de agente del templo.
+T Shapechanger|Cambiaformas :: Con una acción se convierte en una serpiente Mediana o vuelve a su forma verdadera. Su perfil no cambia, el equipo no se transforma y al morir conserva la forma que tenga.
+T Innate Spellcasting (Yuan-ti Form Only)|Lanzamiento innato de conjuros (solo en forma de yuan-ti) :: Lanza con Carisma (CD 13) sin componentes materiales. A voluntad: encantar animal (solo serpientes). Tres veces al día: sugestión.
+!mr
+T Malison Type|Tipo de corrupción :: Hay tres tipos. El 1 tiene cuerpo humano y cabeza de serpiente. El 2 tiene serpientes en lugar de brazos, solo cuenta con el mordisco y lo usa dos veces. El 3 tiene cola de serpiente en lugar de piernas y además puede constreñir.
+* Bite 1, Scimitar 1 :: Es el ataque del tipo 1, solo en forma de yuan-ti. En su lugar puede hacer dos ataques a distancia o dos con la cimitarra. El tipo 2 muerde dos veces. El tipo 3 usa la cimitarra y puede cambiar un ataque por constreñir.
+A Bite|Mordisco : +5 m5 1d4+3 piercing, 2d6 poison :: El tipo 3 solo muerde en forma de serpiente.
+A Scimitar|Cimitarra : +5 m5 1d6+3 slashing :: Tipos 1 y 3, solo en forma de yuan-ti.
+A Longbow|Arco largo : +4 r150/600 1d8+2 piercing, 2d6 poison :: Tipos 1 y 3, solo en forma de yuan-ti. Las flechas del tipo 3 no llevan veneno.
+A Constrict|Constreñir : +5 m5 2d6+3 bludgeoning :: Solo el tipo 3. El objetivo queda agarrado (CD 13 para escapar) y apresado. Mientras lo sujeta no puede constreñir a otro.
+
+## Yuan-ti purasangre = yuan-ti-pureblood | Yuan-ti Pureblood
+D El yuan-ti de aspecto más humano, que se infiltra entre la gente como espía con algún rasgo de serpiente bien escondido.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 12) sin componentes materiales. A voluntad: encantar animal (solo serpientes). Tres veces al día cada uno: rociada venenosa y sugestión.
+!mr
+* Scimitar 2
+A Scimitar|Cimitarra : +3 m5 1d6+1 slashing
+A Shortbow|Arco corto : +3 r80/320 1d6+1 piercing, 2d6 poison
+
+## Arcanaloth = arcanaloth | Arcanaloth
+D Yugoloth con cabeza de chacal que redacta contratos, guarda secretos y negocia los servicios de los suyos.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 15) sin componentes materiales. A voluntad: alterar el propio aspecto, calentar metal, invisibilidad (solo él mismo) y proyectil mágico.
+!mr
+!mw
+T Spellcasting|Lanzamiento de conjuros :: Es un lanzador de nivel 16 que usa Inteligencia (CD 17, +9 al golpe con conjuros). Conjuros de mago preparados. Trucos: descarga de fuego, ilusión menor, mano de mago y prestidigitación. Nivel 1 (4 espacios): detectar magia, disco flotante de Tenser, escudo e identificar. Nivel 2 (3 espacios): detectar pensamientos, fuerza fantasmal, imagen múltiple y sugestión. Nivel 3 (3 espacios): bola de fuego, contrahechizo y terror. Nivel 4 (3 espacios): destierro y puerta dimensional. Nivel 5 (2 espacios): contactar con otro plano e inmovilizar monstruo. Nivel 6 (1 espacio): relámpago en cadena. Nivel 7 (1 espacio): dedo de la muerte. Nivel 8 (1 espacio): mente en blanco.
+A Claws|Garras : +7 m5 2d4+3 slashing & con14 3d6 poison half :: El objetivo hace una salvación de Constitución CD 14. Si falla recibe 10 (3d6) de daño de veneno, y la mitad si la supera.
+!teleport
+
+## Mezzoloth = mezzoloth | Mezzoloth
+D Yugoloth con aspecto de insecto, la infantería mercenaria de los Planos Inferiores. Pelea por quien pague mejor.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 11) sin componentes materiales. Dos veces al día cada uno: disipar magia y oscuridad. Una vez al día: nube aniquiladora.
+!mr
+!mw
+* Claws 1, Trident 1
+A Claws|Garras : +7 m5 2d4+4 slashing
+A Trident|Tridente : +7 mr5/20/60 1d6+4 piercing v1d8+4
+!teleport
+
+## Nycaloth = nycaloth | Nycaloth
+D Yugoloth alado con aspecto de gárgola, tropa de élite que ataca, desaparece y vuelve a golpear.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma sin componentes materiales. A voluntad: detectar magia, disipar magia, imagen múltiple, invisibilidad (solo él mismo) y oscuridad.
+!mr
+!mw
+* Greataxe 2 :: Pueden ser dos ataques cuerpo a cuerpo cualesquiera, o uno solo y teletransportarse antes o después.
+A Claw|Garra : +9 m5 2d6+5 slashing :: Si el objetivo es una criatura, debe superar una salvación de Constitución CD 16 o sufrirá una herida infernal que le causa 5 (2d4) de daño cortante al empezar cada uno de sus turnos. Cada nuevo acierto suma otros 5 (2d4). La herida se cierra con curación mágica o con una acción y una prueba de Sabiduría (Medicina) CD 13.
+A Greataxe|Hacha a dos manos : +9 m5 2d12+5 slashing
+!teleport
+
+## Ultroloth = ultroloth | Ultroloth
+D General de los yugoloths, de piel gris y rostro liso con dos ojos ovalados que brillan. Dirige ejércitos sin tomar partido.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 17) sin componentes materiales. A voluntad: alterar el propio aspecto, clarividencia, detectar magia, detectar pensamientos, disipar magia, invisibilidad (solo él mismo), oscuridad y sugestión. Tres veces al día cada uno: muro de fuego, puerta dimensional y terror. Una vez al día cada uno: sugestión en masa y tormenta de fuego.
+!mr
+!mw
+* Longsword 3 :: También puede usar su Mirada hipnótica.
+A Longsword|Espada larga : +8 m5 1d8+3 slashing v1d10+3
+N Hypnotic Gaze|Mirada hipnótica :: Elige a una criatura a 30 pies o menos que vea y que pueda verlo. Debe superar una salvación de Sabiduría CD 17 o quedará hechizada y aturdida hasta el final del próximo turno del ultroloth. Quien la supera o se libra es inmune durante 24 horas.
+!teleport
+
+## Contemplador zombi = beholder-zombie | Beholder Zombie
+D Cadáver flotante de un contemplador que todavía dispara algunos de sus rayos sin saber por qué.
+T Undead Fortitude|Fortaleza de muerto viviente =undead_fortitude :: Si un daño lo deja en 0 puntos de golpe, hace una salvación de Constitución con CD 5 más el daño recibido y, si la supera, se queda con 1. No funciona contra daño radiante ni contra un crítico.
+S Eye Ray|Rayo ocular : dex14 one60 10d8 force none :: Dispara un rayo al azar contra un objetivo que vea a 60 pies o menos. Tira 1d4. Todas las salvaciones tienen CD 14. 1, paralizador: Constitución o paralizado 1 minuto. 2, aterrador: Sabiduría o asustado 1 minuto. Estos dos permiten repetir la salvación al final de cada turno. 3, debilitador: Constitución, 36 (8d8) de daño necrótico o la mitad. 4, desintegrador: Destreza o 45 (10d8) de daño de fuerza, y polvo si llega a 0. En el combate automático se resuelve el desintegrador.
+A Bite|Mordisco : +3 m5 4d6 piercing @str
+
+## Flumph = flumph | Flumph
+D Medusa flotante de la Infraoscuridad, sabia y bondadosa, que capta los pensamientos ajenos y avisa a la gente buena de los planes malvados.
+T Advanced Telepathy|Telepatía avanzada :: Percibe cualquier conversación telepática a 60 pies o menos y no puede ser sorprendido por criaturas con telepatía.
+T Prone Deficiency|Vulnerable a ser derribado :: Si lo derriban, tira un dado. Con un número impar cae boca arriba y queda incapacitado. Al final de cada uno de sus turnos hace una salvación de Destreza CD 10 para darse la vuelta.
+T Telepathic Shroud|Velo telepático :: Es inmune a los efectos que detectan sus emociones o leen su mente y a todos los conjuros de adivinación.
+A Tendrils|Zarcillos : +4 m5 1d4+2 piercing, 1d4 acid :: Al final de cada uno de sus turnos, el objetivo hace una salvación de Constitución CD 10. Si falla recibe 2 (1d4) de daño de ácido, y si la supera deja de sufrirlo. También termina con restablecimiento menor.
+N Stench Spray|Rociada apestosa (1/d) :: Cada criatura en un cono de 15 pies debe superar una salvación de Destreza CD 10 o quedará cubierta de un líquido hediondo durante 1d4 horas. Mientras dure está envenenada, y también quien se acerque a 5 pies o menos. Se quita con un baño de agua, alcohol o vinagre durante un descanso corto.
+
+## Perforador = piercer | Piercer
+D Larva de caverna con caparazón de piedra. Se cuelga del techo como una estalactita y se deja caer sobre quien pasa.
+!false :: Mientras está quieto en el techo no se distingue de una estalactita.
+!spider
+A Drop|Caer : +3 m5 1d6 piercing :: Solo contra una criatura que esté justo debajo. Causa 3 (1d6) de daño perforante por cada 10 pies que haya caído, hasta 21 (6d6). Si falla, el perforador recibe la mitad del daño normal por esa caída. El combate automático cuenta una caída de 10 pies.
+
+## Espora de gas = gas-spore | Gas Spore
+D Hongo flotante que parece un contemplador. Si alguien lo revienta, suelta esporas que matan en pocas horas.
+T Death Burst|Explotar al morir :: Estalla al llegar a 0 puntos de golpe. Cada criatura a 20 pies o menos debe superar una salvación de Constitución CD 15 o recibirá 10 (3d6) de daño de veneno y enfermará, salvo que sea inmune al estado envenenado. La enfermedad mata en 1d12 más el modificador por Constitución horas, y durante la segunda mitad de ese tiempo la víctima está envenenada. Si muere, brotan de ella 2d4 esporas de gas Diminutas que crecen en 7 días.
+T Eerie Resemblance|Parecido increíble :: Parece un contemplador. Quien la vea descubre qué es con una prueba de Inteligencia (Naturaleza) CD 15.
+A Touch|Toque : +0 m5 =1 poison :: La criatura debe superar una salvación de Constitución CD 10 o contraerá la enfermedad de Explotar al morir.
+
+## Serpiente de fuego = fire-snake | Fire Snake
+D Cría de salamandra con forma de serpiente envuelta en llamas. Su cuerpo quema a quien se acerca.
+T Heated Body|Cuerpo abrasador :: Quien la toca o le acierta cuerpo a cuerpo desde 5 pies o menos recibe 3 (1d6) de daño de fuego.
+* Bite 1, Tail 1
+A Bite|Mordisco : +3 m5 1d4+1 piercing, 1d6 fire
+A Tail|Cola : +3 m5 1d4+1 bludgeoning, 1d6 fire
+
+## Troglodita = troglodyte | Troglodyte
+D Humanoide reptiliano y primitivo de las cavernas, siempre en guerra y siempre hambriento, con un olor insoportable.
+T Chameleon Skin|Piel camaleónica :: Tiene ventaja en las pruebas de Destreza (Sigilo) para esconderse.
+T Stench|Hedor :: Cada criatura que no sea troglodita y empiece su turno a 5 pies o menos debe superar una salvación de Constitución CD 12 o estará envenenada hasta el comienzo de su próximo turno. Quien la supera es inmune al hedor de todos los trogloditas durante 1 hora.
+!sun
+* Bite 1, Claw 2
+A Bite|Mordisco : +4 m5 1d4+2 piercing
+A Claw|Garra : +4 m5 1d4+2 slashing
+
+## Dragón sombrío rojo joven = young-red-shadow-dragon | Young Red Shadow Dragon
+D Dragón rojo transformado por el Plano de las Sombras. Odia la luz, se esconde en la penumbra y exhala oscuridad que mata.
+T Living Shadow|Sombra viviente :: Con luz tenue o en la oscuridad tiene resistencia a todo el daño que no sea de fuerza, psíquico o radiante.
+!shadowstealth
+!sun
+* Bite 1, Claw 2
+A Bite|Mordisco : +10 m10 2d10+6 piercing, 1d6 necrotic
+A Claw|Garra : +10 m5 2d6+6 slashing
+S Shadow Breath|Aliento de sombras (5-6) : dex18 cone30 16d6 necrotic half :: Un humanoide que llegue a 0 puntos de golpe por este daño muere. De su cuerpo surge una sombra muerta viviente a las órdenes del dragón, que actúa justo después de él.

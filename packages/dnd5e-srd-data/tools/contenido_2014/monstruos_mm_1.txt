@@ -1,0 +1,282 @@
+## Aarakocra = aarakocra | Aarakocra
+D Pueblo alado con cabeza y plumaje de ave que vigila los cielos y combate a los elementales de la tierra. Pelea desde el aire, con lanzamientos y picados.
+T Dive Attack|Ataque en picado :: Si vuela y baja en picado al menos 30 pies en línea recta hacia un objetivo, el ataque con arma cuerpo a cuerpo que acierte a continuación causa 3 (1d6) de daño adicional.
+A Talon|Garra : +4 m5 1d4+2 slashing
+A Javelin|Jabalina : +4 mr5/30/120 1d6+2 piercing
+
+## Azotamentes = mind-flayer | Mind Flayer
+D También llamado ilícido. Es un tirano de la Infraoscuridad con cabeza de pulpo que domina mentes ajenas y se alimenta de cerebros. Suele aturdir a un grupo con su descarga y después sujetar a una sola presa.
+!mr
+T Innate Spellcasting (Psionics)|Lanzamiento innato de conjuros (psiónica) :: Lanza con Inteligencia (CD 15) y no necesita componentes. A voluntad: detectar pensamientos y levitar. Una vez al día cada uno: desplazamiento entre planos (solo él mismo) y dominar monstruo.
+A Tentacles|Tentáculos : +7 m5 2d10+4 psychic @int :: Si el objetivo es Mediano o más pequeño, queda agarrado (CD 15 para escapar) y debe superar una salvación de Inteligencia CD 15 o estará aturdido mientras dure el agarre.
+A Extract Brain|Extraer cerebro : +7 m5 10d10 piercing :: Solo sirve contra un humanoide incapacitado al que ya tenga agarrado. Si el daño lo deja en 0 puntos de golpe, el azotamentes le devora el cerebro y la víctima muere.
+S Mind Blast|Descarga mental (5-6) : int15 cone60 4d8+4 psychic none :: Quien falla la salvación también queda aturdido durante 1 minuto y puede repetirla al final de cada uno de sus turnos para librarse.
+
+## Banshee = banshee | Banshee
+D Espíritu lloroso de una elfa que usó su belleza para el mal. Está atada al lugar donde murió y odia todo lo que sigue vivo.
+T Detect Life|Detectar vida :: Percibe por magia si hay criaturas vivas en 5 millas a la redonda y en qué dirección están, aunque no el punto exacto. No nota a muertos vivientes ni a autómatas.
+!incorp
+A Corrupting Touch|Toque corruptor : +4 m5 3d6+2 necrotic @dex spell
+N Horrifying Visage|Visión horripilante :: Cada criatura que no sea muerto viviente, esté a 60 pies o menos y pueda verla debe superar una salvación de Sabiduría CD 13 o quedará asustada durante 1 minuto. Repite la salvación al final de cada uno de sus turnos, con desventaja si tiene a la banshee a la vista. Quien la supera o deja de estar asustado es inmune a esta visión durante 24 horas.
+N Wail|Lamento (1/d) :: Solo puede usarlo si no le da la luz del sol, y no afecta a muertos vivientes ni a autómatas. Cada criatura a 30 pies o menos que la oiga debe hacer una salvación de Constitución CD 13. Quien falla baja a 0 puntos de golpe. Quien la supera recibe 10 (3d6) de daño psíquico.
+
+## Bestia trémula = displacer-beast | Displacer Beast
+D Felino negro de seis patas con dos tentáculos llenos de púas en el lomo. Su imagen aparece a unos pies de donde está de verdad, así que es muy difícil acertarle.
+T Avoidance|Evitar :: Cuando un efecto le permite salvar para recibir la mitad del daño, no recibe nada si supera la salvación y solo la mitad si la falla.
+T Displacement|Desplazamiento :: Una ilusión hace que parezca estar en otro sitio, de modo que las tiradas de ataque contra ella tienen desventaja. Si un ataque le acierta, el rasgo se interrumpe hasta el final de su próximo turno. Tampoco funciona si está incapacitada o su velocidad es 0.
+* Tentacle 2
+A Tentacle|Tentáculo : +6 m10 1d6+4 bludgeoning, 1d6 piercing
+
+## Bullywug = bullywug | Bullywug
+D Humanoide con aspecto de rana que gobierna los pantanos con mal carácter y mucha crueldad. Prefiere emboscar desde el agua y en grupo.
+!amph
+T Speak with Frogs and Toads|Hablar con ranas y sapos :: Cuando habla en su idioma puede transmitir ideas sencillas a ranas y sapos.
+T Swamp Camouflage|Camuflarse en pantanos :: Tiene ventaja en las pruebas de Destreza (Sigilo) para esconderse en terreno pantanoso.
+T Standing Leap|Saltar sin carrera :: Salta hasta 20 pies de largo y 10 de alto, tome o no carrera.
+* Bite 1, Spear 1
+A Bite|Mordisco : +3 m5 1d4+1 bludgeoning
+A Spear|Lanza : +3 mr5/20/60 1d6+1 piercing v1d8+1
+
+## Caballero de la muerte = death-knight | Death Knight
+D Paladín caído que murió sin arrepentirse y al que una maldición mantiene en pie. Conserva su destreza marcial, sus conjuros y el mando sobre otros muertos vivientes.
+!mr
+T Marshal Undead|Comandar muertos vivientes :: Mientras no esté incapacitado, él y los muertos vivientes que elija a 60 pies o menos tienen ventaja en las salvaciones contra los efectos que los expulsan.
+T Spellcasting|Lanzamiento de conjuros :: Es un lanzador de nivel 19 que usa Carisma (CD 18, +10 al golpe con conjuros). Conjuros de paladín preparados. Nivel 1 (4 espacios): castigo abrasador, duelo forzado y orden imperiosa. Nivel 2 (3 espacios): arma mágica e inmovilizar persona. Nivel 3 (3 espacios): arma elemental y disipar magia. Nivel 4 (3 espacios): castigo abrumador y destierro. Nivel 5 (2 espacios): ola destructora (necrótica).
+* Longsword 3
+A Longsword|Espada larga : +11 m5 1d8+5 slashing, 4d8 necrotic v1d10+5
+S Hellfire Orb|Orbe de fuego infernal (1/d) : dex18 rad20@120 10d6 fire, 10d6 necrotic half :: Lanza una bola de fuego que estalla en un punto que vea a 120 pies o menos. La explosión dobla las esquinas.
+R Parry|Parada :: Suma 6 a su CA contra un ataque cuerpo a cuerpo que iba a acertarle. Tiene que ver al atacante y empuñar un arma cuerpo a cuerpo.
+
+## Calavera llameante = flameskull | Flameskull
+D Cráneo envuelto en llamas verdes que un mago dejó como guardián. Recuerda parte de los conjuros que supo en vida y se rehace si no se destruyen bien sus restos.
+T Illumination|Iluminar :: Emite luz tenue en 15 pies a la redonda, o luz brillante en 15 pies y luz tenue otros 15 más allá. Cambia de una a otra con una acción.
+!mr
+T Rejuvenation|Rejuvenecimiento :: Si la destruyen, recupera todos sus puntos de golpe en 1 hora, salvo que se rocíen los restos con agua bendita o se lance sobre ellos disipar magia o levantar maldición.
+T Spellcasting|Lanzamiento de conjuros :: Es una lanzadora de nivel 5 que usa Inteligencia (CD 13, +5 al golpe con conjuros) y no necesita componentes somáticos ni materiales. Conjuros de mago preparados. Truco: mano de mago. Nivel 1 (3 espacios): escudo y proyectil mágico. Nivel 2 (2 espacios): contorno borroso y esfera de llamas. Nivel 3 (1 espacio): bola de fuego.
+* Fire Ray 2
+A Fire Ray|Rayo de fuego : +5 r30 3d6 fire @int spell
+
+## Cambion = cambion | Cambion
+D Hijo de un infernal y de un mortal, con cuernos, alas y cola. Es ambicioso y cruel, y prefiere que otros peleen por él gracias a su encanto.
+T Fiendish Blessing|Bendición infernal :: Su CA ya incluye su modificador por Carisma.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 14) sin componentes materiales. Tres veces al día cada uno: alterar el propio aspecto, detectar magia y orden imperiosa. Una vez al día: desplazamiento entre planos (solo él mismo).
+* or Spear 2 / Fire Ray 2
+A Spear|Lanza : +7 mr5/20/60 1d6+4 piercing, 1d6 fire v1d8+4
+A Fire Ray|Rayo de fuego : +7 r120 3d6 fire @cha spell
+N Fiendish Charm|Encanto infernal :: Un humanoide que vea a 30 pies o menos debe superar una salvación de Sabiduría CD 14 o quedará hechizado durante 1 día y obedecerá sus órdenes habladas. Repite la salvación cada vez que sufra daño o reciba una orden suicida. Quien la supera o se libra es inmune a este encanto durante 24 horas.
+
+## Carroñero reptante = carrion-crawler | Carrion Crawler
+D Gusano pálido con aspecto de oruga que limpia las cavernas de cadáveres. Sus tentáculos paralizan a las presas que todavía se mueven.
+!smell
+!spider
+* Tentacles 1, Bite 1
+A Tentacles|Tentáculos : +8 m10 1d4+2 poison :: El objetivo debe superar una salvación de Constitución CD 13 o quedará envenenado durante 1 minuto, y además paralizado mientras dure ese veneno. Repite la salvación al final de cada uno de sus turnos.
+A Bite|Mordisco : +4 m5 2d4+2 piercing
+
+## Cíclope = cyclops | Cyclops
+D Gigante de un solo ojo que vive aislado, cuida rebaños y no se fía de los forasteros. Es fuerte, pero apunta mal a lo que está lejos.
+T Poor Depth Perception|Mala percepción de la profundidad :: Tiene desventaja en los ataques contra objetivos que estén a más de 30 pies.
+* Greatclub 2
+A Greatclub|Garrote grande : +9 m10 3d8+6 bludgeoning
+A Rock|Roca : +9 r30/120 4d10+6 bludgeoning @str
+
+## Contemplador = beholder | Beholder
+D Esfera flotante con un gran ojo central y diez ojos menores sobre pedúnculos. Es paranoico, cree ser perfecto y dispara un rayo distinto con cada ojo.
+G legact 3
+T Antimagic Cone|Cono antimagia :: Su ojo central crea una zona como la del conjuro campo antimagia en un cono de 150 pies. Al empezar cada uno de sus turnos decide hacia dónde apunta y si está activo. Dentro del cono tampoco funcionan sus propios rayos.
+S Eye Rays|Rayos oculares : dex16 one120 10d8 force none :: Dispara tres rayos al azar, sin repetir, contra uno, dos o tres objetivos que vea a 120 pies o menos. Todas las salvaciones tienen CD 16. En el combate automático se resuelve el rayo desintegrador como término medio, y los demás se aplican a mano.
+N Eye Rays: Effects|Rayos oculares: efectos :: Tira 1d10. 1, cautivador: Sabiduría o hechizado 1 hora o hasta que lo dañe. 2, paralizador: Constitución o paralizado 1 minuto. 3, aterrador: Sabiduría o asustado 1 minuto. 4, ralentizador: Destreza o velocidad a la mitad, sin reacciones y con acción o acción adicional, pero no ambas, durante 1 minuto. 5, debilitador: Constitución, 36 (8d8) de daño necrótico o la mitad. 6, telequinético: Fuerza o lo mueve hasta 30 pies y lo deja apresado hasta su próximo turno. También mueve objetos de hasta 300 libras. 7, somnífero: Sabiduría o inconsciente 1 minuto. No afecta a autómatas ni a muertos vivientes. 8, petrificador: Destreza o apresado, y petrificado si vuelve a fallar al final de su próximo turno. 9, desintegrador: Destreza o 45 (10d8) de daño de fuerza, y polvo si llega a 0. 10, mortal: Destreza o 55 (10d10) de daño necrótico, y muere si llega a 0. Los efectos de 1 minuto permiten repetir la salvación al final de cada turno, salvo el somnífero, que termina con daño o si alguien lo despierta.
+A Bite|Mordisco : +5 m5 4d6 piercing @str
+LS Eye Ray|Rayo ocular : dex16 one120 10d8 force none :: Usa un rayo ocular al azar. En el combate automático se resuelve el rayo desintegrador.
+
+## Espectador = spectator | Spectator
+D Contemplador menor con cuatro ojos en pedúnculos, traído de otro plano para custodiar un tesoro. Cumple su encargo al pie de la letra y a veces acepta conversar.
+A Bite|Mordisco : +1 m5 1d6-1 piercing
+S Eye Rays|Rayos oculares : con13 one90 3d10 necrotic half :: Dispara hasta dos rayos distintos contra una o dos criaturas que vea a 90 pies o menos. Todas las salvaciones tienen CD 13. En el combate automático se resuelve el rayo hiriente. Los otros son: de confusión (Sabiduría o pierde las reacciones, no se mueve y en su próximo turno ataca a una criatura al azar), paralizador (Constitución o paralizado 1 minuto) y aterrador (Sabiduría o asustado 1 minuto). La parálisis y el miedo permiten repetir la salvación al final de cada turno.
+N Create Food and Water|Crear comida y agua :: Crea por magia el alimento y el agua que necesita para 24 horas.
+R Spell Reflection|Reflejar conjuro :: Cuando supera la salvación contra un conjuro o un ataque de conjuro lo falla, puede desviar ese conjuro hacia otra criatura que vea a 30 pies o menos, incluido quien lo lanzó. El nuevo objetivo hace su propia salvación, o se repite la tirada de ataque contra él.
+
+## Tirano sepulcral = death-tyrant | Death Tyrant
+D Contemplador que soñó con vencer a la muerte y despertó convertido en un cráneo flotante. Su ojo central impide curarse y levanta zombis.
+G legact 3
+T Negative Energy Cone|Cono de energía negativa :: Su ojo central emite un cono invisible de 150 pies. Al empezar cada uno de sus turnos decide hacia dónde apunta y si está activo. Dentro del cono nadie recupera puntos de golpe, y el humanoide que muera allí se levanta al final de su próximo turno como zombi a sus órdenes, conservando su puesto en la iniciativa, si el cuerpo no fue destruido.
+S Eye Rays|Rayos oculares : dex17 one120 10d8 force none :: Dispara tres rayos al azar, sin repetir, contra uno, dos o tres objetivos que vea a 120 pies o menos. Todas las salvaciones tienen CD 17. En el combate automático se resuelve el rayo desintegrador como término medio, y los demás se aplican a mano.
+N Eye Rays: Effects|Rayos oculares: efectos :: Tira 1d10. 1, cautivador: Sabiduría o hechizado 1 hora o hasta que lo dañe. 2, paralizador: Constitución o paralizado 1 minuto. 3, aterrador: Sabiduría o asustado 1 minuto. 4, ralentizador: Destreza o velocidad a la mitad, sin reacciones y con acción o acción adicional, pero no ambas, durante 1 minuto. 5, debilitador: Constitución, 36 (8d8) de daño necrótico o la mitad. 6, telequinético: Fuerza o lo mueve hasta 30 pies y lo deja apresado hasta su próximo turno. También mueve objetos de hasta 300 libras. 7, somnífero: Sabiduría o inconsciente 1 minuto. No afecta a autómatas ni a muertos vivientes. 8, petrificador: Destreza o apresado, y petrificado si vuelve a fallar al final de su próximo turno. 9, desintegrador: Destreza o 45 (10d8) de daño de fuerza, y polvo si llega a 0. 10, mortal: Destreza o 55 (10d10) de daño necrótico, y muere si llega a 0. Los efectos de 1 minuto permiten repetir la salvación al final de cada turno, salvo el somnífero, que termina con daño o si alguien lo despierta.
+A Bite|Mordisco : +5 m5 4d6 piercing @str
+LS Eye Ray|Rayo ocular : dex17 one120 10d8 force none :: Usa un rayo ocular al azar. En el combate automático se resuelve el rayo desintegrador.
+
+## Barlgura = barlgura | Barlgura
+D Demonio parecido a un orangután gigante, de piel rojiza y colmillos. Caza en manada y salta sobre sus víctimas desde lo alto.
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Sabiduría (CD 13) sin componentes materiales. Una vez al día cada uno: enmarañar y fuerza fantasmal. Dos veces al día cada uno: disfrazarse e invisibilidad (solo él mismo).
+T Reckless|Temerario :: Al empezar su turno puede conseguir ventaja en todos sus ataques con arma cuerpo a cuerpo de ese turno. A cambio, los ataques contra él tienen ventaja hasta el comienzo de su próximo turno.
+T Running Leap|Saltar con carrera :: Si toma carrera, salta hasta 40 pies de largo y 20 de alto.
+* Bite 1, Fist 2
+A Bite|Mordisco : +7 m5 2d6+4 piercing
+A Fist|Puño : +7 m5 1d10+4 bludgeoning
+
+## Chasme = chasme | Chasme
+D Demonio con forma de mosca enorme y rostro casi humano. Su zumbido duerme a los mortales y su trompa les roba la vida.
+T Drone|Zumbido :: Cada criatura que no sea un demonio y empiece su turno a 30 pies o menos debe superar una salvación de Constitución CD 12 o caerá inconsciente durante 10 minutos. Quien no pueda oírlo la supera sin tirar. Se despierta si sufre daño o si alguien gasta una acción en rociarla con agua bendita. Quien la supera o despierta es inmune durante 24 horas.
+!mr
+!spider
+A Proboscis|Probóscide : +5 m5 4d6+2 piercing, 7d6 necrotic :: Los puntos de golpe máximos del objetivo bajan tanto como el daño necrótico recibido, y muere si llegan a 0. La pérdida dura hasta que termine un descanso largo o reciba un efecto como restablecimiento mayor.
+
+## Goristro = goristro | Goristro
+D Demonio del tamaño de una casa, con cuerpo de minotauro, que los señores del Abismo usan como arma de asedio viva.
+T Charge|Carga :: Si avanza al menos 15 pies en línea recta y acierta con su cornada en ese turno, causa 38 (7d10) de daño perforante adicional. Si el objetivo es una criatura, debe superar una salvación de Fuerza CD 21 o será empujada hasta 20 pies y quedará derribada.
+T Labyrinthine Recall|Recordar laberinto :: Recuerda sin error cualquier camino que haya recorrido.
+!mr
+!siege
+* Fist 2, Hoof 1
+A Fist|Puño : +13 m10 3d8+7 bludgeoning
+A Hoof|Pezuña : +13 m5 3d10+7 bludgeoning :: Si el objetivo es una criatura, debe superar una salvación de Fuerza CD 21 o quedará derribada.
+A Gore|Cornada : +13 m10 7d10+7 piercing
+
+## Mane = manes | Manes
+D Alma ruin convertida en el demonio más bajo del Abismo. Ataca en hordas, sin pensar, a cualquier cosa que no sea un demonio.
+A Claws|Garras : +2 m5 2d4 slashing
+
+## Demonio de las sombras = shadow-demon | Shadow Demon
+D Esencia de un demonio cuyo cuerpo fue destruido y no pudo rehacerse. Se funde con la oscuridad y desgarra la mente en lugar de la carne.
+!incorp
+T Light Sensitivity|Sensibilidad a la luz :: Bajo luz brillante tiene desventaja en las tiradas de ataque y en las pruebas de Sabiduría (Percepción) que dependan de la vista.
+!shadowstealth
+A Claws|Garras : +5 m5 2d6+3 psychic :: Si tenía ventaja en la tirada de ataque, causa 17 (4d6 + 3) de daño psíquico.
+
+## Yochlol = yochlol | Yochlol
+D Doncella demoníaca de Lolth que parece una columna de cieno con un ojo. Se hace pasar por drow o por araña para probar la lealtad de los fieles.
+T Shapechanger|Cambiaformas :: Con una acción toma el aspecto de una drow o de una araña gigante, o vuelve a su forma verdadera. Su perfil no cambia, el equipo no se transforma y al morir recupera su forma verdadera.
+!mr
+!spider
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 14) sin componentes materiales. A voluntad: detectar pensamientos y telaraña. Una vez al día: dominar persona.
+!webwalker
+* Slam 2
+A Slam|Golpe : +6 m5 1d6+2 bludgeoning, 6d6 poison :: En forma demoníaca su alcance es de 10 pies. En forma de araña es un mordisco y el primer daño es perforante.
+N Mist Form|Forma de niebla :: Se convierte en una nube tóxica junto con su equipo, o vuelve a su forma verdadera. Como niebla está incapacitada y no habla, vuela 30 pies y levita, y pasa por cualquier rendija que no sea hermética. Tiene ventaja en las salvaciones de Fuerza, Destreza y Constitución y es inmune al daño no mágico. Puede ocupar el espacio de otra criatura. Quien empiece su turno con ella en su espacio debe superar una salvación de Constitución CD 14 o estará envenenado e incapacitado hasta el comienzo de su próximo turno.
+
+## Devorador de intelectos = intellect-devourer | Intellect Devourer
+D Cerebro con patas que crían los azotamentes. Consume la mente de su víctima, se mete en su cráneo y maneja el cuerpo como un disfraz.
+T Detect Sentience|Detectar consciencia :: Nota la presencia y el lugar de toda criatura con Inteligencia 3 o más a 300 pies o menos, aunque haya obstáculos, salvo que la proteja el conjuro mente en blanco.
+* Claws 1, Devour Intellect 1
+A Claws|Garras : +4 m5 2d4+2 slashing
+S Devour Intellect|Devorar intelecto : int12 one10 2d10 psychic none :: Elige a una criatura con cerebro que vea a 10 pies o menos. Si falla la salvación, tira además 3d6: si el total iguala o supera la Inteligencia del objetivo, esa puntuación baja a 0 y queda aturdido hasta que recupere al menos un punto.
+N Body Thief|Robar cuerpo :: Hace una tirada enfrentada de Inteligencia contra un humanoide incapacitado a 5 pies o menos que no tenga protección contra el bien y el mal. Si gana, consume su cerebro, se teletransporta a su cráneo y controla el cuerpo. Dentro tiene cobertura total, conserva su Inteligencia, Sabiduría, Carisma, telepatía y rasgos, y usa el resto del perfil y todos los conocimientos de la víctima. Sale si el cuerpo muere, si se lanza sobre él protección contra el bien y el mal o si un deseo devuelve el cerebro. También puede salir por voluntad propia gastando 5 pies de movimiento, y entonces el cuerpo muere si el cerebro no se restaura en 1 asalto.
+
+## Diablo espinoso = spined-devil | Spined Devil
+D Diablo pequeño y volador que hace de mensajero y espía en los Nueve Infiernos. Lanza púas que estallan en llamas.
+!devilsight
+!flyby
+T Limited Spines|Púas limitadas :: Tiene doce púas en la cola. Las que gasta vuelven a crecer cuando termina un descanso largo.
+!mr
+* or Tail Spine 2 / Bite 1, Fork 1 :: Hace dos ataques: uno con su mordisco y otro con su horca, o dos con las púas de su cola.
+A Bite|Mordisco : +2 m5 2d4 slashing
+A Fork|Horca : +2 m5 1d6 piercing
+A Tail Spine|Púa de cola : +4 r20/80 1d4+2 piercing, 1d6 fire
+
+## Alosaurio = allosaurus | Allosaurus
+D Dinosaurio cazador, rápido y de buen tamaño, que tumba a su presa a la carrera antes de morderla.
+T Pounce|Abalanzarse :: Si avanza al menos 30 pies en línea recta hacia una criatura y le acierta con la garra en ese turno, el objetivo debe superar una salvación de Fuerza CD 13 o quedará derribado. Contra un objetivo derribado puede hacer un mordisco con su acción adicional.
+A Bite|Mordisco : +6 m5 2d10+4 piercing
+A Claw|Garra : +6 m5 1d8+4 slashing
+
+## Anquilosaurio = ankylosaurus | Ankylosaurus
+D Dinosaurio herbívoro cubierto de placas de hueso, con una cola que termina en maza y basta para tumbar a un depredador.
+A Tail|Cola : +7 m10 4d6+4 bludgeoning :: Si el objetivo es una criatura, debe superar una salvación de Fuerza CD 14 o quedará derribada.
+
+## Pteranodon = pteranodon | Pteranodon
+D Reptil volador de gran envergadura que pesca cerca de las costas.
+!flyby
+A Bite|Mordisco : +3 m5 2d4+1 piercing
+
+## Dracoliche azul adulto = adult-blue-dracolich | Adult Blue Dracolich
+D Dragón azul que aceptó un ritual para vivir por siempre como muerto viviente. Conserva su inteligencia, sus sentidos y su aliento.
+G legact 3
+G legres 3
+!mr
+* Bite 1, Claw 2 :: También puede usar antes su Presencia aterradora.
+A Bite|Mordisco : +12 m10 2d10+7 piercing, 1d10 lightning
+A Claw|Garra : +12 m5 2d6+7 slashing
+A Tail|Cola : +12 m15 2d8+7 bludgeoning
+N Frightful Presence|Presencia aterradora :: Cada criatura que elija a 120 pies o menos y que sepa que está ahí debe superar una salvación de Sabiduría CD 18 o quedará asustada durante 1 minuto. Repite la salvación al final de cada uno de sus turnos. Quien la supera o se libra es inmune durante 24 horas.
+S Lightning Breath|Aliento de relámpago (5-6) : dex20 line90x5 12d10 lightning half
+L Detect|Detectar :: Hace una prueba de Sabiduría (Percepción).
+LA Tail Attack|Ataque de cola : +12 m15 2d8+7 bludgeoning
+LS Wing Attack|Ataque de alas (2) : dex21 rad10 2d6+7 bludgeoning none :: Bate sus alas raídas. Quien falla queda también derribado. Después puede volar hasta la mitad de su velocidad de vuelo.
+
+## Dragón feérico = faerie-dragon | Faerie Dragon
+D Dragón del tamaño de un gato con alas de mariposa, bromista y curioso. El color de sus escamas cambia con la edad y con él llegan nuevos conjuros.
+T Superior Invisibility|Invisibilidad superior :: Con una acción adicional se vuelve invisible, junto con lo que lleve, mientras mantenga la concentración o hasta que ataque.
+T Limited Telepathy|Telepatía limitada :: Se comunica con la mente con cualquier otro dragón feérico a 60 pies o menos.
+!mr
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 13) sin componentes materiales. Cada color conserva los conjuros de los anteriores y puede usar cada uno una vez al día. Rojo (hasta 5 años): ilusión menor, luces danzantes y mano de mago. Naranja (6 a 10): rociada de color. Amarillo (11 a 20): imagen múltiple. Verde (21 a 30): sugestión. Azul (31 a 40): imagen mayor. Añil (41 a 50): terreno alucinógeno. Violeta (51 o más): polimorfar. Del verde en adelante su desafío es 2.
+A Bite|Mordisco : +7 m5 =1 piercing @dex
+N Euphoria Breath|Aliento de euforia (5-6) :: Sopla gas sobre una criatura a 5 pies o menos, que debe superar una salvación de Sabiduría CD 11 o pasará 1 minuto sin poder reaccionar. Mientras dure, tira 1d6 al empezar cada turno. Con 1 a 4 gasta todo su movimiento en una dirección al azar y no actúa. Con 5 o 6 no se mueve y solo puede repetir la salvación, que termina el efecto si la supera.
+
+## Guerrero de élite drow = drow-elite-warrior | Drow Elite Warrior
+D Soldado veterano de una casa drow, entrenado para proteger a sus señores y para acabar con los enemigos usando veneno.
+!feydrow
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 12) sin componentes materiales. A voluntad: luces danzantes. Una vez al día cada uno: fuego feérico, levitar (solo él mismo) y oscuridad.
+!sun
+* Shortsword 2
+A Shortsword|Espada corta : +7 m5 1d6+4 piercing, 3d6 poison
+A Hand Crossbow|Ballesta de mano : +7 r30/120 1d6+4 piercing :: El objetivo debe superar una salvación de Constitución CD 13 o quedará envenenado durante 1 hora. Si falla por 5 o más, también queda inconsciente hasta que sufra daño o alguien gaste una acción en despertarlo.
+R Parry|Parada :: Suma 3 a su CA contra un ataque cuerpo a cuerpo que iba a acertarle. Tiene que ver al atacante y empuñar un arma cuerpo a cuerpo.
+
+## Mago drow = drow-mage | Drow Mage
+D Lanzador arcano de la sociedad drow, arrogante y muy peligroso, que recurre a demonios cuando le hace falta ayuda.
+!feydrow
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 12) sin componentes materiales. A voluntad: luces danzantes. Una vez al día cada uno: fuego feérico, levitar (solo él mismo) y oscuridad.
+T Spellcasting|Lanzamiento de conjuros :: Es un lanzador de nivel 10 que usa Inteligencia (CD 14, +6 al golpe con conjuros). Conjuros de mago preparados. Trucos: ilusión menor, mano de mago, rayo de escarcha y rociada venenosa. Nivel 1 (4 espacios): armadura de mago, escudo, proyectil mágico y rayo de hechicería. Nivel 2 (3 espacios): alterar el propio aspecto, paso brumoso y telaraña. Nivel 3 (3 espacios): relámpago y volar. Nivel 4 (3 espacios): invisibilidad mejorada y tentáculos negros de Evard. Nivel 5 (2 espacios): nube aniquiladora.
+!sun
+A Quarterstaff|Bastón : +2 m5 1d6-1 bludgeoning, 1d6 poison v1d8-1
+N Summon Demon|Invocar demonio (1/d) :: Invoca a un quasit, o intenta traer a un demonio de las sombras con un 50 % de probabilidad. El demonio aparece a 60 pies o menos, actúa como aliado, no puede invocar a otros y se queda 10 minutos, hasta que el mago muera o hasta que lo despida con una acción.
+
+## Sacerdotisa drow de Lolth = drow-priestess-of-lolth | Drow Priestess of Lolth
+D Clériga de la Reina Araña que manda en su casa drow y castiga cualquier debilidad en nombre de la diosa.
+!feydrow
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 15) sin componentes materiales. A voluntad: luces danzantes. Una vez al día cada uno: fuego feérico, levitar (solo ella misma) y oscuridad.
+T Spellcasting|Lanzamiento de conjuros :: Es una lanzadora de nivel 10 que usa Sabiduría (CD 14, +6 al golpe con conjuros). Conjuros de clérigo preparados. Trucos: guía, piedad con los moribundos, resistencia, rociada venenosa y taumaturgia. Nivel 1 (4 espacios): curar heridas, detectar venenos y enfermedades, encantar animal y rayo nauseabundo. Nivel 2 (3 espacios): protección contra veneno, restablecimiento menor y telaraña. Nivel 3 (3 espacios): conjurar animales (2 arañas gigantes) y disipar magia. Nivel 4 (3 espacios): adivinación y libertad de movimiento. Nivel 5 (2 espacios): curar heridas en masa y plaga de insectos.
+!sun
+* Scourge 2
+A Scourge|Flagelo : +5 m5 1d6+2 piercing, 5d6 poison
+N Summon Demon|Invocar demonio (1/d) :: Intenta traer a una yochlol con un 30 % de probabilidad. Si no lo consigue, sufre 5 (1d10) de daño psíquico. Si lo consigue, la yochlol aparece a 60 pies o menos, actúa como aliada, no puede invocar a otros demonios y se queda 10 minutos, hasta que la sacerdotisa muera o hasta que la despida con una acción.
+
+## Empíreo = empyrean | Empyrean
+D Titán hijo de un dios de los Planos Superiores, hermoso y poderosísimo. Sus emociones cambian el clima y el paisaje a su alrededor.
+G legact 3
+G legres 3
+T Innate Spellcasting|Lanzamiento innato de conjuros :: Lanza con Carisma (CD 23, +15 al golpe con conjuros) sin componentes materiales. A voluntad: caminar sobre el agua, pasar sin rastro, respirar bajo el agua y restablecimiento mayor. Una vez al día cada uno: comunión, desplazamiento entre planos (solo él mismo), disipar el bien y el mal, terremoto y tormenta de fuego.
+!mr
+!mw
+A Maul|Maza a dos manos : +17 m10 6d6+10 bludgeoning :: Si el objetivo es una criatura, debe superar una salvación de Constitución CD 15 o quedará aturdida hasta el final del próximo turno del empíreo.
+A Bolt|Rayo : +15 r600 7d6 acid/cold/fire/force/radiant/lightning/thunder @cha spell :: El empíreo elige el tipo de daño: ácido, frío, fuego, fuerza, radiante, relámpago o trueno.
+LA Attack|Ataque : +17 m10 6d6+10 bludgeoning :: Hace un ataque, con la maza o con el rayo.
+L Bolster|Levantar la moral :: Anima a todas las criaturas no hostiles a 120 pies o menos hasta el final de su próximo turno. Mientras dure no pueden ser hechizadas ni asustadas, y tienen ventaja en pruebas de característica y salvaciones.
+L Trembling Strike|Impacto estremecedor (2) :: Golpea el suelo con su maza. Cada criatura que esté sobre el suelo a 60 pies o menos debe superar una salvación de Fuerza CD 25 o quedará derribada.
+
+## Espantapájaros = scarecrow | Scarecrow
+D Muñeco de paja animado con un espíritu maligno para vigilar o vengarse. Su mirada basta para dejar inmóvil a la víctima.
+!false :: Mientras no se mueve no se distingue de un espantapájaros corriente.
+* Claw 2
+A Claw|Garra : +3 m5 2d4+1 slashing :: Si el objetivo es una criatura, debe superar una salvación de Sabiduría CD 11 o quedará asustada hasta el final del próximo turno del espantapájaros.
+N Terrifying Glare|Mirada pavorosa :: Elige a una criatura que vea a 30 pies o menos. Si también puede verlo a él, debe superar una salvación de Sabiduría CD 11 o estará asustada y paralizada hasta el final del próximo turno del espantapájaros.
+
+## Extraño de agua = water-weird | Water Weird
+D Guardián elemental con forma de serpiente de agua, atado a la fuente o al estanque que protege.
+T Invisible in Water|Invisible en el agua :: Es invisible mientras está sumergido por completo.
+T Water Bound|Atado al agua :: Muere si sale del agua a la que está atado o si esa agua es destruida.
+A Constrict|Constreñir : +5 m10 3d6+3 bludgeoning :: Si el objetivo es Mediano o más pequeño, queda agarrado (CD 13 para escapar) y es arrastrado 5 pies hacia el extraño. Mientras dure el agarre está apresado, el extraño intenta ahogarlo y no puede constreñir a nadie más.
+
+## Fomoré = fomorian | Fomorian
+D Gigante deformado por una maldición feérica, que vive en la Infraoscuridad y reparte su desgracia con el ojo malo.
+* or Greatclub 2 / Greatclub 1, Evil Eye 1 :: Hace dos ataques con su garrote grande, o uno con su garrote grande y usa una vez su mal de ojo.
+A Greatclub|Garrote grande : +9 m15 3d8+6 bludgeoning
+S Evil Eye|Mal de ojo : cha14 one60 6d8 psychic half
+N Curse of the Evil Eye|Maldición del mal de ojo (sr) :: Usa su mal de ojo y, si la víctima falla, queda además maldita y deformada. Mientras dure, su velocidad se reduce a la mitad y tiene desventaja en las pruebas, salvaciones y ataques de Fuerza o Destreza. Repite la salvación cada vez que termina un descanso largo.
+
+## Galeb duhr = galeb-duhr | Galeb Duhr
+D Elemental de tierra con forma de peñasco, con brazos y piernas de piedra. Es paciente, tiene muy buena memoria y sirve de guardián.
+!false :: Mientras no se mueve no se distingue de una roca corriente.
+T Rolling Charge|Carga rodando :: Si rueda al menos 20 pies en línea recta y acierta con su golpe en ese turno, causa 7 (2d6) de daño contundente adicional. Si el objetivo es una criatura, debe superar una salvación de Fuerza CD 16 o quedará derribada. Rodando se mueve 30 pies, o 60 cuesta abajo.
+A Slam|Golpe : +8 m5 2d6+5 bludgeoning
+N Animate Boulders|Animar rocas (1/d) :: Da vida a una o dos rocas que vea a 60 pies o menos. Tienen su mismo perfil, pero con Inteligencia y Carisma 1, no pueden ser hechizadas ni asustadas y carecen de esta acción. Duran mientras mantenga la concentración, hasta 1 minuto.

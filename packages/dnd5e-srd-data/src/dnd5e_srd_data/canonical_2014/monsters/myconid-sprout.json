@@ -1,0 +1,267 @@
+{
+  "ability_scores": {
+    "cha": 5,
+    "con": 10,
+    "dex": 10,
+    "int": 8,
+    "str": 8,
+    "wis": 11
+  },
+  "ac": 10,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 4,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "bludgeoning"
+                ]
+              },
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 4,
+                "number": 1,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "poison"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]].",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Fist",
+      "recharge": null,
+      "slug": "fist",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Suelta esporas en 10 pies a la redonda, que doblan las esquinas. Las criaturas con Inteligencia 2 o m\u00e1s que no sean muertos vivientes, aut\u00f3matas ni elementales pueden hablar entre s\u00ed con la mente a 30 pies o menos, durante 1 hora.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Rapport Spores",
+      "recharge": null,
+      "slug": "rapport-spores",
+      "uses_per_day": 3
+    }
+  ],
+  "alignment": "Lawful Neutral",
+  "condition_immunities": [],
+  "cr": 0.0,
+  "creature_size": "small",
+  "creature_type": "plant",
+  "damage_immunities": [],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Cr\u00eda de los hombres hongo, un pueblo pac\u00edfico de la Infraoscuridad que se entiende por medio de esporas.",
+  "hp": 7,
+  "hp_dice": "2d6",
+  "lair_actions": [],
+  "languages": [],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": null,
+    "walk": 10
+  },
+  "name": "Myconid Sprout",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": null,
+    "darkvision": 120,
+    "passive_perception": 10,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "myconid-sprout",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Cuando recibe da\u00f1o, los dem\u00e1s mic\u00f3nidos a 240 pies o menos sienten su dolor.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Distress Spores",
+      "recharge": null,
+      "slug": "distress-spores",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Bajo la luz del sol tiene desventaja en pruebas de caracter\u00edstica, tiradas de ataque y salvaciones. Muere si pasa m\u00e1s de 1 hora a pleno sol.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Sun Sickness",
+      "recharge": null,
+      "slug": "sun-sickness",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

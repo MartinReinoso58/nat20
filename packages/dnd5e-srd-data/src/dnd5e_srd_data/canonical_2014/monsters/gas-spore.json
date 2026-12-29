@@ -1,0 +1,248 @@
+{
+  "ability_scores": {
+    "cha": 1,
+    "con": 3,
+    "dex": 1,
+    "int": 1,
+    "str": 5,
+    "wis": 1
+  },
+  "ac": 5,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "1",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": false,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": true,
+                  "formula": "1"
+                },
+                "denomination": null,
+                "number": null,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "poison"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "5"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]]. La criatura debe superar una salvaci\u00f3n de Constituci\u00f3n CD 10 o contraer\u00e1 la enfermedad de Explotar al morir.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Touch",
+      "recharge": null,
+      "slug": "touch",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Unaligned",
+  "condition_immunities": [
+    "blinded",
+    "deafened",
+    "frightened",
+    "paralyzed",
+    "poisoned",
+    "prone"
+  ],
+  "cr": 0.5,
+  "creature_size": "large",
+  "creature_type": "plant",
+  "damage_immunities": [
+    "poison"
+  ],
+  "damage_resistances": [],
+  "damage_vulnerabilities": [],
+  "description": "Hongo flotante que parece un contemplador. Si alguien lo revienta, suelta esporas que matan en pocas horas.",
+  "hp": 1,
+  "hp_dice": "1d10 - 4",
+  "lair_actions": [],
+  "languages": [],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": 10,
+    "hover": true,
+    "swim": null,
+    "walk": 0
+  },
+  "name": "Gas Spore",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": 30,
+    "darkvision": null,
+    "passive_perception": 5,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "gas-spore",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Estalla al llegar a 0 puntos de golpe. Cada criatura a 20 pies o menos debe superar una salvaci\u00f3n de Constituci\u00f3n CD 15 o recibir\u00e1 10 (3d6) de da\u00f1o de veneno y enfermar\u00e1, salvo que sea inmune al estado envenenado. La enfermedad mata en 1d12 m\u00e1s el modificador por Constituci\u00f3n horas, y durante la segunda mitad de ese tiempo la v\u00edctima est\u00e1 envenenada. Si muere, brotan de ella 2d4 esporas de gas Diminutas que crecen en 7 d\u00edas.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Death Burst",
+      "recharge": null,
+      "slug": "death-burst",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Parece un contemplador. Quien la vea descubre qu\u00e9 es con una prueba de Inteligencia (Naturaleza) CD 15.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Eerie Resemblance",
+      "recharge": null,
+      "slug": "eerie-resemblance",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}

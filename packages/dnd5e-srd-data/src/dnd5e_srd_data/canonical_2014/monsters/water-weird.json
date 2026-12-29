@@ -1,0 +1,256 @@
+{
+  "ability_scores": {
+    "cha": 10,
+    "con": 13,
+    "dex": 16,
+    "int": 11,
+    "str": 17,
+    "wis": 10
+  },
+  "ac": 13,
+  "actions": [
+    {
+      "activities": [
+        {
+          "activation": {
+            "condition": "",
+            "override": false,
+            "reaction_conditions": [],
+            "type": "action",
+            "value": 1
+          },
+          "applied_effects": [],
+          "attack": {
+            "ability": "str",
+            "bonus": "",
+            "critical": {
+              "threshold": null
+            },
+            "flat": false,
+            "type": {
+              "classification": "weapon",
+              "value": "melee"
+            }
+          },
+          "consumption": {
+            "scaling": {
+              "allowed": false,
+              "max": ""
+            },
+            "spell_slot": true,
+            "targets": []
+          },
+          "damage": {
+            "critical": {
+              "bonus": ""
+            },
+            "include_base": true,
+            "parts": [
+              {
+                "bonus": "",
+                "custom": {
+                  "enabled": false,
+                  "formula": ""
+                },
+                "denomination": 6,
+                "number": 3,
+                "scaling": {
+                  "formula": "",
+                  "mode": "",
+                  "number": 1
+                },
+                "types": [
+                  "bludgeoning"
+                ]
+              }
+            ]
+          },
+          "description": {
+            "chat_flavor": ""
+          },
+          "duration": {
+            "concentration": false,
+            "override": false,
+            "special": "",
+            "units": "inst",
+            "value": null
+          },
+          "effects": [],
+          "flags": {},
+          "id": "dnd5eactivity000",
+          "img": "",
+          "kind": "attack",
+          "name": "",
+          "range": {
+            "override": false,
+            "special": "",
+            "units": "ft",
+            "value": "10"
+          },
+          "sort": 0,
+          "target": {
+            "affects": {
+              "choice": false,
+              "count": "",
+              "special": "",
+              "type": ""
+            },
+            "override": false,
+            "prompt": true,
+            "template": {
+              "contiguous": false,
+              "count": "",
+              "height": "",
+              "size": "",
+              "stationary": false,
+              "type": "",
+              "units": "ft",
+              "width": ""
+            }
+          },
+          "uses": {
+            "max": "",
+            "recovery": [],
+            "spent": 0
+          },
+          "visibility": {
+            "identifier": "",
+            "level": {
+              "max": null,
+              "min": null
+            },
+            "require_attunement": false,
+            "require_identification": false,
+            "require_magic": false
+          }
+        }
+      ],
+      "description": "[[/attack extended]]. [[/damage extended]]. Si el objetivo es Mediano o m\u00e1s peque\u00f1o, queda agarrado (CD 13 para escapar) y es arrastrado 5 pies hacia el extra\u00f1o. Mientras dure el agarre est\u00e1 apresado, el extra\u00f1o intenta ahogarlo y no puede constre\u00f1ir a nadie m\u00e1s.",
+      "kind": "action",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Constrict",
+      "recharge": null,
+      "slug": "constrict",
+      "uses_per_day": null
+    }
+  ],
+  "alignment": "Neutral",
+  "condition_immunities": [
+    "exhaustion",
+    "grappled",
+    "paralyzed",
+    "poisoned",
+    "prone",
+    "restrained",
+    "unconscious"
+  ],
+  "cr": 3.0,
+  "creature_size": "large",
+  "creature_type": "elemental",
+  "damage_immunities": [
+    "poison"
+  ],
+  "damage_resistances": [
+    "bludgeoning",
+    "fire",
+    "piercing",
+    "slashing"
+  ],
+  "damage_vulnerabilities": [],
+  "description": "Guardi\u00e1n elemental con forma de serpiente de agua, atado a la fuente o al estanque que protege.",
+  "hp": 58,
+  "hp_dice": "9d10 + 9",
+  "lair_actions": [],
+  "languages": [
+    "entiende com\u00fan y acuano, pero no puede hablar"
+  ],
+  "legendary_action_uses": null,
+  "legendary_actions": [],
+  "legendary_resistance_uses": null,
+  "movement": {
+    "burrow": null,
+    "climb": null,
+    "fly": null,
+    "hover": false,
+    "swim": 60,
+    "walk": 0
+  },
+  "name": "Water Weird",
+  "proficiency_bonus": 2,
+  "provenance": {
+    "ingest_date": "2026-12-14",
+    "ingest_version": "contenido-2014-manual-v1",
+    "license_tag": "uso-personal",
+    "source": "homebrew",
+    "source_url": "libro:Manual de Monstruos",
+    "srd_version": [
+      "5.1"
+    ]
+  },
+  "review": {
+    "known_divergence": "Contenido 2014 fuera del SRD, cargado a mano desde Manual de Monstruos.",
+    "requires_user_decision": false
+  },
+  "saving_throws": {
+    "cha": null,
+    "con": null,
+    "dex": null,
+    "int": null,
+    "str": null,
+    "wis": null
+  },
+  "senses": {
+    "blindsight": 30,
+    "darkvision": null,
+    "passive_perception": 10,
+    "tremorsense": null,
+    "truesight": null
+  },
+  "skills": {
+    "acrobatics": null,
+    "animal_handling": null,
+    "arcana": null,
+    "athletics": null,
+    "deception": null,
+    "history": null,
+    "insight": null,
+    "intimidation": null,
+    "investigation": null,
+    "medicine": null,
+    "nature": null,
+    "perception": null,
+    "performance": null,
+    "persuasion": null,
+    "religion": null,
+    "sleight_of_hand": null,
+    "stealth": null,
+    "survival": null
+  },
+  "slug": "water-weird",
+  "special_abilities": [
+    {
+      "activities": [],
+      "description": "Es invisible mientras est\u00e1 sumergido por completo.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Invisible in Water",
+      "recharge": null,
+      "slug": "invisible-in-water",
+      "uses_per_day": null
+    },
+    {
+      "activities": [],
+      "description": "Muere si sale del agua a la que est\u00e1 atado o si esa agua es destruida.",
+      "kind": "special",
+      "legendary_cost": null,
+      "mechanic": null,
+      "name": "Water Bound",
+      "recharge": null,
+      "slug": "water-bound",
+      "uses_per_day": null
+    }
+  ],
+  "spellcasting_ability": null
+}
