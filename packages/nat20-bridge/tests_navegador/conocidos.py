@@ -5,6 +5,4 @@ ahí se borra el renglón de acá, y desde entonces la prueba cuida que no vuelv
 La clave es el nombre de la prueba, con o sin su parámetro.
 """
 
-CONOCIDOS: dict[str, str] = {
-    "test_si_cae_todo_el_grupo_es_derrota": "50: con todo el grupo caído, el laboratorio sigue y queda «sin terminar»",
-}
+CONOCIDOS: dict[str, str] = {}

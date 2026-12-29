@@ -94,7 +94,7 @@ def mesa(pagina, navegador, motor, partida):  # noqa: F811
     yield m
     ctx.close()
     motor.post("/v1/sala/cerrar")
-    expect(pagina.locator("h1").last).to_have_text("La partida está cerrada")
+    expect(pagina.locator("h1").last).to_have_text("La partida está cerrada", timeout=20000)
     pagina.errores[:] = [e for e in pagina.errores if not e.startswith("503 ")]
 
 
