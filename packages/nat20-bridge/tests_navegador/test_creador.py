@@ -66,6 +66,22 @@ def test_armar_un_personaje_entero(pagina, motor):
     assert [p["nombre"] for p in guardado] == ["Tordek"]
 
 
+def test_familia_abierta_no_se_cierra_sola(pagina, motor):
+    """En una PC lenta el motor contesta después de abrir «Enano»: sigue abierto."""
+    pagina.route("**/v1/interfaz/hoja", lambda r: (pagina.wait_for_timeout(1500), r.continue_()))
+    abrir(pagina, "#inicio")
+    pagina.get_by_role("link", name="+ Nuevo personaje").click()
+    paso(pagina, "Raza")
+    familia = pagina.locator(".selector-ficha summary", has_text="Enano ·")
+    variante = pagina.get_by_role("option", name="Enano de las colinas")
+    familia.click()
+    esperar_calculo(pagina)
+    pagina.wait_for_timeout(300)
+    expect(variante.first).to_be_visible()
+    familia.click()
+    expect(variante).to_have_count(0)
+
+
 def test_matriz_se_puede_cambiar_con_todo_repartido(pagina, crear):
     abrir(pagina, f"#crear/{crear()}")
     paso(pagina, "Características")
