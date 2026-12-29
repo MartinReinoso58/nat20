@@ -591,7 +591,7 @@ OBJETOS: list[Objeto] = [
         "Bufanda de platino (Platinum Scarf)",
         FTD,
         L,
-        "Acción: arrancás una escama (hasta 3 por día): curás 10d4 PG; se vuelve un escudo +1 "
+        "Acción: arrancás una escama (hasta 3 por día): curás 10d4 PG a vos o a quien toques; se vuelve un escudo +1 "
         "con inmunidad radiante 1 hora; o un martillo ligero de 2d4 radiante (+2d4 a dragones "
         "cromáticos) 1 hora.",
         sintonia=True,
@@ -635,7 +635,7 @@ OBJETOS: list[Objeto] = [
         "Gema de urdimbre de rubí (Ruby Weave Gem)",
         FTD,
         L,
-        "Foco. 3 cargas (al amanecer): cada una ignora hasta 500 po de componentes materiales. "
+        "Foco. 3 cargas (al amanecer): cada una ignora hasta 500 po de componentes materiales con precio. "
         "Al terminar un descanso largo aprendés un conjuro de cualquier lista que puedas "
         "lanzar hasta el próximo descanso largo.",
         sintonia=True,

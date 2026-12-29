@@ -104,7 +104,7 @@
       "dice": "1d4"
     }
   ],
-  "description": "Honda +1. Al acertar, la munici\u00f3n rebota hacia otra criatura a 10 pies y la atac\u00e1s tambi\u00e9n.",
+  "description": "Honda +1. Al acertar, pod\u00e9s hacer que la munici\u00f3n rebote hacia otra criatura a 10 pies y la atac\u00e1s tambi\u00e9n.",
   "item_kind": "weapon",
   "magical": true,
   "magical_bonus": 1,

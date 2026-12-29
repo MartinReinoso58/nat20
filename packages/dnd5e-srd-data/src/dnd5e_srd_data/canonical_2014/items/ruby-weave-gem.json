@@ -2,7 +2,7 @@
   "activities": [],
   "attunement_constraint": "by a spellcaster",
   "cost_gp": null,
-  "description": "Foco. 3 cargas (al amanecer): cada una ignora hasta 500 po de componentes materiales. Al terminar un descanso largo aprend\u00e9s un conjuro de cualquier lista que puedas lanzar hasta el pr\u00f3ximo descanso largo.",
+  "description": "Foco. 3 cargas (al amanecer): cada una ignora hasta 500 po de componentes materiales con precio. Al terminar un descanso largo aprend\u00e9s un conjuro de cualquier lista que puedas lanzar hasta el pr\u00f3ximo descanso largo.",
   "item_kind": "magic_item",
   "name": "Gema de urdimbre de rub\u00ed (Ruby Weave Gem)",
   "passive_effects": [],
