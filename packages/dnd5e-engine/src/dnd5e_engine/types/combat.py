@@ -210,6 +210,9 @@ class Combatant(BaseModel):
     # this slug alone. ``None`` for monsters / NPCs / fixtures that do not
     # project class info.
     class_slug: str | None = None
+    # Tamaño (``CreatureSize`` del corpus: tiny … gargantuan), de la especie o
+    # del perfil. Solo lo leen reglas de 2014 (armas pesadas, agarrar, empujar).
+    creature_size: str | None = None
     # Per-class levels (``PartyMemberSpec.classes``); empty for a single class,
     # a monster or a fixture.
     classes: dict[str, int] = Field(default_factory=dict)
@@ -235,6 +238,9 @@ class Combatant(BaseModel):
     # (armor and Shields listed there are worn). Martial Arts needs neither.
     worn_armor: WornArmor | None = None
     shield_equipped: bool = False
+    # PHB 2014: lleva una armadura o un escudo sin competencia
+    # (``DerivedSheet.untrained_armor``). Sin efecto en 2024.
+    untrained_armor: bool = False
     # SRD §Subclasses — subclass slug for PCs (e.g. "berserker"). Copied from
     # ``PartyMemberSpec.subclass_slug`` at start_combat so subclass-feature
     # activities can gate on it. ``None`` for monsters / NPCs /
@@ -306,6 +312,9 @@ class Combatant(BaseModel):
     # any further off-hand swing. Reset to False at the actor's own
     # TurnStarted.
     offhand_attack_spent: bool = False
+    # Armas que el personaje lleva una sola vez en su equipo (2014: para pelear
+    # con dos armas iguales hacen falta dos). Vacío si el anfitrión no dio equipo.
+    single_weapons: tuple[str, ...] = ()
     # SRD §Actions in Combat — Dodge. True for the remainder of
     # this turn and "until the start of your next turn": while active, any
     # attack roll made against this combatant has Disadvantage if the
@@ -341,6 +350,13 @@ class Combatant(BaseModel):
     # data: the dataset schema carries no bypass field, so a future one must
     # be wired in both the translator and that hydration.
     physical_resistances_nonmagical_only: bool = True
+    # MM 2014: lo mismo para ``damage_immunities`` (gólems, licántropos, liche:
+    # solo son inmunes a los ataques no mágicos). False = incondicional.
+    physical_immunities_nonmagical_only: bool = False
+    # MM 2014: materiales de arma que también superan esas defensas físicas:
+    # ``"silvered"`` (licántropos, diablos) y ``"adamantine"`` (gólems,
+    # gárgola, xorn).
+    physical_defense_materials: tuple[str, ...] = ()
     # SRD 5.2 §Legendary Actions — Legendary Action Uses pool ("it regains
     # all expended uses at the start of each of its turns"): reset to
     # ``legendary_actions_max`` at the start of the monster's OWN turn
@@ -408,9 +424,13 @@ class Combatant(BaseModel):
     # golpe aturdidor." Un id por cada impacto cuerpo a cuerpo con arma de este
     # turno todavía sin usar. Solo modo 2014; se vacía en el TurnStarted propio.
     melee_hits_this_turn: tuple[str, ...] = ()
+    # 2014: ya dio este turno un golpe de su Ráfaga de golpes.
+    flurry_struck_this_turn: bool = False
     # PHB 2014 Golpe divino: lo mismo para el paladín (un uso por impacto
     # cuerpo a cuerpo con arma, independiente de Golpe aturdidor).
     smite_hits_this_turn: tuple[str, ...] = ()
+    # Los de esos impactos que fueron críticos: el Golpe divino duplica dados.
+    smite_crits_this_turn: tuple[str, ...] = ()
     # SRD 5.2 Action Surge: "On your turn, you can take one additional action,
     # except the Magic action." The additional actions a committed surge left
     # unspent this turn, and whether one was used this turn ("only once on a

@@ -172,7 +172,7 @@
               "con"
             ],
             "dc": {
-              "calculation": "spellcasting",
+              "calculation": "",
               "formula": "10"
             },
             "ignore_cover": false

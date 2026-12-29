@@ -120,7 +120,25 @@
   "magical_bonus": 1,
   "mastery": null,
   "name": "Luck Blade Scimitar",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.bonuses.abilities.save",
+          "mode": 2,
+          "priority": null,
+          "value": "+1"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "nat20espadasuert",
+      "name": "Luck Blade",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
   "properties": [
     "finesse",
     "light"

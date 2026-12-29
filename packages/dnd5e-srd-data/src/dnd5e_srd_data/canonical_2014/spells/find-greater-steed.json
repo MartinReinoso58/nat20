@@ -93,9 +93,9 @@
     "V"
   ],
   "concentration": false,
-  "description": "Invocas un corcel poderoso (grifo, pegaso, dientes de sable\u2026).",
+  "description": "Invocas un corcel poderoso (grifo, pegaso, peryton, tigre dientes de sable\u2026).",
   "duration": {
-    "units": "disp",
+    "units": "inst",
     "value": null
   },
   "entry_kind": "spell",

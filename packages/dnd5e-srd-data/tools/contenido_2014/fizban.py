@@ -45,6 +45,7 @@ from tools.contenido_2014.objetos import (
     _bases,
     ca,
     escribir_objetos,
+    resistencia,
     variantes,
 )
 
@@ -585,6 +586,7 @@ OBJETOS: list[Objeto] = [
         "pies: 2d6 de trueno. Acción: sentís la dirección de las aberraciones a 1 milla (1/día).",
         sintonia=True,
         base="shield",
+        efectos=resistencia("psychic", "thunder"),
     ),
     Objeto(
         "platinum-scarf",

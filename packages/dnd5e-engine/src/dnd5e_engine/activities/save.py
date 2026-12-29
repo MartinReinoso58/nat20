@@ -87,7 +87,8 @@ def resolve_save(activity: SaveActivity, ctx: ActivityResolutionContext) -> None
     # Roll the damage parts ONCE, BEFORE the per-target d20 loop. Each affected
     # target shares this single roll; per-target divergence comes only from the
     # save outcome (fail → full, success → on_save policy), never a reroll.
-    shared_parts = _roll_shared_damage(activity, ctx)
+    wounded_die = activity.flags.get("nat20", {}).get("dado_herido")
+    shared_parts = [] if wounded_die else _roll_shared_damage(activity, ctx)
 
     for index, target in enumerate(ctx.targets):
         roll = roll_save(
@@ -102,6 +103,10 @@ def resolve_save(activity: SaveActivity, ctx: ActivityResolutionContext) -> None
             ignore_cover=bool(activity.save.ignore_cover),
         )
         succeeded = roll.succeeded
+        if wounded_die:
+            # XGE Doblar por los muertos: otro dado si ya le faltan PG.
+            wounded = target.hp_current < target.hp_max
+            shared_parts = _roll_shared_damage(activity, ctx, die=wounded_die if wounded else None)
 
         ctx.event_emitter(
             SaveRolled(
@@ -213,7 +218,7 @@ def _resolve_save_ability(activity: SaveActivity) -> Ability:
 
 
 def _roll_shared_damage(
-    activity: SaveActivity, ctx: ActivityResolutionContext
+    activity: SaveActivity, ctx: ActivityResolutionContext, *, die: int | None = None
 ) -> list[tuple[str, int]]:
     """Roll ``damage.parts`` ONCE into ``(damage_type, raw_amount)`` pairs.
 
@@ -223,12 +228,15 @@ def _roll_shared_damage(
     target — the SRD roll-once semantics for a multi-target save spell. Pairs (not
     a dict) preserve declaration order AND keep distinct-type parts separable so
     each target can scale per part before summing into its own per-type bucket.
+    ``die`` replaces the size of the dice.
     """
     parts: list[tuple[str, int]] = []
     for part in activity.damage.parts:
         damage_type = _part_type(part, activity.id, ctx)
         if damage_type is None:
             continue
+        if die is not None:
+            part = part.model_copy(update={"denomination": die})
         resolved = resolve_damage_block(part, ctx, ability=_governing_ability(activity, ctx))
         raw_part = roll_damage_part(
             resolved,

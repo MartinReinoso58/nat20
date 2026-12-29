@@ -17,7 +17,7 @@ from collections.abc import Callable, Mapping, Sequence
 from typing import TYPE_CHECKING, Any, cast
 
 from dnd5e_engine.activities.actor_stats import ability_modifier_of, proficiency_bonus_of
-from dnd5e_engine.activities.context import ActivityResolutionContext
+from dnd5e_engine.activities.context import ActivityResolutionContext, PendingSmite
 from dnd5e_engine.activities.dice import roll_expr
 from dnd5e_engine.events import Ability, CombatEvent
 from dnd5e_engine.rules.conditions import active_condition_names
@@ -238,9 +238,10 @@ def build_activity_context(
     target_protected: dict[str, bool] | None = None,
     defensive_reactions: dict[str, dict[str, int]] | None = None,
     mark_damage: dict[str, list[tuple[str, str | None, bool]]] | None = None,
-    pending_smite: tuple[str, str, bool] | None = None,
+    pending_smite: PendingSmite | None = None,
     polearm_butt: bool = False,
     weapon_crit_threshold: int | None = None,
+    any_attack_crit_threshold: int | None = None,
     divine_strike: tuple[str, str | None, bool] | None = None,
     spell_damage_bonus: tuple[int, frozenset[str] | None] | None = None,
     maneuver: tuple[str, str] | None = None,
@@ -566,6 +567,7 @@ def build_activity_context(
         pending_smite=pending_smite,
         polearm_butt=polearm_butt,
         weapon_crit_threshold=weapon_crit_threshold,
+        any_attack_crit_threshold=any_attack_crit_threshold,
         divine_strike=divine_strike,
         spell_damage_bonus=spell_damage_bonus,
         maneuver=maneuver,

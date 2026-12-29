@@ -135,9 +135,9 @@
   "level": 3,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 300,
     "supply": 0,
-    "value": ""
+    "value": "una calavera dorada de al menos 300 po"
   },
   "name": "Summon Undead (Invocar muerto viviente)",
   "passive_effects": [],
@@ -165,6 +165,6 @@
     "requires_user_decision": false
   },
   "ritual": false,
-  "school": "con",
+  "school": "nec",
   "slug": "summon-undead"
 }

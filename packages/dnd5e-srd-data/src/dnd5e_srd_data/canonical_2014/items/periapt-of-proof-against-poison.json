@@ -5,7 +5,31 @@
   "description": "Wondrous item\n\nThis delicate silver chain has a brilliant-cut black gem pendant. While you wear it, poisons have no effect on you. You are immune to the poisoned condition and have immunity to poison damage.",
   "item_kind": "magic_item",
   "name": "Periapt of Proof against Poison",
-  "passive_effects": [],
+  "passive_effects": [
+    {
+      "changes": [
+        {
+          "key": "system.traits.di.value",
+          "mode": 2,
+          "priority": null,
+          "value": "poison"
+        },
+        {
+          "key": "system.traits.ci.value",
+          "mode": 2,
+          "priority": null,
+          "value": "poisoned"
+        }
+      ],
+      "description": "",
+      "disabled": false,
+      "duration": null,
+      "id": "nat20periaptoven",
+      "name": "Periapt of Proof against Poison",
+      "statuses": [],
+      "transfer": true
+    }
+  ],
   "provenance": {
     "ingest_date": "2026-05-30",
     "ingest_version": "foundry-translator-v1",

@@ -134,7 +134,7 @@
           },
           "applied_effects": [],
           "attack": {
-            "ability": "spellcasting",
+            "ability": "wis",
             "bonus": "",
             "critical": {
               "threshold": null

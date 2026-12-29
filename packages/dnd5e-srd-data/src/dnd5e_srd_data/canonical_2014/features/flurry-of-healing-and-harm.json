@@ -1,7 +1,7 @@
 {
   "activities": [],
   "advancement": [],
-  "description": "Cada golpe de R\u00e1faga puede reemplazarse por Mano sanadora sin ki. Mano da\u00f1ina con un golpe de R\u00e1faga no gasta ki, una vez por turno; usos sin ki = SAB por descanso largo.",
+  "description": "Cada golpe de R\u00e1faga puede reemplazarse por Mano sanadora sin ki. Mano da\u00f1ina con un golpe de R\u00e1faga no gasta ki y sigue siendo una vez por turno. Sin l\u00edmite de usos.",
   "entry_kind": "feature",
   "feature_type": "subclass_feature",
   "foundry_id": "",
@@ -23,15 +23,5 @@
   },
   "slug": "flurry-of-healing-and-harm",
   "source_slug": "way-of-mercy",
-  "uses": {
-    "max": "max(1,@abilities.wis.mod)",
-    "recovery": [
-      {
-        "formula": "",
-        "period": "lr",
-        "type": "recoverAll"
-      }
-    ],
-    "spent": 0
-  }
+  "uses": null
 }

@@ -196,6 +196,9 @@ def _build_encounter_specs(
             hp_current=monster.hp,
             hp_max=monster.hp,
             ac=monster.ac or 10,
+            # Los números del perfil: cada ataque suma su característica y
+            # competencia, y las salvaciones usan la CD de la ficha.
+            attack_bonus=None,
             dexterity=monster.ability_scores.dex,
             zone_id=cell_id(column, first_row + i),
             monster_template_slug=slug,

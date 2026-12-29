@@ -29,9 +29,9 @@
             "denomination": 8,
             "number": 3,
             "scaling": {
-              "formula": "",
+              "formula": "1d6",
               "mode": "whole",
-              "number": 1
+              "number": null
             },
             "types": [
               "psychic"
@@ -118,7 +118,7 @@
     "S"
   ],
   "concentration": true,
-  "description": "Salvaci\u00f3n de Sabidur\u00eda: 3d8 ps\u00edquico (mitad si salva) y sabes d\u00f3nde est\u00e1. +1d8 por nivel.",
+  "description": "Salvaci\u00f3n de Sabidur\u00eda: 3d8 ps\u00edquico (mitad si salva) y sabes d\u00f3nde est\u00e1. +1d6 por nivel.",
   "duration": {
     "units": "hour",
     "value": 1

@@ -78,7 +78,8 @@ def test_afilada_va_al_critico() -> None:
     item = L14.get_item("longsword-of-sharpness")
     assert item is not None
     ataque = next(a for a in item.activities if a.kind == "attack")
-    assert ataque.damage.critical.bonus == "4d6"
+    # Guía del DM 2014: 14 fijo (el SRD imprime 4d6).
+    assert ataque.damage.critical.bonus == "14"
     assert len(item.activities) == 1
 
 

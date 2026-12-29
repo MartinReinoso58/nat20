@@ -135,9 +135,9 @@
   "level": 4,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 400,
     "supply": 0,
-    "value": ""
+    "value": "aire, un guijarro, ceniza y agua dentro de un vial con adornos de oro de al menos 400 po"
   },
   "name": "Summon Elemental (Invocar elemental)",
   "passive_effects": [],

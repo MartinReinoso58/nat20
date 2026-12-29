@@ -69,7 +69,11 @@ def resolve_damage(activity: DamageActivity, ctx: ActivityResolutionContext) -> 
     unconditionally per target (``save_succeeded=None``).
     """
     critical = activity.damage.critical
-    is_crit = bool(critical.allow) and bool(ctx.variables.get("in_crit"))
+    # ``part_of_attack_crit``: PHB 2014 Golpe divino, que es daño del ataque ya
+    # crítico aunque el corpus no marque su actividad con ``critical.allow``.
+    is_crit = bool(ctx.variables.get("part_of_attack_crit")) or (
+        bool(critical.allow) and bool(ctx.variables.get("in_crit"))
+    )
 
     # SRD 5.2 Magic Missile: "The spell creates one more dart for
     # each spell slot level above 1", NOT more damage per dart. When the

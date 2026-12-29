@@ -54,7 +54,7 @@ def _tipos_tras(conjuro: str, seed: int = 3, **lanzar: Any) -> list[str]:
 
 @pytest.mark.parametrize(
     ("conjuro", "tipo"),
-    [("holy-weapon", "radiant"), ("zephyr-strike", "force"), ("ensnaring-strike", "piercing")],
+    [("holy-weapon", "radiant"), ("zephyr-strike", "force")],
 )
 def test_conjuros_que_suman_dano_al_arma(conjuro: str, tipo: str) -> None:
     assert tipo in _tipos_tras(conjuro)

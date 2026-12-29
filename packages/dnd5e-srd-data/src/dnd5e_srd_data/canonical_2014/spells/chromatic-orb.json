@@ -135,9 +135,9 @@
   "level": 1,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 50,
     "supply": 0,
-    "value": ""
+    "value": "un diamante de al menos 50 po"
   },
   "name": "Chromatic Orb (Orbe crom\u00e1tico)",
   "passive_effects": [],

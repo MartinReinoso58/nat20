@@ -104,9 +104,9 @@
   "level": 6,
   "materials": {
     "consumed": false,
-    "cost": 0,
+    "cost": 1000,
     "supply": 0,
-    "value": ""
+    "value": "arcilla, ceniza y ra\u00edz de mandr\u00e1gora, que se gastan, y una daga con joyas de al menos 1.000 po, que no se gasta"
   },
   "name": "Create Homunculus (Crear hom\u00fanculo)",
   "passive_effects": [],
