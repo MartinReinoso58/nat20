@@ -36,11 +36,48 @@ async function api(metodo, ruta, cuerpo) {
   try { datos = await r.json(); } catch (e) { datos = null; }
   if (!r.ok) {
     const det = datos && datos.detail;
-    const err = new Error(typeof det === "string" ? det : "El motor rechazó el pedido.");
+    const err = new Error(typeof det === "string" ? det : explicarRechazo(det, r.status));
     err.status = r.status;
     throw err;
   }
   return datos;
+}
+
+// Un pedido que el motor no pudo ni leer (falta un dato o tiene otro tipo):
+// decir qué dato y qué le pasa, en vez de un «rechazó el pedido» sin causa.
+const CAMPOS_ES = {
+  species_slug: "la raza", classes: "la clase y el nivel", class_slug: "la clase", level: "el nivel",
+  subclass_slug: "la subclase", extra_subclass_slugs: "las subclases de la multiclase", background_slug: "el trasfondo",
+  ability_scores: "las características", str: "la Fuerza", dex: "la Destreza", con: "la Constitución",
+  int: "la Inteligencia", wis: "la Sabiduría", cha: "el Carisma", equipment: "el equipo", attuned_items: "los objetos sintonizados",
+  selected_choices: "las elecciones", hp_mode: "la forma de sacar los PG", hp_rolls: "las tiradas de PG",
+  name: "el nombre", nombre: "el nombre", spells_known: "los conjuros", hp_current: "los PG actuales",
+  hp_max: "los PG máximos puestos a mano", ac: "la CA puesta a mano", base_speed: "la velocidad puesta a mano",
+  ajustes: "los valores puestos a mano", personajes: "el grupo", monstruos: "los enemigos", veces: "la cantidad de simulaciones",
+  rondas: "las rondas", cantidad: "la cantidad", datos: "los datos del personaje", build: "la construcción del personaje",
+};
+function explicarRechazo(det, status) {
+  if (!Array.isArray(det) || !det.length) {
+    return status >= 500 ? "Nat20 tuvo un error interno al calcular. Probá de nuevo; si sigue, avisá qué estabas haciendo."
+      : `El motor rechazó el pedido (código ${status}).`;
+  }
+  const partes = det.slice(0, 3).map((x) => {
+    const loc = (x.loc || []).filter((k) => k !== "body" && typeof k === "string");
+    const campo = CAMPOS_ES[loc[loc.length - 1]] || CAMPOS_ES[loc[0]] || loc.join(".") || "un dato";
+    const ctx = x.ctx || {};
+    const t = x.type || "";
+    let que = "no tiene un valor válido";
+    if (t === "missing" || ((t === "string_type" || t === "dict_type") && x.input == null)) que = "falta elegirlo";
+    else if (t.startsWith("int_") || t === "int_type") que = "tiene que ser un número entero";
+    else if (t === "greater_than_equal" || t === "greater_than") que = `es demasiado bajo (mínimo ${ctx.ge ?? ctx.gt})`;
+    else if (t === "less_than_equal" || t === "less_than") que = `es demasiado alto (máximo ${ctx.le ?? ctx.lt})`;
+    else if (t === "too_long") que = `tiene demasiados (máximo ${ctx.max_length})`;
+    else if (t === "too_short") que = `faltan (mínimo ${ctx.min_length})`;
+    else if (t === "literal_error" || t === "enum") que = "no es una de las opciones";
+    else if (t.endsWith("_type")) que = "tiene un dato de otro tipo";
+    return `${campo.charAt(0).toUpperCase()}${campo.slice(1)}: ${que}`;
+  });
+  return partes.join(". ") + ".";
 }
 
 function el(tag, attrs, ...hijos) {
@@ -516,13 +553,19 @@ function pintarIniciado(ini, k) {
 
 function buildParaMotor() {
   const b = S.pj.datos.build;
+  // Lo que se manda va siempre con el tipo que el motor espera: un dato
+  // viejo o vacío (un número a medio escribir) no tiene que trabar la hoja.
+  const entero = (v, def, min, max) => { const n = Math.round(Number(v)); return Number.isFinite(n) && v !== "" && v !== null ? Math.max(min, Math.min(max, n)) : def; };
+  const textos = (l) => (Array.isArray(l) ? l : []).filter((x) => typeof x === "string" && x);
+  b.equipment = textos(b.equipment);
+  const clases = Object.fromEntries(Object.entries(b.classes || {}).filter(([k]) => k).map(([k, n]) => [k, entero(n, 1, 1, 20)]));
   const out = {
-    species_slug: b.species_slug,
-    classes: b.classes,
+    species_slug: b.species_slug || "",
+    classes: clases,
     background_slug: b.background_slug || null,
-    ability_scores: b.ability_scores,
+    ability_scores: Object.fromEntries(CARS.map((c) => [c, entero((b.ability_scores || {})[c], 10, 1, 30)])),
     equipment: b.equipment,
-    attuned_items: (b.attuned_items || []).filter((s) => b.equipment.includes(s)),
+    attuned_items: textos(b.attuned_items).filter((s) => b.equipment.includes(s)),
     selected_choices: tokens(),
   };
   // Cada subclase solo cuenta desde su nivel; multiclase: una por clase.
@@ -591,10 +634,18 @@ function subclasesValidas() {
   }).map(([slug]) => m[slug]);
 }
 
+const RANGOS_AJUSTE = { hp_max: [1, 9999], ac: [1, 40], base_speed: [0, 500] };
 function ajustesParaMotor() {
   const a = S.pj.datos.ajustes || {};
   const out = {};
-  for (const k of ["hp_max", "ac", "base_speed"]) if (a[k] !== undefined && a[k] !== null && a[k] !== "") out[k] = Number(a[k]);
+  // Enteros dentro de lo que el motor acepta; un valor imposible se ignora
+  // (y se avisa en la hoja) en vez de trabar todas las cuentas.
+  S.ajusteMalo = [];
+  for (const [k, [min, max]] of Object.entries(RANGOS_AJUSTE)) {
+    if (a[k] === undefined || a[k] === null || a[k] === "") continue;
+    const n = Math.round(Number(a[k]));
+    if (Number.isFinite(n) && n >= min && n <= max) out[k] = n; else S.ajusteMalo.push(`${CAMPOS_ES[k]} (${a[k]}; va de ${min} a ${max})`);
+  }
   if (a.nota) out.nota = a.nota;
   return Object.keys(out).length ? out : null;
 }
@@ -613,14 +664,16 @@ async function recalcular(primera) {
   const errorBox = document.querySelector(".error-motor");
   try {
     S.hoja = await api("POST", "/v1/interfaz/hoja", {
-      name: S.pj.nombre,
+      name: S.pj.nombre || "Sin nombre",
       build: buildParaMotor(),
-      spells_known: d.conjuros,
-      hp_current: d.hp_current,  // el motor lo limita al máximo (ver pintarCalculado)
+      spells_known: (d.conjuros || []).filter((x) => typeof x === "string"),
+      // el motor lo limita al máximo (ver pintarCalculado)
+      hp_current: Number.isFinite(d.hp_current) ? Math.max(0, Math.round(d.hp_current)) : null,
       ajustes: ajustesParaMotor(),
     });
     if (n !== S.pedido || !S.pj || !errorBox) return;
-    errorBox.hidden = true;
+    errorBox.hidden = !(S.ajusteMalo || []).length;
+    if (!errorBox.hidden) errorBox.textContent = `En «Ajustes a mano (modo edición)», más abajo, no se ${S.ajusteMalo.length > 1 ? "usan" : "usa"} ${S.ajusteMalo.join(" ni ")}: el valor no es válido. Corregilo o dejá el casillero vacío para que lo calcule el motor.`;
   } catch (e) {
     if (n !== S.pedido || !S.pj || !errorBox) return;
     errorBox.hidden = false;
@@ -841,8 +894,12 @@ function pintarConstruccion() {
 
   // Ajustes a mano
   const a = d.ajustes || (d.ajustes = {});
+  // Con mínimo y máximo, y sin que la rueda del mouse cambie el número sin
+  // querer (así se cargaban ceros sin escribirlos).
   const campoAjuste = (k, et) => el("label", { class: "campo" }, et,
-    el("input", { type: "number", value: a[k] ?? "", placeholder: "lo calcula el motor",
+    el("input", { type: "number", value: a[k] ?? "", placeholder: "lo calcula el motor", step: 1,
+      min: RANGOS_AJUSTE[k][0], max: RANGOS_AJUSTE[k][1],
+      onwheel: (e) => e.target.blur(),
       oninput: (e) => { a[k] = e.target.value === "" ? null : Number(e.target.value); cambio(); } }));
   const ajustes = el("details", { class: "bloque", "data-seccion": "ajustes" },
     el("summary", {}, el("b", { text: "Ajustes a mano (modo edición)" })),

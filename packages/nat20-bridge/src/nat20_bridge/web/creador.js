@@ -267,26 +267,47 @@ function selectorConFicha(tipo, lista, actual, alElegir, ayuda) {
   const fichaCaja = el("div", { class: "ficha" }, el("p", { class: "ayuda", text: "Elegí una opción para ver qué da." }));
   let elegido = actual;
   let q = "";
+  // Filtro por libro y orden, como en Consultar. Se recuerdan por tipo.
+  S.selFiltro = S.selFiltro || {};
+  const F = S.selFiltro[tipo] = S.selFiltro[tipo] || { libro: "", orden: "alfa" };
+  const libros = [...new Set(lista.map((o) => o.libro).filter(Boolean))].sort((a, b) => ordenLibro(a).localeCompare(ordenLibro(b), "es"));
+  if (!libros.includes(F.libro)) F.libro = "";
+  const alfa = (x, y) => normal(x.nombre).localeCompare(normal(y.nombre), "es");
   const pintarLista = () => {
-    const base = q.trim() ? lista : [...lista].sort((x, y) => normal(x.nombre).localeCompare(normal(y.nombre), "es"));
-    const filas = filtrarYOrdenar(base, q.trim(), null, 1000);
+    const nq = normal(q.trim());
+    const filas = filtrarYOrdenar(lista, q.trim(), (o) => !F.libro || o.libro === F.libro, 1000)
+      .sort((x, y) => (nq ? normal(y.nombre).startsWith(nq) - normal(x.nombre).startsWith(nq) : 0) || alfa(x, y));
     const boton = (o) => el("button", {
       type: "button", role: "option", class: `opcion${o.slug === elegido ? " elegida" : ""}`, "aria-selected": o.slug === elegido ? "true" : "false",
       onclick: () => { elegido = o.slug; pintarLista(); mostrarFicha(o.slug); alElegir(o.slug); },
-    }, o.nombre);
-    if (tipo === "especie" && typeof familiaDe === "function") {
+    }, el("span", { text: o.nombre }),
+    o.libro && libros.length > 1 && F.orden !== "libro" && !normal(o.nombre).includes(normal(libroCorto(o.libro))) ? el("small", { class: "ayuda", text: ` ${libroCorto(o.libro)}` }) : "",
+    o.subclases && o.subclases.length ? el("small", { class: "ayuda", text: ` · ${o.subclases.length} subclases` }) : "");
+    if (F.orden === "libro" && libros.length > 1) {
+      // Por libro: un título por libro, el Manual primero.
+      const grupos = agrupar(filas, (o) => ordenLibro(o.libro));
+      resultados.replaceChildren(...grupos.flatMap(([, os]) => [
+        el("h4", { class: "comp-grupo", text: `${os[0].libro ? libroCorto(os[0].libro) : "Sin libro"} (${os.length})` }), ...os.map(boton)]));
+    } else if (tipo === "especie" && typeof familiaDe === "function") {
       // Razas agrupadas por familia: "Elfo" se abre y muestra todos los elfos.
-      const familias = new Map();
-      for (const o of filas) { const f = familiaDe(o); if (!familias.has(f)) familias.set(f, []); familias.get(f).push(o); }
-      const orden = [...familias.entries()].sort((x, y) => normal(x[0]).localeCompare(normal(y[0]), "es"));
+      const orden = agrupar(filas, familiaDe);
       resultados.replaceChildren(...orden.map(([fam, os]) => os.length === 1 ? boton(os[0])
-        : el("details", { class: "comp-familia", open: !!q.trim() || os.some((o) => o.slug === elegido) },
+        : el("details", { class: "comp-familia", open: !!q.trim() || !!F.libro || os.some((o) => o.slug === elegido) },
           el("summary", { text: `${fam} · ${os.length} variantes` }), ...os.map(boton))));
     } else {
       resultados.replaceChildren(...filas.map(boton));
     }
     if (!filas.length) resultados.append(el("p", { class: "ayuda", style: "padding:.5rem", text: "No hay resultados." }));
   };
+  const filtros = libros.length > 1 ? el("div", { class: "comp-filtros selector-filtros" },
+    el("label", { class: "campo" }, "Libro",
+      el("select", { "aria-label": "Libro", onchange: (e) => { F.libro = e.target.value; pintarLista(); } },
+        el("option", { value: "", text: "Todos" }),
+        libros.map((l) => el("option", { value: l, text: libroCorto(l), selected: F.libro === l })))),
+    el("label", { class: "campo" }, "Ordenar",
+      el("select", { "aria-label": "Ordenar", onchange: (e) => { F.orden = e.target.value; pintarLista(); } },
+        el("option", { value: "alfa", text: tipo === "especie" ? "Alfabético, por familia" : "Alfabético", selected: F.orden !== "libro" }),
+        el("option", { value: "libro", text: "Por libro", selected: F.orden === "libro" })))) : "";
   const mostrarFicha = async (slug) => {
     if (!slug) return;
     fichaCaja.replaceChildren(el("p", { class: "ayuda", text: "Cargando…" }));
@@ -299,7 +320,7 @@ function selectorConFicha(tipo, lista, actual, alElegir, ayuda) {
   pintarLista();
   mostrarFicha(elegido);
   caja.append(el("p", { class: "ayuda intro", text: ayuda }),
-    el("div", { class: "selector-grilla" }, el("div", { class: "selector-col" }, buscar, resultados), fichaCaja));
+    el("div", { class: "selector-grilla" }, el("div", { class: "selector-col" }, buscar, filtros, resultados), fichaCaja));
   setTimeout(() => { const n = resultados.querySelector(".elegida"); if (n) n.scrollIntoView({ block: "nearest" }); }, 0);
   return caja;
 }
