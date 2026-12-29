@@ -9,6 +9,7 @@ un truco de daño; si el arma es cuerpo a cuerpo y no llega, se acerca."""
 
 from __future__ import annotations
 
+import asyncio
 import contextlib
 import statistics
 import time
@@ -31,7 +32,7 @@ from dnd5e_engine.orchestrator import IntentRejectedError
 from dnd5e_engine.rules.character import subclass_gate_level
 from dnd5e_srd_data.loader import AssetLoader
 from fastapi import APIRouter, HTTPException
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError
 
 from nat20_bridge.errores_es import error_es
 from nat20_bridge.fichas import nombre as nombre_es
@@ -195,7 +196,7 @@ def peticion_personaje(p: PersonajeLab, loader: AssetLoader, indice: int) -> Par
     if tiradas:
         b["hp_mode"] = "rolled"
         b["hp_rolls"] = tiradas
-    ajustes = datos.get("ajustes") or None
+    ajustes = _ajustes_validos(datos.get("ajustes"))
     return PartyValidateRequest(
         name=p.nombre or "Personaje",
         entity_id=f"char:p{indice}",
@@ -205,14 +206,73 @@ def peticion_personaje(p: PersonajeLab, loader: AssetLoader, indice: int) -> Par
     )
 
 
+def _ajustes_validos(crudos: object) -> dict[str, Any] | None:
+    """Los ajustes a mano que el motor acepta; uno imposible (CA 45, PG 0) se
+    deja afuera, como en la hoja, en vez de tumbar la simulación."""
+    if not isinstance(crudos, dict):
+        return None
+    buenos: dict[str, Any] = {}
+    for clave, valor in crudos.items():
+        if valor is None or valor == "":
+            continue
+        try:
+            AjustesPersonaje.model_validate({clave: valor})
+        except ValidationError:
+            continue
+        buenos[clave] = valor
+    return buenos or None
+
+
+def _que_falla(exc: Exception) -> str:
+    if isinstance(exc, ValidationError):
+        campos = {
+            "species_slug": "falta la raza",
+            "classes": "falta la clase o el nivel",
+            "ability_scores": "una característica no es un número",
+            "hp_rolls": "una tirada de PG está vacía",
+            "equipment": "el equipo tiene algo vacío",
+        }
+        for err in exc.errors():
+            for parte in err.get("loc", ()):
+                if parte in campos:
+                    return campos[str(parte)]
+        return "le faltan datos o tiene datos de otro tipo"
+    if isinstance(exc, HTTPException):
+        return error_es(exc.detail)
+    return error_es(exc)
+
+
+def _pedido(p: PersonajeLab, loader: AssetLoader, indice: int) -> PartyValidateRequest:
+    try:
+        return peticion_personaje(p, loader, indice)
+    except Exception as exc:  # datos guardados raros: decir cuál y por qué
+        raise HTTPException(
+            status_code=422,
+            detail=f"No se puede usar a «{p.nombre}»: {_que_falla(exc)}. Abrilo y revisá su hoja.",
+        ) from exc
+
+
 def _slugs(monstruos: list[MonstruoLab]) -> list[str]:
     return [m.slug for m in monstruos for _ in range(m.cantidad)]
 
 
 def _specs(state: BridgeState, req: CombateLab) -> tuple[list[Any], list[Any], dict[str, str]]:
     assert state.loader is not None
-    pedidos = [peticion_personaje(p, state.loader, i) for i, p in enumerate(req.personajes)]
-    party, nombres_party = _build_party_specs(state, pedidos)
+    pedidos = [_pedido(p, state.loader, i) for i, p in enumerate(req.personajes)]
+    try:
+        party, nombres_party = _build_party_specs(state, pedidos)
+    except Exception as exc:
+        # Buscar cuál de los personajes es el que el motor no acepta.
+        for pedido in pedidos:
+            try:
+                _build_party_specs(state, [pedido])
+            except Exception as uno:  # noqa: BLE001 - es para nombrar al que falla
+                raise HTTPException(
+                    status_code=422,
+                    detail=f"No se puede usar a «{pedido.name}»: {_que_falla(uno)}. "
+                    "Abrilo y revisá su hoja.",
+                ) from exc
+        raise HTTPException(status_code=422, detail=_que_falla(exc)) from exc
     enemigos = _slugs(req.monstruos)
     foes, nombres_foes = _build_encounter_specs(state, enemigos)
     aliados, nombres_aliados = _build_encounter_specs(
@@ -831,6 +891,9 @@ async def simular(state: BridgeState, req: SimulacionLab) -> dict[str, Any]:
     inicio = time.perf_counter()
     corridas = []
     for i in range(req.veces):
+        # Entre pelea y pelea, dejar contestar a los demás pedidos (la hoja,
+        # la sala online): si no, el servidor queda mudo hasta terminar.
+        await asyncio.sleep(0)
         try:
             corridas.append(
                 await _una_pelea(

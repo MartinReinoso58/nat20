@@ -201,3 +201,44 @@ def test_la_simulacion_gasta_recursos(lab: TestClient) -> None:
     assert gastos["Conan"]["Furia"] == 1.0
     assert gastos["Tordek"]["Oleada de acción"] == 1.0
     assert any("espacio de conjuro" in r for r in gastos["Merlina"])
+
+
+def _con(datos: dict[str, Any], nombre: str = "Raro") -> dict[str, Any]:
+    import copy
+
+    pj = copy.deepcopy(GUERRERO)
+    pj["nombre"] = nombre
+    pj["datos"].update(datos)
+    return pj
+
+
+@pytest.mark.parametrize(
+    ("cambio", "texto"),
+    [
+        ({"build": {**GUERRERO["datos"]["build"], "species_slug": None}}, "falta la raza"),
+        ({"build": {**GUERRERO["datos"]["build"], "species_slug": "no-existe"}}, "Raro"),
+        (
+            {"build": {**GUERRERO["datos"]["build"], "equipment": ["chain-mail", "plate-armor"]}},
+            "Raro",
+        ),
+        ({"build": {}}, "Raro"),
+        ({"hp_tiradas": {"fighter": [None, None]}}, None),
+    ],
+)
+def test_un_personaje_raro_no_tumba_el_laboratorio(
+    lab: TestClient, cambio: dict[str, Any], texto: str | None
+) -> None:
+    body = {"personajes": [_con(cambio)], "monstruos": [{"slug": "goblin"}], "veces": 2}
+    r = lab.post("/v1/laboratorio/simular", json=body)
+    assert r.status_code in (200, 422), r.text
+    if r.status_code == 422:
+        assert "Raro" in r.json()["detail"] and "Abrilo" in r.json()["detail"]
+    if texto and r.status_code == 422:
+        assert texto in r.json()["detail"]
+
+
+def test_ajuste_imposible_se_ignora_en_el_laboratorio(lab: TestClient) -> None:
+    pj = _con({"ajustes": {"ac": 45, "hp_max": 0, "base_speed": 30}})
+    for ruta in ("/v1/laboratorio/simular", "/v1/laboratorio/combate"):
+        r = lab.post(ruta, json={"personajes": [pj], "monstruos": [{"slug": "goblin"}], "veces": 2})
+        assert r.status_code == 200, r.text

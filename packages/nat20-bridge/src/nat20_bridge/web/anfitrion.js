@@ -22,7 +22,11 @@ async function api(metodo, ruta, cuerpo) {
   if (cuerpo !== undefined) { opts.headers["Content-Type"] = "application/json"; opts.body = JSON.stringify(cuerpo); }
   const r = await fetch(ruta, opts);
   const datos = await r.json().catch(() => null);
-  if (!r.ok) throw new Error(datos && typeof datos.detail === "string" ? datos.detail : "Algo salió mal.");
+  if (!r.ok) {
+    const e = new Error(datos && typeof datos.detail === "string" ? datos.detail : "Algo salió mal.");
+    e.status = r.status;
+    throw e;
+  }
   return datos;
 }
 
@@ -40,7 +44,7 @@ const hacer = (f) => async (ev) => {
 
 const ESTADOS = {
   bajando: "Preparando la conexión. La primera vez baja un programa de 56 MB y puede tardar unos minutos…",
-  conectando: "Conectando por internet…",
+  conectando: "Conectando por internet. Suele tardar unos segundos; como mucho, un minuto y medio…",
   local: "La partida está abierta solo en esta computadora.",
 };
 
@@ -68,8 +72,21 @@ function nombrePropio() {
 function nueva() {
   const n = el("input", { maxlength: 60, required: true, placeholder: "Nombre de la campaña", "aria-label": "Nombre de la campaña" });
   const e = el("select", { "aria-label": "Reglas" }, el("option", { value: "2014", text: "Reglas 2014" }), el("option", { value: "2024", text: "Reglas 2024" }));
-  return el("form", { class: "caja-host", onsubmit: hacer(() => api("POST", "/v1/sala/campanas", { nombre: n.value, edicion: e.value })) },
-    el("h2", { text: "Campaña nueva" }), el("div", { class: "fila-host" }, n, e, el("button", { class: "boton", text: "Crear" })));
+  const primera = !R.campanas.length;
+  // Crear ya abre la partida: el link es lo que se vino a buscar.
+  return el("form", { class: "caja-host", onsubmit: hacer(async (ev) => {
+    const boton = ev.target.querySelector("button");
+    boton.disabled = true;
+    try {
+      const antes = new Set(R.campanas.map((c) => c.id));
+      R = await api("POST", "/v1/sala/campanas", { nombre: n.value, edicion: e.value });
+      pintar(true);  // si abrir falla, la campaña ya creada queda a la vista
+      return await api("POST", "/v1/sala/abrir", { campana: R.campanas.find((c) => !antes.has(c.id)).id });
+    } finally { boton.disabled = false; }
+  }) },
+    el("h2", { text: primera ? "Empezá tu primera partida" : "Campaña nueva" }),
+    el("p", { class: "ayuda", text: "Ponele un nombre y tocá el botón. Después aparece el link para mandarles a tus amigos." }),
+    el("div", { class: "fila-host" }, n, e, el("button", { class: "boton", text: "Crear y abrir partida" })));
 }
 
 function gente(c) {
@@ -86,6 +103,7 @@ function gente(c) {
 function campana(c) {
   return el("section", { class: "caja-host" }, el("h2", { text: c.nombre }),
     el("p", {}, el("span", { class: "etiqueta", text: `Reglas ${c.edicion}` }), ` ${c.gente.length} de 8 personas`), gente(c),
+    el("p", { class: "ayuda", text: "El link para tus amigos aparece cuando tocás «Abrir partida»." }),
     el("div", { class: "fila-host" },
       el("button", { type: "button", class: "boton", text: "Abrir partida", onclick: hacer(() => api("POST", "/v1/sala/abrir", { campana: c.id })) }),
       el("button", { type: "button", class: "boton chico peligro", text: "Borrar", onclick: hacer(async () => {
@@ -106,7 +124,8 @@ function partidaAbierta(c) {
     caja.append(el("p", { class: "error-host", text: R.conexion.error }),
       el("button", { type: "button", class: "boton", text: "Reintentar", onclick: hacer(() => api("POST", "/v1/sala/conectar")) }));
   } else {
-    caja.append(el("p", { text: ESTADOS[R.conexion.estado] || "" }));
+    caja.append(el("p", {}, el("strong", { text: "Tu link va a aparecer acá. " }), ESTADOS[R.conexion.estado] || "",
+      R.conexion.avance ? ` ${R.conexion.avance}%` : ""));
   }
   caja.append(el("h3", { text: `Personas (${c.gente.length} de 8)` }), gente(c), el("div", { class: "fila-host" },
     el("button", { type: "button", class: "boton", text: "Entrar a la partida", onclick: () => {
@@ -123,7 +142,12 @@ function partidaAbierta(c) {
 async function mirar() {
   clearTimeout(timer);
   try { R = await api("GET", "/v1/sala"); pintar(false); }
-  catch { if (!R) vista.textContent = "No pude hablar con Nat20. Abrilo de nuevo desde el ícono."; }
+  catch (e) {
+    // Con un Nat20 viejo todavía andando, la página es nueva pero el panel no existe.
+    if (!R) vista.textContent = e.status === 404
+      ? "Quedó abierta una versión anterior de Nat20. Cerrá su ventana negra y abrilo de nuevo desde el ícono."
+      : "No pude hablar con Nat20. Abrilo de nuevo desde el ícono.";
+  }
   timer = setTimeout(mirar, 2000);
 }
 mirar();
