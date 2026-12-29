@@ -88,7 +88,11 @@ def test_compendio_secciones_y_fichas(pagina, motor, edicion):
     motor.put("/v1/modos", json={"edicion": edicion})
     abrir(pagina, "#compendio")
     for i in range(pagina.locator(".comp-secciones a").count()):
-        pagina.locator(".comp-secciones a").nth(i).click()
+        seccion = pagina.locator(".comp-secciones a").nth(i)
+        destino = seccion.get_attribute("href")
+        seccion.click()
+        # Hasta que la lista no sea la de esta sección, se ve la anterior.
+        pagina.wait_for_selector(f'.comp-item[href^="{destino}/"]', state="attached")
         pagina.wait_for_load_state("networkidle")
         familia = pagina.locator(".comp-familia:not([open]) summary")
         if familia.count():
