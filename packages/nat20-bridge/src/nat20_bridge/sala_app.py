@@ -410,6 +410,7 @@ def _rutas_master(app: FastAPI, sala: Sala) -> None:
     @app.post("/sala/sacar")
     async def sacar(req: _Persona, request: Request) -> dict[str, bool]:
         sala.solo_master(request.state.uid, o_anfitrion=True)
+        sala.mapa.quitar_de(req.uid)
         sala.store.sacar(sala.campana, req.uid)
         sala.echar(req.uid)
         return {"ok": True}

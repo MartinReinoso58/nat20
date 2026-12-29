@@ -435,6 +435,7 @@ class Sala:
         self.cambio()
 
     def quitar_de_mesa(self, uid: str) -> None:
+        self.mapa.quitar_de(uid)
         if self.campana["mesa"].pop(uid, None) is not None:
             self.store.guardar()
             self.cambio()

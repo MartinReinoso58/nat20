@@ -118,9 +118,7 @@ def acciones_de_personaje(
                 "bono": a["bono"],
                 "danio": formula,
                 "tipo_danio": tipo,
-                "alcance": 10
-                if "reach" in props
-                else (80 if a.get("caracteristica") == "dex" and "finesse" not in props else 5),
+                "alcance": _alcance_arma(loader, a["slug"], props),
             }
         )
     car = ""
@@ -147,8 +145,20 @@ def acciones_de_personaje(
         accion["nivel"] = sp.level
         accion["alcance"] = _pies(sp.range, 5) if accion["alcance"] is None else accion["alcance"]
         accion["concentracion"] = sp.concentration
+        if slug == "magic-missile":
+            accion["dardos"] = 3  # cada dardo pega solo; se reparten entre los blancos
         out.append(accion)
     return out
+
+
+def _alcance_arma(loader: AssetLoader, slug: str, props: set[str]) -> int:
+    """Alcance normal: el del arma a distancia o arrojadiza (jabalina 30), 10 con
+    alcance extendido, 5 cuerpo a cuerpo."""
+    item = loader.get_item(slug)
+    valor = getattr(getattr(item, "range", None), "value", None)
+    if valor:
+        return int(valor)
+    return 10 if "reach" in props else 5
 
 
 def _de_actividades(
@@ -161,7 +171,8 @@ def _de_actividades(
             "id": f"conjuro:{slug}",
             "nombre": nombre,
             "area": _area(act),
-            "alcance": None if str(act.range.units or "") in ("", "spec") else _pies(act.range, 5),
+            # El alcance es el del conjuro, salvo que la actividad diga otro.
+            "alcance": _pies(act.range, 5) if act.range.override else None,
         }
         if kind == "attack":
             formula, tipo = formula_de(act.damage.parts, mod, nivel_pj, truco)
