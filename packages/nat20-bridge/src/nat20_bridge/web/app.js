@@ -1143,12 +1143,20 @@ function doteDisponible(f, m) {
 
 // ------------------------------------------------------------------ valores calculados
 
+const TEXTO_SIN_COMPETENCIA = "Lleva armadura o escudo sin competencia: desventaja en pruebas, salvaciones y ataques de Fuerza y Destreza, y no puede lanzar conjuros.";
 function pintarCalculado() {
   const H = S.hoja;
   if (!H || !S.pj || !document.querySelector("#vista .hoja")) return;
   const m = H.member;
   const set = (k, v) => { const n = document.querySelector(`[data-k="${k}"]`); if (n) n.textContent = v; };
   set("ca", m.ac);
+  // Armadura o escudo sin competencia: el motor lo marca y la hoja lo avisa.
+  const avisoArm = document.querySelector(".aviso-armadura");
+  if (avisoArm) {
+    avisoArm.hidden = !m.untrained_armor;
+    avisoArm.textContent = m.untrained_armor ? `⚠ ${TEXTO_SIN_COMPETENCIA}` : "";
+  }
+  document.querySelectorAll(".mis-items .aviso-chico").forEach((n) => { n.hidden = !m.untrained_armor; });
   // Si bajó el máximo (bajó de nivel, cambió la Constitución), los actuales no lo pasan.
   if (S.pj && S.pj.datos.hp_current != null && S.pj.datos.hp_current >= m.hp_max) S.pj.datos.hp_current = null;
   set("pg", `${Math.min(m.hp_current ?? m.hp_max, m.hp_max)}/${m.hp_max}`);
@@ -1443,7 +1451,7 @@ function buscadorConjuros(lanzadoras) {
   const niveles = [];
   for (let i = cc.trucos > 0 ? 0 : 1; i <= cc.nivel_maximo; i++) niveles.push(i);
   if (!niveles.includes(B.nivel)) B.nivel = "";
-  const deLaClase = (s) => (B.otras || s.clases.includes(cc.lista)) && niveles.includes(s.nivel);
+  const deLaClase = (s) => !s.repetido && (B.otras || s.clases.includes(cc.lista)) && niveles.includes(s.nivel);
   const libros = [...new Set(S.catalogo.conjuros.filter(deLaClase).map((s) => s.libro).filter(Boolean))]
     .sort((a, b) => ordenLibro(a).localeCompare(ordenLibro(b)));
   if (!libros.includes(B.libro)) B.libro = "";
@@ -1533,7 +1541,9 @@ function pintarEquipo() {
   const filaMia = (o) => {
     const slug = o.slug;
     const fila = el("div", { class: "mi-item" },
-      el("span", {}, o.nombre, o.cantidad > 1 ? el("b", { text: ` ×${o.cantidad}` }) : null, " ", el("small", { class: "ayuda", text: tipoObjeto(o) })));
+      el("span", {}, o.nombre, o.cantidad > 1 ? el("b", { text: ` ×${o.cantidad}` }) : null, " ", el("small", { class: "ayuda", text: tipoObjeto(o) }),
+        o.tipo === "armor" ? el("small", { class: "aviso-chico", hidden: !(S.hoja && S.hoja.member.untrained_armor),
+          text: " · sin competencia: desventaja con Fuerza y Destreza, y no puede lanzar conjuros" }) : ""));
     const acciones = el("span", { style: "display:flex;gap:.6rem;align-items:center" });
     if (o.sintonia) {
       acciones.append(el("label", {},

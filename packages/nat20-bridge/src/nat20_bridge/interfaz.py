@@ -36,7 +36,7 @@ from dnd5e_engine import derive_sheet as derivar_hoja
 from dnd5e_engine.build_spec import _half_feat_options
 from dnd5e_engine.rules.character import ability_score_improvement, subclass_gate_level
 from dnd5e_engine.rules.skills import SKILL_ABILITIES, SKILL_CODE_TO_SLUG
-from dnd5e_srd_data.listas_conjuros import cantidades_conjuros, listas_conjuros
+from dnd5e_srd_data.listas_conjuros import cantidades_conjuros, conjuro_principal, listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.nombres import nombres_es
 from dnd5e_srd_data.traducciones import texto_es
@@ -228,6 +228,10 @@ def _catalogo_conjuros(loader: AssetLoader, edicion: str) -> list[dict[str, Any]
                 "ritual": bool(sp.ritual),
                 "clases": sorted(por_conjuro.get(slug, [])),
                 "libro": _libro(slug, sp),
+                # El mismo conjuro con otro nombre (Castigo marcador del SRD y
+                # del Manual): la fila queda para los personajes viejos, pero
+                # las listas muestran uno solo.
+                "repetido": conjuro_principal(edicion, slug) != slug,
             }
         )
     return sorted(filas, key=lambda f: (f["nivel"], f["nombre"].lower()))
