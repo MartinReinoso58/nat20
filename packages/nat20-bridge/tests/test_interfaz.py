@@ -324,3 +324,33 @@ def test_consulta_maniobras_opciones_y_reglas(c2014: TestClient) -> None:
     agot = c2014.get("/v1/interfaz/ficha/regla/agotamiento").json()
     assert "velocidad a la mitad" in agot["secciones"][0]["filas"][0]["descripcion"]
     assert c2014.get("/v1/interfaz/ficha/regla/nada").status_code == 404
+
+
+def test_subclases_2014_con_sus_elecciones_y_conjuros(c2014: TestClient) -> None:
+    """Las maniobras, el terreno… se eligen al crear, y la hoja suma los
+    conjuros que da la subclase."""
+    build = {
+        "species_slug": "human",
+        "classes": {"druid": 5, "fighter": 7},
+        "subclass_slug": "circle-of-the-land",
+        "extra_subclass_slugs": ["battle-master"],
+        "ability_scores": {"str": 13, "wis": 15},
+        "selected_choices": ["circle-of-the-land-swamp", "maneuver-trip-attack"],
+    }
+    elecciones = c2014.post("/v1/interfaz/elecciones", json=build).json()["elecciones"]
+    cantidades = {e["titulo"].rsplit(": ", 1)[-1]: e["cantidad"] for e in elecciones}
+    assert cantidades["terreno"] == 1
+    assert cantidades["maniobras"] == 5
+    r = c2014.post("/v1/interfaz/hoja", json={"build": build})
+    assert r.status_code == 200, r.text
+    assert set(r.json()["conjuros_de_dotes"]) == {
+        "acid-arrow",
+        "darkness",
+        "water-walk",
+        "stinking-cloud",
+    }
+    ficha = c2014.get("/v1/interfaz/ficha/opcion/maneuver-trip-attack").json()
+    assert ficha["nombre"] == "Derribo"
+    datos = dict(c2014.get("/v1/interfaz/ficha/conjuro/fireball").json()["datos"])
+    assert "Dominio de la Luz" in datos["Lo dan"]
+    assert "Genio" in datos["Lo suman a su lista"]

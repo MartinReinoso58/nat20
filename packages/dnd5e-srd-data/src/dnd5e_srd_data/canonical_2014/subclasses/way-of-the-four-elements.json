@@ -3,13 +3,143 @@
   "class_identifier": "monk",
   "description": "Monjes que canalizan el ki en efectos elementales (disciplinas).",
   "entry_kind": "subclass",
-  "feature_choices": [],
+  "feature_choices": [
+    {
+      "pool": [
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-sweeping-cinder-strike"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-fangs-of-the-fire-snake"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-water-whip"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-shape-the-flowing-river"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-fist-of-four-thunders"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-fist-of-unbroken-air"
+        },
+        {
+          "level": 0,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-rush-of-the-gale-spirits"
+        },
+        {
+          "level": 6,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-clench-of-the-north-wind"
+        },
+        {
+          "level": 6,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-gong-of-the-summit"
+        },
+        {
+          "level": 11,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-ride-the-wind"
+        },
+        {
+          "level": 11,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-flames-of-the-phoenix"
+        },
+        {
+          "level": 11,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-mist-stance"
+        },
+        {
+          "level": 17,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-breath-of-winter"
+        },
+        {
+          "level": 17,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-eternal-mountain-defense"
+        },
+        {
+          "level": 17,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-river-of-hungry-flame"
+        },
+        {
+          "level": 17,
+          "optional": false,
+          "ref_type": "feature",
+          "slug": "discipline-wave-of-rolling-earth"
+        }
+      ],
+      "restriction_subtype": "elementalDiscipline",
+      "schedule": [
+        {
+          "count": 1,
+          "level": 3,
+          "replacement": false
+        },
+        {
+          "count": 1,
+          "level": 6,
+          "replacement": true
+        },
+        {
+          "count": 1,
+          "level": 11,
+          "replacement": true
+        },
+        {
+          "count": 1,
+          "level": 17,
+          "replacement": true
+        }
+      ]
+    }
+  ],
   "granted_features": [
     {
       "level": 3,
       "optional": false,
       "ref_type": "feature",
       "slug": "disciple-of-the-elements"
+    },
+    {
+      "level": 3,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "discipline-elemental-attunement"
     },
     {
       "level": 6,

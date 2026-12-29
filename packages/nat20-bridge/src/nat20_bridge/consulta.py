@@ -24,6 +24,11 @@ _SUBTIPOS = {
     "rune": "Runa",
     "arcaneShot": "Disparo arcano",
     "elementalDiscipline": "Disciplina elemental",
+    "espíritu tótem": "Espíritu tótem",
+    "aspecto de la bestia": "Aspecto de la bestia",
+    "sintonía totémica": "Sintonía totémica",
+    "terreno": "Terreno del druida",
+    "tipo de genio": "Tipo de genio",
 }
 
 
@@ -69,6 +74,8 @@ def opciones_de_clase(loader: AssetLoader) -> list[dict[str, Any]]:
     for doc, fuente in _fuentes(loader):
         for choice in getattr(doc, "feature_choices", ()) or ():
             tipo = _SUBTIPOS.get(choice.restriction_subtype, "")
+            if choice.restriction_subtype == "maneuver" and doc.slug == "battle-master":
+                continue  # las agrega ``maniobras()``, con su libro y su costo
             for opt in choice.pool if tipo else ():
                 entrada, grupo = _entrada(loader, opt)
                 if entrada is None:
@@ -275,15 +282,17 @@ def ficha_maniobra(loader: AssetLoader, slug: str, edicion: str = "2014") -> dic
                 "nombre": n,
                 "subtitulo": "Maniobra del Maestro de batalla",
                 "datos": [["Libro", libro], ["Cuesta", "un dado de superioridad"]],
-                "descripcion": texto + " (Resumen con palabras propias.)",
+                # En 2014 cada maniobra es un rasgo, con su explicación larga.
+                "descripcion": _texto_rasgo(loader, f"maneuver-{s}", "feature")
+                or texto + " (Resumen con palabras propias.)",
             }
     return None
 
 
 def ficha_opcion(loader: AssetLoader, slug: str, edicion: str = "2014") -> dict[str, Any] | None:
     fila = next((f for f in opciones_de_clase(loader) if f["slug"] == slug), None)
-    if slug.startswith("maniobra-"):
-        return ficha_maniobra(loader, slug, edicion)
+    if slug.startswith(("maniobra-", "maneuver-")):
+        return ficha_maniobra(loader, slug.replace("maneuver-", "maniobra-", 1), edicion)
     if fila is None:
         return None
     return {

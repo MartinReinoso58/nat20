@@ -9885,6 +9885,7 @@ _CHANNEL_OPTIONS_2014: Final[dict[str, tuple[str, str, int, bool]]] = {
     "oath-of-the-crown-turn-the-tide": ("oath-of-the-crown", "paladin", 3, True),
     "oath-of-conquest-conquering-presence": ("oath-of-conquest", "paladin", 3, False),
     "oath-of-the-watchers-abjure-the-extraplanar": ("oath-of-the-watchers", "paladin", 3, False),
+    "oathbreaker-dreadful-aspect": ("oathbreaker", "paladin", 3, False),
 }
 # Tipos de criatura que expulsa cada opción.
 _TURN_KINDS_2014: Final[dict[str, frozenset[str]]] = {
@@ -10170,6 +10171,11 @@ def _channel_option_2014(
     elif option == "order-domain-orders-demand":
         _channel_save_all(
             live, current, _hostiles_within(live, current, 30), "wis", option, "charmed", rounds=1
+        )
+    elif option == "oathbreaker-dreadful-aspect":
+        # Solo repite la salvación a más de 30 pies del paladín (queda descrito).
+        _channel_save_all(
+            live, current, _hostiles_within(live, current, 30), "wis", option, "frightened"
         )
     elif option == "oath-of-conquest-conquering-presence":
         _channel_save_all(
@@ -16200,6 +16206,7 @@ def _pending_smite_2014(live: _LiveCombat, attacker: Combatant) -> PendingSmite 
 # relámpago: el motor usa frío salvo que ``chosen_traits`` diga
 # ``divine-strike:<tipo>``.
 _DIVINE_STRIKE_2014: Final[dict[str, str | None]] = {
+    "death-domain": "necrotic",
     "life-domain": "radiant",
     "nature-domain": "cold",
     "tempest-domain": "thunder",

@@ -12,7 +12,7 @@ from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from typing import Any, Final, TypedDict, cast
 
-from dnd5e_srd_data.listas_conjuros import listas_conjuros
+from dnd5e_srd_data.listas_conjuros import conjuros_siempre, listas_conjuros
 from dnd5e_srd_data.loader import AssetLoader
 from dnd5e_srd_data.schema.advancement import AdvancementEntry
 from dnd5e_srd_data.schema.background import Background
@@ -1159,6 +1159,41 @@ def _feat_spells_2014(
     return tuple(slotless)
 
 
+def _subclass_spells_2014(
+    subclasses: Sequence[tuple[Subclass, int]],
+    picks: Sequence[str],
+    class_docs: Mapping[str, Class],
+    loader: AssetLoader,
+    abilities: dict[str, SpellcastingAbility],
+) -> None:
+    """2014: los conjuros que da la subclase (de dominio, de juramento, de
+    círculo, los del explorador y el hechicero de los libros) se suman a
+    ``abilities`` con la característica de la clase, según los niveles en ella.
+    Uno que ya dio una dote conserva la característica de la dote."""
+    for sub, level in subclasses:
+        cls = class_docs.get(sub.class_identifier)
+        ability = cls.spellcasting.ability if cls is not None else ""
+        if ability not in ("int", "wis", "cha"):
+            continue
+        for slug in conjuros_siempre("2014", sub.slug, level, picks):
+            if loader.get_spell(slug) is not None:
+                abilities.setdefault(slug, ability)
+
+
+# 2014: opciones de subclase que el motor lee como ``chosen_traits``.
+_PICK_TRAITS_2014: Final[dict[str, str]] = {
+    "the-genie-dao": "genie:dao",
+    "the-genie-djinni": "genie:djinni",
+    "the-genie-efreeti": "genie:efreeti",
+    "the-genie-marid": "genie:marid",
+    "totem-spirit-bear": "totem:bear",
+    "totem-spirit-eagle": "totem:eagle",
+    "totem-spirit-elk": "totem:elk",
+    "totem-spirit-tiger": "totem:tiger",
+    "totem-spirit-wolf": "totem:wolf",
+}
+
+
 def _feat_traits_2014(
     feats: Sequence[str], loader: AssetLoader
 ) -> tuple[tuple[str, ...], int | None]:
@@ -1371,6 +1406,9 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
         choices.strixhaven_initiate, feats, loader, spell_abilities
     )
     slotless_casts += _feat_spells_2014(feats, choices, loader, spell_abilities)
+    if in_2014:
+        _subclass_spells_2014(subclasses, picked_features, class_docs, loader, spell_abilities)
+        traits += tuple(_PICK_TRAITS_2014[p] for p in picked_features if p in _PICK_TRAITS_2014)
     feat_resistances, feat_blindsight = _feat_traits_2014(feats, loader)
     modifiers = {name: ability_modifier(score) for name, score in scores.items()}
     pb = proficiency_bonus(spec.level)
@@ -1446,7 +1484,7 @@ def derive_sheet(spec: CharacterBuildSpec, *, loader: AssetLoader) -> DerivedShe
             dict.fromkeys(
                 [
                     *passive.resistances,
-                    *(t.partition(":")[2] for t in traits),
+                    *(t.removeprefix("dr:") for t in traits if t.startswith("dr:")),
                     *feat_resistances,
                 ]
             )

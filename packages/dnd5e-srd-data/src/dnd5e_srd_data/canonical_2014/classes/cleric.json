@@ -491,6 +491,7 @@
   },
   "subclass_identifiers": [
     "arcana-domain",
+    "death-domain",
     "forge-domain",
     "grave-domain",
     "knowledge-domain",
