@@ -4,7 +4,7 @@
     "options": [],
     "points": 0
   },
-  "description": "Habilidades: Acrobacias, Interpretaci\u00f3n.\n\nRasgo: Por demanda popular: consegu\u00eds alojamiento y comida a cambio de actuar. Variante: Gladiador.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
+  "description": "Habilidades: Acrobacias, Interpretaci\u00f3n.\n\nRasgo: Por demanda popular: consegu\u00eds alojamiento y comida a cambio de actuar. Variante: Gladiador.\n\nEquipo: un instrumento musical a tu elecci\u00f3n, un recuerdo de alguien que te admira, un disfraz y una bolsa con 15 piezas de oro.\n\nEn 2014 el trasfondo no sube caracter\u00edsticas ni da dote.",
   "entry_kind": "background",
   "languages": [],
   "name": "Entertainer (Artista)",
@@ -27,11 +27,30 @@
     "prf"
   ],
   "slug": "entertainer",
-  "starting_equipment": [],
+  "starting_equipment": [
+    {
+      "count": 1,
+      "key": "",
+      "name": "un instrumento musical a tu elecci\u00f3n",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "",
+      "name": "un recuerdo de alguien que te admira",
+      "type": "text"
+    },
+    {
+      "count": 1,
+      "key": "costume-clothes",
+      "name": "un disfraz",
+      "type": "linked"
+    }
+  ],
   "starting_feat_slug": "",
   "tool_proficiencies": [
     "disg",
     "music:*"
   ],
-  "wealth": ""
+  "wealth": "15"
 }

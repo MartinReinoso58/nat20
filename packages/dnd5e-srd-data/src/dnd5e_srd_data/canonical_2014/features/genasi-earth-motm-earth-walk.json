@@ -1,7 +1,7 @@
 {
   "activities": [],
   "advancement": [],
-  "description": "Ignora terreno dif\u00edcil de tierra o piedra.",
+  "description": "Al caminar por suelo o piso, el terreno dif\u00edcil no cuesta movimiento extra.",
   "entry_kind": "feature",
   "feature_type": "species_trait",
   "foundry_id": "",

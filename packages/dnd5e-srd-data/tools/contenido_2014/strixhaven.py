@@ -151,9 +151,8 @@ TRASFONDOS: list[Trasfondo] = [
         "Prismari",
         "Prismari",
         ["acr", "prf"],
-        tools=["music:*"],
         idiomas_a_eleccion=1,
-        notas="Herramienta: un instrumento musical o herramientas de artesano.",
+        elecciones=[(1, ["tool:music:*", "tool:art:*"])],
     ),
     _trasfondo(
         "quandrix", "Quándrix", "Quandrix", ["arc", "nat"], tools=["art:*"], idiomas_a_eleccion=1

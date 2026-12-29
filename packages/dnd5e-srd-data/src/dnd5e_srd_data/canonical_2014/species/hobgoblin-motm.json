@@ -25,7 +25,7 @@
   ],
   "creature_type": {
     "custom": "",
-    "subtype": "",
+    "subtype": "goblinoid",
     "value": "humanoid"
   },
   "description": "Goblinoide fe\u00e9rico y disciplinado. Caracter\u00edsticas: +2 a una y +1 a otra, o +1 a tres distintas, a elecci\u00f3n (regla de Mordenkainen).",

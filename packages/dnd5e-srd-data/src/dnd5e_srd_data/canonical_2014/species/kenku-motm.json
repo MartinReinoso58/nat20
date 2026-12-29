@@ -45,6 +45,21 @@
       "value": {
         "chosen": []
       }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "sizes": [
+          "sm",
+          "med"
+        ]
+      },
+      "hint": "",
+      "id": "tamkenku-motm",
+      "level": 0,
+      "title": "",
+      "type": "Size",
+      "value": {}
     }
   ],
   "creature_type": {

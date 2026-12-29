@@ -21,6 +21,54 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "tool:art:brewer",
+              "tool:art:mason",
+              "tool:art:smith"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "equ0mark-of-ward",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [],
+        "grants": [
+          "weapon:sim:handaxe",
+          "weapon:sim:lighthammer",
+          "weapon:mar:battleaxe",
+          "weapon:mar:warhammer"
+        ],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "fijmark-of-wardi",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {
@@ -37,6 +85,12 @@
       "optional": false,
       "ref_type": "feature",
       "slug": "dwarven-resilience"
+    },
+    {
+      "level": 0,
+      "optional": false,
+      "ref_type": "feature",
+      "slug": "stonecunning"
     },
     {
       "level": 0,
@@ -88,6 +142,10 @@
   "size": "medium",
   "slug": "mark-of-warding-eberron",
   "trait_grants": [
-    "dr:poison"
+    "dr:poison",
+    "weapon:sim:handaxe",
+    "weapon:sim:lighthammer",
+    "weapon:mar:battleaxe",
+    "weapon:mar:warhammer"
   ]
 }

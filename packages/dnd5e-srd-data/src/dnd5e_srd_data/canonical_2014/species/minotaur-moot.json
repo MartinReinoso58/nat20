@@ -21,6 +21,31 @@
       "title": "",
       "type": "AbilityScoreImprovement",
       "value": {}
+    },
+    {
+      "class_restriction": "",
+      "configuration": {
+        "allowReplacements": false,
+        "choices": [
+          {
+            "count": 1,
+            "pool": [
+              "skills:itm",
+              "skills:per"
+            ]
+          }
+        ],
+        "grants": [],
+        "mode": "default"
+      },
+      "hint": "",
+      "id": "hab0minotaur-moo",
+      "level": 0,
+      "title": "",
+      "type": "Trait",
+      "value": {
+        "chosen": []
+      }
     }
   ],
   "creature_type": {
@@ -93,7 +118,5 @@
   },
   "size": "medium",
   "slug": "minotaur-moot",
-  "trait_grants": [
-    "skills:itm"
-  ]
+  "trait_grants": []
 }
